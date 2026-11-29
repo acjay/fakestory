@@ -125,6 +125,11 @@ export const DEMOS: Record<string, DemoEntry> = {
         query: 'notes=α0,β0,α1,β1,α2,β2,α3,home',
       },
       {
+        name: 'α, β and γ over three octaves',
+        title: 'α, β and γ over three octaves',
+        query: 'notes=α0,β0,γ0,α1,β1,γ1,α2,β2,γ2,α3,home',
+      },
+      {
         name: '3’s a crowd (step-through)',
         title: '3’s a crowd',
         query:
