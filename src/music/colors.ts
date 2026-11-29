@@ -49,8 +49,12 @@ export type PitchColor = {
   /** CSS color, e.g. "#a36e09". */
   css: string;
 
-  /** Black or white, whichever reads better on top of this color. */
-  text: '#000000' | '#ffffff';
+  /**
+   * The label color on top of this color: always black, so every note's
+   * label looks the same. Every pitch color has at least WCAG AA contrast
+   * (4.5:1) with black; white would fail on the lighter half of the palette.
+   */
+  text: '#000000';
 
   /** The color in OKLab, for blending and comparing. */
   lab: Lab;
@@ -149,17 +153,12 @@ function describe(lab: Lab): PitchColor {
     Math.round(255 * (channel <= 0.0031308 ? 12.92 * channel : 1.055 * channel ** (1 / 2.4) - 0.055));
   const css = `#${rgb.map((channel) => encode(channel).toString(16).padStart(2, '0')).join('')}`;
 
-  // Pick the text color with the better WCAG contrast.
-  const luminance = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
-  const onBlack = (luminance + 0.05) / 0.05;
-  const onWhite = 1.05 / (luminance + 0.05);
-
-  return { css, text: onBlack >= onWhite ? '#000000' : '#ffffff', lab };
+  return { css, text: '#000000', lab };
 }
 
-/** WCAG contrast ratio between a pitch color and its text color. */
+/** WCAG contrast ratio between a pitch color and its (black) label text. */
 export function textContrast(color: PitchColor): number {
   const rgb = labToLinearRgb(color.lab).map((channel) => Math.min(1, Math.max(0, channel)));
   const luminance = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
-  return color.text === '#000000' ? (luminance + 0.05) / 0.05 : 1.05 / (luminance + 0.05);
+  return (luminance + 0.05) / 0.05;
 }
