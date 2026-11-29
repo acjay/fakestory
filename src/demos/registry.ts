@@ -76,9 +76,18 @@ export const DEMOS: Record<string, DemoEntry> = {
     title: 'Scale generator',
     description:
       'Grow a scale one fifth at a time on the octave circle, hear its notes, and see how evenly they divide the octave at each size.',
-    parameters: [{ name: 'size', values: '1–53', description: 'Number of notes to start with. Default 12.' }],
+    parameters: [
+      { name: 'size', values: '1–53', description: 'Number of notes to start with. Default 12.' },
+      {
+        name: 'fixed',
+        values: '1',
+        description:
+          'Keep the scale at its size: just the circle, as a diagram, without the size buttons or the table.',
+      },
+    ],
     variants: [
       { name: 'The ever-tightening circle', title: 'The ever-tightening circle', query: 'size=12' },
+      { name: 'α, β and γ on the octave circle', title: 'α, β and γ on the octave circle', query: 'size=3&fixed=1' },
       { name: 'Starting at 5 notes', query: 'size=5' },
       { name: 'Starting at 7 notes', query: 'size=7' },
       { name: 'Starting at 53 notes', query: 'size=53' },
@@ -123,6 +132,11 @@ export const DEMOS: Record<string, DemoEntry> = {
         name: 'Our happy interval, by cents',
         title: 'Our happy interval, by cents',
         query: 'notes=α0,β0,α1,β1,α2,β2,α3,home',
+      },
+      {
+        name: 'α, β and γ over three octaves',
+        title: 'α, β and γ over three octaves',
+        query: 'notes=α0,β0,γ0,α1,β1,γ1,α2,β2,γ2,α3,home',
       },
       {
         name: '3’s a crowd (step-through)',
