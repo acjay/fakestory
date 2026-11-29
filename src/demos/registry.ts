@@ -88,6 +88,7 @@ export const DEMOS: Record<string, DemoEntry> = {
     variants: [
       { name: 'The ever-tightening circle', title: 'The ever-tightening circle', query: 'size=12' },
       { name: 'α, β and γ on the octave circle', title: 'α, β and γ on the octave circle', query: 'size=3&fixed=1' },
+      { name: 'The pentatonic circle', title: 'Five notes on the octave circle', query: 'size=5&fixed=1' },
       { name: 'Starting at 5 notes', query: 'size=5' },
       { name: 'Starting at 7 notes', query: 'size=7' },
       { name: 'Starting at 53 notes', query: 'size=53' },
