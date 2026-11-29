@@ -54,20 +54,14 @@ a {
   height: 42px;
   border-radius: 50%;
 }
-.status,
-.hero-kicker,
 .eyebrow,
 .embed-placeholder-label,
 .embed-placeholder-status,
-footer,
-.hero-rule {
+footer {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-.status {
-  color: #5c6760;
 }
 .site-header-end {
   display: flex;
@@ -100,16 +94,11 @@ footer,
   height: 27px;
 }
 .hero {
-  padding: 98px 0 65px;
+  padding: 64px 0 44px;
   max-width: 900px;
 }
-.hero-kicker,
 .eyebrow {
   color: #4c6c60;
-}
-.hero-kicker span {
-  color: #a4b2a9;
-  padding: 0 10px;
 }
 h1,
 h2,
@@ -122,23 +111,8 @@ h4 {
 h1 {
   font-size: clamp(54px, 8vw, 94px);
   line-height: 1.03;
-  margin: 24px 0;
+  margin: 0;
   max-width: 790px;
-}
-.hero-deck {
-  font-family: Georgia, serif;
-  font-size: clamp(21px, 2.5vw, 27px);
-  line-height: 1.45;
-  color: #53605a;
-  max-width: 620px;
-}
-.hero-rule {
-  border-top: 1px solid #aab9af;
-  margin-top: 55px;
-  padding-top: 18px;
-  display: flex;
-  justify-content: space-between;
-  color: #47685b;
 }
 .reading {
   border-top: 1px solid #d4d6cf;
@@ -513,24 +487,14 @@ footer {
   .site-header {
     min-height: 84px;
   }
-  .status {
-    font-size: 10px;
-  }
   .site-header-end {
     gap: 8px;
-  }
-  /* Too cramped beside the brand and links on phones. */
-  .status {
-    display: none;
   }
   .header-links {
     gap: 0;
   }
   .hero {
-    padding: 70px 0 46px;
-  }
-  .hero-rule {
-    margin-top: 38px;
+    padding: 40px 0 28px;
   }
   .reading {
     padding: 48px 0 64px;
@@ -557,18 +521,9 @@ footer {
   footer {
     border-color: #46524b;
   }
-  .hero-kicker,
   .eyebrow,
-  .hero-rule,
-  .status,
   footer {
     color: #b4cabd;
-  }
-  .hero-rule {
-    border-color: #61776a;
-  }
-  .hero-deck {
-    color: #bfccc2;
   }
   .brand-mark {
     color: #191d1b;
