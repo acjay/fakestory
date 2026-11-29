@@ -463,6 +463,11 @@ th {
   display: block;
   overflow-x: auto;
 }
+/* Jumping to a heading or block keeps it clear of the top edge. */
+[id] {
+  scroll-margin-top: 24px;
+}
+
 .story-image {
   margin: 32px 0;
   max-width: 680px;

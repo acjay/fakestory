@@ -1,8 +1,10 @@
 import { demoFromUrl } from './demos/registry';
 import { MathExpression } from './MathExpression';
 import type { Block, RichText } from './model';
+import { NotionIcon } from './NotionIcon';
 import { RichTextView } from './RichTextView';
 import { storyImageUrl } from './storyImages';
+import { useStoryLinks } from './storyLinks';
 import { TableView } from './TableView';
 
 /**
@@ -62,6 +64,22 @@ function groupListItems(blocks: Block[]): BlockGroup[] {
  * shown as a visible notice rather than silently dropped.
  */
 export function BlockView({ block }: { block: Block }) {
+  const anchor = useStoryLinks().anchorFor(block.id);
+  const rendered = <BlockContent block={block} anchor={anchor} />;
+
+  // A block a link points to (other than a heading, which carries its own
+  // anchor, or a list item, which must stay inside its list) gets one around it.
+  if (anchor && !block.type.startsWith('heading_') && !LIST_ITEM_TYPES.some((type) => type === block.type)) {
+    return (
+      <div id={anchor} className="block-anchor">
+        {rendered}
+      </div>
+    );
+  }
+  return rendered;
+}
+
+function BlockContent({ block, anchor }: { block: Block; anchor: string | undefined }) {
   const data = typeData(block);
   const richText = (data.rich_text as RichText[] | undefined) ?? [];
   const hasText = richText.length > 0;
@@ -73,7 +91,7 @@ export function BlockView({ block }: { block: Block }) {
     case 'heading_1':
       return (
         <section className="section-heading">
-          <h2>{text}</h2>
+          <h2 id={anchor}>{text}</h2>
           {children}
         </section>
       );
@@ -81,7 +99,7 @@ export function BlockView({ block }: { block: Block }) {
     case 'heading_2':
       return (
         <>
-          <h3>{text}</h3>
+          <h3 id={anchor}>{text}</h3>
           {children}
         </>
       );
@@ -89,7 +107,7 @@ export function BlockView({ block }: { block: Block }) {
     case 'heading_3':
       return (
         <>
-          <h4>{text}</h4>
+          <h4 id={anchor}>{text}</h4>
           {children}
         </>
       );
@@ -121,10 +139,11 @@ export function BlockView({ block }: { block: Block }) {
         </blockquote>
       );
 
-    // A highlighted aside, with an optional emoji icon. Only emoji icons are
-    // shown: image icons would mean loading files from Notion.
+    // A highlighted aside, with an optional icon: an emoji, or one of Notion's
+    // own icons, drawn here. Image icons aren't shown: they'd mean loading
+    // files from Notion.
     case 'callout': {
-      const icon = data.icon as { type?: string; emoji?: string } | undefined;
+      const icon = data.icon as { type?: string; emoji?: string; icon?: { name: string; color?: string } } | undefined;
       const color = typeof data.color === 'string' ? data.color : 'default';
 
       return (
@@ -134,6 +153,7 @@ export function BlockView({ block }: { block: Block }) {
               {icon.emoji}
             </span>
           )}
+          {icon?.type === 'icon' && icon.icon && <NotionIcon name={icon.icon.name} color={icon.icon.color} />}
           <div className="callout-body">
             {hasText && <p>{text}</p>}
             {children}
