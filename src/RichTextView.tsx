@@ -9,6 +9,7 @@ import { NoteMention } from './NoteMention';
 import type { RichText } from './model';
 import { ReferencePopup } from './ReferencePopup';
 import { useReferences } from './references';
+import { useStoryLinks } from './storyLinks';
 
 /**
  * Renders a block's rich-text runs as inline content. Consecutive runs that
@@ -56,9 +57,10 @@ function groupByFootnote(values: RichText[]): RunGroup[] {
 
 function RichTextRun({ run }: { run: RichText }) {
   const { glossary } = useReferences();
+  const links = useStoryLinks();
 
   // Notes become playable (not inside links, where a button can't go).
-  const canPlay = !run.href;
+  const canPlay = !(safeHref(run.href) ?? links.resolve(run.href));
 
   let content: ReactNode;
   if (run.type === 'equation') {
@@ -96,7 +98,8 @@ function RichTextRun({ run }: { run: RichText }) {
     return <ReferencePopup label={content} title={term.name} body={term.definition} />;
   }
 
-  const href = safeHref(run.href);
+  // A web link, or a link within the story (to a heading or block) as an in-page link.
+  const href = safeHref(run.href) ?? links.resolve(run.href);
   if (href) {
     return <a href={href}>{content}</a>;
   }
