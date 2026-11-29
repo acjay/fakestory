@@ -192,8 +192,8 @@ export function visibleNotes(config: LineConfig, step: number): LineNote[] {
 }
 
 /**
- * What a step says, e.g. "Step 2 of 4: Add β1 702 cents above α1.": the
- * author's caption from the URL, or else which notes the step adds.
+ * What a step says, e.g. "Add β1 702 cents above α1.": the author's caption
+ * from the URL, or else which notes the step adds. StepControls numbers it.
  */
 export function stepCaption(config: LineConfig, step: number): string {
   const added = config.notes.filter((lineNote) => lineNote.step === step).map((lineNote) => lineNote.id);
@@ -201,9 +201,7 @@ export function stepCaption(config: LineConfig, step: number): string {
     added.length > 0
       ? `${step === 0 ? 'Start with' : 'Add'} ${added.join(' and ')}.`
       : 'Highlight the home octave, from α1 to α2.';
-  const text = config.captions[step] || fallback;
-
-  return `Step ${step + 1} of ${config.stepCount}: ${text}`;
+  return config.captions[step] || fallback;
 }
 
 /** A note a step adds, and the note on the line it comes from. */

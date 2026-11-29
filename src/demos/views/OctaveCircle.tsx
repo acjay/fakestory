@@ -8,7 +8,7 @@
  * shortcuts like Shift for an octave up.
  */
 
-import type { KeyboardEvent, MouseEvent } from 'react';
+import { useId, type KeyboardEvent, type MouseEvent } from 'react';
 
 import type { PitchColor } from '../../music/colors';
 import { CENTS_PER_OCTAVE } from '../../music/pitch';
@@ -31,6 +31,19 @@ type Props = {
   /** The note currently sounding, if any, drawn highlighted. */
   playingId?: string | null;
 
+  /**
+   * A note sliding into place: drawn on the outer ring, on top of the notes
+   * it passes, and left out of gap labels and ring placement until it lands.
+   */
+  movingId?: string | null;
+
+  /**
+   * An arc inside the ring, clockwise from one place to another (in cents,
+   * which may run past 1200), labeled with the interval: how the newest note
+   * got there. `to` can be partway, while that note slides.
+   */
+  move?: { from: number; to: number; label: string } | null;
+
   onActivate?: (note: CircleNote, modifiers: Modifiers) => void;
 
   /** Describes the whole circle for screen readers. */
@@ -45,11 +58,29 @@ const PADDING = 24;
 /** Past this many notes, gap labels would crowd; the demos show gaps another way. */
 const MAX_GAP_LABELS = 24;
 
+/** Where the move arc runs: inside the ring, clear of the notes. */
+const MOVE_RADIUS = RADIUS - 44;
+
+/** Shorter than this, the move arc isn't drawn yet (it's the start of a slide). */
+const MIN_MOVE_CENTS = 20;
+
 /** Gaps smaller than this alternate between two label rings so they don't overlap. */
 const NARROW_GAP_CENTS = 60;
 
-export function OctaveCircle({ notes, showGaps = true, playingId = null, onActivate, label }: Props) {
-  const sorted = [...notes].sort((a, b) => a.cents - b.cents);
+export function OctaveCircle({
+  notes,
+  showGaps = true,
+  playingId = null,
+  movingId = null,
+  move = null,
+  onActivate,
+  label,
+}: Props) {
+  // An id for the move arc's arrowhead, unique to this circle (useId's colons aren't valid in url()).
+  const arrowId = `octave-circle-arrow-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+
+  const moving = notes.find((note) => note.id === movingId) ?? null;
+  const sorted = notes.filter((note) => note !== moving).sort((a, b) => a.cents - b.cents);
 
   // Smaller marks as the circle fills up, within readable bounds.
   const markRadius = Math.max(10, Math.min(20, (Math.PI * RADIUS) / Math.max(1, sorted.length) / 1.25));
@@ -97,7 +128,31 @@ export function OctaveCircle({ notes, showGaps = true, playingId = null, onActiv
       role="group"
       aria-label={label}
     >
+      <defs>
+        <marker id={arrowId} markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto">
+          <polygon points="0 0, 9 3.5, 0 7" className="octave-circle-move-arrowhead" />
+        </marker>
+      </defs>
+
       <circle className="octave-circle-ring" cx={CENTER} cy={CENTER} r={RADIUS} />
+
+      {/* How the newest note got here: an arc inside the ring, clockwise. */}
+      {move && move.to - move.from >= MIN_MOVE_CENTS && (
+        <g aria-hidden="true">
+          <path
+            className="octave-circle-move"
+            d={arcPath(move.from, move.to, MOVE_RADIUS)}
+            markerEnd={`url(#${arrowId})`}
+          />
+          <text
+            className="octave-circle-move-label"
+            x={position((move.from + move.to) / 2, MOVE_RADIUS - 22)[0]}
+            y={position((move.from + move.to) / 2, MOVE_RADIUS - 22)[1]}
+          >
+            {move.label}
+          </text>
+        </g>
+      )}
 
       {/* Gap labels, between each note and the next one around the circle. */}
       {showGaps &&
@@ -119,7 +174,8 @@ export function OctaveCircle({ notes, showGaps = true, playingId = null, onActiv
           );
         })}
 
-      {sorted.map((note) => {
+      {/* The notes, with any sliding note drawn last, over the ones it passes. */}
+      {[...sorted, ...(moving ? [moving] : [])].map((note) => {
         const ring = ringOf.get(note.id) ?? 0;
         const isInward = ring > 0;
         const [x, y] = position(note.cents, ringRadii[ring]);
@@ -162,4 +218,12 @@ export function OctaveCircle({ notes, showGaps = true, playingId = null, onActiv
 function position(cents: number, radius: number): [number, number] {
   const angle = (cents / CENTS_PER_OCTAVE) * 2 * Math.PI - Math.PI / 2;
   return [CENTER + radius * Math.cos(angle), CENTER + radius * Math.sin(angle)];
+}
+
+/** An SVG arc, clockwise from one place on the circle to another. */
+function arcPath(fromCents: number, toCents: number, radius: number): string {
+  const [x1, y1] = position(fromCents, radius);
+  const [x2, y2] = position(toCents, radius);
+  const isLarge = toCents - fromCents > CENTS_PER_OCTAVE / 2 ? 1 : 0;
+  return `M ${x1} ${y1} A ${radius} ${radius} 0 ${isLarge} 1 ${x2} ${y2}`;
 }

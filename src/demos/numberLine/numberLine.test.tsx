@@ -82,15 +82,15 @@ describe('step captions', () => {
   it('use the author’s text, numbered', () => {
     const stepped = config(`${steps}&captions=Start with α1.|Add β1 702 cents above α1.`);
 
-    expect(stepCaption(stepped, 0)).toBe('Step 1 of 4: Start with α1.');
-    expect(stepCaption(stepped, 1)).toBe('Step 2 of 4: Add β1 702 cents above α1.');
+    expect(stepCaption(stepped, 0)).toBe('Start with α1.');
+    expect(stepCaption(stepped, 1)).toBe('Add β1 702 cents above α1.');
   });
 
   it('say which notes a step adds where there’s no caption', () => {
     const stepped = config(`${steps}&captions=Start with α1.||`);
 
-    expect(stepCaption(stepped, 2)).toBe('Step 3 of 4: Add α2 and γ2.');
-    expect(stepCaption(stepped, 3)).toBe('Step 4 of 4: Add γ1.');
+    expect(stepCaption(stepped, 2)).toBe('Add α2 and γ2.');
+    expect(stepCaption(stepped, 3)).toBe('Add γ1.');
   });
 });
 
@@ -102,7 +102,7 @@ describe('the home octave in the notes list', () => {
   });
 
   it('says so in a step that only highlights it', () => {
-    expect(stepCaption(config('notes=α1,α2|home'), 1)).toBe('Step 2 of 2: Highlight the home octave, from α1 to α2.');
+    expect(stepCaption(config('notes=α1,α2|home'), 1)).toBe('Highlight the home octave, from α1 to α2.');
   });
 });
 
