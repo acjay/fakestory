@@ -6,16 +6,20 @@
 
 import { useEffect, useRef, useState } from 'react';
 
+import { ratioToCents } from '../../music/pitch';
+import { PERFECT_FIFTH } from '../../music/pitchClasses';
 import { DemoError } from '../DemoError';
 import { DemoHeader } from '../DemoHeader';
 import { useModifierKeys } from '../useModifierKeys';
 import { useNotePlayer } from '../useNotePlayer';
+import { useSlide } from '../useSlide';
 import { OctaveCircle, type CircleNote, type Modifiers } from '../views/OctaveCircle';
 import {
   circleNotes,
   frequencyFor,
   isFixedFromParams,
-  MAX_SIZE,
+  showsTableFromParams,
+  maxSizeFromParams,
   MIN_SIZE,
   OCTAVE_NAMES,
   OCTAVE_SHORTCUTS,
@@ -28,8 +32,10 @@ import {
 import '../demo.css';
 
 export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams; title: string }) {
-  const [size, setSize] = useState(() => sizeFromParams(params));
+  const [maxSize] = useState(() => maxSizeFromParams(params));
+  const [size, setSize] = useState(() => Math.min(sizeFromParams(params), maxSize));
   const [isFixed] = useState(() => isFixedFromParams(params));
+  const [showsTable] = useState(() => showsTableFromParams(params));
   const [octave, setOctave] = useState<OctaveChoice>(0);
   const { tone, playing, error, play } = useNotePlayer();
 
@@ -38,7 +44,55 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   const held = useModifierKeys();
   const overridden = held.shift || held.down ? octaveFor(octave, held) : null;
 
-  const notes = circleNotes(size);
+  // Adding a note, it slides a fifth clockwise from the previous one, with an
+  // arc behind it counting up to +702¢; the previous note sounds, then the new
+  // one a fifth above it as it lands. Going round past α folds it into the
+  // octave on its own. `growth` counts additions, restarting the slide.
+  const [growth, setGrowth] = useState(0);
+  const [showsMove, setShowsMove] = useState(false);
+  const progress = useSlide(growth, growth > 0, SLIDE_MS);
+  const landing = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => clearTimeout(landing.current ?? undefined), []);
+
+  const settled = circleNotes(size);
+  const newest = showsMove && size > 1 ? settled[size - 1] : null;
+  const previous = newest ? settled[size - 2] : null;
+  const sliding = newest !== null && progress < 1;
+  const slidCents = previous ? previous.cents + FIFTH_CENTS * progress : 0;
+
+  const notes =
+    sliding && newest ? settled.map((note) => (note === newest ? { ...note, cents: slidCents } : note)) : settled;
+  const move =
+    previous && newest
+      ? { from: previous.cents, to: slidCents, label: `+${Math.round(FIFTH_CENTS * progress)}¢` }
+      : null;
+
+  function grow() {
+    clearTimeout(landing.current ?? undefined);
+    const next = size + 1;
+    setSize(next);
+    setGrowth((count) => count + 1);
+    setShowsMove(true);
+
+    // The previous note now (from the click, so browsers allow the sound),
+    // then the new note, a fifth above it, as it lands.
+    const from = circleNotes(next)[next - 2];
+    const to = circleNotes(next)[next - 1];
+    const fromFrequency = frequencyFor(from.cents, octave, tone.baseFrequency);
+    void play(fromFrequency, { id: from.id, text: `Playing ${from.label}` });
+
+    const reduceMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    landing.current = setTimeout(
+      () => void play(fromFrequency * PERFECT_FIFTH, { id: to.id, text: `Playing ${to.label}` }),
+      reduceMotion ? 600 : SLIDE_MS,
+    );
+  }
+
+  function shrink() {
+    clearTimeout(landing.current ?? undefined);
+    setSize(size - 1);
+    setShowsMove(false);
+  }
   const table = statisticsTable(size);
 
   // Keep the current size's row in view, scrolling only the table's own box.
@@ -90,12 +144,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
       {!isFixed && (
         <div className="demo-toolbar scale-generator-toolbar">
           <div className="demo-stepper" role="group" aria-label="Scale size">
-            <button
-              type="button"
-              aria-label="Remove the last note"
-              disabled={size <= MIN_SIZE}
-              onClick={() => setSize(size - 1)}
-            >
+            <button type="button" aria-label="Remove the last note" disabled={size <= MIN_SIZE} onClick={shrink}>
               −
             </button>
             <output aria-live="polite">
@@ -104,8 +153,8 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
             <button
               type="button"
               aria-label="Add a fifth above the last note"
-              disabled={size >= MAX_SIZE}
-              onClick={() => setSize(size + 1)}
+              disabled={size >= maxSize}
+              onClick={grow}
             >
               +
             </button>
@@ -120,13 +169,16 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
         <div className="scale-generator-circle">
           <OctaveCircle
             notes={notes}
+            showGaps={!sliding}
+            movingId={sliding ? newest?.id : null}
+            move={move}
             playingId={playing?.id}
             onActivate={playNote}
             label={`Octave circle with ${size} notes, each a fifth above the last, folded into one octave.`}
           />
         </div>
 
-        {!isFixed && (
+        {showsTable && (
           <div className="scale-generator-statistics">
             <div className="demo-panel-head demo-rows-head">
               <strong>Gaps by scale size</strong>
@@ -168,3 +220,9 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
     </div>
   );
 }
+
+/** A perfect fifth, about 702 cents: how far each new note slides. */
+const FIFTH_CENTS = ratioToCents(PERFECT_FIFTH);
+
+/** How long a new note takes to slide into place, in milliseconds. */
+const SLIDE_MS = 800;

@@ -34,6 +34,20 @@ export function isFixedFromParams(params: URLSearchParams): boolean {
   return params.get('fixed') === '1';
 }
 
+/**
+ * The most notes the reader can grow the scale to, from `?max=3`, e.g. for
+ * a short step-through from α to β to γ. Default 53.
+ */
+export function maxSizeFromParams(params: URLSearchParams): number {
+  const max = Number(params.get('max'));
+  return Number.isInteger(max) && max >= MIN_SIZE && max <= MAX_SIZE ? max : MAX_SIZE;
+}
+
+/** Whether to show the gaps table: not with `?table=0`, nor for a fixed-size diagram. */
+export function showsTableFromParams(params: URLSearchParams): boolean {
+  return params.get('table') !== '0' && !isFixedFromParams(params);
+}
+
 export function sizeFromParams(params: URLSearchParams): number {
   const size = Number(params.get('size'));
   return Number.isInteger(size) && size >= MIN_SIZE && size <= MAX_SIZE ? size : DEFAULT_SIZE;

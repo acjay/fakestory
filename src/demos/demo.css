@@ -538,6 +538,27 @@
   stroke-width: 4;
 }
 
+/* How the newest note got there, on the circle: an arc inside the ring,
+   labeled with the interval, stretching as the note slides. */
+.octave-circle-move {
+  fill: none;
+  stroke: var(--demo-accent);
+  stroke-width: 2;
+}
+
+.octave-circle-move-arrowhead {
+  fill: var(--demo-accent);
+}
+
+.octave-circle-move-label {
+  fill: var(--demo-accent);
+  font-size: 13px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  font-variant-numeric: tabular-nums;
+}
+
 /* --- Tables -------------------------------------------------------------- */
 
 /* Wide tables scroll sideways in their own box instead of widening the page. */

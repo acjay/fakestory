@@ -2,7 +2,15 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import { colorForCents } from '../../music/colors';
-import { circleNotes, frequencyFor, octaveFor, sizeFromParams, statisticsTable } from './model';
+import {
+  circleNotes,
+  frequencyFor,
+  maxSizeFromParams,
+  octaveFor,
+  showsTableFromParams,
+  sizeFromParams,
+  statisticsTable,
+} from './model';
 import { ScaleGeneratorDemo } from './ScaleGeneratorDemo';
 
 describe('scale generator model', () => {
@@ -25,6 +33,14 @@ describe('scale generator model', () => {
 
     expect(table.map((row) => row.size)).toEqual(Array.from({ length: 14 }, (_, i) => i + 1));
     expect(table[4].statistics.sizes).toBe(2); // 5 notes: two gap sizes
+  });
+
+  it('reads max and table from the URL, with sensible defaults', () => {
+    expect(maxSizeFromParams(new URLSearchParams('max=3'))).toBe(3);
+    expect(maxSizeFromParams(new URLSearchParams('max=99'))).toBe(53);
+    expect(showsTableFromParams(new URLSearchParams(''))).toBe(true);
+    expect(showsTableFromParams(new URLSearchParams('table=0'))).toBe(false);
+    expect(showsTableFromParams(new URLSearchParams('fixed=1'))).toBe(false);
   });
 
   it('plays notes in the chosen octave, with Shift and Ctrl/⌘ as shortcuts', () => {
@@ -95,5 +111,15 @@ describe('scale generator demo', () => {
     expect(html).not.toContain('aria-label="Scale size"');
     expect(html).not.toContain('Gaps by scale size');
     expect(html).toContain('aria-label="Play notes in octave"'); // still playable, in any octave
+  });
+
+  it('stops growing at max, and hides the table with table=0', () => {
+    const start = render('size=1&max=3&table=0');
+
+    expect(start).toContain('1 note');
+    expect(start).not.toContain('Gaps by scale size');
+    expect(start).not.toMatch(/aria-label="Add a fifth above the last note" disabled/);
+    expect(render('size=3&max=3')).toMatch(/aria-label="Add a fifth above the last note" disabled=""/);
+    expect(render('size=12&max=3')).toContain('3 notes'); // a size past max starts at max
   });
 });
