@@ -79,3 +79,17 @@ describe('note mentions in the story', () => {
     expect(render(text('α1', { annotations: { code: true } }))).not.toContain('note-mention');
   });
 });
+
+describe('notes in demo text', () => {
+  it('include lone pitch classes when asked, as in the demos', () => {
+    expect(splitNotes('Start with α, β and γ', { bareLetters: true })).toEqual([
+      'Start with ',
+      { note: 'α' },
+      ', ',
+      { note: 'β' },
+      ' and ',
+      { note: 'γ' },
+    ]);
+    expect(noteToLatex('γ')).toBe('\\gamma');
+  });
+});

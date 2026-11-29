@@ -9,6 +9,7 @@ import { useState } from 'react';
 
 import { DemoError } from '../DemoError';
 import { DemoHeader } from '../DemoHeader';
+import { MathText } from '../MathText';
 import { useNotePlayer } from '../useNotePlayer';
 import { buttonsFromParams, frequenciesOf, hertzLabel, type NoteButton } from './model';
 
@@ -57,7 +58,7 @@ export function NoteButtonsDemo({ params, title }: { params: URLSearchParams; ti
                       style={{ background: n.color.css, color: n.color.text }}
                       aria-hidden="true"
                     >
-                      {n.name}
+                      <MathText text={n.name} />
                     </span>
                   </span>
                 ))}

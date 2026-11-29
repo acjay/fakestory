@@ -48,10 +48,11 @@ const LETTERS_BY_COMMAND: Record<string, string> = {
   varsigma: 'σ',
 };
 
-/** "α1" as KaTeX: "\alpha_1". */
+/** A note as KaTeX: "α1" → "\alpha_{1}", or a bare pitch class "α" → "\alpha". */
 export function noteToLatex(name: string): string {
-  const [, letter, octave] = name.match(/^(\p{Script=Greek})(\d+)$/u) ?? [];
-  return `${LATEX_NAMES[letter] ?? letter}_{${octave}}`;
+  const [, letter, octave] = name.match(/^(\p{Script=Greek})(\d*)$/u) ?? [];
+  const command = LATEX_NAMES[letter] ?? letter;
+  return octave ? `${command}_{${octave}}` : command;
 }
 
 /**
@@ -68,16 +69,21 @@ export function noteFromLatex(expression: string): string | null {
   return letter && GREEK_NAMES.includes(letter) ? `${letter}${match[3] ?? match[4]}` : null;
 }
 
-/** A Greek note letter and an octave, standing alone: "α1" but not "α" or "xα12y". */
-const PLAIN_NOTE = /(?<![\p{L}\p{N}])(\p{Script=Greek})(\d{1,2})(?![\p{L}\p{N}])/gu;
+/** A Greek note letter, with or without an octave, standing alone: "α1" or "α", but not "xα12y". */
+const NOTE_TOKEN = /(?<![\p{L}\p{N}])(\p{Script=Greek})(\d{1,2})?(?![\p{L}\p{N}])/gu;
 
-/** Split plain text into prose and notes, e.g. "at α1 and β1" → ["at ", {α1}, " and ", {β1}]. */
-export function splitNotes(text: string): (string | { note: string })[] {
+/**
+ * Split plain text into prose and notes, e.g. "at α1 and β1" → ["at ", {α1},
+ * " and ", {β1}]. By default only notes with an octave count; with
+ * `bareLetters`, a pitch class on its own ("α") does too, as in the demos,
+ * where a lone Greek letter always names a note.
+ */
+export function splitNotes(text: string, { bareLetters = false } = {}): (string | { note: string })[] {
   const parts: (string | { note: string })[] = [];
   let last = 0;
 
-  for (const match of text.matchAll(PLAIN_NOTE)) {
-    if (!GREEK_NAMES.includes(match[1])) {
+  for (const match of text.matchAll(NOTE_TOKEN)) {
+    if (!GREEK_NAMES.includes(match[1]) || (!match[2] && !bareLetters)) {
       continue;
     }
     if (match.index > last) {

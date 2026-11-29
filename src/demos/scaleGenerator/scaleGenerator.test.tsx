@@ -128,7 +128,7 @@ describe('scale generator demo', () => {
     const html = render('size=1&max=3&table=0&captions=Start with α|Add 702 cents to α to get β');
 
     expect(html).toContain('aria-label="Next step"');
-    expect(html).toContain('Step 1 of 3: Start with α');
+    expect(html).toMatch(/Step 1 of 3: Start with <span class="math"><span class="katex">/); // α in KaTeX
     expect(html).not.toContain('aria-label="Scale size"');
   });
 

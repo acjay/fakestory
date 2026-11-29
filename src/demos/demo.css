@@ -949,3 +949,23 @@
   dominant-baseline: middle;
   font-variant-numeric: tabular-nums;
 }
+
+/* --- Notes in math type -------------------------------------------------- */
+
+/* KaTeX in demo text, a touch smaller than its default so it sits in a line. */
+.demo .katex {
+  font-size: 1.1em;
+}
+
+/* Note names on SVG marks, in KaTeX's fonts: an italic letter, a subscript octave. */
+.note-label-letter {
+  font-family: KaTeX_Math, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.note-label-octave {
+  font-family: KaTeX_Main, 'Times New Roman', serif;
+  font-size: 0.72em;
+  font-weight: 400;
+}

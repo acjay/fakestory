@@ -4,6 +4,8 @@
  * number line and the scale generator, so steps look and work the same.
  */
 
+import { MathText } from './MathText';
+
 export function StepControls({
   step,
   stepCount,
@@ -31,7 +33,7 @@ export function StepControls({
         </button>
       </div>
       <output className="demo-step-caption" aria-live="polite">
-        Step {step + 1} of {stepCount}: {caption}
+        Step {step + 1} of {stepCount}: <MathText text={caption} />
       </output>
     </div>
   );

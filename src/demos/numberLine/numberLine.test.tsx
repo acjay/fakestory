@@ -195,7 +195,7 @@ describe('number line demo', () => {
     const html = render('notes=α1|β1|α2,γ2|γ1');
 
     expect(html.match(/class="number-line-note"/g)).toHaveLength(1);
-    expect(html).toContain('Step 1 of 4: Start with α1.');
+    expect(html).toMatch(/Step 1 of 4: Start with <span class="math"><span class="katex">.*α.*<\/span>\./); // α1 in KaTeX
     expect(html).toMatch(/aria-label="Previous step" disabled=""/);
   });
 
