@@ -49,6 +49,13 @@ type Props = {
 
   /** Describes the whole circle for screen readers. */
   label: string;
+
+  /**
+   * Other sets of notes the circle will show, e.g. a step-through's later
+   * steps. The view is sized to fit them all, so it doesn't change height
+   * (moving what's below it) as notes come and go.
+   */
+  extents?: CircleNote[][];
 };
 
 const SIZE = 400;
@@ -76,6 +83,7 @@ export function OctaveCircle({
   move = null,
   onActivate,
   label,
+  extents = [],
 }: Props) {
   // An id for the move arc's arrowhead, unique to this circle (useId's colons aren't valid in url()).
   const arrowId = `octave-circle-arrow-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
@@ -83,8 +91,7 @@ export function OctaveCircle({
   const moving = notes.find((note) => note.id === movingId) ?? null;
   const sorted = notes.filter((note) => note !== moving).sort((a, b) => a.cents - b.cents);
 
-  // Smaller marks as the circle fills up, within readable bounds.
-  const markRadius = Math.max(10, Math.min(20, (Math.PI * RADIUS) / Math.max(1, sorted.length) / 1.25));
+  const markRadius = markRadiusFor(sorted.length);
   const fontSize = Math.max(10, Math.min(16, markRadius * 0.85));
 
   const activate = (note: CircleNote, event: MouseEvent | KeyboardEvent) =>
@@ -119,13 +126,18 @@ export function OctaveCircle({
     firstOnRing[chosen] ??= note.cents;
   }
 
-  let narrowRun = 0;
+  const gapLabels = showGaps ? gapLabelsFor(sorted, markRadius) : [];
+
+  // Only as tall as what's drawn (for these notes and any others it will show),
+  // so there's no empty band above or below. The width stays the same, so the
+  // circle is drawn at the same scale in every demo.
+  const [top, bottom] = verticalExtent([notes, ...extents], showGaps);
 
   return (
-    // Padded so the outer ring of gap labels never clips.
+    // Padded sideways so the outer ring of gap labels never clips.
     <svg
       className="octave-circle"
-      viewBox={`${-PADDING} ${-PADDING} ${SIZE + 2 * PADDING} ${SIZE + 2 * PADDING}`}
+      viewBox={`${-PADDING} ${top} ${SIZE + 2 * PADDING} ${bottom - top}`}
       role="group"
       aria-label={label}
     >
@@ -156,24 +168,11 @@ export function OctaveCircle({
       )}
 
       {/* Gap labels, between each note and the next one around the circle. */}
-      {showGaps &&
-        sorted.length > 1 &&
-        sorted.length <= MAX_GAP_LABELS &&
-        sorted.map((note, i) => {
-          const next = sorted[(i + 1) % sorted.length];
-          const gap = (next.cents - note.cents + CENTS_PER_OCTAVE) % CENTS_PER_OCTAVE || CENTS_PER_OCTAVE;
-
-          // Alternate rings for runs of narrow gaps.
-          narrowRun = gap < NARROW_GAP_CENTS ? narrowRun + 1 : 0;
-          const ring = RADIUS + markRadius + (narrowRun % 2 === 0 ? 16 : 32);
-          const [x, y] = position(note.cents + gap / 2, ring);
-
-          return (
-            <text key={`gap-${note.id}`} className="octave-circle-gap" x={x} y={y} aria-hidden="true">
-              +{Math.round(gap)}¢
-            </text>
-          );
-        })}
+      {gapLabels.map((gapLabel) => (
+        <text key={gapLabel.key} className="octave-circle-gap" x={gapLabel.x} y={gapLabel.y} aria-hidden="true">
+          {gapLabel.text}
+        </text>
+      ))}
 
       {/* The notes, with any sliding note drawn last, over the ones it passes. */}
       {[...sorted, ...(moving ? [moving] : [])].map((note) => {
@@ -232,4 +231,63 @@ function arcPath(fromCents: number, toCents: number, radius: number): string {
   const [x2, y2] = position(toCents, radius);
   const isLarge = toCents - fromCents > CENTS_PER_OCTAVE / 2 ? 1 : 0;
   return `M ${x1} ${y1} A ${radius} ${radius} 0 ${isLarge} 1 ${x2} ${y2}`;
+}
+
+/** Smaller marks as the circle fills up, within readable bounds. */
+function markRadiusFor(count: number): number {
+  return Math.max(10, Math.min(20, (Math.PI * RADIUS) / Math.max(1, count) / 1.25));
+}
+
+/**
+ * The gap labels for a set of notes in order: one between each note and the
+ * next around the circle, alternating between two rings for runs of narrow
+ * gaps so they don't overlap. None for a single note, or too many to read.
+ */
+function gapLabelsFor(sorted: CircleNote[], markRadius: number): { key: string; x: number; y: number; text: string }[] {
+  if (sorted.length < 2 || sorted.length > MAX_GAP_LABELS) {
+    return [];
+  }
+
+  let narrowRun = 0;
+  return sorted.map((note, i) => {
+    const next = sorted[(i + 1) % sorted.length];
+    const gap = (next.cents - note.cents + CENTS_PER_OCTAVE) % CENTS_PER_OCTAVE || CENTS_PER_OCTAVE;
+
+    narrowRun = gap < NARROW_GAP_CENTS ? narrowRun + 1 : 0;
+    const ring = RADIUS + markRadius + (narrowRun % 2 === 0 ? 16 : 32);
+    const [x, y] = position(note.cents + gap / 2, ring);
+    return { key: `gap-${note.id}`, x, y, text: `+${Math.round(gap)}¢` };
+  });
+}
+
+/** Room above and below things that are drawn, for focus rings and a little air. */
+const MARGIN = 10;
+
+/** Half the height of a gap label, at its 12px text. */
+const GAP_LABEL_HALF_HEIGHT = 8;
+
+/**
+ * The top and bottom of everything the circle draws for any of these sets of
+ * notes: the ring itself, each note's mark, and the gap labels.
+ */
+function verticalExtent(noteSets: CircleNote[][], showGaps: boolean): [number, number] {
+  let top = CENTER - RADIUS;
+  let bottom = CENTER + RADIUS;
+
+  for (const notes of noteSets) {
+    const sorted = [...notes].sort((a, b) => a.cents - b.cents);
+    const markRadius = markRadiusFor(sorted.length);
+
+    for (const note of sorted) {
+      const [, y] = position(note.cents, RADIUS);
+      top = Math.min(top, y - markRadius);
+      bottom = Math.max(bottom, y + markRadius);
+    }
+    for (const gapLabel of showGaps ? gapLabelsFor(sorted, markRadius) : []) {
+      top = Math.min(top, gapLabel.y - GAP_LABEL_HALF_HEIGHT);
+      bottom = Math.max(bottom, gapLabel.y + GAP_LABEL_HALF_HEIGHT);
+    }
+  }
+
+  return [top - MARGIN, bottom + MARGIN];
 }
