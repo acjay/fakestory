@@ -976,14 +976,27 @@
 }
 
 /* Note names on SVG marks, in KaTeX's fonts: an italic letter, a subscript octave. */
+/* Bold (KaTeX has a bold italic math font) and a little larger than the
+   label text around it, so they read well inside the colored marks. */
 .note-label-letter {
   font-family: KaTeX_Math, 'Times New Roman', serif;
+  font-size: 1.2em;
   font-style: italic;
-  font-weight: 400;
+  font-weight: 700;
 }
 
 .note-label-octave {
   font-family: KaTeX_Main, 'Times New Roman', serif;
-  font-size: 0.72em;
-  font-weight: 400;
+  font-size: 0.85em;
+  font-weight: 700;
+}
+
+/* The same on note buttons' swatches, where the names are KaTeX HTML. */
+.note-button-swatch .katex {
+  font-size: 1.2em;
+}
+
+.note-button-swatch .katex .mathnormal,
+.note-button-swatch .katex .mord {
+  font-weight: 700;
 }
