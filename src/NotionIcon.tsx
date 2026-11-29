@@ -5,10 +5,13 @@
  * ICONS as the story uses them.
  */
 
-/** Each icon's SVG path, on a 20 × 20 grid, drawn as strokes. */
+/**
+ * Each icon's SVG path, on a 24 × 24 grid, drawn as strokes. Drawings are
+ * from Lucide (https://lucide.dev, ISC license).
+ */
 const ICONS: Record<string, string> = {
-  // A path that splits in two, each branch curving away and ending in an arrow.
-  branch: 'M10 18.5 V12.5 C10 9.5 7.5 7.5 4.5 4.5 M10 12.5 C10 9.5 12.5 7.5 15.5 4.5 M4 9 V4 H9 M16 9 V4 H11',
+  // Lucide's "split": a path that splits in two, the arrowheads well apart.
+  branch: 'M16 3h5v5 M8 3H3v5 M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3 M15 9 L21 3',
 };
 
 /** Notion's icon colors. */
@@ -32,12 +35,12 @@ export function NotionIcon({ name, color = 'gray' }: { name: string; color?: str
 
   return (
     <span className="callout-icon" aria-hidden="true">
-      <svg viewBox="0 0 20 20" width="1.2em" height="1.2em">
+      <svg viewBox="0 0 24 24" width="1.2em" height="1.2em">
         <path
           d={path}
           fill="none"
           stroke={COLORS[color] ?? COLORS.gray}
-          strokeWidth="1.8"
+          strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
         />

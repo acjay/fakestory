@@ -84,7 +84,7 @@ describe('the story with internal links', () => {
     };
 
     expect(render([callout])).toMatch(
-      /<span class="callout-icon" aria-hidden="true"><svg viewBox="0 0 20 20"[^>]*><path d="M10 18/,
+      /<span class="callout-icon" aria-hidden="true"><svg viewBox="0 0 24 24"[^>]*><path d="M16 3h5v5/,
     );
   });
 });
