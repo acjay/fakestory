@@ -7,15 +7,16 @@
 import { GREEK_NAMES } from './pitchClasses.ts';
 
 /**
- * The KaTeX command for each Greek letter, as the story writes them (e.g.
- * "\epsilon" for ε). Omicron has no command; it's the Latin o.
+ * The KaTeX command for each Greek letter. ε is "\varepsilon", the shape of
+ * the plain letter (KaTeX's "\epsilon" draws ϵ). Omicron has no command;
+ * it's the Latin o.
  */
 const LATEX_NAMES: Record<string, string> = {
   α: '\\alpha',
   β: '\\beta',
   γ: '\\gamma',
   δ: '\\delta',
-  ε: '\\epsilon',
+  ε: '\\varepsilon',
   ζ: '\\zeta',
   η: '\\eta',
   θ: '\\theta',
@@ -37,10 +38,10 @@ const LATEX_NAMES: Record<string, string> = {
   ω: '\\omega',
 };
 
-/** The other way round, including variant commands (\varepsilon, \vartheta…). */
+/** The other way round, including other commands for the same letters (\epsilon, \vartheta…). */
 const LETTERS_BY_COMMAND: Record<string, string> = {
   ...Object.fromEntries(Object.entries(LATEX_NAMES).map(([letter, command]) => [command.replace('\\', ''), letter])),
-  varepsilon: 'ε',
+  epsilon: 'ε',
   vartheta: 'θ',
   varphi: 'φ',
   varpi: 'π',

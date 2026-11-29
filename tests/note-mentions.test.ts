@@ -38,7 +38,7 @@ describe('notes in KaTeX', () => {
 
   it('are written the way the story writes them', () => {
     expect(noteToLatex('α1')).toBe('\\alpha_{1}');
-    expect(noteToLatex('ε2')).toBe('\\epsilon_{2}');
+    expect(noteToLatex('ε2')).toBe('\\varepsilon_{2}'); // the plain letter's shape, not ϵ
   });
 });
 
@@ -69,9 +69,14 @@ describe('note mentions in the story', () => {
     expect(html).toContain('class="katex"');
   });
 
-  it('make KaTeX notes playable, keeping the author’s expression', () => {
+  it('make KaTeX notes playable, drawn the same however they were written', () => {
     expect(render(equation('\\beta_1'))).toContain('aria-label="Play β1, 300 hertz"');
     expect(render(equation('α_1^{3:2}'))).not.toContain('note-mention');
+
+    // The author's \epsilon_1 is drawn as \varepsilon, like a converted ε1.
+    const written = render(equation('\\epsilon_1'));
+    expect(written).toContain('<annotation encoding="application/x-tex">\\varepsilon_{1}</annotation>');
+    expect(written).toBe(render(text('ε1')));
   });
 
   it('leave notes in links and code as they are', () => {

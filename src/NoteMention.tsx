@@ -1,10 +1,12 @@
 /**
- * A note named in the story, like α1, shown as KaTeX and playable: clicking
+ * A note named in the story, like α1, shown as KaTeX (the same way however
+ * the author wrote it, e.g. ε as \varepsilon) and playable: clicking
  * it plays the note in the reader's tone, and it pulses while it sounds,
  * like notes in the demos. Hovering highlights it, as for footnotes.
  */
 
 import { MathExpression } from './MathExpression';
+import { noteToLatex } from './music/noteMath';
 import { noteFrequency, parseNote } from './music/notes';
 import { useNotePlayer } from './demos/useNotePlayer';
 
@@ -26,7 +28,8 @@ export function NoteMention({ name, expression }: { name: string; expression: st
       aria-pressed={isPlaying}
       onClick={() => void play(frequency, { id: name, text: `Playing ${name}` })}
     >
-      <MathExpression expression={expression} />
+      {/* Drawn from the note, so every mention looks the same however it was written. */}
+      <MathExpression expression={noteToLatex(name)} />
     </button>
   );
 }
