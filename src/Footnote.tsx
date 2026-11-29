@@ -8,6 +8,9 @@ type Props = {
 
   /** The footnote's content, shown in the popup. */
   note: ReactNode;
+
+  /** What the ♪ button is called for screen readers. Default "Footnote". */
+  label?: string;
 };
 
 /**
@@ -18,7 +21,7 @@ type Props = {
  * The ♪ is the real button, so keyboard and screen-reader users get a single
  * focusable control. Clicking the text is a convenience for pointer users.
  */
-export function Footnote({ children, note }: Props) {
+export function Footnote({ children, note, label = 'Footnote' }: Props) {
   const { open, toggle, containerRef, popupId } = usePopup<HTMLSpanElement>();
 
   // One handler for the whole unit. Clicks on the ♪ button land here too, as
@@ -52,7 +55,7 @@ export function Footnote({ children, note }: Props) {
         <button
           type="button"
           className="footnote-marker"
-          aria-label="Footnote"
+          aria-label={label}
           aria-expanded={open}
           aria-controls={open ? popupId : undefined}
         >
