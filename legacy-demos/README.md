@@ -42,7 +42,7 @@ Each pen and the rebuilt demo that replaces it. To migrate an embed, replace the
 | `the-quest-for-even-spacing` | `/demos/number-line/?fifths=5&gaps=1` | Rebuilt |
 | `onwards-to-7-tones-linear` | `/demos/number-line/?fifths=7&gaps=1` | Rebuilt |
 | `what-do-we-want-more-evenness` | `/demos/number-line/?fifths=12&gaps=1` | Rebuilt |
-| `pentatonic-pitch-circle-arc-labels` | Not yet: the scale generator's circle, fixed at 5 notes | To do |
+| `pentatonic-pitch-circle-arc-labels` | The "pentatonic circle" variant: `/demos/scale-generator/?size=5&fixed=1&title=…` | Rebuilt; its notes now play |
 | `music-table-with-arcs` | Not yet: interval table | To do |
 | `the-ever-tightening-circle` | The "ever-tightening circle" variant: `/demos/scale-generator/?size=12&title=…` | Rebuilt; its table has one row per scale size, beside the circle |
 
