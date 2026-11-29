@@ -4,7 +4,17 @@
 
 The story is written in Notion. The site shows the version committed to this repository, in `content/story.json`, so a content change works like a code change: import, preview in a pull request, merge to publish.
 
-## Steps
+## Republishing from GitHub
+
+The quickest way: in the repository's **Actions** tab, pick **Republish from Notion** and press **Run workflow**. It imports the story and, if anything changed, opens a pull request from the `content/notion` branch, with its preview URL at the top. Review the preview and merge to publish.
+
+- **It also runs nightly,** so changes in Notion that haven't been published show up as a pull request on their own.
+- **One pull request at a time.** Later runs update the open pull request instead of opening another, and leave it alone if Notion hasn't changed since. The branch is replaced on each update, so don't push your own commits to `content/notion`; use a branch of your own for those.
+- **Nothing changed, nothing happens.** If Notion matches what's published, the run just says so in its summary.
+- **Problems stop it.** If the import finds problems, such as a footnote it can't place, the run fails and its summary lists them. Fix them in Notion and run it again.
+- **Setup:** the workflow needs a Notion token as the `NOTION_TOKEN` Actions secret (Settings → Secrets and variables → Actions), and **Allow GitHub Actions to create and approve pull requests** turned on (Settings → Actions → General). Pull requests it opens don't start other workflows, such as the `content + code` check, but Cloudflare still builds their previews.
+
+## Steps by hand
 
 1. **Start a branch** from an up-to-date `main`:
 
