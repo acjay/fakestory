@@ -102,8 +102,8 @@ export const DEMOS: Record<string, DemoEntry> = {
       { name: 'α, β and γ on the octave circle', title: 'α, β and γ on the octave circle', query: 'size=3&fixed=1' },
       { name: 'The pentatonic circle', title: 'Five notes on the octave circle', query: 'size=5&fixed=1' },
       {
-        name: 'The quest for even spacing (step-through)',
-        title: 'The quest for even spacing',
+        name: 'Adding our 4th note (step-through)',
+        title: 'Adding our 4th note',
         query:
           'size=3&max=4&table=notes&captions=' + ['Start with α, β and γ', 'Add 702 cents to γ to get δ'].join('|'),
       },
