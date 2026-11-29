@@ -158,6 +158,9 @@ describe('scale generator demo', () => {
     expect(html).toContain('<strong>The notes</strong>');
     expect(html).not.toContain('Gaps by scale size');
     expect(html).not.toContain('is-current'); // nothing added yet at the first step
-    expect(html).toContain('Step 1 of 2: Start with α, β and γ');
+    expect(html).toMatch(/Step 1 of 2: Start with <span class="math"><span class="katex">/);
+    expect(
+      html.match(/<th scope="row"><span class="scale-note-swatch"[^>]*><\/span><span class="math">/g),
+    ).toHaveLength(3); // names in KaTeX
   });
 });
