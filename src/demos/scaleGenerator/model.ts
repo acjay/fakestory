@@ -26,6 +26,14 @@ export type OctaveChoice = -1 | 0 | 1;
  * Starting size from the embed URL: `?size=7` starts with seven notes.
  * Missing or invalid values fall back to 12.
  */
+/**
+ * Whether the embed URL fixes the scale at its size, `?fixed=1`: just the
+ * circle, as a diagram, without the size buttons or the gaps table.
+ */
+export function isFixedFromParams(params: URLSearchParams): boolean {
+  return params.get('fixed') === '1';
+}
+
 export function sizeFromParams(params: URLSearchParams): number {
   const size = Number(params.get('size'));
   return Number.isInteger(size) && size >= MIN_SIZE && size <= MAX_SIZE ? size : DEFAULT_SIZE;

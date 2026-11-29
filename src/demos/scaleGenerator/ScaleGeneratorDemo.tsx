@@ -14,6 +14,7 @@ import { OctaveCircle, type CircleNote, type Modifiers } from '../views/OctaveCi
 import {
   circleNotes,
   frequencyFor,
+  isFixedFromParams,
   MAX_SIZE,
   MIN_SIZE,
   OCTAVE_NAMES,
@@ -28,6 +29,7 @@ import '../demo.css';
 
 export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams; title: string }) {
   const [size, setSize] = useState(() => sizeFromParams(params));
+  const [isFixed] = useState(() => isFixedFromParams(params));
   const [octave, setOctave] = useState<OctaveChoice>(0);
   const { tone, playing, error, play } = useNotePlayer();
 
@@ -84,34 +86,37 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
         </div>
       </DemoHeader>
 
-      <div className="demo-toolbar scale-generator-toolbar">
-        <div className="demo-stepper" role="group" aria-label="Scale size">
-          <button
-            type="button"
-            aria-label="Remove the last note"
-            disabled={size <= MIN_SIZE}
-            onClick={() => setSize(size - 1)}
-          >
-            −
-          </button>
-          <output aria-live="polite">
-            {size} {size === 1 ? 'note' : 'notes'}
-          </output>
-          <button
-            type="button"
-            aria-label="Add a fifth above the last note"
-            disabled={size >= MAX_SIZE}
-            onClick={() => setSize(size + 1)}
-          >
-            +
-          </button>
+      {/* A fixed-size circle is a diagram: no size buttons, and no table. */}
+      {!isFixed && (
+        <div className="demo-toolbar scale-generator-toolbar">
+          <div className="demo-stepper" role="group" aria-label="Scale size">
+            <button
+              type="button"
+              aria-label="Remove the last note"
+              disabled={size <= MIN_SIZE}
+              onClick={() => setSize(size - 1)}
+            >
+              −
+            </button>
+            <output aria-live="polite">
+              {size} {size === 1 ? 'note' : 'notes'}
+            </output>
+            <button
+              type="button"
+              aria-label="Add a fifth above the last note"
+              disabled={size >= MAX_SIZE}
+              onClick={() => setSize(size + 1)}
+            >
+              +
+            </button>
+          </div>
         </div>
-      </div>
+      )}
 
       <DemoError error={error} />
 
       {/* The circle, with the table beside it where there's room, or below. */}
-      <div className="scale-generator-body">
+      <div className={`scale-generator-body${isFixed ? ' is-fixed' : ''}`}>
         <div className="scale-generator-circle">
           <OctaveCircle
             notes={notes}
@@ -121,42 +126,44 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
           />
         </div>
 
-        <div className="scale-generator-statistics">
-          <div className="demo-panel-head demo-rows-head">
-            <strong>Gaps by scale size</strong>
-            <span>in cents</span>
-          </div>
+        {!isFixed && (
+          <div className="scale-generator-statistics">
+            <div className="demo-panel-head demo-rows-head">
+              <strong>Gaps by scale size</strong>
+              <span>in cents</span>
+            </div>
 
-          {/* Scrolls on its own once there are more sizes than fit beside the circle. */}
-          <div className="scale-generator-table-scroll" ref={tableScroll}>
-            <table className="scale-generator-table">
-              <thead>
-                <tr>
-                  <th scope="col">Notes</th>
-                  <th scope="col">Biggest gap</th>
-                  <th scope="col">Smallest gap</th>
-                  <th scope="col">Gap sizes</th>
-                  <th scope="col">Std. dev.</th>
-                </tr>
-              </thead>
-              <tbody>
-                {table.map(({ size: rowSize, statistics }) => (
-                  <tr
-                    key={rowSize}
-                    className={rowSize === size ? 'is-current' : undefined}
-                    aria-current={rowSize === size || undefined}
-                  >
-                    <th scope="row">{rowSize}</th>
-                    <td>{Math.round(statistics.biggest)}</td>
-                    <td>{Math.round(statistics.smallest)}</td>
-                    <td>{statistics.sizes}</td>
-                    <td>{statistics.sizes > 1 ? Math.round(statistics.standardDeviation) : '–'}</td>
+            {/* Scrolls on its own once there are more sizes than fit beside the circle. */}
+            <div className="scale-generator-table-scroll" ref={tableScroll}>
+              <table className="scale-generator-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Notes</th>
+                    <th scope="col">Biggest gap</th>
+                    <th scope="col">Smallest gap</th>
+                    <th scope="col">Gap sizes</th>
+                    <th scope="col">Std. dev.</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {table.map(({ size: rowSize, statistics }) => (
+                    <tr
+                      key={rowSize}
+                      className={rowSize === size ? 'is-current' : undefined}
+                      aria-current={rowSize === size || undefined}
+                    >
+                      <th scope="row">{rowSize}</th>
+                      <td>{Math.round(statistics.biggest)}</td>
+                      <td>{Math.round(statistics.smallest)}</td>
+                      <td>{statistics.sizes}</td>
+                      <td>{statistics.sizes > 1 ? Math.round(statistics.standardDeviation) : '–'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

@@ -562,6 +562,11 @@
   margin: 0 auto;
 }
 
+/* Just the circle: centered, a little smaller. */
+.scale-generator-body.is-fixed .scale-generator-circle {
+  max-width: 360px;
+}
+
 .scale-generator-statistics {
   flex: 1 1 320px;
   min-width: 0;

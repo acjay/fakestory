@@ -87,4 +87,13 @@ describe('scale generator demo', () => {
     );
     expect(html).not.toContain('demo-status');
   });
+
+  it('shows just the circle, as a diagram, when fixed at its size', () => {
+    const html = render('size=3&fixed=1');
+
+    expect(html.match(/class="octave-circle-note"/g)).toHaveLength(3);
+    expect(html).not.toContain('aria-label="Scale size"');
+    expect(html).not.toContain('Gaps by scale size');
+    expect(html).toContain('aria-label="Play notes in octave"'); // still playable, in any octave
+  });
 });
