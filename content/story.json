@@ -3332,7 +3332,7 @@
                   {
                     "type": "text",
                     "text": {
-                      "content": "Every note has a fundamental frequency. We’re going to start our journey with a single note at 200Hz, which I’m going to call ",
+                      "content": "Every note has a fundamental frequency. We’re going to start our journey with a single note at ",
                       "link": null
                     },
                     "annotations": {
@@ -3343,7 +3343,41 @@
                       "code": false,
                       "color": "default"
                     },
-                    "plain_text": "Every note has a fundamental frequency. We’re going to start our journey with a single note at 200Hz, which I’m going to call ",
+                    "plain_text": "Every note has a fundamental frequency. We’re going to start our journey with a single note at ",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "200Hz",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "200Hz",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": ", which I’m going to call ",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": ", which I’m going to call ",
                     "href": null
                   },
                   {
@@ -3440,7 +3474,7 @@
                   {
                     "type": "text",
                     "text": {
-                      "content": "If you double α1’s frequency to 400Hz, you get a new note that sounds almost exactly alike, just “higher”. We say the new note is an ",
+                      "content": "If you double α1’s frequency to ",
                       "link": null
                     },
                     "annotations": {
@@ -3451,7 +3485,41 @@
                       "code": false,
                       "color": "default"
                     },
-                    "plain_text": "If you double α1’s frequency to 400Hz, you get a new note that sounds almost exactly alike, just “higher”. We say the new note is an ",
+                    "plain_text": "If you double α1’s frequency to ",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "400Hz",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "400Hz",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": ", you get a new note that sounds almost exactly alike, just “higher”. We say the new note is an ",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": ", you get a new note that sounds almost exactly alike, just “higher”. We say the new note is an ",
                     "href": null
                   },
                   {
@@ -3575,7 +3643,7 @@
                   {
                     "type": "text",
                     "text": {
-                      "content": "If you divide its frequency in half, you get a new note at 100Hz, an octave below. We’ll call it ",
+                      "content": "If you divide its frequency in half, you get a new note at ",
                       "link": null
                     },
                     "annotations": {
@@ -3586,7 +3654,41 @@
                       "code": false,
                       "color": "default"
                     },
-                    "plain_text": "If you divide its frequency in half, you get a new note at 100Hz, an octave below. We’ll call it ",
+                    "plain_text": "If you divide its frequency in half, you get a new note at ",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "100Hz",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "100Hz",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": ", an octave below. We’ll call it ",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": ", an octave below. We’ll call it ",
                     "href": null
                   },
                   {
@@ -3659,7 +3761,7 @@
           {
             "type": "text",
             "text": {
-              "content": "In music, we consider notes an octave apart to be basically interchangeable, especially from the standpoint of harmony. ",
+              "content": "In music, we consider notes an octave apart to be basically interchangeable, especially from the standpoint of harmony. This idea is called ",
               "link": null
             },
             "annotations": {
@@ -3670,7 +3772,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "In music, we consider notes an octave apart to be basically interchangeable, especially from the standpoint of harmony. ",
+            "plain_text": "In music, we consider notes an octave apart to be basically interchangeable, especially from the standpoint of harmony. This idea is called ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "octave equivalence",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": true,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "octave equivalence",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ".",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ".",
             "href": null
           }
         ],
@@ -3687,7 +3823,7 @@
           {
             "type": "text",
             "text": {
-              "content": "200Hz will be the base frequency of our scales, with all other pitches defined relative to that. My choice of 200Hz for ",
+              "content": "200Hz",
               "link": null
             },
             "annotations": {
@@ -3698,7 +3834,58 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "200Hz will be the base frequency of our scales, with all other pitches defined relative to that. My choice of 200Hz for ",
+            "plain_text": "200Hz",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " will be the base frequency of our scales, with all other pitches defined relative to that. The choice of ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " will be the base frequency of our scales, with all other pitches defined relative to that. The choice of ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "200Hz",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "200Hz",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " for ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " for ",
             "href": null
           },
           {
@@ -3754,7 +3941,7 @@
           {
             "type": "text",
             "text": {
-              "content": ".",
+              "content": ". To demonstrate this in a concrete way, if you change the base frequency in any of the demos, everything in the text and all of the sound in the demos will adjust.",
               "link": null
             },
             "annotations": {
@@ -3765,7 +3952,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": ".",
+            "plain_text": ". To demonstrate this in a concrete way, if you change the base frequency in any of the demos, everything in the text and all of the sound in the demos will adjust.",
             "href": null
           }
         ],
@@ -3918,7 +4105,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Since α1 is at 200Hz, our second note will be at 200Hz * 3/2 = 300Hz. We’ll call this ",
+              "content": "Since α1 is at ",
               "link": null
             },
             "annotations": {
@@ -3929,7 +4116,109 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Since α1 is at 200Hz, our second note will be at 200Hz * 3/2 = 300Hz. We’ll call this ",
+            "plain_text": "Since α1 is at ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "200Hz",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "200Hz",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ", our second note will be at ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ", our second note will be at ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "200Hz",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "200Hz",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " * 3/2 = ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " * 3/2 = ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "300Hz",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "300Hz",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ". We’ll call this ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ". We’ll call this ",
             "href": null
           },
           {
@@ -3995,7 +4284,7 @@
           {
             "type": "text",
             "text": {
-              "content": " is at 400Hz, so ",
+              "content": " is at ",
               "link": null
             },
             "annotations": {
@@ -4006,7 +4295,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": " is at 400Hz, so ",
+            "plain_text": " is at ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "400Hz",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "400Hz",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ", so ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ", so ",
             "href": null
           },
           {
@@ -4028,7 +4351,7 @@
           {
             "type": "text",
             "text": {
-              "content": " is at 400Hz * 3/2 = 600Hz.",
+              "content": " is at ",
               "link": null
             },
             "annotations": {
@@ -4039,7 +4362,75 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": " is at 400Hz * 3/2 = 600Hz.",
+            "plain_text": " is at ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "400Hz",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "400Hz",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " * 3/2 = ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " * 3/2 = ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "600Hz",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "600Hz",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ".",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ".",
             "href": null
           }
         ],
@@ -4246,7 +4637,7 @@
       "has_children": false,
       "embed": {
         "caption": [],
-        "url": "https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B10,%CE%B20,%CE%B11,%CE%B21,%CE%B12,%CE%B22&scale=hertz&title=Our%20happy%20interval,%20by%20hertz"
+        "url": "https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B10,%CE%B20,%CE%B11,%CE%B21,%CE%B12,%CE%B22,%CE%B13,home&scale=hertz&title=Our%20happy%20interval,%20by%20hertz"
       }
     },
     {
@@ -4373,7 +4764,7 @@
       "has_children": false,
       "embed": {
         "caption": [],
-        "url": "https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B10,%CE%B20,%CE%B11,%CE%B21,%CE%B12,%CE%B22&title=Our%20happy%20interval,%20by%20cents"
+        "url": "https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B10,%CE%B20,%CE%B11,%CE%B21,%CE%B12,%CE%B22,%CE%B13,home&title=Our%20happy%20interval,%20by%20cents"
       }
     },
     {
@@ -4397,6 +4788,34 @@
               "color": "default"
             },
             "plain_text": "We can see that β1 is 702 cents above α1, which leaves 498 cents to α2, which is at 1200. Our octave is split into two somewhat unequal parts. This idea of nearly equal splittings of the octave will be a theme.",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4275fa8f-f6f5-8074-ba05-eb0f8de57e42",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Also notice that when we view things in the cents scale, every octave is the same size, rather than becoming increasingly wide.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Also notice that when we view things in the cents scale, every octave is the same size, rather than becoming increasingly wide.",
             "href": null
           }
         ],
@@ -4501,7 +4920,7 @@
       "has_children": false,
       "embed": {
         "caption": [],
-        "url": "https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B11%7C%CE%B12%7C%CE%B21%7C%CE%B32%7C%CE%B31&captions=Start%20with%20%CE%B11.%7CAdd%20%CE%B12%20an%20octave%20(1200%20cents)%20above%20%CE%B11%20to%20define%20our%20home%20octave.%7CAdd%20%CE%B21%20702%20cents%20above%20%CE%B11.%7CAdd%20%CE%B3%20702%20cents%20above%20%CE%B21.%20Name%20it%20%CE%B32,%20because%20it%20is%20above%20%CE%B12.%7CAdd%20%CE%B31%20an%20octave%20(1200%20cents)%20below%20%CE%B32.&title=3%E2%80%99s%20a%20crowd"
+        "url": "https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B11%7C%CE%B12,home%7C%CE%B21%7C%CE%B32%7C%CE%B31&captions=Start%20with%20%CE%B11.%7CAdd%20%CE%B12%20an%20octave%20(1200%20cents)%20above%20%CE%B11%20to%20define%20our%20home%20octave.%7CAdd%20%CE%B21%20702%20cents%20above%20%CE%B11.%7CAdd%20%CE%B3%20702%20cents%20above%20%CE%B21.%20Name%20it%20%CE%B32,%20because%20it%20is%20above%20%CE%B12.%7CAdd%20%CE%B31%20an%20octave%20(1200%20cents)%20below%20%CE%B32.&title=3%E2%80%99s%20a%20crowd"
       }
     },
     {
@@ -4781,6 +5200,201 @@
           }
         ],
         "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4275fa8f-f6f5-8019-9d54-e0b249a4796c",
+      "type": "heading_2",
+      "has_children": false,
+      "heading_2": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Introducing: the octave circle",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Introducing: the octave circle",
+            "href": null
+          }
+        ],
+        "is_toggleable": false,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4275fa8f-f6f5-80e8-9752-e98f5ba927b0",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "So far, we have visualized our notes on a number line, which extends upwards and downwards from our home octave. Each octave shows the same pattern. Here is our number line with the octave below the home octave, the home octave, and the octave above the home octave:",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "So far, we have visualized our notes on a number line, which extends upwards and downwards from our home octave. Each octave shows the same pattern. Here is our number line with the octave below the home octave, the home octave, and the octave above the home octave:",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4275fa8f-f6f5-809a-a180-c13d7bd987ed",
+      "type": "embed",
+      "has_children": false,
+      "embed": {
+        "caption": [],
+        "url": "https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B10,%CE%B20,%CE%B30,%CE%B11,%CE%B21,%CE%B31,%CE%B12,%CE%B22,%CE%B32,%CE%B13,home&title=%CE%B1,%20%CE%B2%20and%20%CE%B3%20over%20three%20octaves"
+      }
+    },
+    {
+      "id": "4275fa8f-f6f5-8057-ab78-fbe24eb674fe",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "But because of octave equivalence, we don’t need to actually show multiple octaves. We can also depict our notes in an octave-independent way along an octave circle:",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "But because of octave equivalence, we don’t need to actually show multiple octaves. We can also depict our notes in an octave-independent way along an octave circle:",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4275fa8f-f6f5-80e0-9d26-e97ec01c77a4",
+      "type": "embed",
+      "has_children": false,
+      "embed": {
+        "caption": [],
+        "url": "https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=3&fixed=1&title=%CE%B1,%20%CE%B2%20and%20%CE%B3%20on%20the%20octave%20circle"
+      }
+    },
+    {
+      "id": "4275fa8f-f6f5-8037-9e05-f0b56b2e33da",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "This gives us another way to look at building up our collection of notes. Because we are now flattening all octaves into one circle, we can skip the process of explicitly subtracting 1200 cents to get back into the home octave. Instead, we just loop right past α:",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "This gives us another way to look at building up our collection of notes. Because we are now flattening all octaves into one circle, we can skip the process of explicitly subtracting 1200 cents to get back into the home octave. Instead, we just loop right past α:",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4275fa8f-f6f5-80d3-b719-cfc8e6024c41",
+      "type": "embed",
+      "has_children": false,
+      "embed": {
+        "caption": [],
+        "url": "https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=1&max=3&table=0&captions=Start%20with%20%CE%B1%7CAdd%20702%20cents%20to%20%CE%B1%20to%20get%20%CE%B2%7CAdd%20702%20cents%20to%20%CE%B2%20to%20get%20%CE%B3&title=From%20%CE%B1%20to%20%CE%B2%20to%20%CE%B3"
+      }
+    },
+    {
+      "id": "4275fa8f-f6f5-802b-bd4c-f1ead508ab69",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "The octave circle works quite a bit like a clock. Imagine you had a medication that you had to take strictly every 7 hours, starting at midnight. You’d take it at midnight, 7 o’clock, 2 o’clock, 9 o’clock, 4 o’clock. etc.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "The octave circle works quite a bit like a clock. Imagine you had a medication that you had to take strictly every 7 hours, starting at midnight. You’d take it at midnight, 7 o’clock, 2 o’clock, 9 o’clock, 4 o’clock. etc.",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4275fa8f-f6f5-806a-99ad-d85751b49894",
+      "type": "heading_2",
+      "has_children": false,
+      "heading_2": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Two types of proximity",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Two types of proximity",
+            "href": null
+          }
+        ],
+        "is_toggleable": false,
         "color": "default"
       }
     },
@@ -5895,12 +6509,12 @@
       }
     },
     {
-      "id": "1115fa8f-f6f5-8041-a7c9-ccf4d15dac8c",
+      "id": "4275fa8f-f6f5-80ee-9d91-f9cc73c21575",
       "type": "embed",
       "has_children": false,
       "embed": {
         "caption": [],
-        "url": "https://codepen.io/acjay/embed/rNXOopG?default-tab=result&theme-id=light"
+        "url": "https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=5&fixed=1&title=Five%20notes%20on%20the%20octave%20circle"
       }
     },
     {
@@ -6038,7 +6652,7 @@
           {
             "type": "text",
             "text": {
-              "content": "From this pentatonic scale type, I could build a specific pentatonic scale by saying let’s start our sequence at α with a base frequency of 200Hz, and then generate the other 4 pitches by adding the correct intervals. Or, I could say let’s start our sequence at ε with a base frequency of 200Hz. Or I could say let’s start our sequence at α with a base frequency of 250Hz. I hope you get the idea of the things you can play with.",
+              "content": "From this pentatonic scale type, I could build a specific pentatonic scale by saying let’s start our sequence at α with a base frequency of ",
               "link": null
             },
             "annotations": {
@@ -6049,7 +6663,75 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "From this pentatonic scale type, I could build a specific pentatonic scale by saying let’s start our sequence at α with a base frequency of 200Hz, and then generate the other 4 pitches by adding the correct intervals. Or, I could say let’s start our sequence at ε with a base frequency of 200Hz. Or I could say let’s start our sequence at α with a base frequency of 250Hz. I hope you get the idea of the things you can play with.",
+            "plain_text": "From this pentatonic scale type, I could build a specific pentatonic scale by saying let’s start our sequence at α with a base frequency of ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "200Hz",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "200Hz",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ", and then generate the other 4 pitches by adding the correct intervals. Or, I could say let’s start our sequence at ε with a base frequency of ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ", and then generate the other 4 pitches by adding the correct intervals. Or, I could say let’s start our sequence at ε with a base frequency of ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "200Hz",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "200Hz",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ". Or I could say let’s start our sequence at α with a base frequency of 250Hz. I hope you get the idea of the things you can play with.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ". Or I could say let’s start our sequence at α with a base frequency of 250Hz. I hope you get the idea of the things you can play with.",
             "href": null
           }
         ],
@@ -8145,6 +8827,15 @@
       "embed": {
         "caption": [],
         "url": "https://codepen.io/acjay/embed/JjgEGOj?default-tab=result&theme-id=light"
+      }
+    },
+    {
+      "id": "4265fa8f-f6f5-8003-aa6e-ed79436fb401",
+      "type": "embed",
+      "has_children": false,
+      "embed": {
+        "caption": [],
+        "url": "https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=12&title=The%20ever-tightening%20circle"
       }
     },
     {
