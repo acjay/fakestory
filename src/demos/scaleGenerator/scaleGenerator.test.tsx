@@ -8,7 +8,8 @@ import {
   maxSizeFromParams,
   octaveFor,
   scaleStepCaption,
-  showsTableFromParams,
+  noteRows,
+  tableFromParams,
   sizeFromParams,
   statisticsTable,
 } from './model';
@@ -39,9 +40,10 @@ describe('scale generator model', () => {
   it('reads max and table from the URL, with sensible defaults', () => {
     expect(maxSizeFromParams(new URLSearchParams('max=3'))).toBe(3);
     expect(maxSizeFromParams(new URLSearchParams('max=99'))).toBe(53);
-    expect(showsTableFromParams(new URLSearchParams(''))).toBe(true);
-    expect(showsTableFromParams(new URLSearchParams('table=0'))).toBe(false);
-    expect(showsTableFromParams(new URLSearchParams('fixed=1'))).toBe(false);
+    expect(tableFromParams(new URLSearchParams(''))).toBe('gaps');
+    expect(tableFromParams(new URLSearchParams('table=notes'))).toBe('notes');
+    expect(tableFromParams(new URLSearchParams('table=0'))).toBeNull();
+    expect(tableFromParams(new URLSearchParams('fixed=1&table=notes'))).toBeNull();
   });
 
   it('plays notes in the chosen octave, with Shift and Ctrl/⌘ as shortcuts', () => {
@@ -137,5 +139,25 @@ describe('scale generator demo', () => {
     expect(scaleStepCaption([], 1, 2)).toBe('Add 702 cents to β to get γ');
     expect(scaleStepCaption(['Start here'], 5, 0)).toBe('Start here');
     expect(scaleStepCaption([], 5, 0)).toBe('Start with α, β, γ, δ, ε');
+  });
+
+  it('lists the notes by name, in order around the octave, with their cents', () => {
+    const rows = noteRows(4).map(({ name, cents }) => [name, Math.round(cents)]);
+
+    expect(rows).toEqual([
+      ['α', 0],
+      ['γ', 204],
+      ['β', 702],
+      ['δ', 906],
+    ]);
+  });
+
+  it('shows the notes table, highlighting the newest note once one is added', () => {
+    const html = render('size=3&max=4&table=notes&captions=Start with α, β and γ|Add 702 cents to γ to get δ');
+
+    expect(html).toContain('<strong>The notes</strong>');
+    expect(html).not.toContain('Gaps by scale size');
+    expect(html).not.toContain('is-current'); // nothing added yet at the first step
+    expect(html).toContain('Step 1 of 2: Start with α, β and γ');
   });
 });

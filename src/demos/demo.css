@@ -618,6 +618,24 @@
   background: var(--demo-surface);
 }
 
+/* The notes table: a narrow card, with each note's color beside its name. */
+.scale-generator-statistics.is-notes {
+  max-width: 260px;
+}
+
+.scale-generator-notes thead th:first-child {
+  text-align: left;
+}
+
+.scale-note-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 50%;
+  vertical-align: 0.05em;
+}
+
 .scale-generator-table {
   width: 100%;
   border-collapse: collapse;
