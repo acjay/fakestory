@@ -117,12 +117,12 @@ export const DEMOS: Record<string, DemoEntry> = {
       {
         name: 'Our happy interval, by hertz',
         title: 'Our happy interval, by hertz',
-        query: 'notes=α0,β0,α1,β1,α2,β2,home&scale=hertz',
+        query: 'notes=α0,β0,α1,β1,α2,β2,α3,home&scale=hertz',
       },
       {
         name: 'Our happy interval, by cents',
         title: 'Our happy interval, by cents',
-        query: 'notes=α0,β0,α1,β1,α2,β2,home',
+        query: 'notes=α0,β0,α1,β1,α2,β2,α3,home',
       },
       {
         name: '3’s a crowd (step-through)',
