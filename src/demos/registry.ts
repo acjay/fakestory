@@ -79,7 +79,11 @@ export const DEMOS: Record<string, DemoEntry> = {
     parameters: [
       { name: 'size', values: '1–53', description: 'Number of notes to start with. Default 12.' },
       { name: 'max', values: '1–53', description: 'The most notes the scale can grow to. Default 53.' },
-      { name: 'table', values: '0', description: 'Hide the gaps table.' },
+      {
+        name: 'table',
+        values: 'notes, 0',
+        description: 'Show the notes and their cents instead of the gaps by scale size; or 0 for no table.',
+      },
       {
         name: 'captions',
         values: 'text, | between steps',
@@ -97,6 +101,12 @@ export const DEMOS: Record<string, DemoEntry> = {
       { name: 'The ever-tightening circle', title: 'The ever-tightening circle', query: 'size=12' },
       { name: 'α, β and γ on the octave circle', title: 'α, β and γ on the octave circle', query: 'size=3&fixed=1' },
       { name: 'The pentatonic circle', title: 'Five notes on the octave circle', query: 'size=5&fixed=1' },
+      {
+        name: 'Adding our 4th note (step-through)',
+        title: 'Adding our 4th note',
+        query:
+          'size=3&max=4&table=notes&captions=' + ['Start with α, β and γ', 'Add 702 cents to γ to get δ'].join('|'),
+      },
       {
         name: 'From α to β to γ (step-through)',
         title: 'From α to β to γ',
