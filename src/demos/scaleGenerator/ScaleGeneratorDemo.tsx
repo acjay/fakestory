@@ -21,7 +21,8 @@ import {
   captionsFromParams,
   isFixedFromParams,
   scaleStepCaption,
-  showsTableFromParams,
+  noteRows,
+  tableFromParams,
   maxSizeFromParams,
   MIN_SIZE,
   OCTAVE_NAMES,
@@ -38,7 +39,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   const [maxSize] = useState(() => maxSizeFromParams(params));
   const [size, setSize] = useState(() => Math.min(sizeFromParams(params), maxSize));
   const [isFixed] = useState(() => isFixedFromParams(params));
-  const [showsTable] = useState(() => showsTableFromParams(params));
+  const [tableKind] = useState(() => tableFromParams(params));
 
   // With captions, the size buttons become a step-through from the starting size to max.
   const [captions] = useState(() => captionsFromParams(params));
@@ -195,7 +196,52 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
           />
         </div>
 
-        {showsTable && (
+        {/* The notes themselves, newest highlighted, in order around the octave. */}
+        {tableKind === 'notes' && (
+          <div className="scale-generator-statistics is-notes">
+            <div className="demo-panel-head demo-rows-head">
+              <strong>The notes</strong>
+              <span>in cents</span>
+            </div>
+
+            <div className="scale-generator-table-scroll">
+              <table className="scale-generator-table scale-generator-notes">
+                <thead>
+                  <tr>
+                    <th scope="col">Note</th>
+                    <th scope="col">Cents</th>
+                    <th scope="col">Gap</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {noteRows(size).map((row) => {
+                    const isNewest = size > startSize && row.id === settled[size - 1].id;
+                    return (
+                      <tr
+                        key={row.id}
+                        className={isNewest ? 'is-current' : undefined}
+                        aria-current={isNewest || undefined}
+                      >
+                        <th scope="row">
+                          <span
+                            className="scale-note-swatch"
+                            style={{ background: row.color.css }}
+                            aria-hidden="true"
+                          />
+                          {row.name}
+                        </th>
+                        <td>{Math.round(row.cents)}</td>
+                        <td>{row.gap === null ? '–' : `+${Math.round(row.gap)}`}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {tableKind === 'gaps' && (
           <div className="scale-generator-statistics">
             <div className="demo-panel-head demo-rows-head">
               <strong>Gaps by scale size</strong>
