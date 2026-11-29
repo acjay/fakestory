@@ -505,6 +505,8 @@
   display: block;
   width: 100%;
   height: auto;
+  /* A playing note's pulse may reach past the tightly sized view. */
+  overflow: visible;
 }
 
 .octave-circle-ring {

@@ -64,6 +64,15 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   useEffect(() => () => clearTimeout(landing.current ?? undefined), []);
 
   const settled = circleNotes(size);
+
+  // Every scale the reader can reach (steps from the start, or any size with
+  // the − and + buttons), so the circle keeps one height throughout. Past the
+  // most notes that get gap labels, more notes only shrink the marks.
+  const smallest = captions || isFixed ? startSize : MIN_SIZE;
+  const largest = isFixed ? startSize : Math.min(maxSize, 30);
+  const reachableNotes = Array.from({ length: Math.max(0, largest - smallest + 1) }, (_, i) =>
+    circleNotes(smallest + i),
+  );
   const newest = showsMove && size > 1 ? settled[size - 1] : null;
   const previous = newest ? settled[size - 2] : null;
   const sliding = newest !== null && progress < 1;
@@ -191,6 +200,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
             showGaps={!sliding}
             movingId={sliding ? newest?.id : null}
             move={move}
+            extents={reachableNotes}
             playingId={playing?.id}
             onActivate={playNote}
             label={`Octave circle with ${size} notes, each a fifth above the last, folded into one octave.`}
