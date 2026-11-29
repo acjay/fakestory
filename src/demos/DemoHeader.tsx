@@ -8,13 +8,14 @@
 
 import type { ReactNode } from 'react';
 
+import { MathText } from './MathText';
 import { ToneSettingsControl } from './ToneSettingsControl';
 
 export function DemoHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="demo-header">
       <p className="demo-header-title">
-        <span className="demo-header-kind">Demo:</span> {title}
+        <span className="demo-header-kind">Demo:</span> <MathText text={title} />
       </p>
       <div className="demo-header-controls">
         {children}

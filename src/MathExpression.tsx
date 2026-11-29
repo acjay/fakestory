@@ -1,5 +1,8 @@
 import katex from 'katex';
 
+// KaTeX's styles and fonts, wherever math is shown (the story, and demo pages on their own).
+import 'katex/dist/katex.min.css';
+
 type Props = {
   /** A TeX expression, e.g. `f_2 = 2f_1`. */
   expression: string;

@@ -11,6 +11,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type RefObject } from 'react';
 
 import type { PitchColor } from '../../music/colors';
+import { NoteLabel } from './NoteLabel';
 
 export type LineMark = {
   id: string;
@@ -260,9 +261,7 @@ export function NumberLine({
               )}
               <circle className="number-line-focus" cx={markX} cy={markY} r={MARK_RADIUS + 4} />
               <circle cx={markX} cy={markY} r={MARK_RADIUS} fill={mark.color.css} />
-              <text x={markX} y={markY} fill={mark.color.text} className="number-line-label">
-                {mark.label}
-              </text>
+              <NoteLabel name={mark.label} x={markX} y={markY} fill={mark.color.text} className="number-line-label" />
               <text x={markX} y={LINE_Y + 20 + valueRows[i] * STAGGER} className="number-line-value">
                 {mark.value}
               </text>

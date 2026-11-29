@@ -10,6 +10,7 @@ import { ratioToCents } from '../../music/pitch';
 import { PERFECT_FIFTH } from '../../music/pitchClasses';
 import { DemoError } from '../DemoError';
 import { DemoHeader } from '../DemoHeader';
+import { MathText } from '../MathText';
 import { StepControls } from '../StepControls';
 import { useModifierKeys } from '../useModifierKeys';
 import { useNotePlayer } from '../useNotePlayer';
@@ -227,7 +228,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
                             style={{ background: row.color.css }}
                             aria-hidden="true"
                           />
-                          {row.name}
+                          <MathText text={row.name} />
                         </th>
                         <td>{Math.round(row.cents)}</td>
                       </tr>
