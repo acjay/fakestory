@@ -15,6 +15,10 @@ Keep the header when editing such a document. Don't add it to documents a person
 
 When new work builds on another pull request that hasn't merged yet, open a stacked pull request: target the earlier pull request's branch, not `main`, so its diff shows only the new work. Keep it up to date by merging the base branch into it, not by rebasing or force-pushing. Once the base merges, the stacked pull request targets `main`.
 
+## Screenshots in pull requests
+
+When you take screenshots of a change, put them in the pull request's description. Store them in [acjay/fakestory-screenshots](https://github.com/acjay/fakestory-screenshots), one folder per pull request (`pr-<number>/`), and link them by raw URL (`https://raw.githubusercontent.com/acjay/fakestory-screenshots/main/pr-<number>/<name>.png`). Don't add screenshots to this repository or its branches: Cloudflare builds every pushed branch here, which uses build quota, while the screenshots repository isn't connected to Cloudflare. Commit messages there shouldn't mention pull request numbers, so those commits stay out of pull request timelines.
+
 ## Code style
 
 Format with Prettier (`npm run format`). Favor readable code: blank lines between steps, descriptive names, and brief comments on intent.
