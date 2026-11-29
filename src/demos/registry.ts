@@ -108,6 +108,12 @@ export const DEMOS: Record<string, DemoEntry> = {
           'size=3&max=4&table=notes&captions=' + ['Start with α, β and γ', 'Add 702 cents to γ to get δ'].join('|'),
       },
       {
+        name: 'Adding our 5th note (step-through)',
+        title: 'Adding our 5th note',
+        query:
+          'size=4&max=5&table=notes&captions=' + ['Start with α, β, γ and δ', 'Add 702 cents to δ to get ε'].join('|'),
+      },
+      {
         name: 'From α to β to γ (step-through)',
         title: 'From α to β to γ',
         query:
