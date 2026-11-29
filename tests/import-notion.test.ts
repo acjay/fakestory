@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import { describe, expect, it } from 'vitest';
 
 import { createNotionClient, incompleteSnapshotProblems } from '../scripts/import-notion.ts';
@@ -170,5 +171,19 @@ describe('incompleteSnapshotProblems', () => {
       'The page Markdown left out 2 blocks, so footnotes in them may be missing: b1, b2',
       'Footnote f1: no anchored text found in the page Markdown.',
     ]);
+  });
+});
+
+describe('the import script', () => {
+  // Node runs it directly, so every module it loads must resolve there (e.g.
+  // with `.ts` extensions). Without settings it stops before any network call.
+  it('loads under Node and asks for its settings', () => {
+    const result = spawnSync(process.execPath, ['scripts/import-notion.ts'], {
+      env: { PATH: process.env.PATH ?? '' },
+      encoding: 'utf8',
+    });
+
+    expect(result.stderr).not.toMatch(/ERR_MODULE_NOT_FOUND|SyntaxError/);
+    expect(`${result.stdout}${result.stderr}`).toMatch(/Set NOTION_/);
   });
 });

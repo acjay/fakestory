@@ -27,6 +27,7 @@ import { mkdir, rename, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 
 import type { Block, RichText, Story } from '../src/model.ts';
+import { anchorDynamics, selectDynamics } from './dynamic.ts';
 import { anchorFootnotes, findAnchors, selectFootnotes, type NotionComment } from './footnotes.ts';
 import { localizeImages, writeImages } from './images.ts';
 import { serializeStory } from './snapshot.ts';
@@ -74,9 +75,10 @@ async function importNotion() {
   status.done(`Fetched ${plural(comments.length, 'comment')} from ${plural(commentedBlocks.length, 'block')}`);
 
   const footnotes = anchorFootnotes(blocks, anchors, selectFootnotes(comments));
+  const dynamics = anchorDynamics(footnotes.blocks, anchors, selectDynamics(comments));
 
   // 3. Images: downloaded now, written only once the import is known to be complete.
-  const images = await localizeImages(footnotes.blocks, fetch, (done, total) =>
+  const images = await localizeImages(dynamics.blocks, fetch, (done, total) =>
     status.update(`Downloading images… ${done} of ${total}`),
   );
   status.done(`Downloaded ${plural(images.files.length, 'image')}`);
@@ -87,6 +89,7 @@ async function importNotion() {
   console.log('');
   console.log('Block counts:', countBlockTypes(blocks));
   console.log(`Footnotes anchored: ${Object.keys(story.footnotes).length}.`);
+  console.log(`Dynamic numbers marked: ${dynamics.count}.`);
   if (images.uncaptioned.length > 0) {
     console.warn(
       `Note: ${plural(images.uncaptioned.length, 'image')} without a caption. Captions are also the images' text ` +
@@ -95,7 +98,11 @@ async function importNotion() {
   }
 
   // 5. Save, but never pass off a partial snapshot as complete.
-  const problems = [...incompleteSnapshotProblems(markdown, footnotes.problems), ...images.problems];
+  const problems = [
+    ...incompleteSnapshotProblems(markdown, footnotes.problems),
+    ...dynamics.problems,
+    ...images.problems,
+  ];
   for (const problem of problems) {
     console.warn(`Problem: ${problem}`);
   }

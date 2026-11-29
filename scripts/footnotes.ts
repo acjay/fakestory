@@ -173,20 +173,23 @@ export type NotionComment = {
  * Pick the discussions that are footnotes, and their note text. A discussion
  * is a footnote only if its first comment starts with "Footnote: ".
  */
-export function selectFootnotes(comments: NotionComment[]): Record<string, RichText[]> {
-  // The earliest comment in each discussion.
-  const firstComments = new Map<string, NotionComment>();
+/** The earliest comment in each discussion, by discussion ID: the one that says what it is. */
+export function firstComments(comments: NotionComment[]): Map<string, NotionComment> {
+  const first = new Map<string, NotionComment>();
   for (const comment of comments) {
     const id = normalizeId(comment.discussion_id);
-    const current = firstComments.get(id);
+    const current = first.get(id);
 
     if (!current || comment.created_time < current.created_time) {
-      firstComments.set(id, comment);
+      first.set(id, comment);
     }
   }
+  return first;
+}
 
+export function selectFootnotes(comments: NotionComment[]): Record<string, RichText[]> {
   const footnotes: Record<string, RichText[]> = {};
-  for (const [id, comment] of firstComments) {
+  for (const [id, comment] of firstComments(comments)) {
     const text = comment.rich_text.map((run) => run.plain_text).join('');
 
     if (text.startsWith(FOOTNOTE_PREFIX)) {
@@ -197,7 +200,6 @@ export function selectFootnotes(comments: NotionComment[]): Record<string, RichT
   return footnotes;
 }
 
-/** Remove the first `count` characters of text, across as many runs as needed. */
 function removeLeadingCharacters(runs: RichText[], count: number): RichText[] {
   const result: RichText[] = [];
   let remaining = count;
@@ -245,7 +247,7 @@ export function anchorFootnotes(
   for (const anchor of anchors) {
     // Discussions that aren't footnotes are ordinary comments: skip them.
     for (const footnoteId of anchor.discussionIds.filter((id) => id in footnotes)) {
-      const problem = markAnchor(blocksById.get(anchor.blockId), anchor, footnoteId);
+      const problem = markAnchor(blocksById.get(anchor.blockId), anchor, { key: 'footnote', value: footnoteId });
 
       if (problem) {
         problems.push(`Footnote ${footnoteId} in block ${anchor.blockId}: ${problem}`);
@@ -267,7 +269,14 @@ export function anchorFootnotes(
 }
 
 /** Mark one anchor's runs within its block. Returns a problem, or null on success. */
-function markAnchor(block: Block | undefined, anchor: MarkdownAnchor, footnoteId: string): string | null {
+/** What to set on the runs an anchor covers: a footnote's ID, or a dynamic number's expression. */
+export type RunMark = { key: 'footnote' | 'dynamic'; value: string };
+
+/**
+ * Mark the text an anchor covers in its block, splitting runs at its edges.
+ * Returns a problem, or null once marked.
+ */
+export function markAnchor(block: Block | undefined, anchor: MarkdownAnchor, mark: RunMark): string | null {
   if (!block) {
     return 'block not found.';
   }
@@ -294,7 +303,7 @@ function markAnchor(block: Block | undefined, anchor: MarkdownAnchor, footnoteId
     }
 
     const start = nthIndexOf(text, anchor.text, remaining);
-    const result = markRuns(slot.runs, start, start + anchor.text.length, footnoteId);
+    const result = markRuns(slot.runs, start, start + anchor.text.length, mark);
     if (typeof result === 'string') {
       return result;
     }
@@ -333,9 +342,10 @@ function textSlots(block: Block): TextSlot[] {
 
 /**
  * Split runs at an anchor's edges and mark every run inside it. Returns the
- * new runs, or a problem if the anchor overlaps a different footnote.
+ * new runs, or a problem if the anchor overlaps a different mark of the same
+ * kind (e.g. another footnote).
  */
-function markRuns(runs: RichText[], start: number, end: number, footnoteId: string): RichText[] | string {
+function markRuns(runs: RichText[], start: number, end: number, mark: RunMark): RichText[] | string {
   const split = splitRunsAt(splitRunsAt(runs, start), end);
 
   let offset = 0;
@@ -348,10 +358,11 @@ function markRuns(runs: RichText[], start: number, end: number, footnoteId: stri
       continue;
     }
 
-    if (run.footnote && run.footnote !== footnoteId) {
-      return `overlaps footnote ${run.footnote}; kept the earlier one.`;
+    const existing = run[mark.key];
+    if (existing && existing !== mark.value) {
+      return `overlaps ${mark.key === 'footnote' ? 'footnote' : 'dynamic number'} ${existing}; kept the earlier one.`;
     }
-    run.footnote = footnoteId;
+    run[mark.key] = mark.value;
   }
 
   return split;
@@ -401,7 +412,8 @@ export function normalizeId(id: string): string {
   return id.replace(/-/g, '').toLowerCase();
 }
 
-function indexBlocks(blocks: Block[], index = new Map<string, Block>()): Map<string, Block> {
+/** Every block in a tree, by its normalized ID. */
+export function indexBlocks(blocks: Block[], index = new Map<string, Block>()): Map<string, Block> {
   for (const block of blocks) {
     index.set(normalizeId(block.id), block);
 
