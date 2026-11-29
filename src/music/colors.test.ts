@@ -103,9 +103,11 @@ describe('pitch colors', () => {
     expect(colorForCents(702 - 1200).css).toBe(colorForCents(702).css);
   });
 
-  it('come with readable label text', () => {
-    for (const anchor of ANCHORS) {
-      expect(textContrast(colorForCents(anchor.cents))).toBeGreaterThanOrEqual(4.5);
+  it('all take black label text, readable at WCAG AA on every pitch color', () => {
+    for (const pitchClass of pythagoreanPitchClasses(53)) {
+      const color = colorForCents(pitchClass.cents);
+      expect(color.text).toBe('#000000');
+      expect(textContrast(color)).toBeGreaterThanOrEqual(4.5);
     }
   });
 });
