@@ -289,6 +289,30 @@ li > p {
 .footnote .detail-body {
   cursor: auto;
 }
+/* Anchored text that is itself the button (no ♪), e.g. a dynamic number:
+   it looks like the surrounding prose. */
+.footnote-text {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.footnote-text:focus-visible {
+  outline: 2px solid #357c72;
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+/* Read by screen readers, not shown. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .footnote-marker {
   /* Raised like a footnote number, without changing the line height. */
   position: relative;

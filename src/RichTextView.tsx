@@ -1,5 +1,6 @@
 import { Fragment, type ReactNode } from 'react';
 
+import { DynamicNumber } from './DynamicNumber';
 import { Footnote } from './Footnote';
 import { parseGlossaryLink, safeHref } from './links';
 import { MathExpression } from './MathExpression';
@@ -57,6 +58,9 @@ function RichTextRun({ run }: { run: RichText }) {
   let content: ReactNode =
     run.type === 'equation' ? (
       <MathExpression expression={run.equation?.expression ?? run.plain_text} />
+    ) : run.dynamic ? (
+      // A number that follows the reader's base tone.
+      <DynamicNumber text={run.plain_text} expression={run.dynamic} />
     ) : (
       run.plain_text
     );

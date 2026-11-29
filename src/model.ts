@@ -31,6 +31,13 @@ export type RichText = {
    * plain text) has the same ID on each of them. Set by the importer.
    */
   footnote?: string;
+
+  /**
+   * Our extension: a number that follows the reader's base tone, as the
+   * author's expression for it, e.g. "base tone + octave" on "400Hz". Set by
+   * the importer from "Dynamic: " comments (see src/music/dynamicNumbers.ts).
+   */
+  dynamic?: string;
 };
 
 /**
