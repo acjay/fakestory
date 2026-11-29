@@ -56,8 +56,7 @@ a {
 }
 .eyebrow,
 .embed-placeholder-label,
-.embed-placeholder-status,
-footer {
+.embed-placeholder-status {
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -463,15 +462,6 @@ th {
   padding: 12px 16px;
   margin: 16px 0;
 }
-footer {
-  border-top: 1px solid #d4d6cf;
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 25px 0 40px;
-  color: #606b63;
-  letter-spacing: 0.04em;
-}
 @media (max-width: 640px) {
   .detail-body {
     position: fixed;
@@ -507,9 +497,6 @@ footer {
   p {
     font-size: 17px;
   }
-  footer {
-    flex-direction: column;
-  }
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -517,12 +504,10 @@ footer {
     background: #191d1b;
   }
   .site-header,
-  .reading,
-  footer {
+  .reading {
     border-color: #46524b;
   }
-  .eyebrow,
-  footer {
+  .eyebrow {
     color: #b4cabd;
   }
   .brand-mark {

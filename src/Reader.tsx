@@ -7,10 +7,7 @@ import { ReferencesProvider } from './references';
 import { buildStoryLinks, StoryLinksProvider } from './storyLinks';
 
 /**
- * The full page: site header, title hero, the story's blocks, and footer.
- *
- * TODO: The footer copy is hard-coded prototype text. Decide which parts
- * should come from Notion and which belong to the site itself.
+ * The full page: site header, title, and the story's blocks.
  */
 export function Reader({ story }: { story: Story }) {
   // Links within the story, resolved once for the whole page.
@@ -45,11 +42,6 @@ export function Reader({ story }: { story: Story }) {
               <Blocks blocks={story.blocks} />
             </div>
           </article>
-
-          <footer>
-            <span>The Fake Story of Music</span>
-            <span>Prototype · Sample content only</span>
-          </footer>
         </main>
       </StoryLinksProvider>
     </ReferencesProvider>
