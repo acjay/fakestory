@@ -67,9 +67,28 @@ export function scaleStepCaption(captions: string[], startSize: number, step: nu
   return captions[step] || fallback;
 }
 
-/** Whether to show the gaps table: not with `?table=0`, nor for a fixed-size diagram. */
-export function showsTableFromParams(params: URLSearchParams): boolean {
-  return params.get('table') !== '0' && !isFixedFromParams(params);
+/**
+ * Which table sits beside the circle: the gap statistics for every size so
+ * far (the default), the notes and their cents with `?table=notes`, or none with
+ * `?table=0`. A fixed-size diagram has none.
+ */
+export type TableKind = 'gaps' | 'notes' | null;
+
+export function tableFromParams(params: URLSearchParams): TableKind {
+  if (isFixedFromParams(params) || params.get('table') === '0') {
+    return null;
+  }
+  return params.get('table') === 'notes' ? 'notes' : 'gaps';
+}
+
+/**
+ * The notes table: the scale's notes in order around the octave, each with
+ * its cents above α, e.g. α 0, γ 204, β 702. (The gaps are on the circle.)
+ */
+export function noteRows(size: number): { id: string; name: string; cents: number; color: CircleNote['color'] }[] {
+  return [...circleNotes(size)]
+    .sort((a, b) => a.cents - b.cents)
+    .map((note) => ({ id: note.id, name: note.label, cents: note.cents, color: note.color }));
 }
 
 export function sizeFromParams(params: URLSearchParams): number {
