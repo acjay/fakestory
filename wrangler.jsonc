@@ -1,0 +1,11 @@
+// The screenshots branch's preview build: just the images, served as files.
+// It shares the site's Worker name so Cloudflare's per-branch preview
+// command works, but holds no site code and never deploys to production.
+{
+  "name": "fakestory",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./dist" },
+  "workers_dev": true,
+  "preview_urls": true,
+  "previews": {},
+}

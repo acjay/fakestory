@@ -1,0 +1,8 @@
+{
+  "name": "fakestory-screenshots",
+  "private": true,
+  "description": "Screenshots for pull request descriptions. Cloudflare builds every branch, so this copies the images into a small static site that builds and deploys cleanly.",
+  "scripts": {
+    "build": "rm -rf dist && mkdir dist && cp -R pr-* dist/"
+  }
+}
