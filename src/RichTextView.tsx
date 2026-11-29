@@ -4,6 +4,8 @@ import { DynamicNumber } from './DynamicNumber';
 import { Footnote } from './Footnote';
 import { parseGlossaryLink, safeHref } from './links';
 import { MathExpression } from './MathExpression';
+import { noteFromLatex, noteToLatex, splitNotes } from './music/noteMath';
+import { NoteMention } from './NoteMention';
 import type { RichText } from './model';
 import { ReferencePopup } from './ReferencePopup';
 import { useReferences } from './references';
@@ -55,15 +57,29 @@ function groupByFootnote(values: RichText[]): RunGroup[] {
 function RichTextRun({ run }: { run: RichText }) {
   const { glossary } = useReferences();
 
-  let content: ReactNode =
-    run.type === 'equation' ? (
-      <MathExpression expression={run.equation?.expression ?? run.plain_text} />
-    ) : run.dynamic ? (
-      // A number that follows the reader's base tone.
-      <DynamicNumber text={run.plain_text} expression={run.dynamic} />
-    ) : (
-      run.plain_text
+  // Notes become playable (not inside links, where a button can't go).
+  const canPlay = !run.href;
+
+  let content: ReactNode;
+  if (run.type === 'equation') {
+    const expression = run.equation?.expression ?? run.plain_text;
+    const note = canPlay ? noteFromLatex(expression) : null;
+    content = note ? <NoteMention name={note} expression={expression} /> : <MathExpression expression={expression} />;
+  } else if (run.dynamic) {
+    // A number that follows the reader's base tone.
+    content = <DynamicNumber text={run.plain_text} expression={run.dynamic} />;
+  } else if (canPlay && !run.annotations?.code) {
+    // Plain-text notes ("α1") as KaTeX, like the ones written that way, and playable.
+    content = splitNotes(run.plain_text).map((part, index) =>
+      typeof part === 'string' ? (
+        part
+      ) : (
+        <NoteMention key={index} name={part.note} expression={noteToLatex(part.note)} />
+      ),
     );
+  } else {
+    content = run.plain_text;
+  }
 
   // Wrap in formatting tags, innermost first.
   const annotations = run.annotations ?? {};

@@ -105,13 +105,13 @@ describe('reading dynamic numbers', () => {
   it('show the number for the reader’s base tone, as a button opening a note', () => {
     const story = {
       ...fixture,
-      blocks: [paragraph('p', text('α2 is at '), { ...text('400Hz'), dynamic: 'base tone + octave' })],
+      blocks: [paragraph('p', text('It is at '), { ...text('400Hz'), dynamic: 'base tone + octave' })],
     };
     const html = renderToStaticMarkup(createElement(Reader, { story }));
 
     // Tests have no saved tone, so the default 200 Hz base. No ♪: the number is the button.
     expect(html).toContain(
-      'α2 is at <span class="footnote"><button type="button" class="footnote-text" aria-expanded="false">400Hz<span class="visually-hidden"> (about this number)</span></button>',
+      'It is at <span class="footnote"><button type="button" class="footnote-text" aria-expanded="false">400Hz<span class="visually-hidden"> (about this number)</span></button>',
     );
     expect(html).not.toContain('footnote-marker');
   });

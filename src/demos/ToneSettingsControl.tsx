@@ -12,7 +12,7 @@ import { usePopup } from '../usePopup';
 
 import { DEFAULT_TONE, TONE_LIMITS, toneStore } from '../audio/toneSettings';
 import { PROFILE_LABELS, type HarmonicProfile } from '../audio/voices';
-import { NumberField } from './NumberField';
+import { BaseToneField } from './BaseToneField';
 import { useToneSettings } from './useToneSettings';
 
 /** Short names for the button summary. */
@@ -53,28 +53,7 @@ export function ToneSettingsControl() {
           aria-label="Tone settings, shared by every demo"
         >
           {/* Row 1: the base frequency, by slider or typed. */}
-          <div className="tone-settings-frequency">
-            <label htmlFor={`${id}-base`}>Base (α1)</label>
-            <input
-              id={`${id}-base`}
-              type="range"
-              min={TONE_LIMITS.minFrequency}
-              max={TONE_LIMITS.maxFrequency}
-              value={tone.baseFrequency}
-              aria-valuetext={`${tone.baseFrequency} hertz`}
-              onChange={(event) => store.set({ baseFrequency: Number(event.target.value) })}
-            />
-            <span className="demo-number">
-              <NumberField
-                min={TONE_LIMITS.minFrequency}
-                max={TONE_LIMITS.maxFrequency}
-                value={tone.baseFrequency}
-                aria-label="Base frequency in hertz"
-                onChange={(baseFrequency) => store.set({ baseFrequency })}
-              />
-              Hz
-            </span>
-          </div>
+          <BaseToneField />
 
           {/* Row 2: the timbre, and the actions. */}
           <div className="tone-settings-row">

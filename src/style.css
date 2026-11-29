@@ -289,6 +289,59 @@ li > p {
 .footnote .detail-body {
   cursor: auto;
 }
+/* A note named in the text, like α1: KaTeX, playable on click. Looks like the
+   prose around it, with the footnote hover highlight. */
+.note-mention {
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s;
+}
+.note-mention:hover,
+.note-mention:focus-visible {
+  background: #dde8df;
+  box-shadow: 0 0 0 2px #dde8df;
+}
+.note-mention:focus-visible {
+  outline: 2px solid #357c72;
+  outline-offset: 2px;
+}
+/* Sounding: the same pulse as playing controls in the demos. */
+.note-mention.is-sounding {
+  animation: control-pulse 1s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .note-mention.is-sounding {
+    animation: none;
+    box-shadow: 0 0 0 3px #b9d3c3;
+  }
+}
+/* A control inside a note, like the base tone in a dynamic number's: the
+   demos' look, in a row. */
+.detail-body .demo-inline {
+  display: flex;
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+.detail-body .demo-inline .tone-settings-frequency {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.detail-body .demo-inline input[type='range'] {
+  flex: 1;
+  min-width: 60px;
+}
+.detail-body .demo-inline input[type='number'] {
+  min-height: 32px;
+}
 /* Anchored text that is itself the button (no ♪), e.g. a dynamic number:
    it looks like the surrounding prose. */
 .footnote-text {
