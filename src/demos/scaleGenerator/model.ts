@@ -8,8 +8,8 @@
  */
 
 import { colorForCents } from '../../music/colors';
-import { DEFAULT_BASE_FREQUENCY } from '../../music/pitch';
-import { gapStatistics, pythagoreanPitchClasses, type GapStatistics } from '../../music/pitchClasses';
+import { DEFAULT_BASE_FREQUENCY, ratioToCents } from '../../music/pitch';
+import { gapStatistics, PERFECT_FIFTH, pythagoreanPitchClasses, type GapStatistics } from '../../music/pitchClasses';
 import type { CircleNote } from '../views/OctaveCircle';
 
 export const MIN_SIZE = 1;
@@ -41,6 +41,30 @@ export function isFixedFromParams(params: URLSearchParams): boolean {
 export function maxSizeFromParams(params: URLSearchParams): number {
   const max = Number(params.get('max'));
   return Number.isInteger(max) && max >= MIN_SIZE && max <= MAX_SIZE ? max : MAX_SIZE;
+}
+
+/**
+ * The author's step captions, from `?captions=Start with α|Add 702 cents to α
+ * to get β|…` (`|` between steps), or null. Captions turn the size buttons
+ * into a step-through, like the number line's.
+ */
+export function captionsFromParams(params: URLSearchParams): string[] | null {
+  return params.has('captions') ? (params.get('captions') ?? '').split('|').map((caption) => caption.trim()) : null;
+}
+
+/**
+ * What a step of a step-through says: the author's caption, or else what the
+ * step does, e.g. "Add 702 cents to β to get γ". Step 0 is the starting size.
+ */
+export function scaleStepCaption(captions: string[], startSize: number, step: number): string {
+  const notes = circleNotes(startSize + step);
+  const newest = notes.at(-1)!;
+  const fallback =
+    step === 0
+      ? `Start with ${notes.map((note) => note.label).join(', ')}`
+      : `Add ${Math.round(ratioToCents(PERFECT_FIFTH))} cents to ${notes.at(-2)!.label} to get ${newest.label}`;
+
+  return captions[step] || fallback;
 }
 
 /** Whether to show the gaps table: not with `?table=0`, nor for a fixed-size diagram. */

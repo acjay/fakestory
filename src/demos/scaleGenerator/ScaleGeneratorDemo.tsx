@@ -10,6 +10,7 @@ import { ratioToCents } from '../../music/pitch';
 import { PERFECT_FIFTH } from '../../music/pitchClasses';
 import { DemoError } from '../DemoError';
 import { DemoHeader } from '../DemoHeader';
+import { StepControls } from '../StepControls';
 import { useModifierKeys } from '../useModifierKeys';
 import { useNotePlayer } from '../useNotePlayer';
 import { useSlide } from '../useSlide';
@@ -17,7 +18,9 @@ import { OctaveCircle, type CircleNote, type Modifiers } from '../views/OctaveCi
 import {
   circleNotes,
   frequencyFor,
+  captionsFromParams,
   isFixedFromParams,
+  scaleStepCaption,
   showsTableFromParams,
   maxSizeFromParams,
   MIN_SIZE,
@@ -36,6 +39,10 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   const [size, setSize] = useState(() => Math.min(sizeFromParams(params), maxSize));
   const [isFixed] = useState(() => isFixedFromParams(params));
   const [showsTable] = useState(() => showsTableFromParams(params));
+
+  // With captions, the size buttons become a step-through from the starting size to max.
+  const [captions] = useState(() => captionsFromParams(params));
+  const [startSize] = useState(size);
   const [octave, setOctave] = useState<OctaveChoice>(0);
   const { tone, playing, error, play } = useNotePlayer();
 
@@ -140,8 +147,18 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
         </div>
       </DemoHeader>
 
-      {/* A fixed-size circle is a diagram: no size buttons, and no table. */}
-      {!isFixed && (
+      {/* A step-through, if captioned: one step per note added. */}
+      {captions && !isFixed && (
+        <StepControls
+          step={size - startSize}
+          stepCount={maxSize - startSize + 1}
+          caption={scaleStepCaption(captions, startSize, size - startSize)}
+          onStep={(next) => (next > size - startSize ? grow() : shrink())}
+        />
+      )}
+
+      {/* Otherwise size buttons, except on a fixed-size circle, which is a diagram. */}
+      {!captions && !isFixed && (
         <div className="demo-toolbar scale-generator-toolbar">
           <div className="demo-stepper" role="group" aria-label="Scale size">
             <button type="button" aria-label="Remove the last note" disabled={size <= MIN_SIZE} onClick={shrink}>

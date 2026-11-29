@@ -172,6 +172,21 @@
 
 /* --- Shared tone settings ("Tone" button and panel) ----------------------- */
 
+/* --- Step-throughs ------------------------------------------------------- */
+
+/* Step buttons, then the step's caption beside them (below, if it doesn't fit). */
+.demo-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.demo-step-caption {
+  flex: 1 1 240px;
+  font-weight: 600;
+}
+
 /* --- Header bar --------------------------------------------------------- */
 
 /* "Demo: <title>" on the left, the ♪ tone button on the right. */
@@ -729,19 +744,6 @@
 }
 
 /* --- Number line ---------------------------------------------------------- */
-
-/* Step buttons, then the step's caption beside them (below, if it doesn't fit). */
-.number-line-steps {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-}
-
-.number-line-caption {
-  flex: 1 1 240px;
-  font-weight: 600;
-}
 
 /* Narrow screens scroll the line sideways instead of shrinking its labels. */
 .number-line-scroll {

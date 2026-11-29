@@ -7,6 +7,7 @@ import {
   frequencyFor,
   maxSizeFromParams,
   octaveFor,
+  scaleStepCaption,
   showsTableFromParams,
   sizeFromParams,
   statisticsTable,
@@ -121,5 +122,20 @@ describe('scale generator demo', () => {
     expect(start).not.toMatch(/aria-label="Add a fifth above the last note" disabled/);
     expect(render('size=3&max=3')).toMatch(/aria-label="Add a fifth above the last note" disabled=""/);
     expect(render('size=12&max=3')).toContain('3 notes'); // a size past max starts at max
+  });
+
+  it('becomes a step-through with captions, like the number line', () => {
+    const html = render('size=1&max=3&table=0&captions=Start with α|Add 702 cents to α to get β');
+
+    expect(html).toContain('aria-label="Next step"');
+    expect(html).toContain('Step 1 of 3: Start with α');
+    expect(html).not.toContain('aria-label="Scale size"');
+  });
+
+  it('says what a step adds where it has no caption', () => {
+    expect(scaleStepCaption([], 1, 0)).toBe('Start with α');
+    expect(scaleStepCaption([], 1, 2)).toBe('Add 702 cents to β to get γ');
+    expect(scaleStepCaption(['Start here'], 5, 0)).toBe('Start here');
+    expect(scaleStepCaption([], 5, 0)).toBe('Start with α, β, γ, δ, ε');
   });
 });

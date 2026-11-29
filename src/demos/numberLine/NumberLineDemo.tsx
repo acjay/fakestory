@@ -11,6 +11,7 @@ import { colorForCents } from '../../music/colors';
 import { CENTS_PER_OCTAVE } from '../../music/pitch';
 import { DemoError } from '../DemoError';
 import { DemoHeader } from '../DemoHeader';
+import { StepControls } from '../StepControls';
 import { useNotePlayer } from '../useNotePlayer';
 import { useSlide } from '../useSlide';
 import { NumberLine, type LineMark } from '../views/NumberLine';
@@ -163,24 +164,7 @@ export function NumberLineDemo({ params, title }: { params: URLSearchParams; tit
 
       {/* The step controls, with what the current step does. */}
       {isStepped && (
-        <div className="number-line-steps">
-          <div className="demo-stepper" role="group" aria-label="Steps">
-            <button type="button" aria-label="Previous step" disabled={step === 0} onClick={() => goToStep(step - 1)}>
-              ←
-            </button>
-            <button
-              type="button"
-              aria-label="Next step"
-              disabled={step === stepCount - 1}
-              onClick={() => goToStep(step + 1)}
-            >
-              →
-            </button>
-          </div>
-          <output className="number-line-caption" aria-live="polite">
-            {stepCaption(config, step)}
-          </output>
-        </div>
+        <StepControls step={step} stepCount={stepCount} caption={stepCaption(config, step)} onStep={goToStep} />
       )}
 
       <NumberLine
