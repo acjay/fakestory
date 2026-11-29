@@ -82,7 +82,7 @@ export const DEMOS: Record<string, DemoEntry> = {
       {
         name: 'table',
         values: 'notes, 0',
-        description: 'Show the notes, with their cents and gaps, instead of the gaps by scale size; or 0 for no table.',
+        description: 'Show the notes and their cents instead of the gaps by scale size; or 0 for no table.',
       },
       {
         name: 'captions',

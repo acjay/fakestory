@@ -196,7 +196,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
           />
         </div>
 
-        {/* The notes themselves, newest highlighted, in order around the octave. */}
+        {/* The notes and their cents, newest highlighted, in order around the octave. */}
         {tableKind === 'notes' && (
           <div className="scale-generator-statistics is-notes">
             <div className="demo-panel-head demo-rows-head">
@@ -210,7 +210,6 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
                   <tr>
                     <th scope="col">Note</th>
                     <th scope="col">Cents</th>
-                    <th scope="col">Gap</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -231,7 +230,6 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
                           {row.name}
                         </th>
                         <td>{Math.round(row.cents)}</td>
-                        <td>{row.gap === null ? '–' : `+${Math.round(row.gap)}`}</td>
                       </tr>
                     );
                   })}

@@ -69,7 +69,7 @@ export function scaleStepCaption(captions: string[], startSize: number, step: nu
 
 /**
  * Which table sits beside the circle: the gap statistics for every size so
- * far (the default), the notes themselves with `?table=notes`, or none with
+ * far (the default), the notes and their cents with `?table=notes`, or none with
  * `?table=0`. A fixed-size diagram has none.
  */
 export type TableKind = 'gaps' | 'notes' | null;
@@ -82,33 +82,13 @@ export function tableFromParams(params: URLSearchParams): TableKind {
 }
 
 /**
- * The notes table: the scale's notes in order around the home octave, each
- * with its cents and the gap up from the note before, closed by α2 an
- * octave up, e.g. α1 0, γ1 204 (+204), β1 702 (+498), α2 1200 (+498).
+ * The notes table: the scale's notes in order around the octave, each with
+ * its cents above α, e.g. α 0, γ 204, β 702. (The gaps are on the circle.)
  */
-export function noteRows(
-  size: number,
-): { id: string; name: string; cents: number; gap: number | null; color: CircleNote['color'] }[] {
-  const sorted = [...circleNotes(size)].sort((a, b) => a.cents - b.cents);
-  const rows = sorted.map((note, i) => ({
-    id: note.id,
-    name: `${note.label}1`,
-    cents: note.cents,
-    gap: i === 0 ? null : note.cents - sorted[i - 1].cents,
-    color: note.color,
-  }));
-
-  const first = sorted[0];
-  return [
-    ...rows,
-    {
-      id: `${first.id}:octave`,
-      name: `${first.label}2`,
-      cents: 1200,
-      gap: 1200 - sorted.at(-1)!.cents,
-      color: first.color,
-    },
-  ];
+export function noteRows(size: number): { id: string; name: string; cents: number; color: CircleNote['color'] }[] {
+  return [...circleNotes(size)]
+    .sort((a, b) => a.cents - b.cents)
+    .map((note) => ({ id: note.id, name: note.label, cents: note.cents, color: note.color }));
 }
 
 export function sizeFromParams(params: URLSearchParams): number {

@@ -141,19 +141,14 @@ describe('scale generator demo', () => {
     expect(scaleStepCaption([], 5, 0)).toBe('Start with α, β, γ, δ, ε');
   });
 
-  it('lists the notes in order around the octave, with their gaps, closed by α2', () => {
-    const rows = noteRows(4).map(({ name, cents, gap }) => [
-      name,
-      Math.round(cents),
-      gap === null ? null : Math.round(gap),
-    ]);
+  it('lists the notes by name, in order around the octave, with their cents', () => {
+    const rows = noteRows(4).map(({ name, cents }) => [name, Math.round(cents)]);
 
     expect(rows).toEqual([
-      ['α1', 0, null],
-      ['γ1', 204, 204],
-      ['β1', 702, 498],
-      ['δ1', 906, 204],
-      ['α2', 1200, 294],
+      ['α', 0],
+      ['γ', 204],
+      ['β', 702],
+      ['δ', 906],
     ]);
   });
 

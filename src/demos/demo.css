@@ -620,7 +620,7 @@
 
 /* The notes table: a narrow card, with each note's color beside its name. */
 .scale-generator-statistics.is-notes {
-  max-width: 360px;
+  max-width: 260px;
 }
 
 .scale-generator-notes thead th:first-child {
