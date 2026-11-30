@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 import { fixture } from '../src/fixture.ts';
 import type { RichText } from '../src/model.ts';
-import { noteFromLatex, noteToLatex, splitNotes } from '../src/music/noteMath.ts';
+import { noteFromLatex, noteToLatex, ratioNoteFromLatex, splitNotes } from '../src/music/noteMath.ts';
 import { Reader } from '../src/Reader.tsx';
 
 const render = (...runs: RichText[]) =>
@@ -34,6 +34,34 @@ describe('notes in KaTeX', () => {
     expect(noteFromLatex('α^{3:2}')).toBeNull();
     expect(noteFromLatex('\\sin_1')).toBeNull();
     expect(noteFromLatex('x_1')).toBeNull();
+  });
+
+  it('reads our ratio notation, chained with arrows', () => {
+    expect(ratioNoteFromLatex('α_1^{4:3}')).toEqual({ note: 'α1', steps: [[4, 3]] });
+    expect(ratioNoteFromLatex('α^{3:2 \\rightarrow 4:3}')).toEqual({
+      note: 'α1',
+      steps: [
+        [3, 2],
+        [4, 3],
+      ],
+    });
+    expect(ratioNoteFromLatex('\\alpha_{2}^{5:4 \\to 6:5}')).toEqual({
+      note: 'α2',
+      steps: [
+        [5, 4],
+        [6, 5],
+      ],
+    });
+    expect(ratioNoteFromLatex('α_1^{x}')).toBeNull();
+    expect(ratioNoteFromLatex('x_1^{3:2}')).toBeNull();
+    expect(ratioNoteFromLatex('α_1')).toBeNull();
+  });
+
+  it('makes ratio notes playable, at the note the ratios reach, shown as written', () => {
+    const html = render(equation('α_1^{4:3 \\rightarrow 3:2}'));
+
+    expect(html).toContain('aria-label="Play α1 raised by 4:3, then 3:2, 400 hertz"'); // α2, at the default 200 Hz
+    expect(html).toContain('<mo>→</mo>');
   });
 
   it('are written the way the story writes them', () => {
@@ -71,7 +99,7 @@ describe('note mentions in the story', () => {
 
   it('make KaTeX notes playable, drawn the same however they were written', () => {
     expect(render(equation('\\beta_1'))).toContain('aria-label="Play β1, 300 hertz"');
-    expect(render(equation('α_1^{3:2}'))).not.toContain('note-mention');
+    expect(render(equation('x^{3:2}'))).not.toContain('note-mention'); // not a note
 
     // The author's \epsilon_1 is drawn as \varepsilon, like a converted ε1.
     const written = render(equation('\\epsilon_1'));

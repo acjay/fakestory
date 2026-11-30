@@ -70,6 +70,42 @@ export function noteFromLatex(expression: string): string | null {
   return letter && GREEK_NAMES.includes(letter) ? `${letter}${match[3] ?? match[4]}` : null;
 }
 
+/** A ratio step, e.g. [4, 3] for "4:3": the note that much above the one before. */
+export type RatioStep = [number, number];
+
+/**
+ * A note reached by frequency ratios, written as the story does in its
+ * notation: the starting note with the ratios as a superscript, chained with
+ * arrows. "α_1^{4:3}" is the note a 4:3 ratio above α1, and
+ * "α_1^{4:3 \rightarrow 3:2}" the note a 3:2 ratio above that. Without an
+ * octave ("α^{3:2}"), the note is in the home octave, α1. Null for anything
+ * else.
+ */
+export function ratioNoteFromLatex(expression: string): { note: string; steps: RatioStep[] } | null {
+  const match = expression
+    .trim()
+    .match(/^(\\[a-z]+|\p{Script=Greek})\s*(?:_\s*(?:\{\s*(\d+)\s*\}|(\d)))?\s*\^\s*\{([^{}]*)\}$/u);
+  if (!match) {
+    return null;
+  }
+
+  const [, letterPart, braced, bare, superscript] = match;
+  const letter = letterPart.startsWith('\\') ? LETTERS_BY_COMMAND[letterPart.slice(1)] : letterPart;
+  if (!letter || !GREEK_NAMES.includes(letter)) {
+    return null;
+  }
+
+  const steps = superscript.split(/\\rightarrow|\\to|→/).map((step) => step.trim().match(/^(\d+)\s*:\s*(\d+)$/));
+  if (steps.some((step) => !step)) {
+    return null;
+  }
+
+  return {
+    note: `${letter}${braced ?? bare ?? '1'}`,
+    steps: steps.map((step) => [Number(step![1]), Number(step![2])]),
+  };
+}
+
 /** A Greek note letter, with or without an octave, standing alone: "α1" or "α", but not "xα12y". */
 const NOTE_TOKEN = /(?<![\p{L}\p{N}])(\p{Script=Greek})(\d{1,2})?(?![\p{L}\p{N}])/gu;
 
