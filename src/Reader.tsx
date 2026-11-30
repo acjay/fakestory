@@ -1,6 +1,8 @@
 import { useMemo } from 'react';
 
 import { Blocks } from './BlockView';
+import { storyContents } from './contents';
+import { ContentsMenu } from './ContentsMenu';
 import { ControlsMenu } from './ControlsMenu';
 import { InStoryContext } from './demos/inStory';
 import { LinksMenu } from './HeaderLinks';
@@ -14,6 +16,7 @@ import { buildStoryLinks, StoryLinksProvider } from './storyLinks';
 export function Reader({ story }: { story: Story }) {
   // Links within the story, resolved once for the whole page.
   const links = useMemo(() => buildStoryLinks(story.blocks), [story.blocks]);
+  const contents = useMemo(() => storyContents(story.blocks, links), [story.blocks, links]);
 
   return (
     <ReferencesProvider value={{ glossary: story.glossary, footnotes: story.footnotes }}>
@@ -32,6 +35,7 @@ export function Reader({ story }: { story: Story }) {
               </span>
             </a>
             <div className="site-header-end">
+              <ContentsMenu parts={contents} />
               <ControlsMenu />
               <LinksMenu />
             </div>
