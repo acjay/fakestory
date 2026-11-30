@@ -3,6 +3,10 @@
  * above α (at the top), so the octave wraps around on itself. Shared by the
  * demos that show how notes divide the octave.
  *
+ * The circle can also turn (`rotation`), to put another note at the top,
+ * e.g. to show a scale's modes: the notes keep their places relative to
+ * each other, and their labels stay upright.
+ *
  * Notes are buttons (click, tap, or focus and press Enter/Space), drawn in
  * their pitch colors. Modifier keys are passed along, so demos can offer
  * shortcuts like Shift for an octave up.
@@ -56,6 +60,12 @@ type Props = {
    * (moving what's below it) as notes come and go.
    */
   extents?: CircleNote[][];
+
+  /** How far the circle has turned, as the cents now at the top. Default 0, α at the top. */
+  rotation?: number;
+
+  /** Whether the circle turns, so the view is sized for notes at any angle. */
+  rotates?: boolean;
 };
 
 const SIZE = 400;
@@ -84,7 +94,12 @@ export function OctaveCircle({
   onActivate,
   label,
   extents = [],
+  rotation = 0,
+  rotates = false,
 }: Props) {
+  // Where a pitch sits on the circle as it's turned now.
+  const at = (cents: number, radius: number) => position(cents - rotation, radius);
+
   // An id for the move arc's arrowhead, unique to this circle (useId's colons aren't valid in url()).
   const arrowId = `octave-circle-arrow-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
 
@@ -126,12 +141,12 @@ export function OctaveCircle({
     firstOnRing[chosen] ??= note.cents;
   }
 
-  const gapLabels = showGaps ? gapLabelsFor(sorted, markRadius) : [];
+  const gapLabels = showGaps ? gapLabelsFor(sorted, markRadius, rotation) : [];
 
   // Only as tall as what's drawn (for these notes and any others it will show),
   // so there's no empty band above or below. The width stays the same, so the
   // circle is drawn at the same scale in every demo.
-  const [top, bottom] = verticalExtent([notes, ...extents], showGaps);
+  const [top, bottom] = verticalExtent([notes, ...extents], showGaps, rotates);
 
   return (
     // Padded sideways so the outer ring of gap labels never clips.
@@ -154,13 +169,13 @@ export function OctaveCircle({
         <g aria-hidden="true">
           <path
             className="octave-circle-move"
-            d={arcPath(move.from, move.to, MOVE_RADIUS)}
+            d={arcPath(move.from - rotation, move.to - rotation, MOVE_RADIUS)}
             markerEnd={`url(#${arrowId})`}
           />
           <text
             className="octave-circle-move-label"
-            x={position((move.from + move.to) / 2, MOVE_RADIUS - 22)[0]}
-            y={position((move.from + move.to) / 2, MOVE_RADIUS - 22)[1]}
+            x={at((move.from + move.to) / 2, MOVE_RADIUS - 22)[0]}
+            y={at((move.from + move.to) / 2, MOVE_RADIUS - 22)[1]}
           >
             {move.label}
           </text>
@@ -178,8 +193,8 @@ export function OctaveCircle({
       {[...sorted, ...(moving ? [moving] : [])].map((note) => {
         const ring = ringOf.get(note.id) ?? 0;
         const isInward = ring > 0;
-        const [x, y] = position(note.cents, ringRadii[ring]);
-        const [ringX, ringY] = position(note.cents, RADIUS);
+        const [x, y] = at(note.cents, ringRadii[ring]);
+        const [ringX, ringY] = at(note.cents, RADIUS);
         const isPlaying = note.id === playingId;
         const name = `${note.label}, ${Math.round(note.cents)} cents`;
 
@@ -244,7 +259,11 @@ function markRadiusFor(count: number): number {
  * next around the circle, alternating between two rings for runs of narrow
  * gaps so they don't overlap. None for a single note, or too many to read.
  */
-function gapLabelsFor(sorted: CircleNote[], markRadius: number): { key: string; x: number; y: number; text: string }[] {
+function gapLabelsFor(
+  sorted: CircleNote[],
+  markRadius: number,
+  rotation = 0,
+): { key: string; x: number; y: number; text: string }[] {
   if (sorted.length < 2 || sorted.length > MAX_GAP_LABELS) {
     return [];
   }
@@ -256,7 +275,7 @@ function gapLabelsFor(sorted: CircleNote[], markRadius: number): { key: string; 
 
     narrowRun = gap < NARROW_GAP_CENTS ? narrowRun + 1 : 0;
     const ring = RADIUS + markRadius + (narrowRun % 2 === 0 ? 16 : 32);
-    const [x, y] = position(note.cents + gap / 2, ring);
+    const [x, y] = position(note.cents + gap / 2 - rotation, ring);
     return { key: `gap-${note.id}`, x, y, text: `+${Math.round(gap)}¢` };
   });
 }
@@ -269,22 +288,24 @@ const GAP_LABEL_HALF_HEIGHT = 8;
 
 /**
  * The top and bottom of everything the circle draws for any of these sets of
- * notes: the ring itself, each note's mark, and the gap labels.
+ * notes: the ring itself, each note's mark, and the gap labels. A circle
+ * that turns is measured at every angle it can pass through.
  */
-function verticalExtent(noteSets: CircleNote[][], showGaps: boolean): [number, number] {
+function verticalExtent(noteSets: CircleNote[][], showGaps: boolean, rotates: boolean): [number, number] {
   let top = CENTER - RADIUS;
   let bottom = CENTER + RADIUS;
 
-  for (const notes of noteSets) {
+  const rotations = rotates ? Array.from({ length: 120 }, (_, i) => i * 10) : [0];
+  for (const [notes, rotation] of noteSets.flatMap((set) => rotations.map((r) => [set, r] as const))) {
     const sorted = [...notes].sort((a, b) => a.cents - b.cents);
     const markRadius = markRadiusFor(sorted.length);
 
     for (const note of sorted) {
-      const [, y] = position(note.cents, RADIUS);
+      const [, y] = position(note.cents - rotation, RADIUS);
       top = Math.min(top, y - markRadius);
       bottom = Math.max(bottom, y + markRadius);
     }
-    for (const gapLabel of showGaps ? gapLabelsFor(sorted, markRadius) : []) {
+    for (const gapLabel of showGaps ? gapLabelsFor(sorted, markRadius, rotation) : []) {
       top = Math.min(top, gapLabel.y - GAP_LABEL_HALF_HEIGHT);
       bottom = Math.max(bottom, gapLabel.y + GAP_LABEL_HALF_HEIGHT);
     }

@@ -96,11 +96,23 @@ export const DEMOS: Record<string, DemoEntry> = {
         description:
           'Keep the scale at its size: just the circle, as a diagram, without the size buttons or the table.',
       },
+      {
+        name: 'modes',
+        values: '1',
+        description:
+          'A fixed scale that turns to put any of its notes at the top, with a button to play the scale from that note. Implies fixed.',
+      },
+      {
+        name: 'start',
+        values: 'a note, e.g. ε',
+        description: 'With modes, the note at the top to begin with. Default α.',
+      },
     ],
     variants: [
       { name: 'The ever-tightening circle', title: 'The ever-tightening circle', query: 'size=12' },
       { name: 'α, β and γ on the octave circle', title: 'α, β and γ on the octave circle', query: 'size=3&fixed=1' },
       { name: 'The pentatonic circle', title: 'Five notes on the octave circle', query: 'size=5&fixed=1' },
+      { name: 'The pentatonic scale from any note', title: 'Starting from any note', query: 'size=5&modes=1' },
       {
         name: 'Adding our 4th note (step-through)',
         title: 'Adding our 4th note',

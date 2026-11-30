@@ -2,9 +2,12 @@
  * The scale generator: grow a scale by stacking fifths, and watch how evenly
  * its notes divide the octave. Rebuilt from the "ever-tightening circle"
  * CodePen on the shared engine, colors and octave circle.
+ *
+ * With `modes=1`, a fixed scale instead turns to start on any of its notes,
+ * and plays the scale from there: the same spacings, from another note.
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 import { ratioToCents } from '../../music/pitch';
 import { PERFECT_FIFTH } from '../../music/pitchClasses';
@@ -25,6 +28,9 @@ import {
   noteRows,
   tableFromParams,
   maxSizeFromParams,
+  modesFromParams,
+  scaleFrom,
+  startIndexFromParams,
   MIN_SIZE,
   OCTAVE_NAMES,
   OCTAVE_SHORTCUTS,
@@ -47,6 +53,22 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   const [startSize] = useState(size);
   const [octave, setOctave] = useState<OctaveChoice>(0);
   const { tone, playing, error, play } = useNotePlayer();
+
+  // Modes: which note is at the top, and the turn that brings it there. The
+  // circle's rotation only ever adds up (or down), so going round past α it
+  // keeps turning the same way instead of spinning back.
+  const [hasModes] = useState(() => modesFromParams(params));
+  const modesId = useId();
+  const aroundOctave = [...circleNotes(size)].sort((a, b) => a.cents - b.cents);
+  const [startIndex, setStartIndex] = useState(() => startIndexFromParams(params, aroundOctave));
+  const [turn, setTurn] = useState(() => ({ count: 0, from: 0, to: aroundOctave[startIndex]?.cents ?? 0 }));
+  const turnProgress = useSlide(turn.count, turn.count > 0, TURN_MS);
+  const rotation = hasModes ? turn.from + (turn.to - turn.from) * turnProgress : 0;
+
+  // The notes of a scale being played, one after another.
+  const scaleTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const stopScale = () => scaleTimers.current.splice(0).forEach(clearTimeout);
+  useEffect(() => stopScale, []);
 
   // While Shift and/or Ctrl/⌘ are held, the octave they'd play in instead
   // of the chosen one, highlighted on the control.
@@ -123,6 +145,39 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
     }
   }, [size]);
 
+  /** Turn the circle one note on (+1, clockwise, up) or back (-1), and sound the note now at the top. */
+  function shiftStart(direction: 1 | -1) {
+    stopScale();
+    const count = aroundOctave.length;
+    const next = (startIndex + direction + count) % count;
+    const gap = (direction * (aroundOctave[next].cents - aroundOctave[startIndex].cents) + 1200) % 1200 || 1200;
+
+    setStartIndex(next);
+    setTurn({ count: turn.count + 1, from: rotation, to: turn.to + direction * gap });
+    playNote(aroundOctave[next], { shift: false, down: false });
+  }
+
+  /** Play the scale from the note at the top, up to that note an octave higher. */
+  function playScale() {
+    stopScale();
+    const playOctave = octaveFor(octave, { shift: false, down: false });
+
+    scaleFrom(aroundOctave, startIndex).forEach((note, index) => {
+      const sound = () =>
+        void play(frequencyFor(note.cents, playOctave, tone.baseFrequency), {
+          id: note.id,
+          text: `Playing the scale from ${aroundOctave[startIndex].label}: ${note.label}`,
+        });
+
+      // The first note right away, from the click, so browsers allow the sound.
+      if (index === 0) {
+        sound();
+      } else {
+        scaleTimers.current.push(setTimeout(sound, index * SCALE_NOTE_MS));
+      }
+    });
+  }
+
   // Played in the reader's shared tone, relative to its base frequency.
   function playNote(note: CircleNote, modifiers: Modifiers) {
     const playOctave = octaveFor(octave, modifiers);
@@ -190,6 +245,29 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
         </div>
       )}
 
+      {/* Modes: which note the scale starts on, and a button to hear it from there. */}
+      {hasModes && (
+        <div className="demo-toolbar scale-generator-modes">
+          <div className="demo-stepper" role="group" aria-labelledby={`${modesId}-label`}>
+            <span id={`${modesId}-label`} className="scale-generator-modes-label">
+              Shift start note
+            </span>
+            <button type="button" aria-label="Previous note" onClick={() => shiftStart(-1)}>
+              ←
+            </button>
+            <button type="button" aria-label="Next note" onClick={() => shiftStart(1)}>
+              →
+            </button>
+          </div>
+          <button type="button" className="scale-generator-play" onClick={playScale}>
+            {/* Says which note it starts on, and announces it when that changes. */}▶ Play the scale from{' '}
+            <span aria-live="polite">
+              <MathText text={aroundOctave[startIndex].label} />
+            </span>
+          </button>
+        </div>
+      )}
+
       <DemoError error={error} />
 
       {/* The circle, with the table beside it where there's room, or below. */}
@@ -201,9 +279,15 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
             movingId={sliding ? newest?.id : null}
             move={move}
             extents={reachableNotes}
+            rotation={rotation}
+            rotates={hasModes}
             playingId={playing?.id}
             onActivate={playNote}
-            label={`Octave circle with ${size} notes, each a fifth above the last, folded into one octave.`}
+            label={
+              hasModes
+                ? `Octave circle with ${size} notes, turned to start on ${aroundOctave[startIndex].label}.`
+                : `Octave circle with ${size} notes, each a fifth above the last, folded into one octave.`
+            }
           />
         </div>
 
@@ -298,3 +382,9 @@ const FIFTH_CENTS = ratioToCents(PERFECT_FIFTH);
 
 /** How long a new note takes to slide into place, in milliseconds. */
 const SLIDE_MS = 800;
+
+/** How long the circle takes to turn to the next starting note. */
+const TURN_MS = 600;
+
+/** The time between notes when playing a scale. */
+const SCALE_NOTE_MS = 450;
