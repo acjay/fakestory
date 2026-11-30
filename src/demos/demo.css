@@ -1315,19 +1315,6 @@
   font-weight: 600;
 }
 
-/* The sound switch: on is filled, like a pressed button. */
-.demo .controls-switch {
-  min-width: 64px;
-  min-height: 36px;
-}
-
-.demo .controls-switch[aria-checked='true'] {
-  background: var(--demo-accent);
-  border-color: var(--demo-accent);
-  color: var(--demo-accent-text);
-  font-weight: 600;
-}
-
 /* The tone settings, in place rather than in their own floating panel. */
 .tone-settings-panel.controls-tone {
   position: static;
