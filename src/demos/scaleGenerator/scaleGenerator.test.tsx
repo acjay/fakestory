@@ -7,6 +7,8 @@ import {
   frequencyFor,
   maxSizeFromParams,
   octaveFor,
+  scaleFrom,
+  startIndexFromParams,
   scaleStepCaption,
   noteRows,
   tableFromParams,
@@ -162,5 +164,37 @@ describe('scale generator demo', () => {
     expect(
       html.match(/<th scope="row"><span class="scale-note-swatch"[^>]*><\/span><span class="math">/g),
     ).toHaveLength(3); // names in KaTeX
+  });
+});
+
+describe('scale generator modes', () => {
+  const render = (query: string) =>
+    renderToStaticMarkup(<ScaleGeneratorDemo params={new URLSearchParams(query)} title="Modes" />);
+
+  it('plays a scale up from any note, ending on it an octave up', () => {
+    const notes = [...circleNotes(5)].sort((a, b) => a.cents - b.cents); // α γ ε β δ
+    const scale = scaleFrom(notes, 2); // from ε
+
+    expect(scale.map((note) => note.label)).toEqual(['ε', 'β', 'δ', 'α', 'γ', 'ε']);
+    expect(scale.map((note) => Math.round(note.cents))).toEqual([408, 702, 906, 1200, 1404, 1608]);
+  });
+
+  it('starts on α, or the note in the URL', () => {
+    const notes = [...circleNotes(5)].sort((a, b) => a.cents - b.cents);
+
+    expect(startIndexFromParams(new URLSearchParams(''), notes)).toBe(0);
+    expect(startIndexFromParams(new URLSearchParams('start=ε'), notes)).toBe(2);
+    expect(startIndexFromParams(new URLSearchParams('start=ω'), notes)).toBe(0);
+  });
+
+  it('shows the start-note controls and play button, as a fixed circle', () => {
+    const html = render('size=5&modes=1&start=β');
+
+    expect(html).toContain('Shift start note');
+    expect(html).toContain('aria-label="Start on ε"'); // the note below β
+    expect(html).toContain('aria-label="Start on δ"'); // the note above β
+    expect(html).toMatch(/Play the scale from.*β/);
+    expect(html).toContain('turned to start on β');
+    expect(html).not.toContain('Add a fifth above the last note');
   });
 });

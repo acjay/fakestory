@@ -1002,3 +1002,20 @@
 .note-button-swatch .katex .mord {
   font-weight: 700;
 }
+
+/* --- Scale modes (scale generator, modes=1) ------------------------------ */
+
+/* The starting-note stepper, then the play button. */
+.scale-generator-modes {
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.scale-generator-modes-label {
+  font-weight: 600;
+}
+
+.scale-generator-play {
+  padding: 0 14px;
+  font-weight: 600;
+}

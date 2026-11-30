@@ -31,7 +31,53 @@ export type OctaveChoice = -1 | 0 | 1;
  * circle, as a diagram, without the size buttons or the gaps table.
  */
 export function isFixedFromParams(params: URLSearchParams): boolean {
-  return params.get('fixed') === '1';
+  return params.get('fixed') === '1' || modesFromParams(params);
+}
+
+/**
+ * Whether a fixed circle can turn to start on any of its notes, with a button
+ * to play the scale from there (`?modes=1`). Implies `fixed`.
+ */
+export function modesFromParams(params: URLSearchParams): boolean {
+  return params.get('modes') === '1';
+}
+
+/**
+ * Whether, with modes, the scale always starts at the base tone (`?pinned=1`),
+ * whichever note is at the top: the same starting pitch, a different scale.
+ */
+export function pinnedFromParams(params: URLSearchParams): boolean {
+  return params.get('pinned') === '1';
+}
+
+/**
+ * Which note the circle starts on, from `?start=ε`, as its index among the
+ * notes in order around the octave (α first). Default α.
+ */
+export function startIndexFromParams(params: URLSearchParams, notes: { label: string }[]): number {
+  return Math.max(
+    0,
+    notes.findIndex((note) => note.label === params.get('start')?.trim()),
+  );
+}
+
+/**
+ * A scale played from one of its notes: each note in turn going up, ending on
+ * the starting note an octave up. Cents are above α, and run past 1200 once
+ * the scale passes α, so the notes keep rising.
+ */
+export function scaleFrom<T extends { cents: number }>(
+  sortedNotes: T[],
+  startIndex: number,
+): (T & { cents: number })[] {
+  const start = sortedNotes[startIndex];
+  const rest = [...sortedNotes.slice(startIndex + 1), ...sortedNotes.slice(0, startIndex)];
+
+  return [
+    start,
+    ...rest.map((note) => ({ ...note, cents: note.cents < start.cents ? note.cents + 1200 : note.cents })),
+    { ...start, cents: start.cents + 1200 },
+  ];
 }
 
 /**
