@@ -1099,3 +1099,116 @@
     font-size: 10px;
   }
 }
+
+/* --- Interval lines -------------------------------------------------------- */
+
+/* On a phone, the stack scrolls sideways as one, so the lines stay readable. */
+.interval-lines-scroll {
+  overflow-x: auto;
+}
+
+.interval-lines {
+  min-width: 560px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A play button, then its line. */
+.interval-line {
+  display: grid;
+  grid-template-columns: 7.5em 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+.demo .interval-line-play {
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  white-space: nowrap;
+}
+
+.interval-line-view {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.interval-line-axis {
+  stroke: var(--demo-border);
+  stroke-width: 2;
+}
+
+/* The interval's stretch of line, and its arc, in the text color. */
+.interval-line-span {
+  stroke: var(--demo-text);
+  stroke-width: 4;
+}
+
+.interval-line-arc {
+  fill: none;
+  stroke: var(--demo-text);
+  stroke-width: 1.5;
+}
+
+.interval-line-size {
+  fill: var(--demo-text);
+  font-size: 13px;
+  font-weight: 700;
+  text-anchor: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The odd one out, e.g. the fifth that isn't perfect. */
+.interval-line-view.is-odd .interval-line-span,
+.interval-line-view.is-odd .interval-line-arc {
+  stroke: var(--demo-error);
+}
+
+.interval-line-view.is-odd .interval-line-size {
+  fill: var(--demo-error);
+}
+
+.interval-line-gap {
+  fill: var(--demo-text);
+  font-size: 10px;
+  text-anchor: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.interval-line-gap.is-faded {
+  opacity: 0.3;
+}
+
+/* A faded note: its mark and label pale, over an opaque backing. */
+.interval-line-view .is-faded .interval-line-mark,
+.interval-line-view .is-faded .interval-line-label {
+  opacity: 0.25;
+}
+
+.interval-line-label {
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* On a phone, narrower buttons leave the lines more room. */
+@media (max-width: 480px) {
+  .interval-lines {
+    min-width: 500px;
+  }
+
+  .interval-line {
+    grid-template-columns: 5.2em 1fr;
+    gap: 6px;
+  }
+
+  .demo .interval-line-play {
+    padding: 4px 6px;
+    font-size: 13px;
+  }
+}
