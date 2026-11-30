@@ -176,6 +176,13 @@ export const DEMOS: Record<string, DemoEntry> = {
           ].join('|'),
       },
       {
+        name: 'Adding a 13th note (step-through)',
+        title: 'Adding a 13th note',
+        query:
+          'size=12&max=13&table=notes&captions=' +
+          ['Start with the twelve chromatic notes, α to μ', 'Add 702 cents to μ to get ν'].join('|'),
+      },
+      {
         name: 'From α to β to γ (step-through)',
         title: 'From α to β to γ',
         query:
@@ -306,6 +313,7 @@ export const DEMOS: Record<string, DemoEntry> = {
     variants: [
       { name: 'Our base tone', title: 'Our base tone', query: 'buttons=α1' },
       { name: 'Two-note harmonies', title: 'Two-note harmonies', query: 'buttons=α1,γ1|α1,β1' },
+      { name: 'α1 and ν1, a comma apart', title: 'Almost the same note', query: 'buttons=α1|ν1' },
       { name: 'Every pair in the pentatonic scale', title: 'Pentatonic harmonies', query: 'grid=α,γ,ε,β,δ' },
     ],
     Component: NoteButtonsDemo,
