@@ -546,6 +546,14 @@
   stroke-width: 3;
 }
 
+/* Hovered: a thin outline, like a hovered note button; playing makes it thicker. */
+@media (hover: hover) {
+  .octave-circle-note:hover .octave-circle-focus {
+    stroke: var(--demo-text);
+    stroke-width: 2;
+  }
+}
+
 .octave-circle-note:focus-visible .octave-circle-focus {
   stroke: var(--demo-accent);
 }
@@ -840,6 +848,14 @@
   fill: none;
   stroke: transparent;
   stroke-width: 3;
+}
+
+/* Hovered: a thin outline, like a hovered note button; playing makes it thicker. */
+@media (hover: hover) {
+  .number-line-note:hover .number-line-focus {
+    stroke: var(--demo-text);
+    stroke-width: 2;
+  }
 }
 
 .number-line-note:focus-visible .number-line-focus {
