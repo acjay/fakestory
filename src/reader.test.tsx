@@ -262,8 +262,10 @@ describe('header', () => {
     expect(list).toContain('aria-label="Part 1: Tones: 2 sections"');
     expect(list).toContain('<a href="#conclusion" class="header-menu-item">Conclusion</a>');
 
-    const sections = renderToStaticMarkup(<ContentsPanel parts={parts} initialPart={0} />);
+    const sections = renderToStaticMarkup(<ContentsPanel parts={parts} current="hertz-and-cents" />);
     expect(sections).toContain('All parts');
-    expect(sections).toContain('<a href="#hertz-and-cents" class="header-menu-item">Hertz and cents</a>');
+    expect(sections).toContain(
+      '<a href="#hertz-and-cents" class="header-menu-item is-current" aria-current="page">Hertz and cents</a>',
+    );
   });
 });

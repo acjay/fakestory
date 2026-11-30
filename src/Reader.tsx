@@ -1,13 +1,15 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { Blocks } from './BlockView';
 import { storyContents } from './contents';
 import { ContentsMenu } from './ContentsMenu';
 import { ControlsMenu } from './ControlsMenu';
 import { InStoryContext } from './demos/inStory';
-import { LinksMenu } from './HeaderLinks';
+import { LinksMenu, type AlternateView } from './HeaderLinks';
+import type { ContentsPart } from './contents';
 import type { Story } from './model';
 import { ReferencesProvider } from './references';
+import { pageHref, sectionPages, START_PAGE } from './sectionPages';
 import { buildStoryLinks, StoryLinksProvider } from './storyLinks';
 
 /**
@@ -18,28 +20,28 @@ export function Reader({ story }: { story: Story }) {
   const links = useMemo(() => buildStoryLinks(story.blocks), [story.blocks]);
   const contents = useMemo(() => storyContents(story.blocks, links), [story.blocks, links]);
 
+  // Opened at a place in the story (e.g. /#hertz-and-cents): go there, now that it's drawn.
+  useEffect(() => {
+    const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    target?.scrollIntoView();
+  }, []);
+
+  // The section under the header, for the link to read it a section at a time.
+  const pageIds = useMemo(
+    () => sectionPages(story.blocks, links, story.title).map((page) => page.id),
+    [story.blocks, links, story.title],
+  );
+  const currentPage = useSectionUnderHeader(pageIds);
+
   return (
     <ReferencesProvider value={{ glossary: story.glossary, footnotes: story.footnotes }}>
       <StoryLinksProvider value={links}>
         <main id="main" className="shell">
-          {/* Stays at the top as the story scrolls, with its menus. */}
-          <header className="site-header">
-            <a href="#main" className="brand">
-              <span className="brand-mark" aria-hidden="true">
-                ♫
-              </span>
-              <span>
-                The Fake Story
-                <br />
-                of Music
-              </span>
-            </a>
-            <div className="site-header-end">
-              <ContentsMenu parts={contents} />
-              <ControlsMenu />
-              <LinksMenu />
-            </div>
-          </header>
+          <SiteHeader
+            contents={contents}
+            current={currentPage === START_PAGE ? null : currentPage}
+            alternate={{ href: pageHref(currentPage), label: 'Read one section at a time' }}
+          />
 
           {/* Demos in the story use the header's controls, not their own ♪ button. */}
           <InStoryContext.Provider value={true}>
@@ -57,4 +59,113 @@ export function Reader({ story }: { story: Story }) {
       </StoryLinksProvider>
     </ReferencesProvider>
   );
+}
+
+/**
+ * The site header, which stays at the top as the story scrolls: the brand,
+ * and the contents, controls and links menus. Shared by both ways of reading.
+ */
+export function SiteHeader({
+  contents,
+  hrefFor,
+  current = null,
+  alternate,
+  pager,
+}: {
+  contents: ContentsPart[];
+  hrefFor?: (anchor: string) => string;
+
+  /** The heading of the page being read, if any, for the contents menu to mark. */
+  current?: string | null;
+
+  /** The other way of reading the story, linked from the contents and links menus. */
+  alternate?: AlternateView;
+
+  /** Reading a section at a time: the pages before and after this one. */
+  pager?: { previous?: { href: string; title: string }; next?: { href: string; title: string } };
+}) {
+  return (
+    <header className="site-header">
+      <a href={pager ? '/' : '#main'} className="brand">
+        <span className="brand-mark" aria-hidden="true">
+          ♫
+        </span>
+        <span className="brand-name">
+          The Fake Story
+          <br />
+          of Music
+        </span>
+      </a>
+      <div className="site-header-end">
+        {/* Previous and next, always in the same place, for paging through quickly. */}
+        {pager && (
+          <nav className="header-pager" aria-label="Sections">
+            <PagerLink to={pager.previous} label="Previous" icon="‹" />
+            <PagerLink to={pager.next} label="Next" icon="›" />
+          </nav>
+        )}
+        <ContentsMenu parts={contents} hrefFor={hrefFor} current={current} footer={alternate} />
+        <ControlsMenu />
+        <LinksMenu alternate={alternate} />
+      </div>
+    </header>
+  );
+}
+
+/** A previous or next button in the header, or a disabled one at either end. */
+function PagerLink({ to, label, icon }: { to?: { href: string; title: string }; label: string; icon: string }) {
+  if (!to) {
+    return (
+      <span className="header-menu-button is-disabled" aria-hidden="true">
+        {icon}
+      </span>
+    );
+  }
+  return (
+    <a
+      href={to.href}
+      className="header-menu-button"
+      aria-label={`${label}: ${to.title}`}
+      title={`${label}: ${to.title}`}
+    >
+      <span aria-hidden="true">{icon}</span>
+    </a>
+  );
+}
+
+/**
+ * Which section is being read: the last one whose heading has scrolled up to
+ * the header (or the opening, above the first). Updated as the page scrolls.
+ */
+function useSectionUnderHeader(pageIds: string[]): string {
+  const [current, setCurrent] = useState(pageIds[0] ?? START_PAGE);
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0;
+      let found = pageIds[0] ?? START_PAGE;
+      for (const id of pageIds) {
+        const heading = document.getElementById(id);
+        // A little below the header counts, so a heading just jumped to is "under" it.
+        if (heading && heading.getBoundingClientRect().top <= headerBottom + 40) {
+          found = id;
+        }
+      }
+      setCurrent(found);
+    };
+    const onScroll = () => {
+      frame ||= requestAnimationFrame(update);
+    };
+
+    update();
+    addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [pageIds]);
+
+  return current;
 }
