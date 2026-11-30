@@ -7,7 +7,11 @@
  * import writes both from the same snapshot, so they always match.
  *
  * Mostly plain Markdown, plus:
- * - footnotes as GitHub footnotes ([^1]), numbered in reading order;
+ * - footnotes as GitHub footnotes, labelled by the end of their Notion
+ *   discussion ID ([^25a664f4]) rather than numbered, so adding one doesn't
+ *   renumber the rest. Each definition follows the block that first cites
+ *   it, keeping a new footnote's diff in one place. GitHub still numbers
+ *   them 1, 2, 3… and lists them at the end when rendering;
  * - math as $…$ and $$…$$, which GitHub displays;
  * - dynamic numbers as <dynamic-content expr="…">200Hz</dynamic-content>, so a
  *   change to an expression shows in the diff even when the number doesn't.
@@ -21,33 +25,72 @@ const HEADER =
   "Edits here are overwritten, and the site doesn't read this file. -->";
 
 export function renderStoryMarkdown(story: Story): string {
-  const footnotes = new FootnoteNumbers();
+  const footnotes = new Footnotes(story);
 
-  const body = renderBlocks(story.blocks, footnotes);
+  const body = renderBlocks(story.blocks, footnotes, { topLevel: true });
 
-  // Footnote definitions go at the end, in the order they're referenced.
-  const definitions = footnotes.order.map(
-    (id, index) => `[^${index + 1}]: ${renderRichText(story.footnotes[id] ?? [], footnotes).join('<br>')}`,
-  );
-
-  const sections = [HEADER, `# ${escapeText(story.title)}`, ...body];
-  if (definitions.length > 0) {
-    sections.push(definitions.join('\n'));
-  }
-
-  return `${sections.join('\n\n')}\n`;
+  return `${[HEADER, `# ${escapeText(story.title)}`, ...body].join('\n\n')}\n`;
 }
 
-/** Footnote IDs numbered in order of first reference. */
-class FootnoteNumbers {
-  order: string[] = [];
+/**
+ * Footnote labels, and the definitions still to be written: each is written
+ * once, after the top-level block that first cites it.
+ */
+class Footnotes {
+  private story: Story;
+  private labels: Map<string, string>;
+  private written = new Set<string>();
+  private pending: string[] = [];
 
-  numberFor(id: string): number {
-    let index = this.order.indexOf(id);
-    if (index === -1) {
-      index = this.order.push(id) - 1;
+  constructor(story: Story) {
+    this.story = story;
+    this.labels = stableLabels(Object.keys(story.footnotes));
+  }
+
+  /** The label for a citation, e.g. "25a664f4"; queues its definition the first time. */
+  cite(id: string): string {
+    if (!this.written.has(id)) {
+      this.written.add(id);
+      this.pending.push(id);
     }
-    return index + 1;
+    return this.labelFor(id);
+  }
+
+  /** Definitions cited since the last call, as one chunk (or none). */
+  takeDefinitions(): string[] {
+    const lines: string[] = [];
+
+    // A footnote's own text can cite another footnote, which then queues too.
+    while (this.pending.length > 0) {
+      const id = this.pending.shift()!;
+      const text = renderRichText(this.story.footnotes[id] ?? [], this).join('<br>');
+      lines.push(`[^${this.labelFor(id)}]: ${text}`);
+    }
+
+    return lines.length > 0 ? [lines.join('\n')] : [];
+  }
+
+  private labelFor(id: string): string {
+    return this.labels.get(id) ?? stableLabels([id]).get(id)!;
+  }
+}
+
+/**
+ * Short labels from the end of each ID (the start of Notion's IDs is shared
+ * by everything created around the same time). Eight characters, or more
+ * where two IDs would otherwise get the same label.
+ */
+function stableLabels(ids: string[]): Map<string, string> {
+  const clean = (id: string) => id.replace(/[^0-9a-zA-Z]/g, '').toLowerCase();
+
+  for (let length = 8; ; length++) {
+    const labels = new Map(ids.map((id) => [id, clean(id).slice(-length)]));
+    const unique = new Set(labels.values()).size === ids.length;
+    const longest = Math.max(0, ...ids.map((id) => clean(id).length));
+
+    if (unique || length >= longest) {
+      return labels;
+    }
   }
 }
 
@@ -58,16 +101,22 @@ class FootnoteNumbers {
  * lines. Consecutive list items of one kind share a chunk, so the list stays
  * tight.
  */
-function renderBlocks(blocks: Block[], footnotes: FootnoteNumbers): string[] {
+function renderBlocks(blocks: Block[], footnotes: Footnotes, { topLevel = false } = {}): string[] {
   const chunks: string[] = [];
   let listNumber = 0;
   let previousType: string | undefined;
 
   for (const block of blocks) {
     listNumber = block.type === 'numbered_list_item' && previousType === block.type ? listNumber + 1 : 1;
+    const continuesList = isListItem(block) && previousType === block.type && chunks.length > 0;
+
+    // Footnote definitions go between top-level blocks (not inside a list,
+    // quote or table), after the block that cited them.
+    if (topLevel && !continuesList) {
+      chunks.push(...footnotes.takeDefinitions());
+    }
 
     const rendered = renderBlock(block, footnotes, listNumber);
-    const continuesList = isListItem(block) && previousType === block.type && chunks.length > 0;
 
     if (continuesList) {
       chunks[chunks.length - 1] += `\n${rendered}`;
@@ -78,10 +127,14 @@ function renderBlocks(blocks: Block[], footnotes: FootnoteNumbers): string[] {
     previousType = block.type;
   }
 
+  if (topLevel) {
+    chunks.push(...footnotes.takeDefinitions());
+  }
+
   return chunks;
 }
 
-function renderBlock(block: Block, footnotes: FootnoteNumbers, listNumber: number): string {
+function renderBlock(block: Block, footnotes: Footnotes, listNumber: number): string {
   const data = (block[block.type] ?? {}) as Record<string, unknown>;
   const text = renderRichText((data.rich_text as RichText[] | undefined) ?? [], footnotes).join('<br>');
   const children = renderBlocks(block.children ?? [], footnotes).join('\n\n');
@@ -157,7 +210,7 @@ function isListItem(block: Block): boolean {
  * A GitHub table. Markdown tables always have a header row, so a table
  * without one in Notion gets an empty header.
  */
-function renderTable(block: Block, data: Record<string, unknown>, footnotes: FootnoteNumbers): string {
+function renderTable(block: Block, data: Record<string, unknown>, footnotes: Footnotes): string {
   const rows = (block.children ?? []).map((row) => {
     const cells = ((row.table_row as { cells?: RichText[][] } | undefined)?.cells ?? []).map((cell) =>
       renderRichText(cell, footnotes).join('<br>'),
@@ -210,7 +263,7 @@ function renderEmbed(data: Record<string, unknown>): string {
  * Render rich text as inline Markdown. Returns one string per line, since
  * callers join lines differently (a table cell can't hold a line break).
  */
-function renderRichText(runs: RichText[], footnotes: FootnoteNumbers): string[] {
+function renderRichText(runs: RichText[], footnotes: Footnotes): string[] {
   let markdown = '';
 
   // Runs sharing a footnote get one marker after the last of them; runs
@@ -227,7 +280,7 @@ function renderRichText(runs: RichText[], footnotes: FootnoteNumbers): string[] 
 
     const footnote = noteGroup[0].footnote;
     if (footnote) {
-      markdown += `[^${footnotes.numberFor(footnote)}]`;
+      markdown += `[^${footnotes.cite(footnote)}]`;
     }
   }
 
