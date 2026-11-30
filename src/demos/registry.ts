@@ -111,7 +111,7 @@ export const DEMOS: Record<string, DemoEntry> = {
       },
       {
         name: 'tune',
-        values: 'linus-and-lucy, amazing-grace, taps, comma-separated',
+        values: 'linus-and-lucy, amazing-grace, taps, joy-to-the-world, comma-separated',
         description:
           'A button for each, playing an excerpt of a piece in the scale at its own key’s pitch, lighting up its notes on the circle.',
       },
@@ -136,7 +136,7 @@ export const DEMOS: Record<string, DemoEntry> = {
       {
         name: 'The diatonic scale from any chromatic note',
         title: 'The diatonic scale on any note',
-        query: 'size=12&modes=1&pinned=1&diatonic=lydian',
+        query: 'size=12&modes=1&pinned=1&diatonic=lydian&tune=joy-to-the-world',
       },
       {
         name: 'Pentatonic songs',

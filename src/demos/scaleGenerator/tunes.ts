@@ -175,10 +175,33 @@ const TAPS: Tune = {
   ],
 };
 
+/**
+ * "Joy to the World" (Lowell Mason, 1839, after Handel), its first line,
+ * "Joy to the world, the Lord is come": the major scale, walking down from C
+ * to C, so it uses all seven diatonic notes. In C major, with α as F3, as in
+ * the story's naming: C is β, B η, A ε, G γ, F α, E ζ and D δ.
+ */
+const JOY_TO_THE_WORLD: Tune = {
+  name: 'Joy to the World',
+  tonicFrequency: 174.61, // F3
+  beatsPerMinute: 96,
+  melody: [
+    { beat: 0, notes: ['β2'] }, // Joy
+    { beat: 1, notes: ['η2'] }, // to
+    { beat: 1.75, notes: ['ε2'] }, // the
+    { beat: 2, notes: ['γ2'] }, // world,
+    { beat: 3.5, notes: ['α2'] }, // the
+    { beat: 4, notes: ['ζ1'] }, // Lord
+    { beat: 5, notes: ['δ1'] }, // is
+    { beat: 6, notes: ['β1'] }, // come!
+  ],
+};
+
 export const TUNES: Record<string, Tune> = {
   'linus-and-lucy': LINUS_AND_LUCY,
   'amazing-grace': AMAZING_GRACE,
   taps: TAPS,
+  'joy-to-the-world': JOY_TO_THE_WORLD,
 };
 
 /**

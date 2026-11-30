@@ -344,7 +344,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
       )}
 
       {/* A button for each piece; starting one stops any other. */}
-      {tunes.length > 0 && (
+      {tunes.length > 0 && !hasModes && (
         <div className="demo-toolbar scale-generator-modes">
           {tunes.map((tune) => (
             <button
@@ -384,6 +384,19 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
               <MathText text={aroundOctave[startIndex].label} />
             </span>
           </button>
+
+          {/* Any pieces to play, beside the scale. */}
+          {tunes.map((tune) => (
+            <button
+              key={tune.name}
+              type="button"
+              className="scale-generator-play"
+              aria-pressed={playingTune === tune.name}
+              onClick={() => playTune(tune)}
+            >
+              ▶ {tune.name}
+            </button>
+          ))}
         </div>
       )}
 

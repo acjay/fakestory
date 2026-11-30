@@ -275,6 +275,22 @@ describe('the diatonic scale from any chromatic note', () => {
     expect(new Set(chromatic.map((_, index) => gaps(index).join(','))).size).toBeGreaterThan(1);
   });
 
+  it('offers Joy to the World beside the scale, using all seven diatonic notes', () => {
+    const tune = tunesFromParams(new URLSearchParams('tune=joy-to-the-world'))[0];
+    const letters = new Set(
+      tune.melody.flatMap((event) => event.notes).map((name) => tuneNote(name, chromatic)?.note.label),
+    );
+    const html = renderToStaticMarkup(
+      <ScaleGeneratorDemo
+        params={new URLSearchParams('size=12&modes=1&pinned=1&diatonic=lydian&tune=joy-to-the-world')}
+        title="Diatonic"
+      />,
+    );
+
+    expect([...letters].sort()).toEqual(['α', 'β', 'γ', 'δ', 'ε', 'ζ', 'η']);
+    expect(html).toContain('▶ Joy to the World');
+  });
+
   it('shows the scale’s notes, gaps and differences in a table', () => {
     const html = renderToStaticMarkup(
       <ScaleGeneratorDemo params={new URLSearchParams('size=12&modes=1&pinned=1&diatonic=lydian')} title="Diatonic" />,
