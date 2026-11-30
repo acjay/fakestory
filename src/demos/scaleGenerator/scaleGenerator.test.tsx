@@ -7,6 +7,7 @@ import {
   frequencyFor,
   maxSizeFromParams,
   octaveFor,
+  majorScaleFrom,
   scaleFrom,
   startIndexFromParams,
   scaleStepCaption,
@@ -250,5 +251,26 @@ describe('scale generator tunes', () => {
     expect(html).toContain('▶ Linus and Lucy');
     expect(html).toContain('▶ Amazing Grace');
     expect(html).toContain('▶ Taps');
+  });
+});
+
+describe('major scale from any chromatic note', () => {
+  const chromatic = [...circleNotes(12)].sort((a, b) => a.cents - b.cents);
+
+  it('takes the notes 2, 4, 5, 7, 9, 11 and 12 chromatic steps up', () => {
+    const fromAlpha = majorScaleFrom(chromatic, 0);
+
+    expect(fromAlpha.map(({ note }) => note.label)).toEqual(['α', 'γ', 'ε', 'μ', 'β', 'δ', 'ζ', 'α']);
+    expect(fromAlpha.map(({ cents }) => Math.round(cents))).toEqual([0, 204, 408, 522, 702, 906, 1110, 1200]);
+  });
+
+  it('gives each starting note its own steps, from its own first note', () => {
+    const steps = (index: number) => {
+      const cents = majorScaleFrom(chromatic, index).map((step) => Math.round(step.cents));
+      return cents.slice(1).map((each, i) => each - cents[i]);
+    };
+
+    expect(steps(0)).toEqual([204, 204, 114, 180, 204, 204, 90]);
+    expect(new Set(chromatic.map((_, index) => steps(index).join(','))).size).toBeGreaterThan(1);
   });
 });

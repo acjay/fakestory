@@ -50,6 +50,36 @@ export function pinnedFromParams(params: URLSearchParams): boolean {
   return params.get('pinned') === '1';
 }
 
+/** Steps of the major scale, in chromatic steps up from its first note: whole, whole, half, whole, whole, whole, half. */
+export const MAJOR_SCALE_STEPS = [0, 2, 4, 5, 7, 9, 11, 12];
+
+/**
+ * Whether clicking a note plays the major scale from it (`?click=major`),
+ * on a 12-note circle, rather than the note alone.
+ */
+export function clickPlaysScaleFromParams(params: URLSearchParams): boolean {
+  return params.get('click') === 'major';
+}
+
+/**
+ * The major scale from one of the chromatic notes: the notes 0, 2, 4, 5, 7,
+ * 9, 11 and 12 chromatic steps up, in order of pitch, with their cents above
+ * the starting note. With Pythagorean tuning these steps aren't all the same
+ * size, so each starting note gives its own mix of 90 and 114 cent steps.
+ */
+export function majorScaleFrom<T extends { cents: number }>(
+  sortedNotes: T[],
+  startIndex: number,
+): { note: T; cents: number }[] {
+  const start = sortedNotes[startIndex];
+  return MAJOR_SCALE_STEPS.map((step) => {
+    const index = startIndex + step;
+    const note = sortedNotes[index % sortedNotes.length];
+    const octaves = Math.floor(index / sortedNotes.length);
+    return { note, cents: note.cents + 1200 * octaves - start.cents };
+  });
+}
+
 /**
  * Which note the circle starts on, from `?start=ε`, as its index among the
  * notes in order around the octave (α first). Default α.

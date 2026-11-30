@@ -116,6 +116,12 @@ export const DEMOS: Record<string, DemoEntry> = {
           'A button for each, playing an excerpt of a piece in the scale at its own key’s pitch, lighting up its notes on the circle.',
       },
       {
+        name: 'click',
+        values: 'major',
+        description:
+          'Clicking a note plays the major scale from it, starting at the base tone, its notes ringed on the circle. For the 12 chromatic notes.',
+      },
+      {
         name: 'pinned',
         values: '1',
         description:
@@ -127,6 +133,11 @@ export const DEMOS: Record<string, DemoEntry> = {
       { name: 'α, β and γ on the octave circle', title: 'α, β and γ on the octave circle', query: 'size=3&fixed=1' },
       { name: 'The pentatonic circle', title: 'Five notes on the octave circle', query: 'size=5&fixed=1' },
       { name: 'The pentatonic scale from any note', title: 'Starting from any note', query: 'size=5&modes=1' },
+      {
+        name: 'The major scale from any chromatic note',
+        title: 'The major scale from any note',
+        query: 'size=12&fixed=1&click=major',
+      },
       {
         name: 'Pentatonic songs',
         title: 'Pentatonic songs',

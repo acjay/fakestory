@@ -8,6 +8,9 @@
  * With `pinned=1` too, the scale always starts at the base tone, so only its
  * shape changes.
  *
+ * With `click=major` (on 12 notes), clicking a note plays the major scale
+ * from it, starting at the base tone, lighting up the scale's notes.
+ *
  * With `tune=linus-and-lucy` (or several, comma-separated), a button for
  * each plays an excerpt of a real piece in the scale, lighting up its notes on the circle as they sound.
  */
@@ -34,6 +37,8 @@ import {
   tableFromParams,
   maxSizeFromParams,
   modesFromParams,
+  majorScaleFrom,
+  clickPlaysScaleFromParams,
   pinnedFromParams,
   scaleFrom,
   startIndexFromParams,
@@ -82,6 +87,11 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   // Pieces in this scale, if the URL names any, to play on the circle, and
   // the one playing, until it ends or is stopped.
   const [tunes] = useState(() => tunesFromParams(params));
+
+  // With click=major, a click plays the major scale from the note, and
+  // rings the scale's notes while it plays.
+  const [clickPlaysScale] = useState(() => clickPlaysScaleFromParams(params));
+  const [scaleNoteIds, setScaleNoteIds] = useState<string[]>([]);
   const [playingTune, setPlayingTune] = useState<string | null>(null);
 
   // While Shift and/or Ctrl/⌘ are held, the octave they'd play in instead
@@ -258,9 +268,43 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
     });
   }
 
+  /**
+   * The major scale from a note, its first note at the base tone (whichever
+   * note it is), so you hear only its pattern of steps change.
+   */
+  function playMajorScaleFrom(start: CircleNote, playOctave: OctaveChoice) {
+    stopScale();
+    const scale = majorScaleFrom(
+      aroundOctave,
+      aroundOctave.findIndex((note) => note.id === start.id),
+    );
+    setScaleNoteIds(scale.map(({ note }) => note.id));
+
+    scale.forEach(({ note, cents }, index) => {
+      const sound = () =>
+        void play(frequencyFor(cents, playOctave, tone.baseFrequency), {
+          id: note.id,
+          text: `Playing the major scale from ${start.label}: ${note.label}`,
+        });
+
+      // The first note right away, from the click, so browsers allow the sound.
+      if (index === 0) {
+        sound();
+      } else {
+        scaleTimers.current.push(setTimeout(sound, index * SCALE_NOTE_MS));
+      }
+    });
+    scaleTimers.current.push(setTimeout(() => setScaleNoteIds([]), scale.length * SCALE_NOTE_MS + 600));
+  }
+
   // Played in the reader's shared tone, relative to its base frequency.
   function playNote(note: CircleNote, modifiers: Modifiers) {
     const playOctave = octaveFor(octave, modifiers);
+
+    if (clickPlaysScale) {
+      playMajorScaleFrom(note, playOctave);
+      return;
+    }
 
     void play(frequencyFor(note.cents, playOctave, tone.baseFrequency), {
       id: note.id,
@@ -384,7 +428,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
             rotates={hasModes}
             playingId={playing?.id}
             playingIds={playing?.ids}
-            ringedIds={parts.bass?.ids}
+            ringedIds={clickPlaysScale ? scaleNoteIds : parts.bass?.ids}
             onActivate={playNote}
             label={
               hasModes
