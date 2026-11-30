@@ -1370,3 +1370,8 @@
   color: var(--demo-error);
   font-weight: 600;
 }
+
+/* Ringed notes other than the one set apart (e.g. a scale's first note). */
+.octave-circle-ring-sounding.is-dashed {
+  stroke-dasharray: 5 4;
+}

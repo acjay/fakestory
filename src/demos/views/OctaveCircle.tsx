@@ -46,6 +46,12 @@ type Props = {
   ringedIds?: string[];
 
   /**
+   * One of the ringed notes to set apart, e.g. a scale's first note: its ring
+   * stays solid while the others' are dashed.
+   */
+  ringedBaseId?: string | null;
+
+  /**
    * A note sliding into place: drawn on the outer ring, on top of the notes
    * it passes, and left out of gap labels and ring placement until it lands.
    */
@@ -100,6 +106,7 @@ export function OctaveCircle({
   playingId = null,
   playingIds = [],
   ringedIds = [],
+  ringedBaseId = null,
   movingId = null,
   move = null,
   onActivate,
@@ -232,7 +239,7 @@ export function OctaveCircle({
             {/* Sounding in a second part: a ring around the note. */}
             {ringedIds.includes(note.id) && (
               <circle
-                className="octave-circle-ring-sounding"
+                className={`octave-circle-ring-sounding${ringedBaseId && note.id !== ringedBaseId ? ' is-dashed' : ''}`}
                 cx={x}
                 cy={y}
                 r={markRadius + 7}

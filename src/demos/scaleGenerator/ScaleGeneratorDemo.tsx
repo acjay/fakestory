@@ -43,6 +43,7 @@ import {
   diatonicFromParams,
   pythagoreanDiatonicCents,
   pinnedFromParams,
+  turnsFromParams,
   scaleFrom,
   startIndexFromParams,
   MIN_SIZE,
@@ -80,7 +81,9 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   const [startIndex, setStartIndex] = useState(() => startIndexFromParams(params, aroundOctave));
   const [turn, setTurn] = useState(() => ({ count: 0, from: 0, to: aroundOctave[startIndex]?.cents ?? 0 }));
   const turnProgress = useSlide(turn.count, turn.count > 0, TURN_MS);
-  const rotation = hasModes ? turn.from + (turn.to - turn.from) * turnProgress : 0;
+  // With turn=0, the circle stays still and only the scale's notes move round it.
+  const [turns] = useState(() => turnsFromParams(params));
+  const rotation = hasModes && turns ? turn.from + (turn.to - turn.from) * turnProgress : 0;
 
   // The notes of a scale being played, one after another.
   const scaleTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -218,7 +221,9 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
         const notes = event.notes.flatMap(
           (name) =>
             (diatonicScale && tune.keyDegree !== undefined
-              ? tuneNoteInScale(name, diatonicScale, NORMAL_DIATONIC, tune.keyDegree)
+              ? tuneNoteInScale(name, diatonicScale, NORMAL_DIATONIC, tune.keyDegree, {
+                  transposedFrom: turns ? null : aroundOctave[startIndex].cents,
+                })
               : tuneNote(name, aroundOctave)) ?? [],
         );
         const sound = () =>
@@ -420,10 +425,11 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
             move={move}
             extents={reachableNotes}
             rotation={rotation}
-            rotates={hasModes}
+            rotates={hasModes && turns}
             playingId={playing?.id}
             playingIds={playing?.ids}
             ringedIds={diatonicScale ? diatonicScale.map(({ note }) => note.id) : parts.bass?.ids}
+            ringedBaseId={diatonicScale && !turns ? diatonicScale[0].note.id : null}
             onActivate={playNote}
             label={
               hasModes

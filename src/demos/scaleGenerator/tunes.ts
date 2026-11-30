@@ -229,16 +229,21 @@ const DIATONIC_DEGREES = ['α', 'γ', 'ε', 'η', 'β', 'δ', 'ζ'];
  * A note of a tune, moved into another version of the diatonic scale: the
  * same scale degree and octave (counting from α1, as the tune is written),
  * in `scale`, the diatonic scale picked out from another starting note
- * (its 8 notes with their cents above that note). Its cents are kept
- * relative to where the tune's own key note, `keyDegree`, falls, so the key
- * note sounds where it always does and only the tuning around it changes.
- * Null for a note outside the diatonic scale.
+ * (its 8 notes with their cents above that note).
+ *
+ * Its cents (above α1, as a tune's are) are kept relative to where the
+ * tune's own key note, `keyDegree`, falls, so the key note sounds where it
+ * always does and only the tuning around it changes. Or, given
+ * `transposedFrom`, the cents of the scale's first note above α1, the tune is
+ * truly transposed: every note at its own pitch in that scale. Null for a
+ * note outside the diatonic scale.
  */
 export function tuneNoteInScale<T>(
   name: string,
   scale: { note: T; cents: number }[],
   normalScale: number[],
   keyDegree: number,
+  { transposedFrom = null }: { transposedFrom?: number | null } = {},
 ): { note: T; cents: number } | null {
   const [, letter, octave] = name.match(/^(\p{Script=Greek})(-?\d+)$/u) ?? [];
   const degree = DIATONIC_DEGREES.indexOf(letter);
@@ -247,7 +252,10 @@ export function tuneNoteInScale<T>(
   }
 
   const octaves = Number(octave) - 1;
-  const cents = scale[degree].cents - scale[keyDegree].cents + normalScale[keyDegree] + 1200 * octaves;
+  const cents =
+    transposedFrom !== null
+      ? transposedFrom + scale[degree].cents + 1200 * octaves
+      : scale[degree].cents - scale[keyDegree].cents + normalScale[keyDegree] + 1200 * octaves;
   return { note: scale[degree].note, cents };
 }
 

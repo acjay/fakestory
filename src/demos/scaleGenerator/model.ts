@@ -57,6 +57,16 @@ export function pinnedFromParams(params: URLSearchParams): boolean {
 export const LYDIAN_STEPS = [0, 2, 4, 6, 7, 9, 11, 12];
 
 /**
+ * Whether, with modes, the circle stays still (`?turn=0`): shifting moves
+ * which note the scale starts on around the fixed circle, instead of turning
+ * the circle to bring that note to the top. Then everything plays at its
+ * real pitch, so a scale or tune from another note is truly transposed.
+ */
+export function turnsFromParams(params: URLSearchParams): boolean {
+  return params.get('turn') !== '0';
+}
+
+/**
  * Whether, with modes on the 12 chromatic notes, the circle picks out our
  * diatonic scale from whichever note is at the top (`?diatonic=lydian`):
  * its notes ringed, and a table of their gaps.

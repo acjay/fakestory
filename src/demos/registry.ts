@@ -116,6 +116,12 @@ export const DEMOS: Record<string, DemoEntry> = {
           'A button for each, playing an excerpt of a piece in the scale at its own key’s pitch, lighting up its notes on the circle.',
       },
       {
+        name: 'turn',
+        values: '0',
+        description:
+          'With modes, keep the circle still: shifting moves where the scale starts around it, and everything plays at its real pitch, transposed.',
+      },
+      {
         name: 'diatonic',
         values: 'lydian',
         description:
@@ -136,7 +142,7 @@ export const DEMOS: Record<string, DemoEntry> = {
       {
         name: 'The diatonic scale from any chromatic note',
         title: 'The diatonic scale on any note',
-        query: 'size=12&modes=1&pinned=1&diatonic=lydian&tune=joy-to-the-world',
+        query: 'size=12&modes=1&turn=0&diatonic=lydian&tune=joy-to-the-world',
       },
       {
         name: 'Pentatonic songs',
