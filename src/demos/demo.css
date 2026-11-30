@@ -869,6 +869,11 @@
   padding: 10px 14px;
 }
 
+/* Hovered: an outline, like the playing one but lighter. */
+.demo .note-button:hover:not([aria-pressed='true']) {
+  border-color: var(--demo-text);
+}
+
 /* Playing: outlined rather than filled, so the note colors stay visible. */
 .demo .note-button[aria-pressed='true'] {
   background: var(--demo-surface);
@@ -1378,4 +1383,11 @@
 
 .circle-of-fifths-step.is-small {
   font-size: 12px;
+}
+
+/* A note pointed out on the number line, e.g. the one added. */
+.number-line-ring {
+  fill: none;
+  stroke-width: 3;
+  pointer-events: none;
 }

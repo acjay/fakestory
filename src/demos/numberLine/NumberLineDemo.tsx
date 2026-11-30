@@ -176,6 +176,7 @@ export function NumberLineDemo({ params, title }: { params: URLSearchParams; tit
         band={homeOctave}
         allPositions={positions}
         playingId={playing?.id}
+        ringed={config.ringed}
         onActivate={playMark}
         label={description}
       />

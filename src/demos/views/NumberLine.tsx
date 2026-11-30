@@ -64,6 +64,9 @@ type Props = {
   /** The note currently sounding, if any, drawn highlighted. */
   playingId?: string | null;
 
+  /** Notes to ring, by label, e.g. to point out the one added. */
+  ringed?: string[];
+
   onActivate?: (mark: LineMark) => void;
 
   /** Describes the whole line for screen readers. */
@@ -103,6 +106,7 @@ export function NumberLine({
   band,
   allPositions,
   playingId = null,
+  ringed = [],
   onActivate,
   label,
 }: Props) {
@@ -259,6 +263,16 @@ export function NumberLine({
               {/* A ring pulsing out from the note while it sounds. */}
               {isPlaying && (
                 <circle className="note-pulse" cx={markX} cy={markY} r={MARK_RADIUS} stroke={mark.color.css} />
+              )}
+              {/* Pointed out: a ring in the note's color. */}
+              {ringed.includes(mark.label) && (
+                <circle
+                  className="number-line-ring"
+                  cx={markX}
+                  cy={markY}
+                  r={MARK_RADIUS + 7}
+                  stroke={mark.color.css}
+                />
               )}
               <circle className="number-line-focus" cx={markX} cy={markY} r={MARK_RADIUS + 4} />
               <circle cx={markX} cy={markY} r={MARK_RADIUS} fill={mark.color.css} />

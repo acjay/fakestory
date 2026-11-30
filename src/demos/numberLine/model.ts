@@ -9,6 +9,7 @@
  *   ?notes=α1|β1|α2,γ2|γ1       a step-through: `|` separates steps
  *   ?notes=α1|α2,home|β1        `home` highlights the home octave, α1 to α2, from its step on
  *   ?fifths=5                   the first 5 pitch classes in the home octave, plus α2
+ *   ?ring=α2                    a ring around these notes, e.g. to point out the one added
  *   &captions=Start with α1.|…  what each step says, `|` between steps
  *   &scale=hertz                space by frequency instead of cents
  *   &gaps=1                     label the gap between neighboring notes
@@ -58,6 +59,9 @@ export type LineConfig = {
 
   scale: Scale;
   showGaps: boolean;
+
+  /** Notes to ring, by name, e.g. the one a demo adds. */
+  ringed: string[];
 };
 
 export const MIN_FIFTHS = 1;
@@ -88,7 +92,12 @@ export function configFromParams(params: URLSearchParams): LineConfig {
   const stepCount = Math.max(homeStep ?? 0, ...notes.map((lineNote) => lineNote.step)) + 1;
   const captions = (params.get('captions') ?? '').split('|').map((caption) => caption.trim());
 
-  return { notes, stepCount, captions, homeStep, scale, showGaps };
+  const ringed = (params.get('ring') ?? '')
+    .split(',')
+    .map((name) => name.trim())
+    .filter(Boolean);
+
+  return { notes, stepCount, captions, homeStep, scale, showGaps, ringed };
 }
 
 /**
