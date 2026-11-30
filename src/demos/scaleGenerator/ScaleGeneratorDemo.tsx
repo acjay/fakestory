@@ -101,6 +101,18 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   // from the note at the top.
   const [hasDiatonic] = useState(() => hasModes && diatonicFromParams(params));
   const diatonicScale = hasDiatonic ? chromaticScaleFrom(aroundOctave, startIndex, LYDIAN_STEPS) : null;
+
+  // Its rings, around its notes (the first solid, the rest dashed). Shifting
+  // slides each ring from its note in the old scale to its note in the new
+  // one, alongside the circle's turn, if it turns. Places are in cents,
+  // counting on round the circle rather than wrapping, like the turn.
+  const ringTargets = (startCents: number, scale: { cents: number }[]) =>
+    scale.slice(0, -1).map((step) => startCents + step.cents);
+  const [ringMove, setRingMove] = useState(() => {
+    const places = diatonicScale ? ringTargets(aroundOctave[startIndex].cents, diatonicScale) : [];
+    return { from: places, to: places };
+  });
+  const ringPlaces = ringMove.to.map((to, k) => ringMove.from[k] + (to - ringMove.from[k]) * turnProgress);
   const [playingTune, setPlayingTune] = useState<string | null>(null);
 
   // While Shift and/or Ctrl/⌘ are held, the octave they'd play in instead
@@ -197,6 +209,10 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
 
     setStartIndex(next);
     setTurn({ count: turn.count + 1, from: rotation, to: turn.to + direction * gap });
+    if (hasDiatonic) {
+      const nextScale = chromaticScaleFrom(aroundOctave, next, LYDIAN_STEPS);
+      setRingMove({ from: ringPlaces, to: ringTargets(turn.to + direction * gap, nextScale) });
+    }
     if (!isPinned) {
       playNote(aroundOctave[next], { shift: false, down: false });
     }
@@ -433,8 +449,17 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
             rotates={hasModes && turns}
             playingId={playing?.id}
             playingIds={playing?.ids}
-            ringedIds={diatonicScale ? diatonicScale.map(({ note }) => note.id) : parts.bass?.ids}
-            ringedBaseId={diatonicScale && !turns ? diatonicScale[0].note.id : null}
+            ringedIds={diatonicScale ? [] : parts.bass?.ids}
+            rings={
+              diatonicScale
+                ? ringPlaces.map((cents, k) => ({
+                    key: `degree-${k}`,
+                    cents,
+                    color: diatonicScale[k].note.color.css,
+                    isDashed: k > 0,
+                  }))
+                : []
+            }
             onActivate={playNote}
             label={
               hasModes
