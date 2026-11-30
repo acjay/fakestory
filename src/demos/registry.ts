@@ -313,6 +313,7 @@ export const DEMOS: Record<string, DemoEntry> = {
     variants: [
       { name: 'Our base tone', title: 'Our base tone', query: 'buttons=α1' },
       { name: 'Two-note harmonies', title: 'Two-note harmonies', query: 'buttons=α1,γ1|α1,β1' },
+      { name: 'α1 and ν1, a comma apart', title: 'Almost the same note', query: 'buttons=α1|ν1' },
       { name: 'Every pair in the pentatonic scale', title: 'Pentatonic harmonies', query: 'grid=α,γ,ε,β,δ' },
     ],
     Component: NoteButtonsDemo,
