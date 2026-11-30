@@ -28,9 +28,9 @@ The quickest way: in the repository's **Actions** tab, pick **Republish from Not
    npm run import:notion
    ```
 
-   This writes `content/story.json` and the images in `content/images/`. If anything would make it incomplete, such as a footnote that can't be placed, it saves nothing and lists the problems instead. Fix them in Notion and run it again.
+   This writes `content/story.json`, a Markdown copy of it in `content/story.md`, and the images in `content/images/`. If anything would make it incomplete, such as a footnote that can't be placed, it saves nothing and lists the problems instead. Fix them in Notion and run it again.
 
-3. **Review the diff.** `git diff content/` shows exactly which text changed, and lists any added or changed images. The snapshot keeps only what the reader renders, so re-importing an unchanged story produces no diff.
+3. **Review the diff.** `git diff content/story.md` shows which text changed, as Markdown, and `git diff content/` also lists any added or changed images. In a pull request, GitHub can show `story.md`'s diff rendered (the rich diff button on the file). The snapshot keeps only what the reader renders, so re-importing an unchanged story produces no diff.
 
 4. **Commit, push and open a pull request.** Cloudflare builds a preview of the site with the new content, and comments on the pull request with its URL. Check the story there; push more commits if needed.
 
@@ -52,6 +52,7 @@ Nothing reaches production until it's merged into `main`, so any branch can be a
 ## Good to know
 
 - **Everything pushed is public.** The repository is open source, so a pushed branch's story, and its preview build, can be read by anyone who finds them, even before merging. Previews are kept out of search engines but aren't secret.
+- **The Markdown copy** (`content/story.md`) exists only for readable diffs: the site never reads it, and edits to it are overwritten by the next import. Dynamic numbers appear as `<dynamic-content expr="base tone + octave">400Hz</dynamic-content>`, so a changed expression shows in the diff; GitHub's rendered view shows only the number, so a change to an expression alone shows only in the normal diff. Demos are links with their settings spelled out. If `story.json` changes some other way, such as resolving a merge conflict in it, `npm run render:markdown` brings `story.md` back in line, and `npm test` checks that the two match.
 - **What's in the snapshot:** each block's ID, type, content and children; the title; and the footnotes (comments starting with "Footnote: "). Other comments, edit times and editor IDs are left out.
 - **Numbers that follow the reader's tone.** To make a number in the text follow the reader's base tone, comment on it in Notion with `Dynamic: ` and an expression for it relative to the base tone, e.g. `Dynamic: base tone + octave` on "400Hz". Intervals stack up (`+`) or down (`-`): `octave`, `perfect fifth` and `perfect fourth`, optionally counted (`2 octaves`). The site then shows the number for the reader's base tone, in the text's own style, with a dotted underline. The import checks that each expression matches its number at the default 200 Hz, so a typo stops the import instead of publishing a wrong number. As with footnotes, only a discussion's first comment counts.
 - **Images** are downloaded by the import into `content/images/`, named after their block, and committed with the story. The site serves its own copies, since Notion's links to uploaded files expire within the hour. Images the story no longer uses are deleted. An image's caption is also its text alternative for screen readers, so the import lists any image without one.

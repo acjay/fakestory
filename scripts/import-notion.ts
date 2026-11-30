@@ -28,12 +28,14 @@ import { dirname, join, relative } from 'node:path';
 
 import type { Block, RichText, Story } from '../src/model.ts';
 import { anchorDynamics, selectDynamics } from './dynamic.ts';
+import { renderStoryMarkdown } from './markdown.ts';
 import { anchorFootnotes, findAnchors, selectFootnotes, type NotionComment } from './footnotes.ts';
 import { localizeImages, writeImages } from './images.ts';
-import { serializeStory } from './snapshot.ts';
+import { publishedStory, serializeStory } from './snapshot.ts';
 
 /** The published story, committed to the repository and built into the site. */
 const STORY_FILE = join(import.meta.dirname, '..', 'content', 'story.json');
+const MARKDOWN_FILE = join(import.meta.dirname, '..', 'content', 'story.md');
 
 // Save a snapshot even if it's incomplete (for a look, not for publishing).
 const ALLOW_INCOMPLETE = process.argv.includes('--allow-incomplete');
@@ -117,7 +119,7 @@ async function importNotion() {
   await writeImages(dirname(STORY_FILE), images.files);
   await writeStory(story);
   console.log(
-    `Saved ${relative(process.cwd(), STORY_FILE)}, with ${plural(images.files.length, 'image')} in content/images/`,
+    `Saved ${relative(process.cwd(), STORY_FILE)} and story.md, with ${plural(images.files.length, 'image')} in content/images/`,
   );
   if (problems.length > 0) {
     console.warn('Warning: saved an INCOMPLETE snapshot (--allow-incomplete). Don’t publish it.');
@@ -186,17 +188,26 @@ function createStatus() {
 }
 
 /**
- * Write to a temporary file, then rename it into place. The rename is atomic,
- * so a failed or interrupted run never leaves a half-written snapshot, and the
- * last good snapshot survives until a new one is complete.
+ * Write the snapshot and its Markdown rendering (content/story.md, for
+ * readable diffs; see scripts/markdown.ts). Each goes to a temporary file
+ * first, then is renamed into place. Renames are atomic, so a failed or
+ * interrupted run never leaves a half-written snapshot, and the last good
+ * snapshot survives until a new one is complete.
  */
 async function writeStory(story: Story) {
-  const tempFile = `${STORY_FILE}.tmp`;
+  const files = [
+    { path: STORY_FILE, contents: serializeStory(story) },
+    { path: MARKDOWN_FILE, contents: renderStoryMarkdown(publishedStory(story)) },
+  ];
 
   await mkdir(dirname(STORY_FILE), { recursive: true });
-  await writeFile(tempFile, serializeStory(story));
+  for (const file of files) {
+    await writeFile(`${file.path}.tmp`, file.contents);
+  }
 
-  await rename(tempFile, STORY_FILE);
+  for (const file of files) {
+    await rename(`${file.path}.tmp`, file.path);
+  }
 }
 
 function plural(count: number, noun: string): string {
