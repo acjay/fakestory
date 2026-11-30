@@ -82,7 +82,7 @@ Rhythm is extremely important to every sort of music, but it’s not my expertis
 
 Tones are a particular type of sound, and they are the atomic element of Western music (and many other traditions). We’ll explore what makes a tone a tone, and why we use the particular types of tones we use.
 
-> This short section introduces some basic science behind musical sounds, but if you want to get right into notes and scales, you can [skip to Part 2](/p/3be5fa8ff6f5804a858cf4b26331ccbe).
+> This short section introduces some basic science behind musical sounds, but if you want to get right into notes and scales, you can [skip to Part 2](/p/965fc5b8e2dc4c979ee582f68d17c408#15e5fa8ff6f580619135dcc5a39a13d9).
 
 ### What’s in a tone
 
@@ -179,13 +179,13 @@ Every note has a fundamental frequency. We’re going to start our journey with 
 
 If you double α1’s frequency to <dynamic-content expr="base tone + octave">400Hz</dynamic-content>, you get a new note that sounds almost exactly alike, just “higher”. We say the new note is an [*octave*](https://fakestory.music/terminology/octave)[^0d83e202] above the first one. We’ll call it $\alpha_2$.
 
-**Demo:** [An octave up](https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B11,%CE%B12&scale=hertz&title=An%20octave%20up) (number-line: `notes=α1,α2`, `scale=hertz`)
-
 [^0d83e202]: Octave is a musical term, coming from the idea of 8 notes. We'll see where that comes from many sections ahead. I'm mostly going to avoid using terms ahead of time, but octave isn't worth avoiding.
+
+**Demo:** [An octave up](https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B11,%CE%B12&scale=hertz&ring=%CE%B12&title=An%20octave%20up) (number-line: `notes=α1,α2`, `scale=hertz`, `ring=α2`)
 
 If you divide its frequency in half, you get a new note at <dynamic-content expr="base tone - octave">100Hz</dynamic-content>, an octave below. We’ll call it $\alpha_0$. 
 
-**Demo:** [An octave down](https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B10,%CE%B11,%CE%B12&scale=hertz&title=An%20octave%20down) (number-line: `notes=α0,α1,α2`, `scale=hertz`)
+**Demo:** [An octave down](https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B10,%CE%B11,%CE%B12&scale=hertz&ring=%CE%B10&title=An%20octave%20down) (number-line: `notes=α0,α1,α2`, `scale=hertz`, `ring=α0`)
 
 In music, we consider notes an octave apart to be basically interchangeable, especially from the standpoint of harmony. This idea is called *octave equivalence*.
 
@@ -268,8 +268,7 @@ I want to pause here to point out a few things:
 
 - When you order these notes in frequency, the best sounding notes *aren’t* the closest together in frequency. β notes sound great with α notes. But γ notes don’t sound as good with α notes, even though they’re only separated by 200 cents. ***What makes two notes sound good together is when their frequency ratio is a simple fraction*** (e.g. the numerator plus the denominator is small), **not** ***whether they are close together***. 3/2 is simpler than 9/8.
 
-**Demo:** [Two-note harmonies](https://fakestory.alanjay1.workers.dev/demos/note-buttons/?buttons=%CE%B11,%CE%B31%7C%CE%B11,%CE%B21&title=Two-note%20harmonies) (note-buttons: `buttons=α1,γ1|α1,β1`)
-
+  **Demo:** [Two-note harmonies](https://fakestory.alanjay1.workers.dev/demos/note-buttons/?buttons=%CE%B11,%CE%B31%7C%CE%B11,%CE%B21&title=Two-note%20harmonies) (note-buttons: `buttons=α1,γ1|α1,β1`)
 - Our spacing is a little wacky. we’ve got spacings of 204 cents, 498 cents and 498 cents. the spacing between γ1 and β1 is more than twice the spacing between α1 and γ1. That means if we make melodies with these 3 notes, we’re going to sound like we’re making uneven steps.
 
 To restate a crucial fact, we have two different orderings of notes to keep in mind at the same time:
@@ -346,7 +345,7 @@ This 7-note scale has many of the same advantages of the pentatonic scale. It’
 
 ### The fifth, perfect or not
 
-Also, we can finally justify some familiar terminology for our happy interval. If α1 is the first note in our diatonic scale, then β1 is the fifth note. The gap is called a fifth because of their positions in the scale, and it’s called a *perfect* fifth because the notes sound right together. Here are our perfect fifths:
+Also, we can finally justify some familiar terminology for our happy interval. If α1 is the first note in our diatonic scale, then β1 is the fifth note. The gap is called a fifth because of their positions in the scale, and it’s called a *perfect fifth* because the notes sound right together. Here are our perfect fifths:
 
 **Demo:** [Diatonic fifths](https://fakestory.alanjay1.workers.dev/demos/interval-lines/?title=Diatonic%20fifths) (interval-lines)
 
@@ -492,7 +491,7 @@ We have spent a lot of time operating in our own musical language with Greek let
 
 Whether working with the pentatonic scale or the diatonic scale, we make music thinking about the notes in order of frequency, not the order in which we have added them. Our system of note names was created to describe the diatonic scale, specifically.
 
-In the common system for naming notes in the scale, it was decided[^8451828f] that ε1 would be the first note, and we would name the notes alphabetically in order of frequency, rather than the order we created them in this process we have been using. So we start with A and go to G for our seventh note in the series, and then we start the next octave over with A.
+In the common system for naming notes in the scale, it was decided[^8451828f] that the fifth note in the Pythagorean tuning sequence, which we have been calling ε, would be named A, and the rest of the notes would be named alphabetically from there. So we start with A and go to G for our seventh note in the series, and then we start the next octave over with A.
 
 [^8451828f]: The reasons for this are very obscure, but if you really want to know, check out [this video](https://www.youtube.com/watch?v=5B_5N2M7SXQ).
 

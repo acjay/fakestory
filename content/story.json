@@ -1576,7 +1576,7 @@
             "text": {
               "content": "skip to Part 2",
               "link": {
-                "url": "/p/3be5fa8ff6f5804a858cf4b26331ccbe"
+                "url": "/p/965fc5b8e2dc4c979ee582f68d17c408#15e5fa8ff6f580619135dcc5a39a13d9"
               }
             },
             "annotations": {
@@ -1588,7 +1588,7 @@
               "color": "default"
             },
             "plain_text": "skip to Part 2",
-            "href": "/p/3be5fa8ff6f5804a858cf4b26331ccbe"
+            "href": "/p/965fc5b8e2dc4c979ee582f68d17c408#15e5fa8ff6f580619135dcc5a39a13d9"
           },
           {
             "type": "text",
@@ -3245,460 +3245,356 @@
       }
     },
     {
-      "id": "1115fa8f-f6f5-80d1-b615-e5c964e5546d",
-      "type": "column_list",
-      "has_children": true,
-      "column_list": {},
-      "children": [
-        {
-          "id": "1115fa8f-f6f5-805d-a505-e935e9b51b9e",
-          "type": "column",
-          "has_children": true,
-          "column": {
-            "width_ratio": 0.5
-          },
-          "children": [
-            {
-              "id": "10a5fa8f-f6f5-80b0-b305-f5a81b379d71",
-              "type": "paragraph",
-              "has_children": false,
-              "paragraph": {
-                "rich_text": [
-                  {
-                    "type": "text",
-                    "text": {
-                      "content": "Every note has a fundamental frequency. We’re going to start our journey with a single note at ",
-                      "link": null
-                    },
-                    "annotations": {
-                      "bold": false,
-                      "italic": false,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": "Every note has a fundamental frequency. We’re going to start our journey with a single note at ",
-                    "href": null
-                  },
-                  {
-                    "type": "text",
-                    "text": {
-                      "content": "200Hz",
-                      "link": null
-                    },
-                    "annotations": {
-                      "bold": false,
-                      "italic": false,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": "200Hz",
-                    "href": null,
-                    "dynamic": "base tone"
-                  },
-                  {
-                    "type": "text",
-                    "text": {
-                      "content": ", which I’m going to call ",
-                      "link": null
-                    },
-                    "annotations": {
-                      "bold": false,
-                      "italic": false,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": ", which I’m going to call ",
-                    "href": null
-                  },
-                  {
-                    "type": "equation",
-                    "equation": {
-                      "expression": "\\alpha_1"
-                    },
-                    "annotations": {
-                      "bold": false,
-                      "italic": false,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": "\\alpha_1",
-                    "href": null
-                  },
-                  {
-                    "type": "text",
-                    "text": {
-                      "content": ".",
-                      "link": null
-                    },
-                    "annotations": {
-                      "bold": false,
-                      "italic": false,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": ".",
-                    "href": null
-                  }
-                ],
-                "icon": null,
-                "color": "default"
-              }
+      "id": "10a5fa8f-f6f5-80b0-b305-f5a81b379d71",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Every note has a fundamental frequency. We’re going to start our journey with a single note at ",
+              "link": null
             },
-            {
-              "id": "1645fa8f-f6f5-80b9-a21d-ed363e92a139",
-              "type": "paragraph",
-              "has_children": false,
-              "paragraph": {
-                "rich_text": [],
-                "icon": null,
-                "color": "default"
-              }
-            }
-          ]
-        },
-        {
-          "id": "1115fa8f-f6f5-80f3-b0f8-efbc99f5bf39",
-          "type": "column",
-          "has_children": true,
-          "column": {
-            "width_ratio": 0.5
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Every note has a fundamental frequency. We’re going to start our journey with a single note at ",
+            "href": null
           },
-          "children": [
-            {
-              "id": "4265fa8f-f6f5-8020-8dd2-c2c1174d64de",
-              "type": "embed",
-              "has_children": false,
-              "embed": {
-                "caption": [],
-                "url": "https://fakestory.alanjay1.workers.dev/demos/note-buttons/?buttons=%CE%B11&title=Our%20base%20tone"
-              }
-            }
-          ]
-        }
-      ]
+          {
+            "type": "text",
+            "text": {
+              "content": "200Hz",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "200Hz",
+            "href": null,
+            "dynamic": "base tone"
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ", which I’m going to call ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ", which I’m going to call ",
+            "href": null
+          },
+          {
+            "type": "equation",
+            "equation": {
+              "expression": "\\alpha_1"
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "\\alpha_1",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ".",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ".",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
     },
     {
-      "id": "1115fa8f-f6f5-80ac-ad49-e23f19650a4d",
-      "type": "column_list",
-      "has_children": true,
-      "column_list": {},
-      "children": [
-        {
-          "id": "1115fa8f-f6f5-80ec-a4b8-e9bc5f96ef23",
-          "type": "column",
-          "has_children": true,
-          "column": {
-            "width_ratio": 0.5
-          },
-          "children": [
-            {
-              "id": "10e5fa8f-f6f5-80d3-b685-c11bb927910e",
-              "type": "paragraph",
-              "has_children": false,
-              "paragraph": {
-                "rich_text": [
-                  {
-                    "type": "text",
-                    "text": {
-                      "content": "If you double α1’s frequency to ",
-                      "link": null
-                    },
-                    "annotations": {
-                      "bold": false,
-                      "italic": false,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": "If you double α1’s frequency to ",
-                    "href": null
-                  },
-                  {
-                    "type": "text",
-                    "text": {
-                      "content": "400Hz",
-                      "link": null
-                    },
-                    "annotations": {
-                      "bold": false,
-                      "italic": false,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": "400Hz",
-                    "href": null,
-                    "dynamic": "base tone + octave"
-                  },
-                  {
-                    "type": "text",
-                    "text": {
-                      "content": ", you get a new note that sounds almost exactly alike, just “higher”. We say the new note is an ",
-                      "link": null
-                    },
-                    "annotations": {
-                      "bold": false,
-                      "italic": false,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": ", you get a new note that sounds almost exactly alike, just “higher”. We say the new note is an ",
-                    "href": null
-                  },
-                  {
-                    "type": "text",
-                    "text": {
-                      "content": "octave",
-                      "link": {
-                        "url": "https://fakestory.music/terminology/octave"
-                      }
-                    },
-                    "annotations": {
-                      "bold": false,
-                      "italic": true,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": "octave",
-                    "href": "https://fakestory.music/terminology/octave",
-                    "footnote": "10f5fa8ff6f58077a673001c0d83e202"
-                  },
-                  {
-                    "type": "text",
-                    "text": {
-                      "content": " above the first one. We’ll call it ",
-                      "link": null
-                    },
-                    "annotations": {
-                      "bold": false,
-                      "italic": false,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": " above the first one. We’ll call it ",
-                    "href": null
-                  },
-                  {
-                    "type": "equation",
-                    "equation": {
-                      "expression": "\\alpha_2"
-                    },
-                    "annotations": {
-                      "bold": false,
-                      "italic": false,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": "\\alpha_2",
-                    "href": null
-                  },
-                  {
-                    "type": "text",
-                    "text": {
-                      "content": ".",
-                      "link": null
-                    },
-                    "annotations": {
-                      "bold": false,
-                      "italic": false,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": ".",
-                    "href": null
-                  }
-                ],
-                "icon": null,
-                "color": "default"
-              }
-            },
-            {
-              "id": "4285fa8f-f6f5-80a8-82c1-c05c8c18767f",
-              "type": "paragraph",
-              "has_children": false,
-              "paragraph": {
-                "rich_text": [],
-                "icon": null,
-                "color": "default"
-              }
-            }
-          ]
-        },
-        {
-          "id": "1115fa8f-f6f5-8083-a23b-e50c58988802",
-          "type": "column",
-          "has_children": true,
-          "column": {
-            "width_ratio": 0.5
-          },
-          "children": [
-            {
-              "id": "4265fa8f-f6f5-8047-b936-cce757e793a6",
-              "type": "embed",
-              "has_children": false,
-              "embed": {
-                "caption": [],
-                "url": "https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B11,%CE%B12&scale=hertz&title=An%20octave%20up"
-              }
-            }
-          ]
-        }
-      ]
+      "id": "4265fa8f-f6f5-8020-8dd2-c2c1174d64de",
+      "type": "embed",
+      "has_children": false,
+      "embed": {
+        "caption": [],
+        "url": "https://fakestory.alanjay1.workers.dev/demos/note-buttons/?buttons=%CE%B11&title=Our%20base%20tone"
+      }
     },
     {
-      "id": "1115fa8f-f6f5-802a-a6e0-c86920a5e063",
-      "type": "column_list",
-      "has_children": true,
-      "column_list": {},
-      "children": [
-        {
-          "id": "1115fa8f-f6f5-8099-968c-eaa3e09be750",
-          "type": "column",
-          "has_children": true,
-          "column": {
-            "width_ratio": 0.5
+      "id": "10e5fa8f-f6f5-80d3-b685-c11bb927910e",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "If you double α1’s frequency to ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "If you double α1’s frequency to ",
+            "href": null
           },
-          "children": [
-            {
-              "id": "10e5fa8f-f6f5-8031-901f-e428fc27a2b0",
-              "type": "paragraph",
-              "has_children": false,
-              "paragraph": {
-                "rich_text": [
-                  {
-                    "type": "text",
-                    "text": {
-                      "content": "If you divide its frequency in half, you get a new note at ",
-                      "link": null
-                    },
-                    "annotations": {
-                      "bold": false,
-                      "italic": false,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": "If you divide its frequency in half, you get a new note at ",
-                    "href": null
-                  },
-                  {
-                    "type": "text",
-                    "text": {
-                      "content": "100Hz",
-                      "link": null
-                    },
-                    "annotations": {
-                      "bold": false,
-                      "italic": false,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": "100Hz",
-                    "href": null,
-                    "dynamic": "base tone - octave"
-                  },
-                  {
-                    "type": "text",
-                    "text": {
-                      "content": ", an octave below. We’ll call it ",
-                      "link": null
-                    },
-                    "annotations": {
-                      "bold": false,
-                      "italic": false,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": ", an octave below. We’ll call it ",
-                    "href": null
-                  },
-                  {
-                    "type": "equation",
-                    "equation": {
-                      "expression": "\\alpha_0"
-                    },
-                    "annotations": {
-                      "bold": false,
-                      "italic": false,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": "\\alpha_0",
-                    "href": null
-                  },
-                  {
-                    "type": "text",
-                    "text": {
-                      "content": ". ",
-                      "link": null
-                    },
-                    "annotations": {
-                      "bold": false,
-                      "italic": false,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": ". ",
-                    "href": null
-                  }
-                ],
-                "icon": null,
-                "color": "default"
-              }
-            }
-          ]
-        },
-        {
-          "id": "1115fa8f-f6f5-80ec-b710-ffd605b8c92b",
-          "type": "column",
-          "has_children": true,
-          "column": {
-            "width_ratio": 0.5
+          {
+            "type": "text",
+            "text": {
+              "content": "400Hz",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "400Hz",
+            "href": null,
+            "dynamic": "base tone + octave"
           },
-          "children": [
-            {
-              "id": "4265fa8f-f6f5-80bc-8bdb-d65cdb7e3a73",
-              "type": "embed",
-              "has_children": false,
-              "embed": {
-                "caption": [],
-                "url": "https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B10,%CE%B11,%CE%B12&scale=hertz&title=An%20octave%20down"
+          {
+            "type": "text",
+            "text": {
+              "content": ", you get a new note that sounds almost exactly alike, just “higher”. We say the new note is an ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ", you get a new note that sounds almost exactly alike, just “higher”. We say the new note is an ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "octave",
+              "link": {
+                "url": "https://fakestory.music/terminology/octave"
               }
-            }
-          ]
-        }
-      ]
+            },
+            "annotations": {
+              "bold": false,
+              "italic": true,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "octave",
+            "href": "https://fakestory.music/terminology/octave",
+            "footnote": "10f5fa8ff6f58077a673001c0d83e202"
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " above the first one. We’ll call it ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " above the first one. We’ll call it ",
+            "href": null
+          },
+          {
+            "type": "equation",
+            "equation": {
+              "expression": "\\alpha_2"
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "\\alpha_2",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ".",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ".",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4265fa8f-f6f5-8047-b936-cce757e793a6",
+      "type": "embed",
+      "has_children": false,
+      "embed": {
+        "caption": [],
+        "url": "https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B11,%CE%B12&scale=hertz&ring=%CE%B12&title=An%20octave%20up"
+      }
+    },
+    {
+      "id": "10e5fa8f-f6f5-8031-901f-e428fc27a2b0",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "If you divide its frequency in half, you get a new note at ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "If you divide its frequency in half, you get a new note at ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "100Hz",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "100Hz",
+            "href": null,
+            "dynamic": "base tone - octave"
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ", an octave below. We’ll call it ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ", an octave below. We’ll call it ",
+            "href": null
+          },
+          {
+            "type": "equation",
+            "equation": {
+              "expression": "\\alpha_0"
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "\\alpha_0",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ". ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ". ",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4265fa8f-f6f5-80bc-8bdb-d65cdb7e3a73",
+      "type": "embed",
+      "has_children": false,
+      "embed": {
+        "caption": [],
+        "url": "https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B10,%CE%B11,%CE%B12&scale=hertz&ring=%CE%B10&title=An%20octave%20down"
+      }
     },
     {
       "id": "10d5fa8f-f6f5-80e7-8397-d585f5622920",
@@ -5373,185 +5269,159 @@
       }
     },
     {
-      "id": "1125fa8f-f6f5-80bc-a4e2-c2792c0e86db",
-      "type": "column_list",
+      "id": "1055fa8f-f6f5-80ab-8376-fafdce458350",
+      "type": "bulleted_list_item",
       "has_children": true,
-      "column_list": {},
+      "bulleted_list_item": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "When you order these notes in frequency, the best sounding notes ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "When you order these notes in frequency, the best sounding notes ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "aren’t",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": true,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "aren’t",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " the closest together in frequency. β notes sound great with α notes. But γ notes don’t sound as good with α notes, even though they’re only separated by 200 cents. ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " the closest together in frequency. β notes sound great with α notes. But γ notes don’t sound as good with α notes, even though they’re only separated by 200 cents. ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "What makes two notes sound good together is when their frequency ratio is a simple fraction",
+              "link": null
+            },
+            "annotations": {
+              "bold": true,
+              "italic": true,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "What makes two notes sound good together is when their frequency ratio is a simple fraction",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " (e.g. the numerator plus the denominator is small), ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " (e.g. the numerator plus the denominator is small), ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "not ",
+              "link": null
+            },
+            "annotations": {
+              "bold": true,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "not ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "whether they are close together",
+              "link": null
+            },
+            "annotations": {
+              "bold": true,
+              "italic": true,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "whether they are close together",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ". 3/2 is simpler than 9/8.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ". 3/2 is simpler than 9/8.",
+            "href": null
+          }
+        ],
+        "color": "default"
+      },
       "children": [
         {
-          "id": "1125fa8f-f6f5-8083-a281-e13e5bed298a",
-          "type": "column",
-          "has_children": true,
-          "column": {
-            "width_ratio": 0.5
-          },
-          "children": [
-            {
-              "id": "1055fa8f-f6f5-80ab-8376-fafdce458350",
-              "type": "bulleted_list_item",
-              "has_children": false,
-              "bulleted_list_item": {
-                "rich_text": [
-                  {
-                    "type": "text",
-                    "text": {
-                      "content": "When you order these notes in frequency, the best sounding notes ",
-                      "link": null
-                    },
-                    "annotations": {
-                      "bold": false,
-                      "italic": false,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": "When you order these notes in frequency, the best sounding notes ",
-                    "href": null
-                  },
-                  {
-                    "type": "text",
-                    "text": {
-                      "content": "aren’t",
-                      "link": null
-                    },
-                    "annotations": {
-                      "bold": false,
-                      "italic": true,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": "aren’t",
-                    "href": null
-                  },
-                  {
-                    "type": "text",
-                    "text": {
-                      "content": " the closest together in frequency. β notes sound great with α notes. But γ notes don’t sound as good with α notes, even though they’re only separated by 200 cents. ",
-                      "link": null
-                    },
-                    "annotations": {
-                      "bold": false,
-                      "italic": false,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": " the closest together in frequency. β notes sound great with α notes. But γ notes don’t sound as good with α notes, even though they’re only separated by 200 cents. ",
-                    "href": null
-                  },
-                  {
-                    "type": "text",
-                    "text": {
-                      "content": "What makes two notes sound good together is when their frequency ratio is a simple fraction",
-                      "link": null
-                    },
-                    "annotations": {
-                      "bold": true,
-                      "italic": true,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": "What makes two notes sound good together is when their frequency ratio is a simple fraction",
-                    "href": null
-                  },
-                  {
-                    "type": "text",
-                    "text": {
-                      "content": " (e.g. the numerator plus the denominator is small), ",
-                      "link": null
-                    },
-                    "annotations": {
-                      "bold": false,
-                      "italic": false,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": " (e.g. the numerator plus the denominator is small), ",
-                    "href": null
-                  },
-                  {
-                    "type": "text",
-                    "text": {
-                      "content": "not ",
-                      "link": null
-                    },
-                    "annotations": {
-                      "bold": true,
-                      "italic": false,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": "not ",
-                    "href": null
-                  },
-                  {
-                    "type": "text",
-                    "text": {
-                      "content": "whether they are close together",
-                      "link": null
-                    },
-                    "annotations": {
-                      "bold": true,
-                      "italic": true,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": "whether they are close together",
-                    "href": null
-                  },
-                  {
-                    "type": "text",
-                    "text": {
-                      "content": ". 3/2 is simpler than 9/8.",
-                      "link": null
-                    },
-                    "annotations": {
-                      "bold": false,
-                      "italic": false,
-                      "strikethrough": false,
-                      "underline": false,
-                      "code": false,
-                      "color": "default"
-                    },
-                    "plain_text": ". 3/2 is simpler than 9/8.",
-                    "href": null
-                  }
-                ],
-                "color": "default"
-              }
-            }
-          ]
-        },
-        {
-          "id": "1125fa8f-f6f5-80c3-b8e2-c6a502959d96",
-          "type": "column",
-          "has_children": true,
-          "column": {
-            "width_ratio": 0.5
-          },
-          "children": [
-            {
-              "id": "4265fa8f-f6f5-80a9-bc41-dc73f929792b",
-              "type": "embed",
-              "has_children": false,
-              "embed": {
-                "caption": [],
-                "url": "https://fakestory.alanjay1.workers.dev/demos/note-buttons/?buttons=%CE%B11,%CE%B31%7C%CE%B11,%CE%B21&title=Two-note%20harmonies"
-              }
-            }
-          ]
+          "id": "4265fa8f-f6f5-80a9-bc41-dc73f929792b",
+          "type": "embed",
+          "has_children": false,
+          "embed": {
+            "caption": [],
+            "url": "https://fakestory.alanjay1.workers.dev/demos/note-buttons/?buttons=%CE%B11,%CE%B31%7C%CE%B11,%CE%B21&title=Two-note%20harmonies"
+          }
         }
       ]
     },
@@ -7049,7 +6919,7 @@
           {
             "type": "text",
             "text": {
-              "content": "perfect",
+              "content": "perfect fifth",
               "link": null
             },
             "annotations": {
@@ -7060,13 +6930,13 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "perfect",
+            "plain_text": "perfect fifth",
             "href": null
           },
           {
             "type": "text",
             "text": {
-              "content": " fifth because the notes sound right together. Here are our perfect fifths:",
+              "content": " because the notes sound right together. Here are our perfect fifths:",
               "link": null
             },
             "annotations": {
@@ -7077,7 +6947,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": " fifth because the notes sound right together. Here are our perfect fifths:",
+            "plain_text": " because the notes sound right together. Here are our perfect fifths:",
             "href": null
           }
         ],
@@ -9329,7 +9199,7 @@
           {
             "type": "text",
             "text": {
-              "content": " that ε1 would be the first note, and we would name the notes alphabetically in order of frequency, rather than the order we created them in this process we have been using. So we start with A and go to G for our seventh note in the series, and then we start the next octave over with A.",
+              "content": " that the fifth note in the Pythagorean tuning sequence, which we have been calling ε, would be named A, and the rest of the notes would be named alphabetically from there. So we start with A and go to G for our seventh note in the series, and then we start the next octave over with A.",
               "link": null
             },
             "annotations": {
@@ -9340,7 +9210,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": " that ε1 would be the first note, and we would name the notes alphabetically in order of frequency, rather than the order we created them in this process we have been using. So we start with A and go to G for our seventh note in the series, and then we start the next octave over with A.",
+            "plain_text": " that the fifth note in the Pythagorean tuning sequence, which we have been calling ε, would be named A, and the rest of the notes would be named alphabetically from there. So we start with A and go to G for our seventh note in the series, and then we start the next octave over with A.",
             "href": null
           }
         ],
