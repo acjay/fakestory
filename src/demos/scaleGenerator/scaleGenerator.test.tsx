@@ -16,6 +16,7 @@ import {
   statisticsTable,
 } from './model';
 import { ScaleGeneratorDemo } from './ScaleGeneratorDemo';
+import { tuneFromParams, tuneNote } from './tunes';
 
 describe('scale generator model', () => {
   it('starts at 12 notes, or the size in the embed URL', () => {
@@ -196,5 +197,33 @@ describe('scale generator modes', () => {
     expect(html).toMatch(/Play the scale from.*β/);
     expect(html).toContain('turned to start on β');
     expect(html).not.toContain('Add a fifth above the last note');
+  });
+});
+
+describe('scale generator tunes', () => {
+  const pentatonic = [...circleNotes(5)].sort((a, b) => a.cents - b.cents);
+
+  it('names notes by letter and octave, above the tonic', () => {
+    expect(tuneNote('α1', pentatonic)).toMatchObject({ note: { label: 'α' }, cents: 0 });
+    expect(Math.round(tuneNote('ε2', pentatonic)!.cents)).toBe(1608);
+    expect(tuneNote('ζ1', pentatonic)).toBeNull(); // not in a 5-note scale
+  });
+
+  it('plays Linus and Lucy entirely within the pentatonic', () => {
+    const tune = tuneFromParams(new URLSearchParams('tune=linus-and-lucy'))!;
+    const notes = tune.events.flatMap((event) => event.notes);
+
+    expect(notes.every((name) => tuneNote(name, pentatonic))).toBe(true);
+    expect(tune.events.map((event) => event.beat)).toEqual(
+      [...tune.events.map((event) => event.beat)].sort((a, b) => a - b),
+    );
+  });
+
+  it('shows a play button for the tune', () => {
+    const html = renderToStaticMarkup(
+      <ScaleGeneratorDemo params={new URLSearchParams('size=5&fixed=1&tune=linus-and-lucy')} title="Linus and Lucy" />,
+    );
+
+    expect(html).toContain('▶ Play Linus and Lucy');
   });
 });

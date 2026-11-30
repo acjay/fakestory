@@ -108,6 +108,12 @@ export const DEMOS: Record<string, DemoEntry> = {
         description: 'With modes, the note at the top to begin with. Default α.',
       },
       {
+        name: 'tune',
+        values: 'linus-and-lucy',
+        description:
+          'A button that plays an excerpt of a piece in the scale, at its own key’s pitch, lighting up its notes on the circle.',
+      },
+      {
         name: 'pinned',
         values: '1',
         description:
@@ -119,6 +125,11 @@ export const DEMOS: Record<string, DemoEntry> = {
       { name: 'α, β and γ on the octave circle', title: 'α, β and γ on the octave circle', query: 'size=3&fixed=1' },
       { name: 'The pentatonic circle', title: 'Five notes on the octave circle', query: 'size=5&fixed=1' },
       { name: 'The pentatonic scale from any note', title: 'Starting from any note', query: 'size=5&modes=1' },
+      {
+        name: 'Linus and Lucy on the pentatonic circle',
+        title: 'Linus and Lucy',
+        query: 'size=5&fixed=1&tune=linus-and-lucy',
+      },
       {
         name: 'The pentatonic scale from any note, at the same pitch',
         title: 'Same starting pitch, different scale',

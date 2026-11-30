@@ -7,6 +7,9 @@
  * and plays the scale from there: the same spacings, from another note.
  * With `pinned=1` too, the scale always starts at the base tone, so only its
  * shape changes.
+ *
+ * With `tune=linus-and-lucy`, a button plays an excerpt of a real piece in
+ * the scale, lighting up its notes on the circle as they sound.
  */
 
 import { useEffect, useId, useRef, useState } from 'react';
@@ -43,6 +46,8 @@ import {
   type OctaveChoice,
 } from './model';
 
+import { tuneFromParams, tuneNote } from './tunes';
+
 import '../demo.css';
 
 export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams; title: string }) {
@@ -73,6 +78,9 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   const scaleTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const stopScale = () => scaleTimers.current.splice(0).forEach(clearTimeout);
   useEffect(() => stopScale, []);
+
+  // A piece in this scale, if the URL names one, to play on the circle.
+  const [tune] = useState(() => tuneFromParams(params));
 
   // While Shift and/or Ctrl/⌘ are held, the octave they'd play in instead
   // of the chosen one, highlighted on the control.
@@ -171,6 +179,39 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   }
 
   /**
+   * Play the tune: each dyad (or note) at its beat, at the pitch of the
+   * piece's key, with its notes lit up on the circle while they sound.
+   */
+  function playTune() {
+    if (!tune) {
+      return;
+    }
+    stopScale();
+    const playOctave = octaveFor(octave, { shift: false, down: false });
+    const msPerBeat = 60_000 / tune.beatsPerMinute;
+
+    for (const event of tune.events) {
+      const notes = event.notes.flatMap((name) => tuneNote(name, aroundOctave) ?? []);
+      const sound = () =>
+        void play(
+          notes.map(({ cents }) => tune.tonicFrequency * 2 ** (cents / 1200 + playOctave)),
+          {
+            id: notes.map(({ note }) => note.id).join(' '),
+            ids: notes.map(({ note }) => note.id),
+            text: `Playing ${tune.name}: ${event.notes.join(' and ')}`,
+          },
+        );
+
+      // The first notes right away, from the click, so browsers allow the sound.
+      if (event.beat === 0) {
+        sound();
+      } else {
+        scaleTimers.current.push(setTimeout(sound, event.beat * msPerBeat));
+      }
+    }
+  }
+
+  /**
    * Play the scale from the note at the top, up to that note an octave
    * higher. Pinned, the starting note sounds at the base tone, and the rest
    * keep their spacing from it.
@@ -264,6 +305,14 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
       )}
 
       {/* Modes: which note the scale starts on, and a button to hear it from there. */}
+      {tune && (
+        <div className="demo-toolbar scale-generator-modes">
+          <button type="button" className="scale-generator-play" onClick={playTune}>
+            ▶ Play {tune.name}
+          </button>
+        </div>
+      )}
+
       {hasModes && (
         <div className="demo-toolbar scale-generator-modes">
           <div className="demo-stepper" role="group" aria-labelledby={`${modesId}-label`}>
@@ -301,6 +350,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
             rotation={rotation}
             rotates={hasModes}
             playingId={playing?.id}
+            playingIds={playing?.ids}
             onActivate={playNote}
             label={
               hasModes

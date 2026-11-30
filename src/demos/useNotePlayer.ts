@@ -13,6 +13,9 @@ export type Playing = {
   /** Which note is sounding, so the view can highlight it. */
   id: string;
 
+  /** For a chord or dyad, every note sounding, if the view should highlight them all. */
+  ids?: string[];
+
   /** What the status line says while it sounds. */
   text: string;
 };

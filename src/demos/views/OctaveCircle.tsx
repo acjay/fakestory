@@ -36,6 +36,9 @@ type Props = {
   /** The note currently sounding, if any, drawn highlighted. */
   playingId?: string | null;
 
+  /** Or several, for a chord. */
+  playingIds?: string[];
+
   /**
    * A note sliding into place: drawn on the outer ring, on top of the notes
    * it passes, and left out of gap labels and ring placement until it lands.
@@ -89,6 +92,7 @@ export function OctaveCircle({
   notes,
   showGaps = true,
   playingId = null,
+  playingIds = [],
   movingId = null,
   move = null,
   onActivate,
@@ -195,7 +199,7 @@ export function OctaveCircle({
         const isInward = ring > 0;
         const [x, y] = at(note.cents, ringRadii[ring]);
         const [ringX, ringY] = at(note.cents, RADIUS);
-        const isPlaying = note.id === playingId;
+        const isPlaying = note.id === playingId || playingIds.includes(note.id);
         const name = `${note.label}, ${Math.round(note.cents)} cents`;
 
         return (
