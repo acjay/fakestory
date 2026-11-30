@@ -510,7 +510,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
                 </tbody>
               </table>
             </div>
-            <p className="scale-generator-note">Difference: from our usual diatonic scale.</p>
+            <p className="scale-generator-note">Difference: from our original diatonic scale.</p>
           </div>
         )}
 
