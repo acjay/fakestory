@@ -12,6 +12,7 @@
 
 import type { ComponentType } from 'react';
 
+import { CircleOfFifthsDemo } from './circleOfFifths/CircleOfFifthsDemo';
 import { HarmonicToneDemo } from './harmonicTone/HarmonicToneDemo';
 import { IntervalLinesDemo } from './intervalLines/IntervalLinesDemo';
 import { NoteButtonsDemo } from './noteButtons/NoteButtonsDemo';
@@ -229,6 +230,17 @@ export const DEMOS: Record<string, DemoEntry> = {
       { name: 'More evenness: 12 notes', title: 'More evenness', query: 'fifths=12&gaps=1' },
     ],
     Component: NumberLineDemo,
+  },
+
+  'circle-of-fifths': {
+    title: 'Circle of fifths',
+    description:
+      'The scale’s notes in the order the fifths stack them, around a circle, with the cents from each to the next. Click a note to hear it.',
+    parameters: [
+      { name: 'size', values: '2–24', description: 'How many notes, from α. Default 7, the diatonic scale.' },
+    ],
+    variants: [{ name: 'The diatonic circle of fifths', title: 'The diatonic circle of fifths', query: '' }],
+    Component: CircleOfFifthsDemo,
   },
 
   'interval-lines': {
