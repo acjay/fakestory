@@ -26,6 +26,14 @@ export type Tune = {
   /** The pitch of α1, the key's tonic, in hertz. */
   tonicFrequency: number;
 
+  /**
+   * For a tune in the diatonic scale: which of its degrees (0 to 6, from α)
+   * is the tune's key note, e.g. 4, β, for one in the major scale. With it,
+   * a demo that picks the diatonic scale from another note can play the
+   * tune in that version of the scale, from its own 5th note.
+   */
+  keyDegree?: number;
+
   beatsPerMinute: number;
 
   /** In order. Each sounds until the next one in its part. */
@@ -175,10 +183,34 @@ const TAPS: Tune = {
   ],
 };
 
+/**
+ * "Joy to the World" (Lowell Mason, 1839, after Handel), its first line,
+ * "Joy to the world, the Lord is come": the major scale, walking down from C
+ * to C, so it uses all seven diatonic notes. In C major, with α as F3, as in
+ * the story's naming: C is β, B η, A ε, G γ, F α, E ζ and D δ.
+ */
+const JOY_TO_THE_WORLD: Tune = {
+  name: 'Joy to the World',
+  keyDegree: 4, // C, β: the 5th note of our diatonic scale
+  tonicFrequency: 174.61, // F3
+  beatsPerMinute: 96,
+  melody: [
+    { beat: 0, notes: ['β2'] }, // Joy
+    { beat: 1, notes: ['η2'] }, // to
+    { beat: 1.75, notes: ['ε2'] }, // the
+    { beat: 2, notes: ['γ2'] }, // world,
+    { beat: 3.5, notes: ['α2'] }, // the
+    { beat: 4, notes: ['ζ1'] }, // Lord
+    { beat: 5, notes: ['δ1'] }, // is
+    { beat: 6, notes: ['β1'] }, // come!
+  ],
+};
+
 export const TUNES: Record<string, Tune> = {
   'linus-and-lucy': LINUS_AND_LUCY,
   'amazing-grace': AMAZING_GRACE,
   taps: TAPS,
+  'joy-to-the-world': JOY_TO_THE_WORLD,
 };
 
 /**
@@ -188,6 +220,43 @@ export const TUNES: Record<string, Tune> = {
  */
 export function tunesFromParams(params: URLSearchParams): Tune[] {
   return (params.get('tune') ?? '').split(',').flatMap((name) => TUNES[name.trim()] ?? []);
+}
+
+/** Our diatonic scale's letters, in order of pitch from α: its degrees, 0 to 6. */
+const DIATONIC_DEGREES = ['α', 'γ', 'ε', 'η', 'β', 'δ', 'ζ'];
+
+/**
+ * A note of a tune, moved into another version of the diatonic scale: the
+ * same scale degree and octave (counting from α1, as the tune is written),
+ * in `scale`, the diatonic scale picked out from another starting note
+ * (its 8 notes with their cents above that note).
+ *
+ * Its cents (above α1, as a tune's are) are kept relative to where the
+ * tune's own key note, `keyDegree`, falls, so the key note sounds where it
+ * always does and only the tuning around it changes. Or, given
+ * `transposedFrom`, the cents of the scale's first note above α1, the tune is
+ * truly transposed: every note at its own pitch in that scale. Null for a
+ * note outside the diatonic scale.
+ */
+export function tuneNoteInScale<T>(
+  name: string,
+  scale: { note: T; cents: number }[],
+  normalScale: number[],
+  keyDegree: number,
+  { transposedFrom = null }: { transposedFrom?: number | null } = {},
+): { note: T; cents: number } | null {
+  const [, letter, octave] = name.match(/^(\p{Script=Greek})(-?\d+)$/u) ?? [];
+  const degree = DIATONIC_DEGREES.indexOf(letter);
+  if (degree === -1) {
+    return null;
+  }
+
+  const octaves = Number(octave) - 1;
+  const cents =
+    transposedFrom !== null
+      ? transposedFrom + scale[degree].cents + 1200 * octaves
+      : scale[degree].cents - scale[keyDegree].cents + normalScale[keyDegree] + 1200 * octaves;
+  return { note: scale[degree].note, cents };
 }
 
 /**

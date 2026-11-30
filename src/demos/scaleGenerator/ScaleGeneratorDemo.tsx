@@ -8,6 +8,10 @@
  * With `pinned=1` too, the scale always starts at the base tone, so only its
  * shape changes.
  *
+ * With `diatonic=lydian` too, on the 12 chromatic notes, it picks out our
+ * diatonic scale from the note at the top: its notes ringed, a table of their
+ * gaps, and the play button plays it.
+ *
  * With `tune=linus-and-lucy` (or several, comma-separated), a button for
  * each plays an excerpt of a real piece in the scale, lighting up its notes on the circle as they sound.
  */
@@ -34,7 +38,12 @@ import {
   tableFromParams,
   maxSizeFromParams,
   modesFromParams,
+  LYDIAN_STEPS,
+  chromaticScaleFrom,
+  diatonicFromParams,
+  pythagoreanDiatonicCents,
   pinnedFromParams,
+  turnsFromParams,
   scaleFrom,
   startIndexFromParams,
   MIN_SIZE,
@@ -46,7 +55,7 @@ import {
   type OctaveChoice,
 } from './model';
 
-import { tunesFromParams, tuneNote, type Tune } from './tunes';
+import { tunesFromParams, tuneNote, tuneNoteInScale, type Tune } from './tunes';
 
 import '../demo.css';
 
@@ -72,7 +81,12 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   const [startIndex, setStartIndex] = useState(() => startIndexFromParams(params, aroundOctave));
   const [turn, setTurn] = useState(() => ({ count: 0, from: 0, to: aroundOctave[startIndex]?.cents ?? 0 }));
   const turnProgress = useSlide(turn.count, turn.count > 0, TURN_MS);
-  const rotation = hasModes ? turn.from + (turn.to - turn.from) * turnProgress : 0;
+  // With turn=0, the circle stays still and only the scale's notes move round it.
+  const [turns] = useState(() => turnsFromParams(params));
+
+  // With scale=0, no button to play the scale, e.g. when the demo plays a tune instead.
+  const [hasScaleButton] = useState(() => params.get('scale') !== '0');
+  const rotation = hasModes && turns ? turn.from + (turn.to - turn.from) * turnProgress : 0;
 
   // The notes of a scale being played, one after another.
   const scaleTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -82,6 +96,11 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   // Pieces in this scale, if the URL names any, to play on the circle, and
   // the one playing, until it ends or is stopped.
   const [tunes] = useState(() => tunesFromParams(params));
+
+  // With diatonic=lydian, our diatonic scale picked from the chromatic notes,
+  // from the note at the top.
+  const [hasDiatonic] = useState(() => hasModes && diatonicFromParams(params));
+  const diatonicScale = hasDiatonic ? chromaticScaleFrom(aroundOctave, startIndex, LYDIAN_STEPS) : null;
   const [playingTune, setPlayingTune] = useState<string | null>(null);
 
   // While Shift and/or Ctrl/⌘ are held, the octave they'd play in instead
@@ -199,7 +218,17 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
       ['bass', tune.bass ?? []],
     ] as const) {
       for (const event of events) {
-        const notes = event.notes.flatMap((name) => tuneNote(name, aroundOctave) ?? []);
+        // With a diatonic scale picked out, a diatonic tune plays in that version of the
+        // scale, from its 5th note (or whichever is the tune's key note), its key note at
+        // its usual pitch, so you hear how the tuning around it changes.
+        const notes = event.notes.flatMap(
+          (name) =>
+            (diatonicScale && tune.keyDegree !== undefined
+              ? tuneNoteInScale(name, diatonicScale, NORMAL_DIATONIC, tune.keyDegree, {
+                  transposedFrom: turns ? null : aroundOctave[startIndex].cents,
+                })
+              : tuneNote(name, aroundOctave)) ?? [],
+        );
         const sound = () =>
           void play(
             notes.map(({ cents }) => tune.tonicFrequency * 2 ** (cents / 1200 + playOctave)),
@@ -242,7 +271,12 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
     const playOctave = octaveFor(octave, { shift: false, down: false });
     const shift = isPinned ? aroundOctave[startIndex].cents : 0;
 
-    scaleFrom(aroundOctave, startIndex).forEach((note, index) => {
+    // Our diatonic scale, if it's picked out; otherwise every note, in turn.
+    const notes = diatonicScale
+      ? diatonicScale.map(({ note, cents }) => ({ ...note, cents: cents + aroundOctave[startIndex].cents }))
+      : scaleFrom(aroundOctave, startIndex);
+
+    notes.forEach((note, index) => {
       const sound = () =>
         void play(frequencyFor(note.cents - shift, playOctave, tone.baseFrequency), {
           id: note.id,
@@ -326,7 +360,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
       )}
 
       {/* A button for each piece; starting one stops any other. */}
-      {tunes.length > 0 && (
+      {tunes.length > 0 && !hasModes && (
         <div className="demo-toolbar scale-generator-modes">
           {tunes.map((tune) => (
             <button
@@ -350,7 +384,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
         <div className="demo-toolbar scale-generator-modes">
           <div className="demo-stepper" role="group" aria-labelledby={`${modesId}-label`}>
             <span id={`${modesId}-label`} className="scale-generator-modes-label">
-              Shift start note
+              {turns ? 'Shift start note' : 'Shift root note'}
             </span>
             {/* Each names the note it would put at the top. */}
             <button type="button" aria-label={`Start on ${noteAt(-1).label}`} onClick={() => shiftStart(-1)}>
@@ -360,12 +394,27 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
               <MathText text={noteAt(1).label} /> →
             </button>
           </div>
-          <button type="button" className="scale-generator-play" onClick={playScale}>
-            {/* Says which note it starts on, and announces it when that changes. */}▶ Play the scale from{' '}
-            <span aria-live="polite">
-              <MathText text={aroundOctave[startIndex].label} />
-            </span>
-          </button>
+          {hasScaleButton && (
+            <button type="button" className="scale-generator-play" onClick={playScale}>
+              {/* Says which note it starts on, and announces it when that changes. */}▶ Play the scale from{' '}
+              <span aria-live="polite">
+                <MathText text={aroundOctave[startIndex].label} />
+              </span>
+            </button>
+          )}
+
+          {/* Any pieces to play, beside the scale. */}
+          {tunes.map((tune) => (
+            <button
+              key={tune.name}
+              type="button"
+              className="scale-generator-play"
+              aria-pressed={playingTune === tune.name}
+              onClick={() => playTune(tune)}
+            >
+              ▶ {tune.name}
+            </button>
+          ))}
         </div>
       )}
 
@@ -381,10 +430,11 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
             move={move}
             extents={reachableNotes}
             rotation={rotation}
-            rotates={hasModes}
+            rotates={hasModes && turns}
             playingId={playing?.id}
             playingIds={playing?.ids}
-            ringedIds={parts.bass?.ids}
+            ringedIds={diatonicScale ? diatonicScale.map(({ note }) => note.id) : parts.bass?.ids}
+            ringedBaseId={diatonicScale && !turns ? diatonicScale[0].note.id : null}
             onActivate={playNote}
             label={
               hasModes
@@ -393,6 +443,51 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
             }
           />
         </div>
+
+        {/* With diatonic=lydian: the diatonic scale picked from the note at the top, and how far
+            each of its notes is from the usual (Pythagorean) diatonic scale. */}
+        {diatonicScale && (
+          <div className="scale-generator-statistics is-notes">
+            <div className="demo-panel-head demo-rows-head">
+              <strong>The scale</strong>
+              <span>in cents</span>
+            </div>
+            <div className="scale-generator-table-scroll">
+              <table className="scale-generator-table scale-generator-notes">
+                <thead>
+                  <tr>
+                    <th scope="col">Note</th>
+                    <th scope="col">Gap</th>
+                    <th scope="col">Difference</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {diatonicScale.map(({ note, cents }, index) => {
+                    const gap = index === 0 ? null : cents - diatonicScale[index - 1].cents;
+                    const difference = Math.round(cents - NORMAL_DIATONIC[index]);
+                    return (
+                      <tr key={index}>
+                        <th scope="row">
+                          <span
+                            className="scale-note-swatch"
+                            style={{ background: note.color.css }}
+                            aria-hidden="true"
+                          />
+                          <MathText text={note.label} />
+                        </th>
+                        <td>{gap === null ? '–' : Math.round(gap)}</td>
+                        <td className={difference === 0 ? 'is-zero' : 'is-off'}>
+                          {difference > 0 ? `+${difference}` : difference < 0 ? `−${-difference}` : '0'}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <p className="scale-generator-note">Difference: from our usual diatonic scale.</p>
+          </div>
+        )}
 
         {/* The notes and their cents, newest highlighted, in order around the octave. */}
         {tableKind === 'notes' && (
@@ -536,3 +631,6 @@ function notesColumns<T>(rows: T[], slots: number): { rows: T[]; toCome: number 
     return { rows: columnRows, toCome: perColumn - columnRows.length };
   });
 }
+
+/** The usual diatonic scale, in cents above its first note, to compare with. */
+const NORMAL_DIATONIC = pythagoreanDiatonicCents();

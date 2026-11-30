@@ -111,9 +111,26 @@ export const DEMOS: Record<string, DemoEntry> = {
       },
       {
         name: 'tune',
-        values: 'linus-and-lucy, amazing-grace, taps, comma-separated',
+        values: 'linus-and-lucy, amazing-grace, taps, joy-to-the-world, comma-separated',
         description:
           'A button for each, playing an excerpt of a piece in the scale at its own key’s pitch, lighting up its notes on the circle.',
+      },
+      {
+        name: 'turn',
+        values: '0',
+        description:
+          'With modes, keep the circle still: shifting moves where the scale starts around it, and everything plays at its real pitch, transposed.',
+      },
+      {
+        name: 'scale',
+        values: '0',
+        description: 'With modes, leave out the button that plays the scale, e.g. when there’s a tune to play instead.',
+      },
+      {
+        name: 'diatonic',
+        values: 'lydian',
+        description:
+          'With modes on the 12 chromatic notes: picks out our diatonic scale from the note at the top, its notes ringed, with a table of its gaps and how far each note is from the usual diatonic scale. Play the scale plays it.',
       },
       {
         name: 'pinned',
@@ -127,6 +144,16 @@ export const DEMOS: Record<string, DemoEntry> = {
       { name: 'α, β and γ on the octave circle', title: 'α, β and γ on the octave circle', query: 'size=3&fixed=1' },
       { name: 'The pentatonic circle', title: 'Five notes on the octave circle', query: 'size=5&fixed=1' },
       { name: 'The pentatonic scale from any note', title: 'Starting from any note', query: 'size=5&modes=1' },
+      {
+        name: 'The diatonic scale from any chromatic note, at the same pitch',
+        title: 'The diatonic scale on any note',
+        query: 'size=12&modes=1&pinned=1&diatonic=lydian',
+      },
+      {
+        name: 'Transposing Joy to the World around the chromatic notes',
+        title: 'Joy to the World, in every key',
+        query: 'size=12&modes=1&turn=0&diatonic=lydian&scale=0&tune=joy-to-the-world',
+      },
       {
         name: 'Pentatonic songs',
         title: 'Pentatonic songs',

@@ -51,6 +51,65 @@ export function pinnedFromParams(params: URLSearchParams): boolean {
 }
 
 /**
+ * Our diatonic scale (α γ ε η β δ ζ, the Lydian mode), in chromatic steps up
+ * from its first note: whole, whole, whole, half, whole, whole, half.
+ */
+export const LYDIAN_STEPS = [0, 2, 4, 6, 7, 9, 11, 12];
+
+/**
+ * Whether, with modes, the circle stays still (`?turn=0`): shifting moves
+ * which note the scale starts on around the fixed circle, instead of turning
+ * the circle to bring that note to the top. Then everything plays at its
+ * real pitch, so a scale or tune from another note is truly transposed.
+ */
+export function turnsFromParams(params: URLSearchParams): boolean {
+  return params.get('turn') !== '0';
+}
+
+/**
+ * Whether, with modes on the 12 chromatic notes, the circle picks out our
+ * diatonic scale from whichever note is at the top (`?diatonic=lydian`):
+ * its notes ringed, and a table of their gaps.
+ */
+export function diatonicFromParams(params: URLSearchParams): boolean {
+  return params.get('diatonic') === 'lydian';
+}
+
+/**
+ * A scale picked from the chromatic notes: the notes `steps` chromatic steps
+ * up from one of them, in order of pitch, with their cents above it. With
+ * Pythagorean tuning the chromatic steps aren't all the same size (90 or 114
+ * cents), so each starting note gives its own mix of gaps.
+ */
+export function chromaticScaleFrom<T extends { cents: number }>(
+  sortedNotes: T[],
+  startIndex: number,
+  steps: number[],
+): { note: T; cents: number }[] {
+  const start = sortedNotes[startIndex];
+  return steps.map((step) => {
+    const index = startIndex + step;
+    const note = sortedNotes[index % sortedNotes.length];
+    const octaves = Math.floor(index / sortedNotes.length);
+    return { note, cents: note.cents + 1200 * octaves - start.cents };
+  });
+}
+
+/**
+ * The diatonic scale as Pythagorean tuning makes it from its own first note
+ * (α γ ε η β δ ζ, then α an octave up), in cents above that note: what a
+ * scale picked from the chromatic notes is compared with.
+ */
+export function pythagoreanDiatonicCents(): number[] {
+  return [
+    ...circleNotes(7)
+      .map((note) => note.cents)
+      .sort((a, b) => a - b),
+    1200,
+  ];
+}
+
+/**
  * Which note the circle starts on, from `?start=ε`, as its index among the
  * notes in order around the octave (α first). Default α.
  */

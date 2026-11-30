@@ -1353,3 +1353,25 @@
   color: var(--demo-error);
   font-weight: 600;
 }
+
+/* The diatonic scale table: a note under it, and differences from the usual
+   scale stand out from zeros. */
+.scale-generator-note {
+  margin: 6px 2px 0;
+  font-size: 13px;
+  color: var(--demo-muted);
+}
+
+.scale-generator-table td.is-zero {
+  color: var(--demo-muted);
+}
+
+.scale-generator-table td.is-off {
+  color: var(--demo-error);
+  font-weight: 600;
+}
+
+/* Ringed notes other than the one set apart (e.g. a scale's first note). */
+.octave-circle-ring-sounding.is-dashed {
+  stroke-dasharray: 5 4;
+}

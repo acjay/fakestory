@@ -7,6 +7,9 @@ import {
   frequencyFor,
   maxSizeFromParams,
   octaveFor,
+  LYDIAN_STEPS,
+  chromaticScaleFrom,
+  pythagoreanDiatonicCents,
   scaleFrom,
   startIndexFromParams,
   scaleStepCaption,
@@ -16,7 +19,7 @@ import {
   statisticsTable,
 } from './model';
 import { ScaleGeneratorDemo } from './ScaleGeneratorDemo';
-import { tunesFromParams, tuneNote } from './tunes';
+import { tunesFromParams, tuneNote, tuneNoteInScale } from './tunes';
 
 describe('scale generator model', () => {
   it('starts at 12 notes, or the size in the embed URL', () => {
@@ -250,5 +253,111 @@ describe('scale generator tunes', () => {
     expect(html).toContain('▶ Linus and Lucy');
     expect(html).toContain('▶ Amazing Grace');
     expect(html).toContain('▶ Taps');
+  });
+});
+
+describe('the diatonic scale from any chromatic note', () => {
+  const chromatic = [...circleNotes(12)].sort((a, b) => a.cents - b.cents);
+  const gaps = (index: number) => {
+    const cents = chromaticScaleFrom(chromatic, index, LYDIAN_STEPS).map((step) => Math.round(step.cents));
+    return cents.slice(1).map((each, i) => each - cents[i]);
+  };
+
+  it('from α, is our diatonic scale, α γ ε η β δ ζ α', () => {
+    const fromAlpha = chromaticScaleFrom(chromatic, 0, LYDIAN_STEPS);
+
+    expect(fromAlpha.map(({ note }) => note.label)).toEqual(['α', 'γ', 'ε', 'η', 'β', 'δ', 'ζ', 'α']);
+    expect(fromAlpha.map(({ cents }) => Math.round(cents))).toEqual(pythagoreanDiatonicCents().map(Math.round));
+  });
+
+  it('from other notes, has its own gaps', () => {
+    expect(gaps(0)).toEqual([204, 204, 204, 90, 204, 204, 90]);
+    expect(new Set(chromatic.map((_, index) => gaps(index).join(','))).size).toBeGreaterThan(1);
+  });
+
+  it('offers Joy to the World beside the scale, using all seven diatonic notes', () => {
+    const tune = tunesFromParams(new URLSearchParams('tune=joy-to-the-world'))[0];
+    const letters = new Set(
+      tune.melody.flatMap((event) => event.notes).map((name) => tuneNote(name, chromatic)?.note.label),
+    );
+    const html = renderToStaticMarkup(
+      <ScaleGeneratorDemo
+        params={new URLSearchParams('size=12&modes=1&pinned=1&diatonic=lydian&tune=joy-to-the-world')}
+        title="Diatonic"
+      />,
+    );
+
+    expect([...letters].sort()).toEqual(['α', 'β', 'γ', 'δ', 'ε', 'ζ', 'η']);
+    expect(html).toContain('▶ Joy to the World');
+  });
+
+  it('plays Joy to the World in the scale picked out, from its 5th note', () => {
+    const tune = tunesFromParams(new URLSearchParams('tune=joy-to-the-world'))[0];
+    const inScale = (index: number) =>
+      tune.melody.map((event) => {
+        const placed = tuneNoteInScale(
+          event.notes[0],
+          chromaticScaleFrom(chromatic, index, LYDIAN_STEPS),
+          pythagoreanDiatonicCents(),
+          tune.keyDegree!,
+        )!;
+        return [placed.note.label, Math.round(placed.cents)];
+      });
+
+    // From α, as written: β2 η2 ε2 γ2 α2 ζ1 δ1 β1, in C major.
+    expect(inScale(0)).toEqual([
+      ['β', 1902],
+      ['η', 1812],
+      ['ε', 1608],
+      ['γ', 1404],
+      ['α', 1200],
+      ['ζ', 1110],
+      ['δ', 906],
+      ['β', 702],
+    ]);
+
+    // From θ, the 5th note is ι: the tune starts and ends there, at the same pitch, but
+    // the notes between are tuned differently.
+    const fromTheta = inScale(1);
+    expect(fromTheta[0]).toEqual(['ι', 1902]);
+    expect(fromTheta[7]).toEqual(['ι', 702]);
+    expect(fromTheta.map(([, cents]) => cents)).not.toEqual(inScale(0).map(([, cents]) => cents));
+  });
+
+  it('transposes Joy to the World onto the scale picked out, every note at its own pitch, with turn=0', () => {
+    const tune = tunesFromParams(new URLSearchParams('tune=joy-to-the-world'))[0];
+    const transposed = (index: number) =>
+      tune.melody.map((event) => {
+        const placed = tuneNoteInScale(
+          event.notes[0],
+          chromaticScaleFrom(chromatic, index, LYDIAN_STEPS),
+          pythagoreanDiatonicCents(),
+          tune.keyDegree!,
+          { transposedFrom: chromatic[index].cents },
+        )!;
+        return [placed.note.label, Math.round(placed.cents)];
+      });
+
+    expect(transposed(0)[0]).toEqual(['β', 1902]); // from α, as written
+    expect(transposed(1)[0]).toEqual(['ι', 2016]); // from θ: starts on ι, at ι's own pitch
+    expect(transposed(1)[7]).toEqual(['ι', 816]);
+  });
+
+  it('keeps the circle still with turn=0, the scale’s first note ringed solid', () => {
+    const html = renderToStaticMarkup(
+      <ScaleGeneratorDemo params={new URLSearchParams('size=12&modes=1&turn=0&diatonic=lydian')} title="Diatonic" />,
+    );
+
+    expect(html.match(/octave-circle-ring-sounding is-dashed/g)).toHaveLength(6);
+    expect(html.match(/class="octave-circle-ring-sounding"/g)).toHaveLength(1);
+  });
+
+  it('shows the scale’s notes, gaps and differences in a table', () => {
+    const html = renderToStaticMarkup(
+      <ScaleGeneratorDemo params={new URLSearchParams('size=12&modes=1&pinned=1&diatonic=lydian')} title="Diatonic" />,
+    );
+
+    expect(html).toContain('<strong>The scale</strong>');
+    expect(html.match(/<td class="is-zero">0<\/td>/g)).toHaveLength(8); // from α, nothing differs
   });
 });
