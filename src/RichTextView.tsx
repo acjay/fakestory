@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from 'react';
 
 import { DynamicNumber } from './DynamicNumber';
 import { Footnote } from './Footnote';
-import { GlossaryTerm, useTermFinder } from './glossary';
+import { GlossaryTerm, useTermFinder, WithoutTerms } from './glossary';
 import { safeHref } from './links';
 import { MathExpression } from './MathExpression';
 import { withAccidentals } from './music/accidentals';
@@ -20,6 +20,7 @@ import { useStoryLinks } from './storyLinks';
  */
 export function RichTextView({ values }: { values: RichText[] }) {
   const { footnotes } = useReferences();
+  const findTerms = useTermFinder();
 
   return (
     <>
@@ -28,14 +29,29 @@ export function RichTextView({ values }: { values: RichText[] }) {
         const note = group.footnote ? footnotes[group.footnote] : undefined;
 
         // Runs have no IDs and never reorder within a render, so index keys are fine.
+        if (!note) {
+          return <Fragment key={index}>{runs}</Fragment>;
+        }
+
+        // Words with a footnote open the footnote, which links to any glossary terms among them.
         return (
-          <Fragment key={index}>
-            {note ? <Footnote note={<RichTextView values={note} />}>{runs}</Footnote> : runs}
-          </Fragment>
+          <Footnote key={index} note={<RichTextView values={note} />} terms={termsIn(group.runs, findTerms)}>
+            <WithoutTerms>{runs}</WithoutTerms>
+          </Footnote>
         );
       })}
     </>
   );
+}
+
+/** The glossary terms used in some runs' text, each once, in order. */
+function termsIn(runs: RichText[], findTerms: ReturnType<typeof useTermFinder>): string[] {
+  const text = runs
+    .filter((run) => run.type === 'text' && !run.href && !run.annotations?.code)
+    .map((run) => run.plain_text)
+    .join('');
+  const ids = findTerms(text).flatMap((part) => (typeof part === 'string' ? [] : [part.termId]));
+  return [...new Set(ids)];
 }
 
 type RunGroup = { footnote?: string; runs: RichText[] };

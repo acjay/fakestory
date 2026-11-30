@@ -477,6 +477,21 @@ li > p {
 .detail-text {
   outline: none;
 }
+/* Below a footnote on words that are also glossary terms: links to their entries. */
+.detail-see-also {
+  display: block;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #bbc9bd;
+}
+.detail-see-also-item {
+  display: block;
+}
+.detail-see-also .glossary-term {
+  color: #244f49;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .detail-back {
   display: block;
   margin: -4px 0 8px -6px;
@@ -714,6 +729,12 @@ th {
   }
   .detail-back {
     color: #b4cabd;
+  }
+  .detail-see-also {
+    border-color: #6a7b70;
+  }
+  .detail-see-also .glossary-term {
+    color: #a5d1bb;
   }
   .footnote-marker {
     color: #a5d1bb;

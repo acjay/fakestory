@@ -36,6 +36,30 @@ describe('glossary import', () => {
     expect(definitions).toEqual({ d1: { definition: [text('A 3:2 ratio.')], synonyms: ['fifth', 'P5'] } });
   });
 
+  it('reads the name to use, and other names, separated by a semicolon', () => {
+    const definitions = selectGlossary([
+      comment('d1', 'Glossary (use: scale): A set of notes.'),
+      comment('d2', 'Glossary (Use: perfect fifth; also: fifth, P5): A 3:2 ratio.'),
+    ]);
+
+    expect(definitions).toEqual({
+      d1: { definition: [text('A set of notes.')], name: 'scale', synonyms: [] },
+      d2: { definition: [text('A 3:2 ratio.')], name: 'perfect fifth', synonyms: ['fifth', 'P5'] },
+    });
+  });
+
+  it('names an entry by "use:", keeping the anchored words as another name unless they are its plural', () => {
+    const { glossary } = buildGlossary([anchor('d1', 'scales'), anchor('d2', 'fifths')], {
+      d1: { definition: [text('A set of notes.')], name: 'scale', synonyms: [] },
+      d2: { definition: [text('A 3:2 ratio.')], name: 'perfect fifth', synonyms: ['P5'] },
+    });
+
+    expect(glossary).toEqual({
+      scale: { name: 'scale', definition: [text('A set of notes.')] },
+      'perfect-fifth': { name: 'perfect fifth', synonyms: ['fifths', 'P5'], definition: [text('A 3:2 ratio.')] },
+    });
+  });
+
   it('names each entry after its anchored words', () => {
     const { glossary, problems } = buildGlossary([anchor('d1', ' perfect fifth ')], {
       d1: { definition: [text('A 3:2 ratio.')], synonyms: ['fifth'] },

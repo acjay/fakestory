@@ -224,6 +224,24 @@ export function DetailTrail({ termId, children, label }: { termId?: string; chil
   );
 }
 
+/** Links to glossary entries, below a footnote about words that are also terms. */
+export function GlossaryLinks({ termIds }: { termIds: string[] }) {
+  const { glossary } = useReferences();
+
+  return (
+    <span className="detail-see-also">
+      {termIds.map((termId) => (
+        <span key={termId} className="detail-see-also-item">
+          See glossary entry for{' '}
+          <GlossaryTerm termId={termId}>
+            <em>{glossary[termId]?.name}</em>
+          </GlossaryTerm>
+        </span>
+      ))}
+    </span>
+  );
+}
+
 function titleCase(name: string): string {
   return name.charAt(0).toUpperCase() + name.slice(1);
 }

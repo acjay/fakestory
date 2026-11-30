@@ -1,6 +1,6 @@
 import { useRef, type MouseEvent, type ReactNode } from 'react';
 
-import { DetailTrail } from './glossary';
+import { DetailTrail, GlossaryLinks } from './glossary';
 import { useKeepInWindow, usePopup } from './usePopup';
 
 type Props = {
@@ -19,6 +19,9 @@ type Props = {
    * added to its name for screen readers, e.g. "400Hz (about this number)".
    */
   marker?: boolean;
+
+  /** Glossary terms in the anchored text: the note links to their entries. */
+  terms?: string[];
 };
 
 /**
@@ -29,7 +32,7 @@ type Props = {
  * The ♪ is the real button, so keyboard and screen-reader users get a single
  * focusable control. Clicking the text is a convenience for pointer users.
  */
-export function Footnote({ children, note, label = 'Footnote', marker = true }: Props) {
+export function Footnote({ children, note, label = 'Footnote', marker = true, terms = [] }: Props) {
   const { open, toggle, containerRef, popupId } = usePopup<HTMLSpanElement>();
   const popupRef = useRef<HTMLSpanElement>(null);
   useKeepInWindow(popupRef, open);
@@ -80,7 +83,10 @@ export function Footnote({ children, note, label = 'Footnote', marker = true }: 
 
         {open && (
           <span id={popupId} className="detail-body" ref={popupRef}>
-            <DetailTrail label={label}>{note}</DetailTrail>
+            <DetailTrail label={label}>
+              {note}
+              {terms.length > 0 && <GlossaryLinks termIds={terms} />}
+            </DetailTrail>
           </span>
         )}
       </span>

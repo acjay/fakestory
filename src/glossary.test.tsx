@@ -79,3 +79,21 @@ describe('glossary terms in the story', () => {
     expect(html).not.toContain('glossary-term');
   });
 });
+
+describe('glossary terms with a footnote', () => {
+  it('open the footnote, not the term', () => {
+    const blocks: Block[] = [
+      {
+        id: 'p',
+        type: 'paragraph',
+        paragraph: { rich_text: [text('Called '), text('Pythagorean tuning', { footnote: 'n' })] },
+      },
+    ];
+    const html = renderToStaticMarkup(
+      <Reader story={{ title: 'T', blocks, glossary, footnotes: { n: [text('A note.')] } }} />,
+    );
+
+    expect(html).toContain('class="footnote"');
+    expect(html).not.toContain('glossary-term');
+  });
+});
