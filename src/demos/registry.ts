@@ -162,6 +162,20 @@ export const DEMOS: Record<string, DemoEntry> = {
           ['Start with α, β, γ, δ and ε', 'Add 702 cents to ε to get ζ', 'Add 702 cents to ζ to get η'].join('|'),
       },
       {
+        name: 'From diatonic to chromatic (step-through)',
+        title: 'From 7 notes to 12',
+        query:
+          'size=7&max=12&table=notes&captions=' +
+          [
+            'Start with the seven diatonic notes, α to η',
+            'Add 702 cents to η to get θ',
+            'Add 702 cents to θ to get ι',
+            'Add 702 cents to ι to get κ',
+            'Add 702 cents to κ to get λ',
+            'Add 702 cents to λ to get μ',
+          ].join('|'),
+      },
+      {
         name: 'From α to β to γ (step-through)',
         title: 'From α to β to γ',
         query:

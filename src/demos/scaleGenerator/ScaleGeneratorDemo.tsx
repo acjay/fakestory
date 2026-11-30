@@ -149,6 +149,9 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   }
   const table = statisticsTable(size);
 
+  // How many rows the notes table holds room for: every note a step-through will reach.
+  const noteSlots = captions ? Math.max(maxSize, size) : size;
+
   // Keep the current size's row in view, scrolling only the table's own box.
   const tableScroll = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -399,37 +402,65 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
               <span>in cents</span>
             </div>
 
-            <div className="scale-generator-table-scroll">
-              <table className="scale-generator-table scale-generator-notes">
-                <thead>
-                  <tr>
-                    <th scope="col">Note</th>
-                    <th scope="col">Cents</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {noteRows(size).map((row) => {
-                    const isNewest = size > startSize && row.id === settled[size - 1].id;
-                    return (
-                      <tr
-                        key={row.id}
-                        className={isNewest ? 'is-current' : undefined}
-                        aria-current={isNewest || undefined}
-                      >
-                        <th scope="row">
-                          <span
-                            className="scale-note-swatch"
-                            style={{ background: row.color.css }}
-                            aria-hidden="true"
-                          />
-                          <MathText text={row.name} />
-                        </th>
-                        <td>{Math.round(row.cents)}</td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+            {/* Side by side in two halves past 7 notes, to save height. */}
+            <div className="scale-notes-columns">
+              {notesColumns(noteRows(size), noteSlots).map((column, index) => (
+                <div key={index} className="scale-notes-column">
+                  <div className="scale-generator-table-scroll">
+                    <table className="scale-generator-table scale-generator-notes">
+                      <thead>
+                        <tr>
+                          <th scope="col">Note</th>
+                          <th scope="col">Cents</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {column.rows.map((row) => {
+                          const isNewest = size > startSize && row.id === settled[size - 1].id;
+                          return (
+                            <tr
+                              key={row.id}
+                              className={isNewest ? 'is-current' : undefined}
+                              aria-current={isNewest || undefined}
+                            >
+                              <th scope="row">
+                                <span
+                                  className="scale-note-swatch"
+                                  style={{ background: row.color.css }}
+                                  aria-hidden="true"
+                                />
+                                <MathText text={row.name} />
+                              </th>
+                              <td>{Math.round(row.cents)}</td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  {/* In a step-through, room below for the notes still to come, so the demo (and
+                      the page under it) doesn't grow as they're added. Invisible rows the same size. */}
+                  {column.toCome > 0 && (
+                    <table
+                      className="scale-generator-table scale-generator-notes scale-notes-to-come"
+                      aria-hidden="true"
+                    >
+                      <tbody>
+                        {Array.from({ length: column.toCome }, (_, i) => (
+                          <tr key={i}>
+                            <th scope="row">
+                              <span className="scale-note-swatch" />
+                              &nbsp;
+                            </th>
+                            <td>&nbsp;</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
         )}
@@ -488,3 +519,20 @@ const TURN_MS = 600;
 
 /** The time between notes when playing a scale. */
 const SCALE_NOTE_MS = 450;
+
+/** Past this many notes, the notes table splits into two halves side by side. */
+const MAX_NOTES_IN_ONE_COLUMN = 7;
+
+/**
+ * The notes table's rows, as one column or two halves (the first half
+ * longer), and how many empty rows each needs below to fill `slots`.
+ */
+function notesColumns<T>(rows: T[], slots: number): { rows: T[]; toCome: number }[] {
+  const columnCount = slots > MAX_NOTES_IN_ONE_COLUMN ? 2 : 1;
+  const perColumn = Math.ceil(slots / columnCount);
+
+  return Array.from({ length: columnCount }, (_, index) => {
+    const columnRows = rows.slice(index * perColumn, (index + 1) * perColumn);
+    return { rows: columnRows, toCome: perColumn - columnRows.length };
+  });
+}
