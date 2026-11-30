@@ -21,12 +21,16 @@ export type ToneSettings = {
 
   /** How many harmonics tones use. */
   partials: number;
+
+  /** Whether demos and notes make any sound. Off mutes everything, for a quiet look around. */
+  sound: boolean;
 };
 
 export const DEFAULT_TONE: ToneSettings = {
   baseFrequency: DEFAULT_BASE_FREQUENCY,
   profile: 'square',
   partials: 16,
+  sound: true,
 };
 
 export const TONE_LIMITS = {
@@ -69,7 +73,13 @@ export function normalizeTone(value: unknown): ToneSettings {
       Number.isInteger(partials) && partials >= minPartials && partials <= maxPartials
         ? partials
         : DEFAULT_TONE.partials,
+    sound: typeof input.sound === 'boolean' ? input.sound : DEFAULT_TONE.sound,
   };
+}
+
+/** Whether sound is on right now, for code that's about to make some. */
+export function isSoundOn(): boolean {
+  return toneStore().get().sound;
 }
 
 export type ToneStore = {

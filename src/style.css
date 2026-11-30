@@ -128,6 +128,9 @@ a {
   font-size: 15px;
   line-height: 1.3;
 }
+.header-menu-panel.is-wide {
+  max-width: min(460px, calc(100vw - 32px));
+}
 .header-menu-list {
   margin: 0;
   padding: 0;

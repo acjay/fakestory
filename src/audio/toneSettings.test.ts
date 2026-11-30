@@ -31,7 +31,7 @@ const blockedStorage = {
 
 describe('tone settings', () => {
   it('default to 200 Hz, square, 16 harmonics', () => {
-    expect(DEFAULT_TONE).toEqual({ baseFrequency: 200, profile: 'square', partials: 16 });
+    expect(DEFAULT_TONE).toEqual({ baseFrequency: 200, profile: 'square', partials: 16, sound: true });
     expect(toneVoice(DEFAULT_TONE)).toEqual({ kind: 'harmonic', profile: 'square', partials: 16 });
   });
 
@@ -56,6 +56,7 @@ describe('tone settings', () => {
       baseFrequency: 150,
       profile: 'triangle',
       partials: 16,
+      sound: true,
     });
   });
 
@@ -100,7 +101,7 @@ describe('tone settings', () => {
     storage.setItem('fakestory.tone', JSON.stringify({ baseFrequency: 120, profile: 'sawtooth', partials: 8 }));
     window.dispatchEvent(Object.assign(new Event('storage'), { key: 'fakestory.tone' }));
 
-    expect(store.get()).toEqual({ baseFrequency: 120, profile: 'sawtooth', partials: 8 });
+    expect(store.get()).toEqual({ baseFrequency: 120, profile: 'sawtooth', partials: 8, sound: true });
     expect(calls).toBe(1);
   });
 

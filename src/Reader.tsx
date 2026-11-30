@@ -1,6 +1,8 @@
 import { useMemo } from 'react';
 
 import { Blocks } from './BlockView';
+import { ControlsMenu } from './ControlsMenu';
+import { InStoryContext } from './demos/inStory';
 import { LinksMenu } from './HeaderLinks';
 import type { Story } from './model';
 import { ReferencesProvider } from './references';
@@ -30,19 +32,23 @@ export function Reader({ story }: { story: Story }) {
               </span>
             </a>
             <div className="site-header-end">
+              <ControlsMenu />
               <LinksMenu />
             </div>
           </header>
 
-          <article>
-            <div className="hero">
-              <h1>{story.title}</h1>
-            </div>
+          {/* Demos in the story use the header's controls, not their own ♪ button. */}
+          <InStoryContext.Provider value={true}>
+            <article>
+              <div className="hero">
+                <h1>{story.title}</h1>
+              </div>
 
-            <div className="reading">
-              <Blocks blocks={story.blocks} />
-            </div>
-          </article>
+              <div className="reading">
+                <Blocks blocks={story.blocks} />
+              </div>
+            </article>
+          </InStoryContext.Provider>
         </main>
       </StoryLinksProvider>
     </ReferencesProvider>

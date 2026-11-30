@@ -1224,3 +1224,51 @@
     font-size: 13px;
   }
 }
+
+/* --- The site header's controls menu (see ControlsMenu.tsx) --------------- */
+
+.demo.controls-panel {
+  margin: 0;
+  padding: 6px 4px;
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.controls-label,
+.controls-heading {
+  font-weight: 600;
+}
+
+.controls-heading {
+  margin: 14px 0 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--demo-border);
+}
+
+/* The sound switch: on is filled, like a pressed button. */
+.demo .controls-switch {
+  min-width: 64px;
+  min-height: 36px;
+}
+
+.demo .controls-switch[aria-checked='true'] {
+  background: var(--demo-accent);
+  border-color: var(--demo-accent);
+  color: var(--demo-accent-text);
+  font-weight: 600;
+}
+
+/* The tone settings, in place rather than in their own floating panel. */
+.tone-settings-panel.controls-tone {
+  position: static;
+  width: auto;
+  padding: 0 !important;
+  border: 0;
+  box-shadow: none;
+  background: none !important;
+}

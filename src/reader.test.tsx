@@ -2,9 +2,11 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
 import { fixture } from './fixture';
+import { ControlsPanel } from './ControlsMenu';
 import { LinksList } from './HeaderLinks';
 import { parseGlossaryLink, safeHref } from './links';
 import type { Block, RichText, Story } from './model';
+import { NoteButtonsDemo } from './demos/noteButtons/NoteButtonsDemo';
 import { Reader } from './Reader';
 
 // No images are committed for tests: pretend one exists.
@@ -201,5 +203,24 @@ describe('header', () => {
     expect(html).toContain('Source code on GitHub');
     expect(html).toContain('<a href="/demos/" class="header-menu-item">');
     expect(html).toContain('<a href="https://acjay.com" class="header-menu-item">');
+  });
+
+  it('has a controls menu, with the sound switch and the tone settings', () => {
+    const html = renderToStaticMarkup(<Reader story={fixture} />);
+    const panel = renderToStaticMarkup(<ControlsPanel />);
+
+    expect(html).toMatch(/<button type="button" class="header-menu-button" aria-label="Controls"/);
+    expect(panel).toMatch(/role="switch" class="controls-switch" aria-checked="true"[^>]*>On</);
+    expect(panel).toContain('aria-label="Harmonic profile"');
+  });
+
+  it('leaves out the demos’ own ♪ button in the story, but not on their own pages', () => {
+    const embed = (url: string): Block => ({ id: 'e', type: 'embed', embed: { url } });
+    const story = { ...fixture, blocks: [embed('https://fakestory.alanjay1.workers.dev/demos/note-buttons/')] };
+
+    expect(renderToStaticMarkup(<Reader story={story} />)).not.toContain('tone-settings-button');
+    expect(renderToStaticMarkup(<NoteButtonsDemo params={new URLSearchParams('')} title="Alone" />)).toContain(
+      'tone-settings-button',
+    );
   });
 });

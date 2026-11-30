@@ -9,6 +9,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 
+import { isSoundOn } from '../../audio/toneSettings';
 import { audioEngine, AudioUnavailableError, type Sound } from '../../audio/engine';
 import type { Articulation, HarmonicProfile, Voice } from '../../audio/voices';
 import { NumberField } from '../NumberField';
@@ -93,6 +94,11 @@ export function HarmonicToneDemo({ params, title }: { params: URLSearchParams; t
   async function start(voice: Voice, next: Playback, articulation: Articulation = 'sustain') {
     sound.current?.stop();
     setError(null);
+
+    // Muted from the controls.
+    if (!isSoundOn()) {
+      return;
+    }
 
     try {
       const started = await audioEngine().play([fundamental], { owner, voice, articulation });

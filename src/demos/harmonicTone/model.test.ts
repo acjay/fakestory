@@ -24,7 +24,12 @@ describe('harmonic tone settings from the embed URL', () => {
   });
 
   it('start from the reader’s tone settings when the URL doesn’t set them', () => {
-    const settings = settingsFromParams(params(''), { baseFrequency: 120, profile: 'triangle', partials: 8 });
+    const settings = settingsFromParams(params(''), {
+      baseFrequency: 120,
+      profile: 'triangle',
+      partials: 8,
+      sound: true,
+    });
 
     expect(settings).toMatchObject({ fundamental: 120, profile: 'triangle' });
   });
@@ -34,6 +39,7 @@ describe('harmonic tone settings from the embed URL', () => {
       baseFrequency: 300,
       profile: 'square',
       partials: 16,
+      sound: true,
     });
 
     expect(settings).toMatchObject({ fundamental: 110, profile: 'sawtooth' });
