@@ -127,7 +127,7 @@ const AMAZING_GRACE: Tune = {
 };
 
 /**
- * "Taps", the bugle call (1862), at ♩ = 40, sounding in B♭ as a B♭ bugle
+ * "Taps", the bugle call (1862), at ♩ = 80, sounding in B♭ as a B♭ bugle
  * plays it. A bugle can only play its harmonic series, and Taps uses the 3rd
  * to 6th harmonics: a major triad (here B♭, D, F, and F an octave up), from
  * the major pentatonic, which it shares with every bugle call. With α as B♭:
@@ -137,7 +137,7 @@ const AMAZING_GRACE: Tune = {
 const TAPS: Tune = {
   name: 'Taps',
   tonicFrequency: 233.08, // B♭3
-  beatsPerMinute: 40,
+  beatsPerMinute: 80,
   melody: [
     // Day is done,
     { beat: 0, notes: ['β1'] },
