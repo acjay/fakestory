@@ -209,14 +209,14 @@ describe('scale generator tunes', () => {
     expect(tuneNote('ζ1', pentatonic)).toBeNull(); // not in a 5-note scale
   });
 
-  it('plays Linus and Lucy entirely within the pentatonic', () => {
+  it('plays Linus and Lucy entirely within the pentatonic, melody and bass', () => {
     const tune = tuneFromParams(new URLSearchParams('tune=linus-and-lucy'))!;
-    const notes = tune.events.flatMap((event) => event.notes);
 
-    expect(notes.every((name) => tuneNote(name, pentatonic))).toBe(true);
-    expect(tune.events.map((event) => event.beat)).toEqual(
-      [...tune.events.map((event) => event.beat)].sort((a, b) => a - b),
-    );
+    for (const part of [tune.melody, tune.bass!]) {
+      expect(part.flatMap((event) => event.notes).every((name) => tuneNote(name, pentatonic))).toBe(true);
+      expect(part.map((event) => event.beat)).toEqual([...part.map((event) => event.beat)].sort((a, b) => a - b));
+    }
+    expect(tuneNote('δ-1', pentatonic)!.cents).toBeCloseTo(906 - 2400, 0); // the bass's low F
   });
 
   it('shows a play button for the tune', () => {

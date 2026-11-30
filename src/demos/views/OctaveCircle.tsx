@@ -40,6 +40,12 @@ type Props = {
   playingIds?: string[];
 
   /**
+   * Notes sounding in a second part, e.g. a tune's bass under its melody:
+   * ringed in their color, rather than highlighted.
+   */
+  ringedIds?: string[];
+
+  /**
    * A note sliding into place: drawn on the outer ring, on top of the notes
    * it passes, and left out of gap labels and ring placement until it lands.
    */
@@ -93,6 +99,7 @@ export function OctaveCircle({
   showGaps = true,
   playingId = null,
   playingIds = [],
+  ringedIds = [],
   movingId = null,
   move = null,
   onActivate,
@@ -222,6 +229,16 @@ export function OctaveCircle({
             {isInward && <line className="octave-circle-tick" x1={ringX} y1={ringY} x2={x} y2={y} />}
             {/* A ring pulsing out from the note while it sounds. */}
             {isPlaying && <circle className="note-pulse" cx={x} cy={y} r={markRadius} stroke={note.color.css} />}
+            {/* Sounding in a second part: a ring around the note. */}
+            {ringedIds.includes(note.id) && (
+              <circle
+                className="octave-circle-ring-sounding"
+                cx={x}
+                cy={y}
+                r={markRadius + 7}
+                stroke={note.color.css}
+              />
+            )}
             <circle className="octave-circle-focus" cx={x} cy={y} r={markRadius + 4} />
             <circle cx={x} cy={y} r={markRadius} fill={note.color.css} />
             <NoteLabel

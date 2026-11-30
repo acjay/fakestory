@@ -60,7 +60,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   const [captions] = useState(() => captionsFromParams(params));
   const [startSize] = useState(size);
   const [octave, setOctave] = useState<OctaveChoice>(0);
-  const { tone, playing, error, play } = useNotePlayer();
+  const { tone, playing, parts, error, play } = useNotePlayer();
 
   // Modes: which note is at the top, and the turn that brings it there. The
   // circle's rotation only ever adds up (or down), so going round past α it
@@ -190,23 +190,30 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
     const playOctave = octaveFor(octave, { shift: false, down: false });
     const msPerBeat = 60_000 / tune.beatsPerMinute;
 
-    for (const event of tune.events) {
-      const notes = event.notes.flatMap((name) => tuneNote(name, aroundOctave) ?? []);
-      const sound = () =>
-        void play(
-          notes.map(({ cents }) => tune.tonicFrequency * 2 ** (cents / 1200 + playOctave)),
-          {
-            id: notes.map(({ note }) => note.id).join(' '),
-            ids: notes.map(({ note }) => note.id),
-            text: `Playing ${tune.name}: ${event.notes.join(' and ')}`,
-          },
-        );
+    // The melody, then the bass alongside it, each in its own part.
+    for (const [part, events] of [
+      ['melody', tune.melody],
+      ['bass', tune.bass ?? []],
+    ] as const) {
+      for (const event of events) {
+        const notes = event.notes.flatMap((name) => tuneNote(name, aroundOctave) ?? []);
+        const sound = () =>
+          void play(
+            notes.map(({ cents }) => tune.tonicFrequency * 2 ** (cents / 1200 + playOctave)),
+            {
+              id: notes.map(({ note }) => note.id).join(' '),
+              ids: notes.map(({ note }) => note.id),
+              text: `Playing ${tune.name}`,
+            },
+            { part: part === 'melody' ? undefined : part },
+          );
 
-      // The first notes right away, from the click, so browsers allow the sound.
-      if (event.beat === 0) {
-        sound();
-      } else {
-        scaleTimers.current.push(setTimeout(sound, event.beat * msPerBeat));
+        // The first notes right away, from the click, so browsers allow the sound.
+        if (event.beat === 0) {
+          sound();
+        } else {
+          scaleTimers.current.push(setTimeout(sound, event.beat * msPerBeat));
+        }
       }
     }
   }
@@ -351,6 +358,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
             rotates={hasModes}
             playingId={playing?.id}
             playingIds={playing?.ids}
+            ringedIds={parts.bass?.ids}
             onActivate={playNote}
             label={
               hasModes

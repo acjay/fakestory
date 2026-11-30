@@ -1,6 +1,9 @@
 /**
  * Plays one note or chord at a time for a demo, in the reader's shared tone, and keeps
  * track of what's sounding so the demo can highlight it and announce it.
+ *
+ * A demo can also play separate parts at once, e.g. a tune's melody and its
+ * bass: each part plays one note or chord at a time, alongside the others.
  */
 
 import { useEffect, useId, useRef, useState } from 'react';
@@ -20,20 +23,29 @@ export type Playing = {
   text: string;
 };
 
+/** The part a note plays in, unless it says otherwise. */
+const MAIN = 'main';
+
 export function useNotePlayer() {
-  const [playing, setPlaying] = useState<Playing | null>(null);
+  // What's sounding in each part.
+  const [parts, setParts] = useState<Record<string, Playing | null>>({});
   const [error, setError] = useState<string | null>(null);
 
   const owner = useId();
-  const sound = useRef<Sound | null>(null);
+  const sounds = useRef(new Map<string, Sound>());
   const tone = useToneSettings();
 
-  // Stop when the demo goes away.
-  useEffect(() => () => sound.current?.stop(), []);
+  const setPart = (part: string, playing: Playing | null) => setParts((current) => ({ ...current, [part]: playing }));
 
-  /** Play a note or chord, struck like a string, replacing whatever this demo was playing. */
-  async function play(frequencies: number | number[], now: Playing) {
-    sound.current?.stop();
+  // Stop when the demo goes away.
+  useEffect(() => () => sounds.current.forEach((sound) => sound.stop()), []);
+
+  /**
+   * Play a note or chord, struck like a string, replacing whatever this demo
+   * was playing in the same part (by default, its only one).
+   */
+  async function play(frequencies: number | number[], now: Playing, { part = MAIN }: { part?: string } = {}) {
+    sounds.current.get(part)?.stop();
     setError(null);
 
     try {
@@ -42,20 +54,20 @@ export function useNotePlayer() {
         voice: toneVoice(tone),
         articulation: 'struck',
       });
-      sound.current = started;
-      setPlaying(now);
+      sounds.current.set(part, started);
+      setPart(part, now);
 
       await started.finished;
-      if (sound.current === started) {
-        sound.current = null;
-        setPlaying(null);
+      if (sounds.current.get(part) === started) {
+        sounds.current.delete(part);
+        setPart(part, null);
       }
     } catch (caught) {
-      sound.current = null;
-      setPlaying(null);
+      sounds.current.delete(part);
+      setPart(part, null);
       setError(caught instanceof AudioUnavailableError ? caught.message : 'Audio could not start.');
     }
   }
 
-  return { tone, playing, error, play };
+  return { tone, playing: parts[MAIN] ?? null, parts, error, play };
 }

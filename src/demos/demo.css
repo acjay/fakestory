@@ -1019,3 +1019,10 @@
   padding: 0 14px;
   font-weight: 600;
 }
+
+/* A note sounding in a second part, e.g. a tune's bass: ringed in its color. */
+.octave-circle-ring-sounding {
+  fill: none;
+  stroke-width: 3;
+  pointer-events: none;
+}
