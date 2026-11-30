@@ -1,8 +1,11 @@
 /**
- * Icon links in the site header: the source on GitHub, the demos, and the
- * author's website. Icons are inline SVG in the text color (`currentColor`),
- * so they follow light and dark mode and need no image files.
+ * The links menu in the site header: the source on GitHub, the demos, and
+ * the author's website, each with its icon. Icons are inline SVG in the text
+ * color (`currentColor`), so they follow light and dark mode and need no
+ * image files.
  */
+
+import { HeaderMenu } from './HeaderMenu';
 
 const LINKS = [
   { href: 'https://github.com/acjay/fakestory', label: 'Source code on GitHub', Icon: GitHubIcon },
@@ -10,15 +13,49 @@ const LINKS = [
   { href: 'https://acjay.com', label: 'Author’s website, acjay.com', Icon: AcjayIcon },
 ];
 
-export function HeaderLinks() {
+export function LinksMenu() {
   return (
-    <nav className="header-links" aria-label="Elsewhere">
-      {LINKS.map(({ href, label, Icon }) => (
-        <a key={href} href={href} className="header-link" aria-label={label} title={label}>
-          <Icon />
-        </a>
-      ))}
+    <HeaderMenu label="Links" icon={<LinkIcon />}>
+      {(close) => <LinksList onFollow={close} />}
+    </HeaderMenu>
+  );
+}
+
+/** The links, each with its icon and name: the links menu's panel. */
+export function LinksList({ onFollow }: { onFollow?: () => void }) {
+  return (
+    <nav aria-label="Elsewhere">
+      <ul className="header-menu-list">
+        {LINKS.map(({ href, label, Icon }) => (
+          <li key={href}>
+            <a href={href} className="header-menu-item" onClick={onFollow}>
+              <span className="header-menu-item-icon">
+                <Icon />
+              </span>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </nav>
+  );
+}
+
+/** Two chain links, from Lucide (ISC). */
+function LinkIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+      <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+    </svg>
   );
 }
 
