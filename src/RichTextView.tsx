@@ -6,6 +6,7 @@ import { parseGlossaryLink, safeHref } from './links';
 import { MathExpression } from './MathExpression';
 import { noteFromLatex, noteToLatex, splitNotes } from './music/noteMath';
 import { NoteMention } from './NoteMention';
+import { withGreekLetterTitles } from './greekLetters';
 import type { RichText } from './model';
 import { ReferencePopup } from './ReferencePopup';
 import { useReferences } from './references';
@@ -72,13 +73,16 @@ function RichTextRun({ run }: { run: RichText }) {
     content = <DynamicNumber text={run.plain_text} expression={run.dynamic} />;
   } else if (canPlay && !run.annotations?.code) {
     // Plain-text notes ("α1") as KaTeX, like the ones written that way, and playable.
+    // Other Greek letters get their names as tooltips.
     content = splitNotes(run.plain_text).map((part, index) =>
       typeof part === 'string' ? (
-        part
+        <Fragment key={index}>{withGreekLetterTitles(part)}</Fragment>
       ) : (
         <NoteMention key={index} name={part.note} expression={noteToLatex(part.note)} />
       ),
     );
+  } else if (!run.annotations?.code) {
+    content = withGreekLetterTitles(run.plain_text);
   } else {
     content = run.plain_text;
   }

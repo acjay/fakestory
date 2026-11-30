@@ -4,6 +4,9 @@
  * a note, so pitch classes ("α") count as well as notes ("α1").
  */
 
+import { Fragment } from 'react';
+
+import { withGreekLetterTitles } from '../greekLetters';
 import { MathExpression } from '../MathExpression';
 import { noteToLatex, splitNotes } from '../music/noteMath';
 
@@ -11,7 +14,11 @@ export function MathText({ text }: { text: string }) {
   return (
     <>
       {splitNotes(text, { bareLetters: true }).map((part, index) =>
-        typeof part === 'string' ? part : <MathExpression key={index} expression={noteToLatex(part.note)} />,
+        typeof part === 'string' ? (
+          <Fragment key={index}>{withGreekLetterTitles(part)}</Fragment>
+        ) : (
+          <MathExpression key={index} expression={noteToLatex(part.note)} />
+        ),
       )}
     </>
   );

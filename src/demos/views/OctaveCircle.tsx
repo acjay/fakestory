@@ -11,7 +11,7 @@
 import { useId, type KeyboardEvent, type MouseEvent } from 'react';
 
 import type { PitchColor } from '../../music/colors';
-import { NoteLabel } from './NoteLabel';
+import { NoteLabel, NoteLetterTitle } from './NoteLabel';
 import { CENTS_PER_OCTAVE } from '../../music/pitch';
 
 export type CircleNote = {
@@ -199,6 +199,7 @@ export function OctaveCircle({
               }
             }}
           >
+            <NoteLetterTitle name={note.label} />
             {isInward && <line className="octave-circle-tick" x1={ringX} y1={ringY} x2={x} y2={y} />}
             {/* A ring pulsing out from the note while it sounds. */}
             {isPlaying && <circle className="note-pulse" cx={x} cy={y} r={markRadius} stroke={note.color.css} />}

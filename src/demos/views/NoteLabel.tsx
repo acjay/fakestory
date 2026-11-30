@@ -7,6 +7,8 @@
 
 import type { SVGProps } from 'react';
 
+import { greekLetterTitle } from '../../greekLetters';
+
 // KaTeX's fonts, for pages that show no other math.
 import 'katex/dist/katex.min.css';
 
@@ -24,4 +26,15 @@ export function NoteLabel({ name, ...text }: { name: string } & SVGProps<SVGText
       )}
     </text>
   );
+}
+
+/**
+ * The tooltip for a note's mark: its letter's name, e.g. "alpha: 1st Greek
+ * letter". It goes on the whole mark, as the mark's first child: the label
+ * itself ignores the pointer, so clicks reach the mark, and so would never
+ * show a tooltip of its own.
+ */
+export function NoteLetterTitle({ name }: { name: string }) {
+  const title = greekLetterTitle(name.match(/^\p{Script=Greek}/u)?.[0] ?? '');
+  return title ? <title>{title}</title> : null;
 }
