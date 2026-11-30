@@ -620,9 +620,21 @@
   background: var(--demo-surface);
 }
 
-/* The notes table: a narrow card, with each note's color beside its name. */
+/* The notes table: narrow cards, one or two side by side, with each note's
+   color beside its name. */
 .scale-generator-statistics.is-notes {
-  max-width: 260px;
+  flex: 0 1 auto;
+}
+
+.scale-notes-columns {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.scale-notes-column {
+  flex: 0 0 auto;
+  min-width: 120px;
 }
 
 .scale-generator-notes thead th:first-child {
