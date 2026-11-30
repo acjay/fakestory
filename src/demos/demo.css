@@ -1308,3 +1308,28 @@
   box-shadow: none;
   background: none !important;
 }
+
+/* --- Circle of fifths ------------------------------------------------------ */
+
+.circle-of-fifths {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+/* The cents from each note to the next. The step that isn't a fifth stands out. */
+.circle-of-fifths-step {
+  fill: var(--demo-text);
+  font-size: 14px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.circle-of-fifths-step.is-odd {
+  fill: var(--demo-error);
+}
