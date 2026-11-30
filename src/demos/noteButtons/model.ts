@@ -12,7 +12,7 @@
 
 import { colorForCents, type PitchColor } from '../../music/colors';
 import { DEFAULT_BASE_FREQUENCY, ratioToCents } from '../../music/pitch';
-import { noteFrequency, noteLabel, noteRatio, parseNote, type Note } from '../../music/notes';
+import { noteCents, noteFrequency, noteLabel, noteRatio, parseNote, type Note } from '../../music/notes';
 
 export type NoteButton = {
   /** E.g. "α1" or "α1 & γ1", which is also the button's identity. */
@@ -46,6 +46,32 @@ function parseButtons(text: string): NoteButton[] {
 
 export function frequenciesOf(button: NoteButton, baseFrequency = DEFAULT_BASE_FREQUENCY): number[] {
   return button.notes.map((n) => noteFrequency(n.note, baseFrequency));
+}
+
+/** What's under each button's notes, from `?label=cents`: its hertz (default), or for several notes the span from lowest to highest in cents. */
+export function labelKindFromParams(params: URLSearchParams): 'hertz' | 'cents' {
+  return params.get('label') === 'cents' ? 'cents' : 'hertz';
+}
+
+/** How far the button's highest note is above its lowest, in cents. */
+export function centsSpan(button: NoteButton): number {
+  const cents = button.notes.map((n) => noteCents(n.note));
+  return Math.max(...cents) - Math.min(...cents);
+}
+
+/**
+ * Whether a button's span is the odd one out: a different size from most of
+ * the buttons' (by more than a cent), like the one fifth among the chromatic
+ * fifths that isn't perfect.
+ */
+export function isOddSpan(button: NoteButton, buttons: NoteButton[]): boolean {
+  const spans = buttons.map(centsSpan);
+  const span = centsSpan(button);
+  const same = (a: number, b: number) => Math.abs(a - b) <= 1;
+  const usual = spans.reduce((best, each) =>
+    spans.filter((other) => same(other, each)).length > spans.filter((other) => same(other, best)).length ? each : best,
+  );
+  return spans.filter((other) => same(other, usual)).length > 1 && !same(span, usual);
 }
 
 /** "200 Hz", or "200 + 225 Hz" for notes played together. */

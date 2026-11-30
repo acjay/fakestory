@@ -303,6 +303,12 @@ export const DEMOS: Record<string, DemoEntry> = {
           'Notes by Greek letter and octave. Use | between buttons and , to join the notes one button plays together. Default α1.',
       },
       {
+        name: 'label',
+        values: 'cents',
+        description:
+          'Under a button with several notes, show how far apart they are in cents instead of their hertz. One that differs from most is shown in red.',
+      },
+      {
         name: 'grid',
         values: 'notes, e.g. α,γ,ε,β,δ',
         description:
@@ -313,6 +319,26 @@ export const DEMOS: Record<string, DemoEntry> = {
     variants: [
       { name: 'Our base tone', title: 'Our base tone', query: 'buttons=α1' },
       { name: 'Two-note harmonies', title: 'Two-note harmonies', query: 'buttons=α1,γ1|α1,β1' },
+      {
+        name: 'The 12 chromatic fifths',
+        title: 'The chromatic fifths',
+        query:
+          'label=cents&buttons=' +
+          [
+            'α1,β1',
+            'θ1,ι1',
+            'γ1,δ1',
+            'κ1,λ1',
+            'ε1,ζ1',
+            'μ1,α2',
+            'η1,θ2',
+            'β1,γ2',
+            'ι1,κ2',
+            'δ1,ε2',
+            'λ1,μ2',
+            'ζ1,η2',
+          ].join('|'),
+      },
       { name: 'α1 and ν1, a comma apart', title: 'Almost the same note', query: 'buttons=α1|ν1' },
       { name: 'Every pair in the pentatonic scale', title: 'Pentatonic harmonies', query: 'grid=α,γ,ε,β,δ' },
     ],

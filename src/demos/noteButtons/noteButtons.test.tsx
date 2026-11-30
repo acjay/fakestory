@@ -1,7 +1,16 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import { buttonsFromParams, frequenciesOf, gridCell, gridFromParams, hertzLabel } from './model';
+import {
+  buttonsFromParams,
+  centsSpan,
+  frequenciesOf,
+  gridCell,
+  gridFromParams,
+  hertzLabel,
+  isOddSpan,
+  labelKindFromParams,
+} from './model';
 import { NoteButtonsDemo } from './NoteButtonsDemo';
 
 const buttons = (query: string) => buttonsFromParams(new URLSearchParams(query));
@@ -80,5 +89,28 @@ describe('interval grid', () => {
 
     expect(html.match(/class="note-button interval-grid-button/g)).toHaveLength(25);
     expect(html).toContain('aria-label="Play α1 and β1 together: 702 cents, 3:2"');
+  });
+});
+
+describe('note buttons labeled in cents', () => {
+  const FIFTHS = 'α1,β1|θ1,ι1|γ1,δ1|κ1,λ1|ε1,ζ1|μ1,α2|η1,θ2|β1,γ2|ι1,κ2|δ1,ε2|λ1,μ2|ζ1,η2';
+
+  it('shows how far apart each pair is, the odd one out in red', () => {
+    const fifths = buttons(`buttons=${FIFTHS}`);
+    const html = renderToStaticMarkup(
+      <NoteButtonsDemo params={new URLSearchParams(`label=cents&buttons=${FIFTHS}`)} title="Fifths" />,
+    );
+
+    expect(fifths.map((button) => Math.round(centsSpan(button)))).toEqual([
+      702, 702, 702, 702, 702, 678, 702, 702, 702, 702, 702, 702,
+    ]);
+    expect(fifths.map((button) => isOddSpan(button, fifths)).filter(Boolean)).toHaveLength(1);
+    expect(html.match(/>702¢</g)).toHaveLength(11);
+    expect(html).toContain('<span class="note-button-hertz is-odd">678¢</span>');
+    expect(html).toContain('aria-label="Play μ1 and α2 together, 678 cents apart"');
+  });
+
+  it('keeps hertz by default', () => {
+    expect(labelKindFromParams(new URLSearchParams(''))).toBe('hertz');
   });
 });
