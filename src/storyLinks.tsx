@@ -126,7 +126,7 @@ export function buildStoryLinks(blocks: Block[]): StoryLinks {
   return { resolve, anchorFor };
 }
 
-function textOf(block: Block): string {
+export function textOf(block: Block): string {
   return runsOf(block)
     .map((run) => run.plain_text)
     .join('');
