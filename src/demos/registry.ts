@@ -176,6 +176,13 @@ export const DEMOS: Record<string, DemoEntry> = {
           ].join('|'),
       },
       {
+        name: 'Adding a 13th note (step-through)',
+        title: 'Adding a 13th note',
+        query:
+          'size=12&max=13&table=notes&captions=' +
+          ['Start with the twelve chromatic notes, α to μ', 'Add 702 cents to μ to get ν'].join('|'),
+      },
+      {
         name: 'From α to β to γ (step-through)',
         title: 'From α to β to γ',
         query:
