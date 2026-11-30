@@ -1253,10 +1253,6 @@
   padding: 6px 10px;
 }
 
-.controls-label {
-  font-weight: 600;
-}
-
 .controls-summary,
 .demo .controls-back {
   color: var(--demo-muted);
