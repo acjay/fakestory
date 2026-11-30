@@ -1506,6 +1506,8 @@
 .pure-tone-transport button:disabled {
   opacity: 0.45;
   cursor: default;
+}
+
 /* --- Clang --------------------------------------------------------------- */
 
 .clang-length {
