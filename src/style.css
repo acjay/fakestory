@@ -889,8 +889,10 @@ body {
 }
 .contents-footer {
   margin-top: 6px;
+  padding-top: 6px;
   border-top: 1px solid #d4d6cf;
-  border-radius: 0 0 6px 6px;
+}
+.contents-footer .header-menu-item {
   color: #5c6760;
 }
 @media (prefers-color-scheme: dark) {
@@ -898,7 +900,7 @@ body {
   .contents-footer {
     border-color: #46524b;
   }
-  .contents-footer {
+  .contents-footer .header-menu-item {
     color: #b4c0b8;
   }
 }

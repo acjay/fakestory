@@ -11,7 +11,7 @@ import { useState } from 'react';
 import type { ContentsPart } from './contents';
 import { HeaderMenu } from './HeaderMenu';
 
-/** A link at the foot of the menu, e.g. to the other way of reading the story. */
+/** A link at the foot of the menu, e.g. to the other way of reading the story, or the glossary. */
 export type ContentsFooter = { href: string; label: string };
 
 type ContentsProps = {
@@ -23,7 +23,7 @@ type ContentsProps = {
   /** The anchor of the page being read, if it's one of the headings: its part opens, and it's marked. */
   current?: string | null;
 
-  footer?: ContentsFooter;
+  footer?: ContentsFooter[];
 };
 
 export function ContentsMenu(props: ContentsProps) {
@@ -38,13 +38,13 @@ export function ContentsMenu(props: ContentsProps) {
   );
 }
 
-/** The menu's panel: the parts, or one part's sections, and the footer link. */
+/** The menu's panel: the parts, or one part's sections, and the footer's links. */
 export function ContentsPanel({
   parts,
   onJump,
   hrefFor = (anchor) => `#${anchor}`,
   current = null,
-  footer,
+  footer = [],
 }: ContentsProps & { onJump?: () => void }) {
   // Open on the current page's part, if there is one.
   const currentPart = parts.findIndex(
@@ -59,10 +59,16 @@ export function ContentsPanel({
     'aria-current': anchor === current ? ('page' as const) : undefined,
   });
 
-  const footerLink = footer && (
-    <a href={footer.href} className="header-menu-item contents-footer" onClick={onJump}>
-      {footer.label}
-    </a>
+  const footerLink = footer.length > 0 && (
+    <ul className="header-menu-list contents-footer">
+      {footer.map((link) => (
+        <li key={link.href}>
+          <a href={link.href} className="header-menu-item" onClick={onJump}>
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
   );
 
   if (part) {

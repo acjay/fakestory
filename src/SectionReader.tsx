@@ -99,6 +99,7 @@ export function SectionReader({ story, pageId: initialPageId }: { story: Story; 
               href: allOnOnePageHref(isGlossary || page.id === START_PAGE ? undefined : page.id),
               label: 'Read it all on one page',
             }}
+            hasGlossary={Object.keys(story.glossary).length > 0}
             homeHref="/"
             pager={
               isGlossary
