@@ -1346,3 +1346,10 @@
 .scale-notes-to-come {
   visibility: hidden;
 }
+
+/* A button whose notes are a different distance apart from most, e.g. the
+   one chromatic fifth that isn't perfect. */
+.note-button-hertz.is-odd {
+  color: var(--demo-error);
+  font-weight: 600;
+}

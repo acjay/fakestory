@@ -16,13 +16,24 @@ import { DemoError } from '../DemoError';
 import { DemoHeader } from '../DemoHeader';
 import { MathText } from '../MathText';
 import { useNotePlayer } from '../useNotePlayer';
-import { buttonsFromParams, frequenciesOf, gridCell, gridFromParams, hertzLabel, type NoteButton } from './model';
+import {
+  buttonsFromParams,
+  centsSpan,
+  frequenciesOf,
+  gridCell,
+  gridFromParams,
+  hertzLabel,
+  isOddSpan,
+  labelKindFromParams,
+  type NoteButton,
+} from './model';
 
 import '../demo.css';
 
 export function NoteButtonsDemo({ params, title }: { params: URLSearchParams; title: string }) {
   const [buttons] = useState(() => buttonsFromParams(params));
   const [grid] = useState(() => gridFromParams(params));
+  const [labelKind] = useState(() => labelKindFromParams(params));
   const { tone, playing, error, play } = useNotePlayer();
 
   function playButton(button: NoteButton) {
@@ -91,10 +102,16 @@ export function NoteButtonsDemo({ params, title }: { params: URLSearchParams; ti
           {buttons.map((button) => {
             const hertz = hertzLabel(button, tone.baseFrequency);
             const names = button.notes.map((n) => n.name);
+
+            // Under the notes: their hertz, or with `label=cents`, how far apart they are.
+            const showsCents = labelKind === 'cents' && button.notes.length > 1;
+            const cents = Math.round(centsSpan(button));
             const spoken =
               names.length === 1
                 ? `Play ${names[0]}, ${hertz.replace('Hz', 'hertz')}`
-                : `Play ${names.join(' and ')} together, ${hertz.replace(' + ', ' and ').replace('Hz', 'hertz')}`;
+                : showsCents
+                  ? `Play ${names.join(' and ')} together, ${cents} cents apart`
+                  : `Play ${names.join(' and ')} together, ${hertz.replace(' + ', ' and ').replace('Hz', 'hertz')}`;
 
             return (
               <button
@@ -119,7 +136,11 @@ export function NoteButtonsDemo({ params, title }: { params: URLSearchParams; ti
                     </span>
                   ))}
                 </span>
-                <span className="note-button-hertz">{hertz}</span>
+                {showsCents ? (
+                  <span className={`note-button-hertz${isOddSpan(button, buttons) ? ' is-odd' : ''}`}>{cents}¢</span>
+                ) : (
+                  <span className="note-button-hertz">{hertz}</span>
+                )}
               </button>
             );
           })}
