@@ -1,5 +1,7 @@
 import katex from 'katex';
 
+import { katexWithGreekLetterTitles } from './greekLetters';
+
 // KaTeX's styles and fonts, wherever math is shown (the story, and demo pages on their own).
 import 'katex/dist/katex.min.css';
 
@@ -25,5 +27,11 @@ export function MathExpression({ expression, display = false }: Props) {
     );
   }
 
-  return <span className={display ? 'math-display' : 'math'} dangerouslySetInnerHTML={{ __html: html }} />;
+  // Greek letters get their names as tooltips.
+  return (
+    <span
+      className={display ? 'math-display' : 'math'}
+      dangerouslySetInnerHTML={{ __html: katexWithGreekLetterTitles(html) }}
+    />
+  );
 }

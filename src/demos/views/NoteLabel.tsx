@@ -7,6 +7,8 @@
 
 import type { SVGProps } from 'react';
 
+import { greekLetterTitle } from '../../greekLetters';
+
 // KaTeX's fonts, for pages that show no other math.
 import 'katex/dist/katex.min.css';
 
@@ -15,7 +17,11 @@ export function NoteLabel({ name, ...text }: { name: string } & SVGProps<SVGText
 
   return (
     <text {...text}>
-      <tspan className="note-label-letter">{letter}</tspan>
+      {/* The letter's name as a tooltip, e.g. "alpha: 1st Greek letter". */}
+      <tspan className="note-label-letter">
+        {greekLetterTitle(letter) && <title>{greekLetterTitle(letter)}</title>}
+        {letter}
+      </tspan>
       {octave && (
         // Lowered like a subscript, then the baseline restored for what follows.
         <tspan className="note-label-octave" dy="0.3em">
