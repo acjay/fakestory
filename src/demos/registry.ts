@@ -138,6 +138,11 @@ export const DEMOS: Record<string, DemoEntry> = {
         query: 'size=5&modes=1&pinned=1',
       },
       {
+        name: 'The diatonic modes: each note’s scale, at the same pitch',
+        title: 'Diatonic modes',
+        query: 'size=7&modes=1&pinned=1',
+      },
+      {
         name: 'Adding our 4th note (step-through)',
         title: 'Adding our 4th note',
         query:
