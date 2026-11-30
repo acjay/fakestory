@@ -914,3 +914,55 @@ body {
     clip-path: inset(50%);
   }
 }
+
+/* The glossary's page: every term, alphabetically (see GlossaryPage). */
+.reading.glossary-page {
+  border-top: 0;
+  padding-top: 40px;
+}
+/* Vertical margins only: the page's column centers them. */
+.glossary-page-title {
+  font-size: clamp(36px, 5vw, 52px);
+  line-height: 1.12;
+  margin-top: 0;
+  margin-bottom: 32px;
+}
+.glossary-list {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.glossary-entry {
+  padding: 18px 0;
+  border-top: 1px solid #d4d6cf;
+  /* Clear of the sticky header when jumped to. */
+  scroll-margin-top: 92px;
+}
+.glossary-entry dt {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+}
+.glossary-entry dd {
+  margin: 6px 0 0;
+  font-size: 17px;
+  line-height: 1.6;
+}
+.glossary-entry-also {
+  color: #5c6760;
+  font-size: 15px !important;
+}
+/* The entry just jumped to. */
+.glossary-entry:target dt {
+  color: #244f49;
+}
+@media (prefers-color-scheme: dark) {
+  .glossary-entry {
+    border-color: #46524b;
+  }
+  .glossary-entry-also {
+    color: #b4c0b8;
+  }
+  .glossary-entry:target dt {
+    color: #a5d1bb;
+  }
+}

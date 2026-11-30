@@ -70,6 +70,7 @@ export function SiteHeader({
   hrefFor,
   current = null,
   alternate,
+  homeHref,
   pager,
 }: {
   contents: ContentsPart[];
@@ -81,12 +82,15 @@ export function SiteHeader({
   /** The other way of reading the story, linked from the contents and links menus. */
   alternate?: AlternateView;
 
+  /** Where the brand goes: the opening page, or (by default) the top of this one. */
+  homeHref?: string;
+
   /** Reading a section at a time: the pages before and after this one. */
   pager?: { previous?: { href: string; title: string }; next?: { href: string; title: string } };
 }) {
   return (
     <header className="site-header">
-      <a href={pager ? '/' : '#main'} className="brand">
+      <a href={homeHref ?? '#main'} className="brand">
         <span className="brand-mark" aria-hidden="true">
           ♫
         </span>
