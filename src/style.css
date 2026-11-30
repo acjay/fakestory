@@ -582,6 +582,16 @@ th {
   .site-header {
     min-height: 60px;
   }
+  /* Menus open across the header's full width, so none runs off the screen. */
+  .header-menu {
+    position: static;
+  }
+  .header-menu-panel,
+  .header-menu-panel.is-wide {
+    left: 0;
+    right: 0;
+    max-width: none;
+  }
   .hero {
     padding: 40px 0 28px;
   }
