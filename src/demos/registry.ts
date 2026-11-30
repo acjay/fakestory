@@ -116,10 +116,10 @@ export const DEMOS: Record<string, DemoEntry> = {
           'A button for each, playing an excerpt of a piece in the scale at its own key’s pitch, lighting up its notes on the circle.',
       },
       {
-        name: 'click',
-        values: 'major',
+        name: 'diatonic',
+        values: 'lydian',
         description:
-          'Clicking a note plays the major scale from it, starting at the base tone, its notes ringed on the circle. For the 12 chromatic notes.',
+          'With modes on the 12 chromatic notes: picks out our diatonic scale from the note at the top, its notes ringed, with a table of its gaps and how far each note is from the usual diatonic scale. Play the scale plays it.',
       },
       {
         name: 'pinned',
@@ -134,9 +134,9 @@ export const DEMOS: Record<string, DemoEntry> = {
       { name: 'The pentatonic circle', title: 'Five notes on the octave circle', query: 'size=5&fixed=1' },
       { name: 'The pentatonic scale from any note', title: 'Starting from any note', query: 'size=5&modes=1' },
       {
-        name: 'The major scale from any chromatic note',
-        title: 'The major scale from any note',
-        query: 'size=12&fixed=1&click=major',
+        name: 'The diatonic scale from any chromatic note',
+        title: 'The diatonic scale on any note',
+        query: 'size=12&modes=1&pinned=1&diatonic=lydian',
       },
       {
         name: 'Pentatonic songs',

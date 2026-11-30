@@ -50,34 +50,53 @@ export function pinnedFromParams(params: URLSearchParams): boolean {
   return params.get('pinned') === '1';
 }
 
-/** Steps of the major scale, in chromatic steps up from its first note: whole, whole, half, whole, whole, whole, half. */
-export const MAJOR_SCALE_STEPS = [0, 2, 4, 5, 7, 9, 11, 12];
+/**
+ * Our diatonic scale (α γ ε η β δ ζ, the Lydian mode), in chromatic steps up
+ * from its first note: whole, whole, whole, half, whole, whole, half.
+ */
+export const LYDIAN_STEPS = [0, 2, 4, 6, 7, 9, 11, 12];
 
 /**
- * Whether clicking a note plays the major scale from it (`?click=major`),
- * on a 12-note circle, rather than the note alone.
+ * Whether, with modes on the 12 chromatic notes, the circle picks out our
+ * diatonic scale from whichever note is at the top (`?diatonic=lydian`):
+ * its notes ringed, and a table of their gaps.
  */
-export function clickPlaysScaleFromParams(params: URLSearchParams): boolean {
-  return params.get('click') === 'major';
+export function diatonicFromParams(params: URLSearchParams): boolean {
+  return params.get('diatonic') === 'lydian';
 }
 
 /**
- * The major scale from one of the chromatic notes: the notes 0, 2, 4, 5, 7,
- * 9, 11 and 12 chromatic steps up, in order of pitch, with their cents above
- * the starting note. With Pythagorean tuning these steps aren't all the same
- * size, so each starting note gives its own mix of 90 and 114 cent steps.
+ * A scale picked from the chromatic notes: the notes `steps` chromatic steps
+ * up from one of them, in order of pitch, with their cents above it. With
+ * Pythagorean tuning the chromatic steps aren't all the same size (90 or 114
+ * cents), so each starting note gives its own mix of gaps.
  */
-export function majorScaleFrom<T extends { cents: number }>(
+export function chromaticScaleFrom<T extends { cents: number }>(
   sortedNotes: T[],
   startIndex: number,
+  steps: number[],
 ): { note: T; cents: number }[] {
   const start = sortedNotes[startIndex];
-  return MAJOR_SCALE_STEPS.map((step) => {
+  return steps.map((step) => {
     const index = startIndex + step;
     const note = sortedNotes[index % sortedNotes.length];
     const octaves = Math.floor(index / sortedNotes.length);
     return { note, cents: note.cents + 1200 * octaves - start.cents };
   });
+}
+
+/**
+ * The diatonic scale as Pythagorean tuning makes it from its own first note
+ * (α γ ε η β δ ζ, then α an octave up), in cents above that note: what a
+ * scale picked from the chromatic notes is compared with.
+ */
+export function pythagoreanDiatonicCents(): number[] {
+  return [
+    ...circleNotes(7)
+      .map((note) => note.cents)
+      .sort((a, b) => a - b),
+    1200,
+  ];
 }
 
 /**
