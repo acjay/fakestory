@@ -43,6 +43,14 @@ export function modesFromParams(params: URLSearchParams): boolean {
 }
 
 /**
+ * Whether, with modes, the scale always starts at the base tone (`?pinned=1`),
+ * whichever note is at the top: the same starting pitch, a different scale.
+ */
+export function pinnedFromParams(params: URLSearchParams): boolean {
+  return params.get('pinned') === '1';
+}
+
+/**
  * Which note the circle starts on, from `?start=ε`, as its index among the
  * notes in order around the octave (α first). Default α.
  */

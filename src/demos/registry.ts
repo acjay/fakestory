@@ -107,12 +107,23 @@ export const DEMOS: Record<string, DemoEntry> = {
         values: 'a note, e.g. ε',
         description: 'With modes, the note at the top to begin with. Default α.',
       },
+      {
+        name: 'pinned',
+        values: '1',
+        description:
+          'With modes, play every scale starting at the base tone, so only the spacings change. Shifting the start note plays nothing.',
+      },
     ],
     variants: [
       { name: 'The ever-tightening circle', title: 'The ever-tightening circle', query: 'size=12' },
       { name: 'α, β and γ on the octave circle', title: 'α, β and γ on the octave circle', query: 'size=3&fixed=1' },
       { name: 'The pentatonic circle', title: 'Five notes on the octave circle', query: 'size=5&fixed=1' },
       { name: 'The pentatonic scale from any note', title: 'Starting from any note', query: 'size=5&modes=1' },
+      {
+        name: 'The pentatonic scale from any note, at the same pitch',
+        title: 'Same starting pitch, different scale',
+        query: 'size=5&modes=1&pinned=1',
+      },
       {
         name: 'Adding our 4th note (step-through)',
         title: 'Adding our 4th note',

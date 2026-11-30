@@ -191,8 +191,8 @@ describe('scale generator modes', () => {
     const html = render('size=5&modes=1&start=β');
 
     expect(html).toContain('Shift start note');
-    expect(html).toContain('aria-label="Previous note"');
-    expect(html).toContain('aria-label="Next note"');
+    expect(html).toContain('aria-label="Start on ε"'); // the note below β
+    expect(html).toContain('aria-label="Start on δ"'); // the note above β
     expect(html).toMatch(/Play the scale from.*β/);
     expect(html).toContain('turned to start on β');
     expect(html).not.toContain('Add a fifth above the last note');

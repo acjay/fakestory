@@ -5,6 +5,8 @@
  *
  * With `modes=1`, a fixed scale instead turns to start on any of its notes,
  * and plays the scale from there: the same spacings, from another note.
+ * With `pinned=1` too, the scale always starts at the base tone, so only its
+ * shape changes.
  */
 
 import { useEffect, useId, useRef, useState } from 'react';
@@ -29,6 +31,7 @@ import {
   tableFromParams,
   maxSizeFromParams,
   modesFromParams,
+  pinnedFromParams,
   scaleFrom,
   startIndexFromParams,
   MIN_SIZE,
@@ -59,6 +62,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   // keeps turning the same way instead of spinning back.
   const [hasModes] = useState(() => modesFromParams(params));
   const modesId = useId();
+  const [isPinned] = useState(() => hasModes && pinnedFromParams(params));
   const aroundOctave = [...circleNotes(size)].sort((a, b) => a.cents - b.cents);
   const [startIndex, setStartIndex] = useState(() => startIndexFromParams(params, aroundOctave));
   const [turn, setTurn] = useState(() => ({ count: 0, from: 0, to: aroundOctave[startIndex]?.cents ?? 0 }));
@@ -145,7 +149,14 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
     }
   }, [size]);
 
-  /** Turn the circle one note on (+1, clockwise, up) or back (-1), and sound the note now at the top. */
+  const noteAt = (direction: 1 | -1) =>
+    aroundOctave[(startIndex + direction + aroundOctave.length) % aroundOctave.length];
+
+  /**
+   * Turn the circle one note on (+1, clockwise, up) or back (-1), and sound
+   * the note now at the top. Pinned, it would always sound the same, so it
+   * doesn't.
+   */
   function shiftStart(direction: 1 | -1) {
     stopScale();
     const count = aroundOctave.length;
@@ -154,17 +165,24 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
 
     setStartIndex(next);
     setTurn({ count: turn.count + 1, from: rotation, to: turn.to + direction * gap });
-    playNote(aroundOctave[next], { shift: false, down: false });
+    if (!isPinned) {
+      playNote(aroundOctave[next], { shift: false, down: false });
+    }
   }
 
-  /** Play the scale from the note at the top, up to that note an octave higher. */
+  /**
+   * Play the scale from the note at the top, up to that note an octave
+   * higher. Pinned, the starting note sounds at the base tone, and the rest
+   * keep their spacing from it.
+   */
   function playScale() {
     stopScale();
     const playOctave = octaveFor(octave, { shift: false, down: false });
+    const shift = isPinned ? aroundOctave[startIndex].cents : 0;
 
     scaleFrom(aroundOctave, startIndex).forEach((note, index) => {
       const sound = () =>
-        void play(frequencyFor(note.cents, playOctave, tone.baseFrequency), {
+        void play(frequencyFor(note.cents - shift, playOctave, tone.baseFrequency), {
           id: note.id,
           text: `Playing the scale from ${aroundOctave[startIndex].label}: ${note.label}`,
         });
@@ -252,11 +270,12 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
             <span id={`${modesId}-label`} className="scale-generator-modes-label">
               Shift start note
             </span>
-            <button type="button" aria-label="Previous note" onClick={() => shiftStart(-1)}>
-              ←
+            {/* Each names the note it would put at the top. */}
+            <button type="button" aria-label={`Start on ${noteAt(-1).label}`} onClick={() => shiftStart(-1)}>
+              ← <MathText text={noteAt(-1).label} />
             </button>
-            <button type="button" aria-label="Next note" onClick={() => shiftStart(1)}>
-              →
+            <button type="button" aria-label={`Start on ${noteAt(1).label}`} onClick={() => shiftStart(1)}>
+              <MathText text={noteAt(1).label} /> →
             </button>
           </div>
           <button type="button" className="scale-generator-play" onClick={playScale}>
