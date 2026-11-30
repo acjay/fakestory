@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 import { Blocks } from './BlockView';
 import { storyContents } from './contents';
@@ -9,6 +9,7 @@ import { LinksMenu, type AlternateView } from './HeaderLinks';
 import type { ContentsPart } from './contents';
 import type { Story } from './model';
 import { ReferencesProvider } from './references';
+import { pageHref, sectionPages, START_PAGE } from './sectionPages';
 import { buildStoryLinks, StoryLinksProvider } from './storyLinks';
 
 /**
@@ -25,11 +26,22 @@ export function Reader({ story }: { story: Story }) {
     target?.scrollIntoView();
   }, []);
 
+  // The section under the header, for the link to read it a section at a time.
+  const pageIds = useMemo(
+    () => sectionPages(story.blocks, links, story.title).map((page) => page.id),
+    [story.blocks, links, story.title],
+  );
+  const currentPage = useSectionUnderHeader(pageIds);
+
   return (
     <ReferencesProvider value={{ glossary: story.glossary, footnotes: story.footnotes }}>
       <StoryLinksProvider value={links}>
         <main id="main" className="shell">
-          <SiteHeader contents={contents} alternate={{ href: '/', label: 'Read one section at a time' }} />
+          <SiteHeader
+            contents={contents}
+            current={currentPage === START_PAGE ? null : currentPage}
+            alternate={{ href: pageHref(currentPage), label: 'Read one section at a time' }}
+          />
 
           {/* Demos in the story use the header's controls, not their own ♪ button. */}
           <InStoryContext.Provider value={true}>
@@ -119,4 +131,41 @@ function PagerLink({ to, label, icon }: { to?: { href: string; title: string }; 
       <span aria-hidden="true">{icon}</span>
     </a>
   );
+}
+
+/**
+ * Which section is being read: the last one whose heading has scrolled up to
+ * the header (or the opening, above the first). Updated as the page scrolls.
+ */
+function useSectionUnderHeader(pageIds: string[]): string {
+  const [current, setCurrent] = useState(pageIds[0] ?? START_PAGE);
+
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0;
+      let found = pageIds[0] ?? START_PAGE;
+      for (const id of pageIds) {
+        const heading = document.getElementById(id);
+        // A little below the header counts, so a heading just jumped to is "under" it.
+        if (heading && heading.getBoundingClientRect().top <= headerBottom + 40) {
+          found = id;
+        }
+      }
+      setCurrent(found);
+    };
+    const onScroll = () => {
+      frame ||= requestAnimationFrame(update);
+    };
+
+    update();
+    addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, [pageIds]);
+
+  return current;
 }
