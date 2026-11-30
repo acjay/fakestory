@@ -3,20 +3,26 @@
  * together, in the reader's tone. Rebuilt from four CodePen demos (the base
  * tone, an octave up and down, and two-note harmonies), which are now URL
  * configurations of this one (see `model.ts`).
+ *
+ * With `grid`, it's instead a table of every pair of notes: first notes down
+ * the side, second notes across the top, each cell a button playing the pair
+ * and showing the interval between them in cents and as a ratio.
  */
 
 import { useState } from 'react';
 
+import { colorForCents } from '../../music/colors';
 import { DemoError } from '../DemoError';
 import { DemoHeader } from '../DemoHeader';
 import { MathText } from '../MathText';
 import { useNotePlayer } from '../useNotePlayer';
-import { buttonsFromParams, frequenciesOf, hertzLabel, type NoteButton } from './model';
+import { buttonsFromParams, frequenciesOf, gridCell, gridFromParams, hertzLabel, type NoteButton } from './model';
 
 import '../demo.css';
 
 export function NoteButtonsDemo({ params, title }: { params: URLSearchParams; title: string }) {
   const [buttons] = useState(() => buttonsFromParams(params));
+  const [grid] = useState(() => gridFromParams(params));
   const { tone, playing, error, play } = useNotePlayer();
 
   function playButton(button: NoteButton) {
@@ -31,45 +37,106 @@ export function NoteButtonsDemo({ params, title }: { params: URLSearchParams; ti
     <div className="demo note-buttons-demo">
       <DemoHeader title={title} />
 
-      <div className="note-buttons">
-        {buttons.map((button) => {
-          const hertz = hertzLabel(button, tone.baseFrequency);
-          const names = button.notes.map((n) => n.name);
-          const spoken =
-            names.length === 1
-              ? `Play ${names[0]}, ${hertz.replace('Hz', 'hertz')}`
-              : `Play ${names.join(' and ')} together, ${hertz.replace(' + ', ' and ').replace('Hz', 'hertz')}`;
-
-          return (
-            <button
-              key={button.label}
-              type="button"
-              className={`note-button${playing?.id === button.label ? ' is-sounding' : ''}`}
-              aria-label={spoken}
-              aria-pressed={playing?.id === button.label}
-              onClick={() => playButton(button)}
-            >
-              <span className="note-button-names">
-                {button.notes.map((n, i) => (
-                  <span key={n.name} className="note-button-note">
-                    {i > 0 && <span className="note-button-and"> & </span>}
-                    <span
-                      className="note-button-swatch"
-                      style={{ background: n.color.css, color: n.color.text }}
-                      aria-hidden="true"
-                    >
-                      <MathText text={n.name} />
-                    </span>
-                  </span>
+      {grid && (
+        <div className="interval-grid-scroll">
+          <table className="interval-grid">
+            <thead>
+              <tr>
+                <th scope="col" className="interval-grid-corner">
+                  <span className="interval-grid-axis-across">2nd note →</span>
+                  <span className="interval-grid-axis-down">1st note ↓</span>
+                </th>
+                {grid.map((second) => (
+                  <th key={second.pitchClass.name} scope="col">
+                    <NoteSwatch name={second.pitchClass.name} cents={second.pitchClass.cents} />
+                  </th>
                 ))}
-              </span>
-              <span className="note-button-hertz">{hertz}</span>
-            </button>
-          );
-        })}
-      </div>
+              </tr>
+            </thead>
+            <tbody>
+              {grid.map((first) => (
+                <tr key={first.pitchClass.name}>
+                  <th scope="row">
+                    <NoteSwatch name={first.pitchClass.name} cents={first.pitchClass.cents} />
+                  </th>
+                  {grid.map((second) => {
+                    const cell = gridCell(first, second);
+                    const [lower, upper] = cell.button.notes.map((n) => n.name);
+                    const isSounding = playing?.id === cell.button.label;
+
+                    return (
+                      <td key={second.pitchClass.name}>
+                        <button
+                          type="button"
+                          className={`note-button interval-grid-button${isSounding ? ' is-sounding' : ''}`}
+                          aria-label={`Play ${lower} and ${upper} together: ${Math.round(cell.cents)} cents, ${cell.ratio}`}
+                          aria-pressed={isSounding}
+                          onClick={() => playButton(cell.button)}
+                        >
+                          <span className="interval-grid-ratio">{cell.ratio}</span>
+                          <span className="note-button-hertz">{Math.round(cell.cents)}¢</span>
+                        </button>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {!grid && (
+        <div className="note-buttons">
+          {buttons.map((button) => {
+            const hertz = hertzLabel(button, tone.baseFrequency);
+            const names = button.notes.map((n) => n.name);
+            const spoken =
+              names.length === 1
+                ? `Play ${names[0]}, ${hertz.replace('Hz', 'hertz')}`
+                : `Play ${names.join(' and ')} together, ${hertz.replace(' + ', ' and ').replace('Hz', 'hertz')}`;
+
+            return (
+              <button
+                key={button.label}
+                type="button"
+                className={`note-button${playing?.id === button.label ? ' is-sounding' : ''}`}
+                aria-label={spoken}
+                aria-pressed={playing?.id === button.label}
+                onClick={() => playButton(button)}
+              >
+                <span className="note-button-names">
+                  {button.notes.map((n, i) => (
+                    <span key={n.name} className="note-button-note">
+                      {i > 0 && <span className="note-button-and"> & </span>}
+                      <span
+                        className="note-button-swatch"
+                        style={{ background: n.color.css, color: n.color.text }}
+                        aria-hidden="true"
+                      >
+                        <MathText text={n.name} />
+                      </span>
+                    </span>
+                  ))}
+                </span>
+                <span className="note-button-hertz">{hertz}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       <DemoError error={error} />
     </div>
+  );
+}
+
+/** A note's name in its pitch color, as on the note buttons. */
+function NoteSwatch({ name, cents }: { name: string; cents: number }) {
+  const color = colorForCents(cents);
+  return (
+    <span className="note-button-swatch" style={{ background: color.css, color: color.text }}>
+      <MathText text={name} />
+    </span>
   );
 }
