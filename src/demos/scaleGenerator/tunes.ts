@@ -96,8 +96,39 @@ function ostinatoBar(start: number, top: string): TuneEvent[] {
   return shape.map(([beat, note]) => ({ beat: start + beat, notes: [note] }));
 }
 
+/**
+ * "Amazing Grace", to the tune "New Britain" (1829), in G major, 3/4 time:
+ * its first phrase, "Amazing grace, how sweet the sound, that saved a wretch
+ * like me". It uses all five notes of the G major pentatonic, G A B D E, and
+ * nothing else. With α as G: β is D, γ is A, δ is E and ε is B.
+ */
+const AMAZING_GRACE: Tune = {
+  name: 'Amazing Grace',
+  tonicFrequency: 196, // G3
+  beatsPerMinute: 84,
+  melody: [
+    { beat: 0, notes: ['β1'] }, // A-
+    { beat: 1, notes: ['α2'] }, // maz-
+    { beat: 3, notes: ['ε2'] }, // ing
+    { beat: 3.5, notes: ['α2'] },
+    { beat: 4, notes: ['ε2'] }, // grace,
+    { beat: 6, notes: ['γ2'] }, // how
+    { beat: 7, notes: ['α2'] }, // sweet
+    { beat: 9, notes: ['δ1'] }, // the
+    { beat: 10, notes: ['β1'] }, // sound,
+    { beat: 12, notes: ['β1'] }, // that
+    { beat: 13, notes: ['α2'] }, // saved
+    { beat: 15, notes: ['ε2'] }, // a
+    { beat: 15.5, notes: ['α2'] },
+    { beat: 16, notes: ['ε2'] }, // wretch
+    { beat: 18, notes: ['γ2'] }, // like
+    { beat: 19, notes: ['β2'] }, // me.
+  ],
+};
+
 export const TUNES: Record<string, Tune> = {
   'linus-and-lucy': LINUS_AND_LUCY,
+  'amazing-grace': AMAZING_GRACE,
 };
 
 /** The tune to play, from `?tune=linus-and-lucy`, if there's one by that name. */

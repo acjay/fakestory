@@ -109,7 +109,7 @@ export const DEMOS: Record<string, DemoEntry> = {
       },
       {
         name: 'tune',
-        values: 'linus-and-lucy',
+        values: 'linus-and-lucy, amazing-grace',
         description:
           'A button that plays an excerpt of a piece in the scale, at its own key’s pitch, lighting up its notes on the circle.',
       },
@@ -129,6 +129,11 @@ export const DEMOS: Record<string, DemoEntry> = {
         name: 'Linus and Lucy on the pentatonic circle',
         title: 'Linus and Lucy',
         query: 'size=5&fixed=1&tune=linus-and-lucy',
+      },
+      {
+        name: 'Amazing Grace on the pentatonic circle',
+        title: 'Amazing Grace',
+        query: 'size=5&fixed=1&tune=amazing-grace',
       },
       {
         name: 'The pentatonic scale from any note, at the same pitch',

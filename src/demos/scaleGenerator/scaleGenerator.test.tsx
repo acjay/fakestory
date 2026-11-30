@@ -219,6 +219,15 @@ describe('scale generator tunes', () => {
     expect(tuneNote('δ-1', pentatonic)!.cents).toBeCloseTo(906 - 2400, 0); // the bass's low F
   });
 
+  it('plays Amazing Grace using every note of the pentatonic, and only those', () => {
+    const tune = tuneFromParams(new URLSearchParams('tune=amazing-grace'))!;
+    const letters = new Set(
+      tune.melody.flatMap((event) => event.notes).map((name) => tuneNote(name, pentatonic)?.note.label),
+    );
+
+    expect([...letters].sort()).toEqual(['α', 'β', 'γ', 'δ', 'ε']);
+  });
+
   it('shows a play button for the tune', () => {
     const html = renderToStaticMarkup(
       <ScaleGeneratorDemo params={new URLSearchParams('size=5&fixed=1&tune=linus-and-lucy')} title="Linus and Lucy" />,
