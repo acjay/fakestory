@@ -11,8 +11,8 @@
  */
 
 import { colorForCents, type PitchColor } from '../../music/colors';
-import { DEFAULT_BASE_FREQUENCY } from '../../music/pitch';
-import { noteFrequency, noteLabel, parseNote, type Note } from '../../music/notes';
+import { DEFAULT_BASE_FREQUENCY, ratioToCents } from '../../music/pitch';
+import { noteFrequency, noteLabel, noteRatio, parseNote, type Note } from '../../music/notes';
 
 export type NoteButton = {
   /** E.g. "α1" or "α1 & γ1", which is also the button's identity. */
@@ -55,4 +55,64 @@ export function hertzLabel(button: NoteButton, baseFrequency = DEFAULT_BASE_FREQ
     return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
   });
   return `${hertz.join(' + ')} Hz`;
+}
+
+// --- Interval grid ---------------------------------------------------------
+
+/**
+ * A grid of every pair of notes, from `?grid=α,γ,ε,β,δ`: a row for each
+ * first note and a column for each second note, each cell a button playing
+ * the two together, labeled with the interval between them. The first note
+ * is in the home octave and the second the next one up from it, so every
+ * interval goes up, less than an octave; a note paired with itself plays its
+ * octave. Null without `grid`.
+ */
+export function gridFromParams(params: URLSearchParams): Note[] | null {
+  if (!params.has('grid')) {
+    return null;
+  }
+
+  const notes = (params.get('grid') ?? '')
+    .split(',')
+    .map((name) => parseNote(`${name.trim()}1`))
+    .filter((parsed): parsed is Note => parsed !== null);
+  return notes.length > 0 ? notes : null;
+}
+
+export type GridCell = {
+  button: NoteButton;
+
+  /** The interval's size, from the first note up to the second. */
+  cents: number;
+
+  /** And as a frequency ratio, e.g. "3:2". */
+  ratio: string;
+};
+
+/** The cell for a pair: the second note above the first, within an octave (or an octave, for a note with itself). */
+export function gridCell(first: Note, second: Note): GridCell {
+  const above = second.pitchClass.cents > first.pitchClass.cents ? second : { ...second, octave: second.octave + 1 };
+  const notes = [first, above].map((parsed) => ({
+    name: noteLabel(parsed),
+    note: parsed,
+    color: colorForCents(parsed.pitchClass.cents),
+  }));
+
+  const ratio = noteRatio(above) / noteRatio(first);
+  return {
+    button: { label: notes.map((n) => n.name).join(' & '), notes },
+    cents: ratioToCents(ratio),
+    ratio: ratioLabel(ratio),
+  };
+}
+
+/** A ratio as the smallest whole numbers that make it, "3:2" for 1.5. Pythagorean ratios are exact fractions. */
+export function ratioLabel(ratio: number): string {
+  for (let denominator = 1; denominator <= 100_000; denominator++) {
+    const numerator = Math.round(ratio * denominator);
+    if (Math.abs(numerator / denominator - ratio) < 1e-9) {
+      return `${numerator}:${denominator}`;
+    }
+  }
+  return ratio.toFixed(4);
 }
