@@ -10,6 +10,13 @@
   background: var(--page-background);
   font-synthesis: none;
 }
+/* A chosen light or dark (see theme.ts) applies to the browser's own parts, too. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
 * {
   box-sizing: border-box;
 }

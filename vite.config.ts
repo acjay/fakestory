@@ -4,8 +4,14 @@ import { resolve } from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
+import { themeChoice } from './scripts/postcss-theme-choice';
+
 export default defineConfig({
   plugins: [react()],
+
+  // Dark mode follows the reader's choice in the controls menu, as well as the system's.
+  css: { postcss: { plugins: [themeChoice()] } },
+
   build: {
     rollupOptions: {
       // The reading page (the story a section at a time), the whole story on one page, the demo index, and one standalone page per demo (demos/<slug>/index.html).
