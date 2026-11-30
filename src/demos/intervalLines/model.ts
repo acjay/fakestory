@@ -29,8 +29,8 @@ export type IntervalPair = {
 /** The seven notes from α1 to η2, in pitch order: the home octave, and those that fifths from it reach. */
 export const DEFAULT_NOTES = 'α1,γ1,ε1,η1,β1,δ1,ζ1,α2,γ2,ε2,η2';
 
-/** The ascending fifth from each note of the home octave, in the order the fifths stack: α, β, γ, … */
-export const DEFAULT_PAIRS = 'α1,β1|β1,γ2|γ1,δ1|δ1,ε2|ε1,ζ1|ζ1,η2|η1,α2';
+/** The ascending fifth from each note of the home octave, from the lowest starting note up. */
+export const DEFAULT_PAIRS = 'α1,β1|γ1,δ1|ε1,ζ1|η1,α2|β1,γ2|δ1,ε2|ζ1,η2';
 
 export function notesFromParams(params: URLSearchParams): LineNote[] {
   const notes = parseNotes(params.get('notes') ?? '');

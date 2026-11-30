@@ -21,20 +21,20 @@ describe('interval lines', () => {
     ]);
   });
 
-  it('has a line for each ascending fifth, all perfect but the last', () => {
+  it('has a line for each ascending fifth, lowest first, all perfect but η1 to α2', () => {
     const pairs = pairsFromParams(new URLSearchParams(''));
 
     expect(pairs.map((pair) => pair.label)).toEqual([
       'α1 & β1',
-      'β1 & γ2',
       'γ1 & δ1',
-      'δ1 & ε2',
       'ε1 & ζ1',
-      'ζ1 & η2',
       'η1 & α2',
+      'β1 & γ2',
+      'δ1 & ε2',
+      'ζ1 & η2',
     ]);
-    expect(pairs.map((pair) => Math.round(pair.cents))).toEqual([702, 702, 702, 702, 702, 702, 588]);
-    expect(pairs.map((pair) => isOddSize(pair, pairs))).toEqual([false, false, false, false, false, false, true]);
+    expect(pairs.map((pair) => Math.round(pair.cents))).toEqual([702, 702, 702, 588, 702, 702, 702]);
+    expect(pairs.map((pair) => isOddSize(pair, pairs))).toEqual([false, false, false, true, false, false, false]);
   });
 
   it('reads pairs from the URL, lower note first, skipping ones that aren’t pairs', () => {
