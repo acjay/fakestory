@@ -4,7 +4,7 @@ import { DynamicNumber } from './DynamicNumber';
 import { Footnote } from './Footnote';
 import { parseGlossaryLink, safeHref } from './links';
 import { MathExpression } from './MathExpression';
-import { noteFromLatex, noteToLatex, splitNotes } from './music/noteMath';
+import { noteFromLatex, noteToLatex, ratioNoteFromLatex, splitNotes } from './music/noteMath';
 import { NoteMention } from './NoteMention';
 import { withGreekLetterTitles } from './greekLetters';
 import type { RichText } from './model';
@@ -67,7 +67,15 @@ function RichTextRun({ run }: { run: RichText }) {
   if (run.type === 'equation') {
     const expression = run.equation?.expression ?? run.plain_text;
     const note = canPlay ? noteFromLatex(expression) : null;
-    content = note ? <NoteMention name={note} expression={expression} /> : <MathExpression expression={expression} />;
+    const ratioNote = canPlay && !note ? ratioNoteFromLatex(expression) : null;
+    content = note ? (
+      <NoteMention name={note} expression={expression} />
+    ) : ratioNote ? (
+      // Our ratio notation, e.g. α_1^{4:3}: playable too.
+      <NoteMention name={ratioNote.note} expression={expression} steps={ratioNote.steps} />
+    ) : (
+      <MathExpression expression={expression} />
+    );
   } else if (run.dynamic) {
     // A number that follows the reader's base tone.
     content = <DynamicNumber text={run.plain_text} expression={run.dynamic} />;
