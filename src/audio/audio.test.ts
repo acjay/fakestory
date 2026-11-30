@@ -581,4 +581,23 @@ describe('audio engine', () => {
 
     expect(env.context.oscillators.map((o) => o.stoppedAt)).toEqual([expect.closeTo(11.02), expect.closeTo(11.02)]);
   });
+
+  it('plays an inharmonic voice struck, each partial at its own frequency and decay', async () => {
+    const voice: Voice = {
+      kind: 'inharmonic',
+      partials: [
+        { ratio: 1, amplitude: 1, decay: 0.5 },
+        { ratio: 1.415, amplitude: 0.8, decay: 0.42 },
+      ],
+    };
+    await env.engine.play([200], { owner: 'a', voice });
+
+    const [, first, second] = env.context.gains;
+    expect(env.context.oscillators.map((o) => o.frequency.value)).toEqual([200, expect.closeTo(283)]);
+    expect(first.gain.events[3]).toEqual(['target', 0, expect.closeTo(10.05), 0.5]);
+    expect(second.gain.events[3]).toEqual(['target', 0, expect.closeTo(10.05), 0.42]);
+
+    // Struck even without asking, for its 1 second.
+    expect(env.context.oscillators.map((o) => o.stoppedAt)).toEqual([expect.closeTo(11.02), expect.closeTo(11.02)]);
+  });
 });

@@ -99,6 +99,9 @@ type TermScope = {
 
   /** Inside a popup: show a term there, rather than in a popup of its own. */
   open?: (termId: string) => void;
+
+  /** On the glossary page: link a term to its entry there. */
+  href?: (termId: string) => string;
 };
 
 const TermScopeContext = createContext<TermScope>({ enabled: true });
@@ -132,6 +135,9 @@ export function GlossaryTerm({ termId, children }: { termId: string; children: R
   const popupRef = useRef<HTMLSpanElement>(null);
   useKeepInWindow(popupRef, open);
 
+  if (scope.href) {
+    return <a href={scope.href(termId)}>{children}</a>;
+  }
   if (scope.open) {
     return (
       <button type="button" className="glossary-term" onClick={() => scope.open?.(termId)}>
@@ -242,6 +248,43 @@ export function GlossaryLinks({ termIds }: { termIds: string[] }) {
         </span>
       ))}
     </span>
+  );
+}
+
+/**
+ * The glossary page: every entry, alphabetically, with its other names. Terms
+ * in a definition link to their own entries on the page.
+ */
+export function GlossaryPage() {
+  const { glossary } = useReferences();
+  const entries = Object.entries(glossary).sort(([, a], [, b]) =>
+    a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }),
+  );
+
+  return (
+    <div className="reading glossary-page">
+      <h1 className="glossary-page-title">Glossary</h1>
+
+      {entries.length === 0 ? (
+        <p>No terms yet.</p>
+      ) : (
+        <dl className="glossary-list">
+          {entries.map(([termId, entry]) => (
+            <div key={termId} id={termId} className="glossary-entry">
+              <dt>{titleCase(entry.name)}</dt>
+              {entry.synonyms && entry.synonyms.length > 0 && (
+                <dd className="glossary-entry-also">Also: {entry.synonyms.join(', ')}</dd>
+              )}
+              <dd>
+                <TermScopeContext.Provider value={{ enabled: true, skip: termId, href: (id) => `#${id}` }}>
+                  <RichTextView values={entry.definition} />
+                </TermScopeContext.Provider>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
   );
 }
 

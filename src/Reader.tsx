@@ -6,10 +6,10 @@ import { ContentsMenu } from './ContentsMenu';
 import { ControlsMenu } from './ControlsMenu';
 import { InStoryContext } from './demos/inStory';
 import { LinksMenu, type AlternateView } from './HeaderLinks';
+import { GLOSSARY_PAGE, pageHref, sectionPages, START_PAGE } from './sectionPages';
 import type { ContentsPart } from './contents';
 import type { Story } from './model';
 import { ReferencesProvider } from './references';
-import { pageHref, sectionPages, START_PAGE } from './sectionPages';
 import { buildStoryLinks, StoryLinksProvider } from './storyLinks';
 
 /**
@@ -41,6 +41,7 @@ export function Reader({ story }: { story: Story }) {
             contents={contents}
             current={currentPage === START_PAGE ? null : currentPage}
             alternate={{ href: pageHref(currentPage), label: 'Read one section at a time' }}
+            hasGlossary={Object.keys(story.glossary).length > 0}
           />
 
           {/* Demos in the story use the header's controls, not their own ♪ button. */}
@@ -70,6 +71,8 @@ export function SiteHeader({
   hrefFor,
   current = null,
   alternate,
+  hasGlossary = false,
+  homeHref,
   pager,
 }: {
   contents: ContentsPart[];
@@ -78,15 +81,21 @@ export function SiteHeader({
   /** The heading of the page being read, if any, for the contents menu to mark. */
   current?: string | null;
 
-  /** The other way of reading the story, linked from the contents and links menus. */
+  /** The other way of reading the story, linked from the foot of the contents menu. */
   alternate?: AlternateView;
+
+  /** Whether the story has a glossary, linked from the foot of the contents menu too. */
+  hasGlossary?: boolean;
+
+  /** Where the brand goes: the opening page, or (by default) the top of this one. */
+  homeHref?: string;
 
   /** Reading a section at a time: the pages before and after this one. */
   pager?: { previous?: { href: string; title: string }; next?: { href: string; title: string } };
 }) {
   return (
     <header className="site-header">
-      <a href={pager ? '/' : '#main'} className="brand">
+      <a href={homeHref ?? '#main'} className="brand">
         <span className="brand-mark" aria-hidden="true">
           ♫
         </span>
@@ -104,9 +113,17 @@ export function SiteHeader({
             <PagerLink to={pager.next} label="Next" icon="›" />
           </nav>
         )}
-        <ContentsMenu parts={contents} hrefFor={hrefFor} current={current} footer={alternate} />
+        <ContentsMenu
+          parts={contents}
+          hrefFor={hrefFor}
+          current={current}
+          footer={[
+            ...(alternate ? [alternate] : []),
+            ...(hasGlossary ? [{ href: pageHref(GLOSSARY_PAGE), label: 'Glossary' }] : []),
+          ]}
+        />
         <ControlsMenu />
-        <LinksMenu alternate={alternate} />
+        <LinksMenu />
       </div>
     </header>
   );
