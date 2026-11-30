@@ -66,16 +66,13 @@ export function ControlsPanel({ initialView = 'overview' }: { initialView?: 'ove
         <span className="controls-label" id="controls-sound-label">
           Sound
         </span>
-        <button
-          type="button"
-          role="switch"
-          className="controls-switch"
-          aria-checked={tone.sound}
-          aria-labelledby="controls-sound-label"
-          onClick={() => setSound(!tone.sound)}
-        >
-          {tone.sound ? 'On' : 'Off'}
-        </button>
+        <div className="demo-segmented demo-segmented-compact" role="group" aria-labelledby="controls-sound-label">
+          {[true, false].map((on) => (
+            <button key={String(on)} type="button" aria-pressed={tone.sound === on} onClick={() => setSound(on)}>
+              {on ? 'On' : 'Off'}
+            </button>
+          ))}
+        </div>
       </div>
 
       <div className="controls-row">

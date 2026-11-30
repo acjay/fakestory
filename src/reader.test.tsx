@@ -203,13 +203,14 @@ describe('header', () => {
     expect(html).toContain('<a href="https://acjay.com" class="header-menu-item">');
   });
 
-  it('has a controls menu: the sound switch, and the tone settings a step further in', () => {
+  it('has a controls menu: sound on or off, and the tone settings a step further in', () => {
     const html = renderToStaticMarkup(<Reader story={fixture} />);
     const overview = renderToStaticMarkup(<ControlsPanel />);
     const tone = renderToStaticMarkup(<ControlsPanel initialView="tone" />);
 
     expect(html).toMatch(/<button type="button" class="header-menu-button" aria-label="Controls"/);
-    expect(overview).toMatch(/role="switch" class="controls-switch" aria-checked="true"[^>]*>On</);
+    expect(overview).toMatch(/aria-labelledby="controls-sound-label"><button type="button" aria-pressed="true">On</);
+    expect(overview).toContain('<button type="button" aria-pressed="false">Off</button>');
     expect(overview).toContain('aria-label="Tone: 200 Hz, Odd only · 1/n, 16 harmonics"');
     expect(overview).not.toContain('aria-label="Harmonic profile"'); // a step further in
     expect(tone).toContain('aria-label="Harmonic profile"');
