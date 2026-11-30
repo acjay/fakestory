@@ -13,6 +13,7 @@
 import type { ComponentType } from 'react';
 
 import { CircleOfFifthsDemo } from './circleOfFifths/CircleOfFifthsDemo';
+import { ClangDemo } from './clang/ClangDemo';
 import { HarmonicToneDemo } from './harmonicTone/HarmonicToneDemo';
 import { IntervalLinesDemo } from './intervalLines/IntervalLinesDemo';
 import { NoteButtonsDemo } from './noteButtons/NoteButtonsDemo';
@@ -72,6 +73,15 @@ export const DEMOS: Record<string, DemoEntry> = {
       { name: 'All 16 harmonics', query: 'through=16' },
     ],
     Component: HarmonicToneDemo,
+  },
+
+  clang: {
+    title: 'Clang',
+    description:
+      'A struck, inharmonic sound, like a metal bar: four partials that aren’t whole multiples of the lowest, each dying away at its own rate.',
+    parameters: [],
+    variants: [],
+    Component: ClangDemo,
   },
 
   'scale-generator': {
