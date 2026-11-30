@@ -44,7 +44,7 @@ describe('interval lines', () => {
   });
 
   it('gives each line a button to play its pair', () => {
-    const html = renderToStaticMarkup(<IntervalLinesDemo params={new URLSearchParams('')} title="Our fifths" />);
+    const html = renderToStaticMarkup(<IntervalLinesDemo params={new URLSearchParams('')} title="Diatonic fifths" />);
 
     expect(html.match(/class="note-button interval-line-play"/g)).toHaveLength(7);
     expect(html).toContain('aria-label="Play η1 and α2 together, 588 cents apart"');
