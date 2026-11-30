@@ -2734,7 +2734,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Western music is based on the idea of scales, which are collections of pitches. You make music by arranging sounds at pitches from the scale in time. There are countless ways to build scales, but most of our music uses a very particular system of two scales.",
+              "content": "Western music is based on the idea of ",
               "link": null
             },
             "annotations": {
@@ -2745,7 +2745,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Western music is based on the idea of scales, which are collections of pitches. You make music by arranging sounds at pitches from the scale in time. There are countless ways to build scales, but most of our music uses a very particular system of two scales.",
+            "plain_text": "Western music is based on the idea of ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "scales",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "scales",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ", which are collections of possible notes for a piece of music. You make music by arranging notes from the scale in time. There are countless ways to build scales, but most of our music is designed around a very particular system of two scales.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ", which are collections of possible notes for a piece of music. You make music by arranging notes from the scale in time. There are countless ways to build scales, but most of our music is designed around a very particular system of two scales.",
             "href": null
           }
         ],
@@ -3424,8 +3458,7 @@
               "color": "default"
             },
             "plain_text": "octave",
-            "href": "https://fakestory.music/terminology/octave",
-            "footnote": "10f5fa8ff6f58077a673001c0d83e202"
+            "href": "https://fakestory.music/terminology/octave"
           },
           {
             "type": "text",
@@ -34709,7 +34742,210 @@
       }
     }
   ],
-  "glossary": {},
+  "glossary": {
+    "pitch": {
+      "name": "pitch",
+      "definition": [
+        {
+          "type": "text",
+          "text": {
+            "content": "The sense of relative “highness” or “lowness” of a tone. This is determined by the tone’s fundamental frequency.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "The sense of relative “highness” or “lowness” of a tone. This is determined by the tone’s fundamental frequency.",
+          "href": null
+        }
+      ]
+    },
+    "scales": {
+      "name": "scales",
+      "definition": [
+        {
+          "type": "text",
+          "text": {
+            "content": "A collection of pitches within an octave. A scale is defined by the gaps between its notes. The term can be used to describe a single series of pitches with a fixed starting pitch, or every possible rotation of a sequence of gaps. Sometimes the term ",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "A collection of pitches within an octave. A scale is defined by the gaps between its notes. The term can be used to describe a single series of pitches with a fixed starting pitch, or every possible rotation of a sequence of gaps. Sometimes the term ",
+          "href": null
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": "mode",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": true,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "mode",
+          "href": null
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": " is used for the first definition, and scale for the repeating sequence with no fixed starting note. We adopt this definition for The Fake Story of Music.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": " is used for the first definition, and scale for the repeating sequence with no fixed starting note. We adopt this definition for The Fake Story of Music.",
+          "href": null
+        }
+      ]
+    },
+    "octave": {
+      "name": "octave",
+      "definition": [
+        {
+          "type": "text",
+          "text": {
+            "content": "An interval defined by a 2:1 frequency ratio between two tones. Octave is also used to describe the entire space of notes between two notes that are an octave apart.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "An interval defined by a 2:1 frequency ratio between two tones. Octave is also used to describe the entire space of notes between two notes that are an octave apart.",
+          "href": null
+        }
+      ]
+    },
+    "octave-equivalence": {
+      "name": "octave equivalence",
+      "definition": [
+        {
+          "type": "text",
+          "text": {
+            "content": "The idea that notes that are an octave apart are interchangeable.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "The idea that notes that are an octave apart are interchangeable.",
+          "href": null
+        }
+      ]
+    },
+    "pythagorean-tuning": {
+      "name": "Pythagorean tuning",
+      "definition": [
+        {
+          "type": "text",
+          "text": {
+            "content": "A process of generating a collection of notes. The process starts with a base tone. The second tone is a 3:2 frequency ratio above the base tone. The third tone is a 3:2 frequency ratio above the second tone. Following this process to 5 notes yields the common pentatonic scale. 7 notes yields the diatonic scale (specifically in the Lydian mode). 12 notes yields the chromatic scale.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "A process of generating a collection of notes. The process starts with a base tone. The second tone is a 3:2 frequency ratio above the base tone. The third tone is a 3:2 frequency ratio above the second tone. Following this process to 5 notes yields the common pentatonic scale. 7 notes yields the diatonic scale (specifically in the Lydian mode). 12 notes yields the chromatic scale.",
+          "href": null
+        }
+      ],
+      "synonyms": [
+        "3-limit tuning"
+      ]
+    },
+    "perfect-fifth": {
+      "name": "perfect fifth",
+      "definition": [
+        {
+          "type": "text",
+          "text": {
+            "content": "The gap between the first and fifth note of the diatonic scale. It’s actual size in frequency ratio or cents depends on the tuning scheme that is in effect. The perfect fifth of Pythagorean tuning or just intonation is a 3:2 frequency ratio, or 702 cents. The perfect fifth of 12-tone equal temperament is a ",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "The gap between the first and fifth note of the diatonic scale. It’s actual size in frequency ratio or cents depends on the tuning scheme that is in effect. The perfect fifth of Pythagorean tuning or just intonation is a 3:2 frequency ratio, or 702 cents. The perfect fifth of 12-tone equal temperament is a ",
+          "href": null
+        },
+        {
+          "type": "equation",
+          "equation": {
+            "expression": "\\sqrt[5]{12}"
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "\\sqrt[5]{12}",
+          "href": null
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": " frequency ratio, or 700 cents.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": " frequency ratio, or 700 cents.",
+          "href": null
+        }
+      ]
+    }
+  },
   "footnotes": {
     "10d5fa8ff6f580ef9783001c25a664f4": [
       {
@@ -34840,25 +35076,6 @@
         "href": null
       }
     ],
-    "10f5fa8ff6f58077a673001c0d83e202": [
-      {
-        "type": "text",
-        "text": {
-          "content": "Octave is a musical term, coming from the idea of 8 notes. We'll see where that comes from many sections ahead. I'm mostly going to avoid using terms ahead of time, but octave isn't worth avoiding.",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "Octave is a musical term, coming from the idea of 8 notes. We'll see where that comes from many sections ahead. I'm mostly going to avoid using terms ahead of time, but octave isn't worth avoiding.",
-        "href": null
-      }
-    ],
     "10f5fa8ff6f580109e9d001cc9d383e2": [
       {
         "type": "text",
@@ -34882,7 +35099,7 @@
       {
         "type": "text",
         "text": {
-          "content": "You might recognize this as a perfect fifth. But I’m avoiding using terminology until it makes sense. I don’t want to talk about a “fifth” pitch until we have 4 that come before it. So let’s not get ahead of ourselves.\n\nAlso, don’t take “happy” literally, from an emotional perspective. It is just a shorthand word for the fact that this interval sounds correct and stable.",
+          "content": "You might recognize this as a perfect fifth. But I’m avoiding using terminology until it makes sense. I don’t want to talk about a “fifth” pitch until we have 4 that come before it. So let’s not get ahead of ourselves.\n\n(I made an exception for “octave”, which refers to 8 pitches. It was too difficult to work around.)\n\nLastly, don’t take “happy” literally, from an emotional perspective. It is just a shorthand word for the fact that this interval sounds correct and stable.",
           "link": null
         },
         "annotations": {
@@ -34893,7 +35110,7 @@
           "code": false,
           "color": "default"
         },
-        "plain_text": "You might recognize this as a perfect fifth. But I’m avoiding using terminology until it makes sense. I don’t want to talk about a “fifth” pitch until we have 4 that come before it. So let’s not get ahead of ourselves.\n\nAlso, don’t take “happy” literally, from an emotional perspective. It is just a shorthand word for the fact that this interval sounds correct and stable.",
+        "plain_text": "You might recognize this as a perfect fifth. But I’m avoiding using terminology until it makes sense. I don’t want to talk about a “fifth” pitch until we have 4 that come before it. So let’s not get ahead of ourselves.\n\n(I made an exception for “octave”, which refers to 8 pitches. It was too difficult to work around.)\n\nLastly, don’t take “happy” literally, from an emotional perspective. It is just a shorthand word for the fact that this interval sounds correct and stable.",
         "href": null
       }
     ],

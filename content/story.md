@@ -141,7 +141,7 @@ There *are* alternatives to harmonic instruments and music. Percussion instrumen
 
 *The story of how we got our 7-note scale, with its uneven gaps.*
 
-Western music is based on the idea of scales, which are collections of pitches. You make music by arranging sounds at pitches from the scale in time. There are countless ways to build scales, but most of our music uses a very particular system of two scales.
+Western music is based on the idea of scales, which are collections of possible notes for a piece of music. You make music by arranging notes from the scale in time. There are countless ways to build scales, but most of our music is designed around a very particular system of two scales.
 
 ### The familiar system
 
@@ -177,9 +177,7 @@ Every note has a fundamental frequency. We’re going to start our journey with 
 
 **Demo:** [Our base tone](https://fakestory.alanjay1.workers.dev/demos/note-buttons/?buttons=%CE%B11&title=Our%20base%20tone) (note-buttons: `buttons=α1`)
 
-If you double α1’s frequency to <dynamic-content expr="base tone + octave">400Hz</dynamic-content>, you get a new note that sounds almost exactly alike, just “higher”. We say the new note is an [*octave*](https://fakestory.music/terminology/octave)[^0d83e202] above the first one. We’ll call it $\alpha_2$.
-
-[^0d83e202]: Octave is a musical term, coming from the idea of 8 notes. We'll see where that comes from many sections ahead. I'm mostly going to avoid using terms ahead of time, but octave isn't worth avoiding.
+If you double α1’s frequency to <dynamic-content expr="base tone + octave">400Hz</dynamic-content>, you get a new note that sounds almost exactly alike, just “higher”. We say the new note is an [*octave*](https://fakestory.music/terminology/octave) above the first one. We’ll call it $\alpha_2$.
 
 **Demo:** [An octave up](https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B11,%CE%B12&scale=hertz&ring=%CE%B12&title=An%20octave%20up) (number-line: `notes=α1,α2`, `scale=hertz`, `ring=α2`)
 
@@ -196,7 +194,7 @@ In music, we consider notes an octave apart to be basically interchangeable, esp
 We know that two notes sound nice together when they have a lot of overlap in their overtones[^c9d383e2], which happens when notes two notes have fundamental frequencies related by a simple ratio. Besides notes of the same pitch, which have a frequency ratio of 1:1 and notes separated by octaves, which are related by powers of 2, the next best thing you can do in terms of overlap is a frequency ratio of 3:2. I’ll call this our “happy interval[^29194d82]”.  We will eventually abandon this for the more familiar terminology, but stick with me.
 
 [^c9d383e2]: I'm not going to cover the concepts of overtones and harmonics. I've seen lots of good explainers on this, Ave I don't think I have a unique take on it. Hopefully, you can trust me that simple ratios make notes sound good together. Todo: include links to good explainers, ideally, with demos. 
-[^29194d82]: You might recognize this as a perfect fifth. But I’m avoiding using terminology until it makes sense. I don’t want to talk about a “fifth” pitch until we have 4 that come before it. So let’s not get ahead of ourselves.<br><br>Also, don’t take “happy” literally, from an emotional perspective. It is just a shorthand word for the fact that this interval sounds correct and stable.
+[^29194d82]: You might recognize this as a perfect fifth. But I’m avoiding using terminology until it makes sense. I don’t want to talk about a “fifth” pitch until we have 4 that come before it. So let’s not get ahead of ourselves.<br><br>(I made an exception for “octave”, which refers to 8 pitches. It was too difficult to work around.)<br><br>Lastly, don’t take “happy” literally, from an emotional perspective. It is just a shorthand word for the fact that this interval sounds correct and stable.
 
 Since α1 is at <dynamic-content expr="base tone">200Hz</dynamic-content>, our second note will be at <dynamic-content expr="base tone">200Hz</dynamic-content> \* 3/2 = <dynamic-content expr="base tone + perfect fifth">300Hz</dynamic-content>. We’ll call this $\beta_1$.
 
@@ -1200,3 +1198,17 @@ There’s so much I had to omit to keep this project on track, which is worth fu
   - Temperament: The Idea That Solved Music’s Greatest Riddle
   - Tuning and Temperament: A Historical Study
   - Voice Leading: The Science Behind a Musical Art
+
+## Glossary
+
+**octave**: An interval defined by a 2:1 frequency ratio between two tones. Octave is also used to describe the entire space of notes between two notes that are an octave apart.
+
+**octave equivalence**: The idea that notes that are an octave apart are interchangeable.
+
+**perfect fifth**: The gap between the first and fifth note of the diatonic scale. It’s actual size in frequency ratio or cents depends on the tuning scheme that is in effect. The perfect fifth of Pythagorean tuning or just intonation is a 3:2 frequency ratio, or 702 cents. The perfect fifth of 12-tone equal temperament is a $\sqrt[5]{12}$ frequency ratio, or 700 cents.
+
+**pitch**: The sense of relative “highness” or “lowness” of a tone. This is determined by the tone’s fundamental frequency.
+
+**Pythagorean tuning** (also: 3-limit tuning): A process of generating a collection of notes. The process starts with a base tone. The second tone is a 3:2 frequency ratio above the base tone. The third tone is a 3:2 frequency ratio above the second tone. Following this process to 5 notes yields the common pentatonic scale. 7 notes yields the diatonic scale (specifically in the Lydian mode). 12 notes yields the chromatic scale.
+
+**scales**: A collection of pitches within an octave. A scale is defined by the gaps between its notes. The term can be used to describe a single series of pitches with a fixed starting pitch, or every possible rotation of a sequence of gaps. Sometimes the term *mode* is used for the first definition, and scale for the repeating sequence with no fixed starting note. We adopt this definition for The Fake Story of Music.
