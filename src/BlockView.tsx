@@ -2,6 +2,7 @@ import { demoFromUrl } from './demos/registry';
 import { MathExpression } from './MathExpression';
 import type { Block, RichText } from './model';
 import { NotionIcon } from './NotionIcon';
+import { WithoutTerms } from './glossary';
 import { RichTextView } from './RichTextView';
 import { storyImageUrl } from './storyImages';
 import { useStoryLinks } from './storyLinks';
@@ -83,7 +84,14 @@ function BlockContent({ block, anchor }: { block: Block; anchor: string | undefi
   const data = typeData(block);
   const richText = (data.rich_text as RichText[] | undefined) ?? [];
   const hasText = richText.length > 0;
-  const text = <RichTextView values={richText} />;
+  // Glossary terms open from the text, but not from headings.
+  const text = block.type.startsWith('heading_') ? (
+    <WithoutTerms>
+      <RichTextView values={richText} />
+    </WithoutTerms>
+  ) : (
+    <RichTextView values={richText} />
+  );
   const children = block.children?.length ? <Blocks blocks={block.children} /> : null;
 
   switch (block.type) {

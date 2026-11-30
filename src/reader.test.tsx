@@ -6,7 +6,7 @@ import { storyContents } from './contents';
 import { ContentsPanel } from './ContentsMenu';
 import { ControlsPanel } from './ControlsMenu';
 import { LinksList } from './HeaderLinks';
-import { parseGlossaryLink, safeHref } from './links';
+import { safeHref } from './links';
 import type { Block, RichText, Story } from './model';
 import { NoteButtonsDemo } from './demos/noteButtons/NoteButtonsDemo';
 import { Reader } from './Reader';
@@ -89,13 +89,13 @@ describe('tables, callouts and synced blocks', () => {
         id: 't',
         type: 'table',
         table: { has_column_header: true, has_row_header: true },
-        children: [row('h', 'Name', 'Ratio'), row('r', 'Octave', '2:1')],
+        children: [row('h', 'Name', 'Ratio'), row('r', 'Fifth', '3:2')],
       },
     ]);
 
     expect(html).toContain(
       '<thead><tr><th scope="col">Name</th><th scope="col">Ratio</th></tr></thead>' +
-        '<tbody><tr><th scope="row">Octave</th><td>2:1</td></tr></tbody>',
+        '<tbody><tr><th scope="row">Fifth</th><td>3:2</td></tr></tbody>',
     );
   });
 
@@ -161,12 +161,7 @@ describe('footnotes', () => {
 });
 
 describe('links', () => {
-  it('constrains glossary links and rejects unsafe ones', () => {
-    expect(parseGlossaryLink('https://fakestory.music/terminology/octave')).toBe('octave');
-    expect(parseGlossaryLink('https://fakestory.music/glossary/octave')).toBe('octave');
-    expect(parseGlossaryLink('https://other.example/terminology/octave')).toBeNull();
-    expect(parseGlossaryLink('https://fakestory.music/terminology/octave?x=1')).toBeNull();
-    expect(parseGlossaryLink('https://fakestory.music/footnotes/octave')).toBeNull();
+  it('rejects unsafe ones', () => {
     expect(safeHref('javascript:alert(1)')).toBeUndefined();
   });
 });

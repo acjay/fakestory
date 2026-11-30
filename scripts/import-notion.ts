@@ -2,7 +2,7 @@
  * Read-only import of the real story from Notion.
  *
  * Fetches the page's complete block tree, plus the page Markdown and comments
- * needed to find footnotes, downloads its images into content/images/, and
+ * needed to find footnotes, dynamic numbers and glossary entries, downloads its images into content/images/, and
  * writes the story to content/story.json in
  * the shape the reader renders (see `src/model.ts`, and `scripts/snapshot.ts`
  * for what's kept). Commit that on a branch and open a pull request: its
@@ -30,6 +30,7 @@ import type { Block, RichText, Story } from '../src/model.ts';
 import { anchorDynamics, selectDynamics } from './dynamic.ts';
 import { renderStoryMarkdown } from './markdown.ts';
 import { anchorFootnotes, findAnchors, selectFootnotes, type NotionComment } from './footnotes.ts';
+import { buildGlossary, selectGlossary } from './glossary.ts';
 import { localizeImages, writeImages } from './images.ts';
 import { publishedStory, serializeStory } from './snapshot.ts';
 
@@ -78,6 +79,7 @@ async function importNotion() {
 
   const footnotes = anchorFootnotes(blocks, anchors, selectFootnotes(comments));
   const dynamics = anchorDynamics(footnotes.blocks, anchors, selectDynamics(comments));
+  const glossary = buildGlossary(anchors, selectGlossary(comments));
 
   // 3. Images: downloaded now, written only once the import is known to be complete.
   const images = await localizeImages(dynamics.blocks, fetch, (done, total) =>
@@ -85,13 +87,14 @@ async function importNotion() {
   );
   status.done(`Downloaded ${plural(images.files.length, 'image')}`);
 
-  const story: Story = { title, blocks: images.blocks, glossary: {}, footnotes: footnotes.footnotes };
+  const story: Story = { title, blocks: images.blocks, glossary: glossary.glossary, footnotes: footnotes.footnotes };
 
   // 4. Report. Counts and IDs only, never story text, so the output is safe to share.
   console.log('');
   console.log('Block counts:', countBlockTypes(blocks));
   console.log(`Footnotes anchored: ${Object.keys(story.footnotes).length}.`);
   console.log(`Dynamic numbers marked: ${dynamics.count}.`);
+  console.log(`Glossary entries: ${Object.keys(story.glossary).length}.`);
   if (images.uncaptioned.length > 0) {
     console.warn(
       `Note: ${plural(images.uncaptioned.length, 'image')} without a caption. Captions are also the images' text ` +
@@ -103,6 +106,7 @@ async function importNotion() {
   const problems = [
     ...incompleteSnapshotProblems(markdown, footnotes.problems),
     ...dynamics.problems,
+    ...glossary.problems,
     ...images.problems,
   ];
   for (const problem of problems) {

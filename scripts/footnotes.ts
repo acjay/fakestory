@@ -200,7 +200,7 @@ export function selectFootnotes(comments: NotionComment[]): Record<string, RichT
   return footnotes;
 }
 
-function removeLeadingCharacters(runs: RichText[], count: number): RichText[] {
+export function removeLeadingCharacters(runs: RichText[], count: number): RichText[] {
   const result: RichText[] = [];
   let remaining = count;
 

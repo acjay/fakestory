@@ -2,14 +2,14 @@ import { Fragment, type ReactNode } from 'react';
 
 import { DynamicNumber } from './DynamicNumber';
 import { Footnote } from './Footnote';
-import { parseGlossaryLink, safeHref } from './links';
+import { GlossaryTerm, useTermFinder } from './glossary';
+import { safeHref } from './links';
 import { MathExpression } from './MathExpression';
 import { withAccidentals } from './music/accidentals';
 import { noteFromLatex, noteToLatex, ratioNoteFromLatex, splitNotes } from './music/noteMath';
 import { NoteMention } from './NoteMention';
 import { withGreekLetterTitles } from './greekLetters';
 import type { RichText } from './model';
-import { ReferencePopup } from './ReferencePopup';
 import { useReferences } from './references';
 import { useStoryLinks } from './storyLinks';
 
@@ -58,8 +58,8 @@ function groupByFootnote(values: RichText[]): RunGroup[] {
 }
 
 function RichTextRun({ run }: { run: RichText }) {
-  const { glossary } = useReferences();
   const links = useStoryLinks();
+  const findTerms = useTermFinder();
 
   // Notes become playable (not inside links, where a button can't go).
   const canPlay = !(safeHref(run.href) ?? links.resolve(run.href));
@@ -81,13 +81,16 @@ function RichTextRun({ run }: { run: RichText }) {
     // A number that follows the reader's base tone.
     content = <DynamicNumber text={run.plain_text} expression={run.dynamic} />;
   } else if (canPlay && !run.annotations?.code) {
-    // Plain-text notes ("α1") as KaTeX, like the ones written that way, and playable.
-    // Other Greek letters get their names as tooltips, and sharps and flats their symbols.
-    content = splitNotes(run.plain_text).map((part, index) =>
+    // Glossary terms open their definitions. Around them, plain-text notes ("α1")
+    // become KaTeX, like the ones written that way, and playable; other Greek
+    // letters get their names as tooltips, and sharps and flats their symbols.
+    content = findTerms(run.plain_text).map((part, index) =>
       typeof part === 'string' ? (
-        <Fragment key={index}>{withGreekLetterTitles(withAccidentals(part))}</Fragment>
+        <Fragment key={index}>{withNotes(part)}</Fragment>
       ) : (
-        <NoteMention key={index} name={part.note} expression={noteToLatex(part.note)} />
+        <GlossaryTerm key={index} termId={part.termId}>
+          {withGreekLetterTitles(withAccidentals(part.text))}
+        </GlossaryTerm>
       ),
     );
   } else if (!run.annotations?.code) {
@@ -104,13 +107,7 @@ function RichTextRun({ run }: { run: RichText }) {
   if (annotations.strikethrough) content = <s>{content}</s>;
   if (annotations.underline) content = <u>{content}</u>;
 
-  // Then the outermost layer: a glossary popup, a plain link, or nothing.
-  const termId = parseGlossaryLink(run.href);
-  const term = termId ? glossary[termId] : undefined;
-  if (term) {
-    return <ReferencePopup label={content} title={term.name} body={term.definition} />;
-  }
-
+  // Then the outermost layer: a link, or nothing.
   // A web link, or a link within the story (to a heading or block) as an in-page link.
   const href = safeHref(run.href) ?? links.resolve(run.href);
   if (href) {
@@ -118,4 +115,15 @@ function RichTextRun({ run }: { run: RichText }) {
   }
 
   return content;
+}
+
+/** Text with its notes ("α1") as playable KaTeX, and the rest with Greek letters' names and accidentals. */
+function withNotes(text: string): ReactNode {
+  return splitNotes(text).map((part, index) =>
+    typeof part === 'string' ? (
+      <Fragment key={index}>{withGreekLetterTitles(withAccidentals(part))}</Fragment>
+    ) : (
+      <NoteMention key={index} name={part.note} expression={noteToLatex(part.note)} />
+    ),
+  );
 }

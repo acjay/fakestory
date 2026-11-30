@@ -307,18 +307,6 @@ li > p {
   display: inline;
   position: relative;
 }
-.reference-trigger {
-  display: inline;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  cursor: pointer;
-  color: #244f49;
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-underline-offset: 4px;
-}
 .detail-body {
   display: block;
   position: absolute;
@@ -333,6 +321,10 @@ li > p {
   box-shadow: 0 4px 12px #0000000c;
   font-size: 15px;
   line-height: 1.5;
+  /* Not italic or bold like the words it's opened from, e.g. a term in <em>. */
+  font-style: normal;
+  font-weight: 400;
+  text-decoration: none;
 }
 .detail-body > strong,
 .detail-body > span {
@@ -434,6 +426,72 @@ li > p {
   outline: 2px solid #357c72;
   outline-offset: 2px;
   border-radius: 3px;
+}
+/* A glossary term: reads as prose, unmarked, with the footnote hover highlight. */
+.glossary {
+  position: relative;
+}
+.glossary-term {
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s;
+}
+.glossary-term:focus-visible,
+.glossary[data-open] > .glossary-term {
+  background: #dde8df;
+  box-shadow: 0 0 0 2px #dde8df;
+}
+/* Hovered, where there's hovering: a tap on a phone shouldn't leave it lit. */
+@media (hover: hover) {
+  .glossary-term:hover {
+    background: #dde8df;
+    box-shadow: 0 0 0 2px #dde8df;
+  }
+}
+.glossary-term:focus-visible {
+  outline: 2px solid #357c72;
+  outline-offset: 2px;
+}
+.glossary .detail-body {
+  cursor: auto;
+}
+/* A popup's contents, drilled into from term to term. */
+.detail-trail,
+.detail-title,
+.detail-text {
+  display: block;
+}
+.detail-title {
+  margin-bottom: 6px;
+  outline: none;
+}
+.detail-text {
+  outline: none;
+}
+.detail-back {
+  display: block;
+  margin: -4px 0 8px -6px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: #47665a;
+  cursor: pointer;
+}
+.detail-back:hover,
+.detail-back:focus-visible {
+  background: #dde8df;
 }
 /* Read by screen readers, not shown. */
 .visually-hidden {
@@ -627,8 +685,7 @@ th {
     color: #191d1b;
     background: #b4cabd;
   }
-  a,
-  .reference-trigger {
+  a {
     color: #a5d1bb;
   }
   .embed-placeholder {
@@ -646,9 +703,17 @@ th {
   }
   .footnote:hover,
   .footnote:has(:focus-visible),
-  .footnote[data-open] {
+  .footnote[data-open],
+  .glossary-term:hover,
+  .glossary-term:focus-visible,
+  .glossary[data-open] > .glossary-term,
+  .detail-back:hover,
+  .detail-back:focus-visible {
     background: #33443a;
     box-shadow: 0 0 0 2px #33443a;
+  }
+  .detail-back {
+    color: #b4cabd;
   }
   .footnote-marker {
     color: #a5d1bb;

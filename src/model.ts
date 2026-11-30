@@ -53,10 +53,16 @@ export type Block = {
   [typeKey: string]: unknown;
 };
 
-export type GlossaryEntry = { name: string; definition: string };
+/** A term the reader can look up wherever it's used, e.g. "perfect fifth" (see src/glossary.tsx). */
+export type GlossaryEntry = {
+  /** The term, as written where the story introduces it. */
+  name: string;
+  definition: RichText[];
+};
 
 /** Lookup tables for the glossary terms and footnotes referenced from rich text. */
 export type References = {
+  /** Glossary entries, keyed by an ID made from the term, e.g. "perfect-fifth". */
   glossary: Record<string, GlossaryEntry>;
 
   /** Footnote text, keyed by the ID in `RichText.footnote`. */
