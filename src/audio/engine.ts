@@ -19,10 +19,8 @@
 import {
   DEFAULT_VOICE,
   envelopeFor,
-  harmonicAmplitudes,
   loudnessScale,
   partialsOf,
-  struckDecayTime,
   type Articulation,
   type Envelope,
   type Voice,
@@ -214,10 +212,10 @@ export class AudioEngine {
             return;
           }
 
-          const amplitudes = harmonicAmplitudes(newVoice, frequency);
+          const partials = partialsOf(newVoice, frequency);
           n.partials.forEach((partial, p) => {
-            partial.oscillator.frequency.setTargetAtTime(frequency * (p + 1), now, GLIDE);
-            partial.gain.gain.setTargetAtTime((amplitudes[p] ?? 0) * newScale, now, GLIDE);
+            partial.oscillator.frequency.setTargetAtTime(partials[p]?.frequency ?? frequency * (p + 1), now, GLIDE);
+            partial.gain.gain.setTargetAtTime((partials[p]?.amplitude ?? 0) * newScale, now, GLIDE);
           });
         });
       },
@@ -283,18 +281,18 @@ export class AudioEngine {
     const envelope = context.createGain();
     envelope.connect(context.destination);
 
-    const partials = harmonicAmplitudes(voice, frequency).map((amplitude, i) => {
+    const partials = partialsOf(voice, frequency).map((partial) => {
       const oscillator = context.createOscillator();
       const gain = context.createGain();
 
       oscillator.type = 'sine';
-      oscillator.frequency.value = frequency * (i + 1);
+      oscillator.frequency.value = partial.frequency;
 
       // Negative amplitudes (the triangle recipe) flip the partial's phase.
-      const level = amplitude * scale;
+      const level = partial.amplitude * scale;
       if (shape.kind === 'struck') {
-        // Each harmonic gets its own strike and decay.
-        scheduleStruckPartial(gain.gain, level, i + 1, start, shape);
+        // Each partial gets its own strike and decay.
+        scheduleStruckPartial(gain.gain, level, partial.decay, start, shape);
       } else {
         gain.gain.value = level;
       }
@@ -365,7 +363,7 @@ function scheduleEnvelope(
 function scheduleStruckPartial(
   param: AudioParam,
   level: number,
-  harmonic: number,
+  tau: number,
   start: number,
   { attack, boost, settle, release, duration }: Extract<Envelope, { kind: 'struck' }>,
 ): void {
@@ -374,7 +372,6 @@ function scheduleStruckPartial(
     return;
   }
 
-  const tau = struckDecayTime(harmonic);
   const releaseStart = duration - release;
 
   param.linearRampToValueAtTime(level * boost, start + attack);
