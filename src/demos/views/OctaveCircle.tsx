@@ -46,10 +46,12 @@ type Props = {
   ringedIds?: string[];
 
   /**
-   * One of the ringed notes to set apart, e.g. a scale's first note: its ring
-   * stays solid while the others' are dashed.
+   * Rings drawn on their own, not tied to a note: at any place on the circle
+   * (in cents, before the circle's turn), so a demo can slide them, e.g. a
+   * scale's notes moving around the chromatic notes. Each in a color, solid
+   * or dashed.
    */
-  ringedBaseId?: string | null;
+  rings?: { key: string; cents: number; color: string; isDashed?: boolean }[];
 
   /**
    * A note sliding into place: drawn on the outer ring, on top of the notes
@@ -106,7 +108,7 @@ export function OctaveCircle({
   playingId = null,
   playingIds = [],
   ringedIds = [],
-  ringedBaseId = null,
+  rings = [],
   movingId = null,
   move = null,
   onActivate,
@@ -207,6 +209,22 @@ export function OctaveCircle({
         </text>
       ))}
 
+      {/* Free rings, under the notes, which they surround. */}
+      {rings.map((ring) => {
+        const [x, y] = at(ring.cents, RADIUS);
+        return (
+          <circle
+            key={ring.key}
+            className={`octave-circle-ring-sounding${ring.isDashed ? ' is-dashed' : ''}`}
+            cx={x}
+            cy={y}
+            r={markRadius + 7}
+            stroke={ring.color}
+            aria-hidden="true"
+          />
+        );
+      })}
+
       {/* The notes, with any sliding note drawn last, over the ones it passes. */}
       {[...sorted, ...(moving ? [moving] : [])].map((note) => {
         const ring = ringOf.get(note.id) ?? 0;
@@ -239,7 +257,7 @@ export function OctaveCircle({
             {/* Sounding in a second part: a ring around the note. */}
             {ringedIds.includes(note.id) && (
               <circle
-                className={`octave-circle-ring-sounding${ringedBaseId && note.id !== ringedBaseId ? ' is-dashed' : ''}`}
+                className="octave-circle-ring-sounding"
                 cx={x}
                 cy={y}
                 r={markRadius + 7}

@@ -150,6 +150,11 @@ export const DEMOS: Record<string, DemoEntry> = {
         query: 'size=12&modes=1&pinned=1&diatonic=lydian',
       },
       {
+        name: 'Joy to the World over each version of the diatonic scale, at the same pitch',
+        title: 'Joy to the World, at the same pitch',
+        query: 'size=12&modes=1&pinned=1&diatonic=lydian&scale=0&tune=joy-to-the-world',
+      },
+      {
         name: 'Transposing Joy to the World around the chromatic notes',
         title: 'Joy to the World, in every key',
         query: 'size=12&modes=1&turn=0&diatonic=lydian&scale=0&tune=joy-to-the-world',
