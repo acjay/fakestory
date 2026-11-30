@@ -96,10 +96,24 @@ describe('loudness matching', () => {
     }
   });
 
-  it('weights hearing: quieter below ~180 Hz and above ~6 kHz', () => {
-    expect(hearingWeight(1000)).toBeGreaterThan(0.95);
-    expect(hearingWeight(60)).toBeLessThan(0.4);
-    expect(hearingWeight(12000)).toBeLessThan(0.3);
+  it('weights hearing by A-weighting: 0 dB at 1 kHz, much quieter in the bass', () => {
+    const dB = (frequency: number) => 20 * Math.log10(hearingWeight(frequency));
+
+    expect(dB(1000)).toBeCloseTo(0, 1);
+    expect(dB(100)).toBeCloseTo(-19.1, 1);
+    expect(dB(200)).toBeCloseTo(-10.85, 1);
+    expect(dB(10000)).toBeCloseTo(-2.5, 1);
+  });
+
+  it('keeps the default voice at 200 Hz at its old level', () => {
+    expect(loudnessScale(partialsOf(DEFAULT_VOICE, 200))).toBeCloseTo(0.0819, 3);
+  });
+
+  it('balances bright and fundamental-heavy tones: the 1/n² recipe gets more gain at 100 Hz', () => {
+    const at100 = (profile: 'sawtooth' | 'triangle') =>
+      loudnessScale(partialsOf({ kind: 'harmonic', profile, partials: 16 }, 100));
+
+    expect(at100('triangle') / at100('sawtooth')).toBeGreaterThan(3);
   });
 
   it('is silent for silence', () => {
@@ -186,6 +200,14 @@ class FakeNode {
   }
 }
 
+class FakeLimiter extends FakeNode {
+  threshold = new FakeParam();
+  knee = new FakeParam();
+  ratio = new FakeParam();
+  attack = new FakeParam();
+  release = new FakeParam();
+}
+
 class FakeOscillator extends FakeNode {
   type = 'sine';
   frequency = new FakeParam();
@@ -235,6 +257,12 @@ class FakeContext {
   }
   async suspend() {
     this.suspended = true;
+  }
+  limiters: FakeLimiter[] = [];
+  createDynamicsCompressor() {
+    const limiter = new FakeLimiter();
+    this.limiters.push(limiter);
+    return limiter;
   }
   createOscillator() {
     const oscillator = new FakeOscillator();
@@ -361,7 +389,16 @@ describe('audio engine', () => {
 
     expect(oscillators[0].connectedTo).toBe(first);
     expect(first.connectedTo).toBe(envelope);
-    expect(envelope.connectedTo).toBe(env.context.destination);
+    expect(envelope.connectedTo).toBe(env.context.limiters[0]);
+    expect(env.context.limiters[0].connectedTo).toBe(env.context.destination);
+  });
+
+  it('limits everything playing together, with one limiter for all sounds', async () => {
+    await env.engine.play([200], { owner: 'a' });
+    await env.engine.play([300], { owner: 'a' });
+
+    expect(env.context.limiters).toHaveLength(1);
+    expect(env.context.limiters[0].threshold.value).toBe(-3);
   });
 
   it('flips the phase of negative partials (the triangle recipe)', async () => {

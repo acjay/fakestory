@@ -97,8 +97,12 @@ function pluckAmplitudes(): number[] {
 // frequency, then capped so its waveform can't peak high enough to distort.
 // ---------------------------------------------------------------------------
 
-/** The weighted energy (RMS) every sound is scaled to. */
-const TARGET_LOUDNESS = 0.05;
+/**
+ * The weighted energy (RMS) every sound is scaled to. Set so the default
+ * voice (odd harmonics at 1/n, 16 of them) at 200 Hz plays at the level it
+ * always has.
+ */
+const TARGET_LOUDNESS = 0.0293;
 
 /** The highest the combined waveform may reach, to leave headroom below 1. */
 const MAX_PEAK = 0.9;
@@ -107,11 +111,20 @@ const MAX_PEAK = 0.9;
 export type Partial = { harmonic: number; frequency: number; amplitude: number };
 
 /**
- * A rough curve of hearing sensitivity: 1 in the midrange, falling off below
- * about 180 Hz and above about 6 kHz, where we hear sounds as quieter.
+ * How well we hear each frequency, as an amplitude factor: the standard
+ * A-weighting curve (IEC 61672), 1 at 1 kHz. We hear low frequencies much
+ * less well than mid ones (−19 dB at 100 Hz), so a tone with most of its
+ * energy in a low fundamental needs more gain than a bright one with the
+ * same energy spread up its harmonics. (A gentler curve, used before, left
+ * fundamental-heavy tones too quiet beside bright ones.)
  */
 export function hearingWeight(frequency: number): number {
-  return frequency / Math.hypot(frequency, 180) / Math.sqrt(1 + (frequency / 6000) ** 4);
+  const f2 = frequency ** 2;
+  const response =
+    (12194 ** 2 * f2 ** 2) / ((f2 + 20.6 ** 2) * Math.sqrt((f2 + 107.7 ** 2) * (f2 + 737.9 ** 2)) * (f2 + 12194 ** 2));
+
+  // +2 dB brings the curve to 1 at 1 kHz.
+  return response * 10 ** (2 / 20);
 }
 
 /**

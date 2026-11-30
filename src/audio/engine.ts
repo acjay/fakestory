@@ -97,6 +97,9 @@ export type AudioEngineOptions = {
 
 export class AudioEngine {
   private context: AudioContext | null = null;
+
+  /** Where every sound goes: a limiter in front of the speakers (see `limiterFor`). */
+  private output: AudioNode | null = null;
   private readonly sounds = new Set<ActiveSound>();
   private readonly id = Math.random().toString(36).slice(2);
   private readonly createContext: (() => AudioContext) | null;
@@ -255,6 +258,7 @@ export class AudioEngine {
     }
 
     this.context ??= this.createContext();
+    this.output ??= limiterFor(this.context);
     if (this.context.state === 'suspended') {
       await this.context.resume();
     }
@@ -281,7 +285,7 @@ export class AudioEngine {
     duration: number | undefined,
   ) {
     const envelope = context.createGain();
-    envelope.connect(context.destination);
+    envelope.connect(this.output ?? context.destination);
 
     const partials = harmonicAmplitudes(voice, frequency).map((amplitude, i) => {
       const oscillator = context.createOscillator();
@@ -384,6 +388,27 @@ function scheduleStruckPartial(
   // Pick up the decay where it will be, then fade out linearly.
   param.setValueAtTime(level * Math.exp(-(releaseStart - attack) / tau), start + releaseStart);
   param.linearRampToValueAtTime(0, start + duration);
+}
+
+/**
+ * A limiter in front of the speakers. Each sound is scaled so it can't
+ * distort on its own, but a demo can play several at once (two notes, say,
+ * each near its peak); the limiter keeps their sum from clipping. Quieter
+ * sounds pass through it untouched.
+ */
+function limiterFor(context: AudioContext): AudioNode {
+  if (!context.createDynamicsCompressor) {
+    return context.destination;
+  }
+
+  const limiter = context.createDynamicsCompressor();
+  limiter.threshold.value = -3;
+  limiter.knee.value = 3;
+  limiter.ratio.value = 20;
+  limiter.attack.value = 0.002;
+  limiter.release.value = 0.1;
+  limiter.connect(context.destination);
+  return limiter;
 }
 
 /** Fade a gain to silence from wherever it is now, without a click. */
