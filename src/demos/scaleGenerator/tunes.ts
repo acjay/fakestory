@@ -127,46 +127,45 @@ const AMAZING_GRACE: Tune = {
 };
 
 /**
- * "Taps", the bugle call (1862), at ♩ = 40, sounding in B♭ as a B♭ bugle
- * plays it. A bugle can only play its harmonic series, and Taps uses the 3rd
- * to 6th harmonics: a major triad (here B♭, D, F, and F an octave up), from
- * the major pentatonic, which it shares with every bugle call. With α as B♭:
- * β is F and ε is D. Each fermata gets an extra beat.
+ * "Taps", the bugle call (1862), at ♩ = 40, sounding in B♭ as a B♭ bugle plays it. A
+ * bugle can only play its harmonic series, and Taps uses the 3rd to 6th
+ * harmonics: a major triad (here B♭, D, F, and F an octave up), from the
+ * major pentatonic, which it shares with every bugle call. With α as B♭:
+ * β is F and ε is D.
+ *
+ * Played in a straight 3/4, without the fermatas: each of its eight
+ * three-note phrases ("Day is done", "gone the sun"…) is a bar, two quick
+ * notes on the third beat leading to a note held on the first and second.
  */
 const TAPS: Tune = {
   name: 'Taps',
   tonicFrequency: 233.08, // B♭3
   beatsPerMinute: 40,
   melody: [
-    { beat: 0, notes: ['β1'] },
-    { beat: 0.75, notes: ['β1'] },
-    { beat: 1, notes: ['α2'] }, // held
-
-    { beat: 5, notes: ['β1'] },
-    { beat: 5.75, notes: ['α2'] },
-    { beat: 6, notes: ['ε2'] }, // held
-
-    { beat: 10, notes: ['β1'] },
-    { beat: 10.5, notes: ['α2'] },
-    { beat: 11, notes: ['ε2'] },
-    { beat: 12, notes: ['β1'] },
-    { beat: 12.5, notes: ['α2'] },
-    { beat: 13, notes: ['ε2'] },
-    { beat: 14, notes: ['β1'] },
-    { beat: 14.5, notes: ['α2'] },
-    { beat: 15, notes: ['ε2'] }, // held
-
-    { beat: 19, notes: ['α2'] },
-    { beat: 19.75, notes: ['ε2'] },
-    { beat: 20, notes: ['β2'] },
-    { beat: 22, notes: ['ε2'] },
-    { beat: 23, notes: ['α2'] },
-    { beat: 24, notes: ['β1'] },
-    { beat: 27, notes: ['β1'] },
-    { beat: 27.75, notes: ['β1'] },
-    { beat: 28, notes: ['α2'] }, // held
+    ...tapsPhrase(0, ['β1', 'β1', 'α2'], 'dotted'), // Day is done,
+    ...tapsPhrase(1, ['β1', 'α2', 'ε2'], 'dotted'), // gone the sun,
+    ...tapsPhrase(2, ['β1', 'α2', 'ε2']), // from the lake,
+    ...tapsPhrase(3, ['β1', 'α2', 'ε2']), // from the hills,
+    ...tapsPhrase(4, ['β1', 'α2', 'ε2']), // from the sky.
+    ...tapsPhrase(5, ['α2', 'ε2', 'β2'], 'dotted'), // All is well,
+    ...tapsPhrase(6, ['ε2', 'α2', 'β1']), // safely rest,
+    ...tapsPhrase(7, ['β1', 'β1', 'α2'], 'dotted'), // God is nigh.
   ],
 };
+
+/**
+ * One phrase of Taps, as one bar of 3/4: two pickup notes on the bar's
+ * last beat (two eighths, or a dotted eighth and a sixteenth), then the
+ * held note on the next bar's first beat.
+ */
+function tapsPhrase(index: number, [first, second, held]: string[], rhythm: 'even' | 'dotted' = 'even'): TuneEvent[] {
+  const pickup = index * 3;
+  return [
+    { beat: pickup, notes: [first] },
+    { beat: pickup + (rhythm === 'dotted' ? 0.75 : 0.5), notes: [second] },
+    { beat: pickup + 1, notes: [held] },
+  ];
+}
 
 export const TUNES: Record<string, Tune> = {
   'linus-and-lucy': LINUS_AND_LUCY,
