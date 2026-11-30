@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { termFinder } from './glossary';
 import type { Block, RichText, Story } from './model';
 import { Reader } from './Reader';
+import { SectionReader } from './SectionReader';
 
 const text = (content: string, extra: Partial<RichText> = {}): RichText => ({
   type: 'text',
@@ -109,5 +110,18 @@ describe('glossary terms with a footnote', () => {
 
     expect(html).toContain('class="footnote"');
     expect(html).not.toContain('glossary-term');
+  });
+});
+
+describe('the glossary page', () => {
+  it('lists the terms alphabetically, linking terms in definitions to their entries', () => {
+    const html = renderToStaticMarkup(
+      <SectionReader story={{ title: 'T', blocks: [], glossary, footnotes: {} }} pageId="glossary" />,
+    );
+
+    const order = [...html.matchAll(/<dt>([^<]+)<\/dt>/g)].map((match) => match[1]);
+    expect(order).toEqual(['Fifth', 'Perfect fifth', 'Pythagorean tuning']);
+    expect(html).toContain('<div id="perfect-fifth" class="glossary-entry">');
+    expect(html).toContain('A <a href="#fifth">fifth</a> in <a href="#pythagorean-tuning">Pythagorean tuning</a>.');
   });
 });

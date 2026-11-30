@@ -16,6 +16,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { flushSync } from 'react-dom';
 
 import { Blocks } from './BlockView';
+import { GlossaryPage } from './glossary';
 import { storyContents } from './contents';
 import { InStoryContext } from './demos/inStory';
 import type { Story } from './model';
@@ -23,6 +24,7 @@ import { SiteHeader } from './Reader';
 import { ReferencesProvider } from './references';
 import {
   allOnOnePageHref,
+  GLOSSARY_PAGE,
   pageHref,
   pageIdFromPath,
   pagesByAnchor,
@@ -43,12 +45,16 @@ export function SectionReader({ story, pageId: initialPageId }: { story: Story; 
   const [pageId, setPageId] = useState(initialPageId);
   useInPlaceNavigation(pages, setPageId);
 
+  // The glossary has a page too, outside the sections' order.
+  const isGlossary = pageId === GLOSSARY_PAGE;
+
   // An unknown page (e.g. a section renamed in Notion) opens on the first.
   const index = Math.max(
     0,
     pages.findIndex((page) => page.id === (pageId ?? START_PAGE)),
   );
   const page = pages[index];
+  const currentId = isGlossary ? GLOSSARY_PAGE : page.id;
 
   // Links within the story: to a place on this page, or to the page it's on.
   const pageLinks: StoryLinks = useMemo(
@@ -58,10 +64,10 @@ export function SectionReader({ story, pageId: initialPageId }: { story: Story; 
         const resolved = links.resolve(href);
         const anchor = resolved?.slice(1);
         const target = anchor ? pageOf.get(anchor) : undefined;
-        return target && target !== page.id ? pageHref(target, anchor) : resolved;
+        return target && target !== currentId ? pageHref(target, anchor) : resolved;
       },
     }),
-    [links, pageOf, page.id],
+    [links, pageOf, currentId],
   );
 
   // An address for a place without its page (e.g. "/#the-sharps", from a link to the story
@@ -78,8 +84,8 @@ export function SectionReader({ story, pageId: initialPageId }: { story: Story; 
 
   // The page's title in the browser.
   useEffect(() => {
-    document.title = pageTitle(page, story.title);
-  }, [page, story.title]);
+    document.title = isGlossary ? `Glossary · ${story.title}` : pageTitle(page, story.title);
+  }, [isGlossary, page, story.title]);
 
   return (
     <ReferencesProvider value={{ glossary: story.glossary, footnotes: story.footnotes }}>
@@ -88,33 +94,48 @@ export function SectionReader({ story, pageId: initialPageId }: { story: Story; 
           <SiteHeader
             contents={contents}
             hrefFor={(anchor) => pageHref(pageOf.get(anchor) ?? START_PAGE, anchor)}
-            current={page.id === START_PAGE ? null : page.id}
+            current={isGlossary || page.id === START_PAGE ? null : page.id}
             alternate={{
-              href: allOnOnePageHref(page.id === START_PAGE ? undefined : page.id),
+              href: allOnOnePageHref(isGlossary || page.id === START_PAGE ? undefined : page.id),
               label: 'Read it all on one page',
             }}
-            pager={{
-              previous: pages[index - 1] && { href: pageHref(pages[index - 1].id), title: pages[index - 1].title },
-              next: pages[index + 1] && { href: pageHref(pages[index + 1].id), title: pages[index + 1].title },
-            }}
+            hasGlossary={Object.keys(story.glossary).length > 0}
+            homeHref="/"
+            pager={
+              isGlossary
+                ? undefined
+                : {
+                    previous: pages[index - 1] && {
+                      href: pageHref(pages[index - 1].id),
+                      title: pages[index - 1].title,
+                    },
+                    next: pages[index + 1] && { href: pageHref(pages[index + 1].id), title: pages[index + 1].title },
+                  }
+            }
           />
 
           <InStoryContext.Provider value={true}>
-            <article>
-              {page.id === START_PAGE ? (
-                <div className="hero">
-                  <h1>{story.title}</h1>
+            {isGlossary ? (
+              <article>
+                <GlossaryPage />
+              </article>
+            ) : (
+              <article>
+                {page.id === START_PAGE ? (
+                  <div className="hero">
+                    <h1>{story.title}</h1>
+                  </div>
+                ) : (
+                  page.partTitle && <p className="section-page-part">{page.partTitle}</p>
+                )}
+
+                <div className="reading section-page">
+                  <Blocks blocks={page.blocks} />
                 </div>
-              ) : (
-                page.partTitle && <p className="section-page-part">{page.partTitle}</p>
-              )}
 
-              <div className="reading section-page">
-                <Blocks blocks={page.blocks} />
-              </div>
-
-              <PageLinks previous={pages[index - 1]} next={pages[index + 1]} />
-            </article>
+                <PageLinks previous={pages[index - 1]} next={pages[index + 1]} />
+              </article>
+            )}
           </InStoryContext.Provider>
         </main>
       </StoryLinksProvider>
@@ -152,7 +173,7 @@ function PageLinks({ previous, next }: { previous?: SectionPage; next?: SectionP
  */
 function useInPlaceNavigation(pages: SectionPage[], show: (pageId: string | null) => void) {
   useEffect(() => {
-    const pageIds = new Set(pages.map((page) => page.id));
+    const pageIds = new Set([...pages.map((page) => page.id), GLOSSARY_PAGE]);
 
     const onClick = (event: MouseEvent) => {
       if (
