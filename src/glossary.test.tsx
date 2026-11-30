@@ -48,6 +48,20 @@ describe('finding glossary terms', () => {
     ]);
   });
 
+  it('finds "-ies" plurals, and only the written form of a "(sic)" entry', () => {
+    const find = termFinder({
+      frequency: { name: 'frequency', definition: [] },
+      pythagoras: { name: 'Pythagoras', verbatim: true, definition: [] },
+    });
+
+    expect(find('Frequencies, Pythagoras, Pythagorases.')).toEqual([
+      { termId: 'frequency', text: 'Frequencies' },
+      ', ',
+      { termId: 'pythagoras', text: 'Pythagoras' },
+      ', Pythagorases.',
+    ]);
+  });
+
   it('leaves text alone when there is no glossary', () => {
     expect(termFinder({})('perfect fifth')).toEqual(['perfect fifth']);
   });
@@ -76,6 +90,24 @@ describe('glossary terms in the story', () => {
       ),
     ]);
 
+    expect(html).not.toContain('glossary-term');
+  });
+});
+
+describe('glossary terms with a footnote', () => {
+  it('open the footnote, not the term', () => {
+    const blocks: Block[] = [
+      {
+        id: 'p',
+        type: 'paragraph',
+        paragraph: { rich_text: [text('Called '), text('Pythagorean tuning', { footnote: 'n' })] },
+      },
+    ];
+    const html = renderToStaticMarkup(
+      <Reader story={{ title: 'T', blocks, glossary, footnotes: { n: [text('A note.')] } }} />,
+    );
+
+    expect(html).toContain('class="footnote"');
     expect(html).not.toContain('glossary-term');
   });
 });

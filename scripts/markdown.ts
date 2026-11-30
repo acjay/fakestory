@@ -43,7 +43,8 @@ function renderGlossary(story: Story, footnotes: Footnotes): string[] {
 
   const terms = entries.map(
     (entry) =>
-      `**${escapeText(entry.name)}**${entry.synonyms ? ` (also: ${entry.synonyms.map(escapeText).join(', ')})` : ''}: ` +
+      `**${escapeText(entry.name)}**${entry.verbatim ? ' (sic)' : ''}` +
+      `${entry.synonyms ? ` (also: ${entry.synonyms.map(escapeText).join(', ')})` : ''}: ` +
       renderRichText(entry.definition, footnotes).join('<br>'),
   );
   return ['## Glossary', ...terms, ...footnotes.takeDefinitions()];

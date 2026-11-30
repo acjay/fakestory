@@ -14,6 +14,7 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 
 import { RichTextView } from './RichTextView';
 import type { GlossaryEntry } from './model';
+import { pluralPattern } from './plurals';
 import { useReferences } from './references';
 import { useKeepInWindow, usePopup } from './usePopup';
 
@@ -30,8 +31,8 @@ const finders = new WeakMap<Record<string, GlossaryEntry>, TermFinder>();
 
 /**
  * Splits text into plain text and uses of the glossary's terms: whole words,
- * in any case, also in the plural ("perfect fifths"), by their names or other
- * names. Longer names win where they overlap ("perfect fifth" over "fifth").
+ * in any case, also in the plural ("perfect fifths") unless an entry says
+ * "(sic)", by their names or other names. Longer names win where they overlap ("perfect fifth" over "fifth").
  */
 export function termFinder(glossary: Record<string, GlossaryEntry>): TermFinder {
   const cached = finders.get(glossary);
@@ -42,16 +43,18 @@ export function termFinder(glossary: Record<string, GlossaryEntry>): TermFinder 
   // Every name, other names included, longest first, so the longest match wins.
   const names = Object.entries(glossary)
     .flatMap(([termId, entry]) =>
-      [entry.name, ...(entry.synonyms ?? [])].map((name) => ({ termId, name: name.trim() })),
+      [entry.name, ...(entry.synonyms ?? [])].map((name) => ({ termId, name: name.trim(), verbatim: entry.verbatim })),
     )
     .filter(({ name }) => name)
     .sort((a, b) => b.name.length - a.name.length);
   const ids = names.map(({ termId }) => termId);
-  const alternatives = names.map(({ name }) => `(${name.split(/\s+/).map(escapeRegExp).join('\\s+')})`);
+
+  // Each name, and its plural unless the entry says "(sic)".
+  const alternatives = names.map(({ name, verbatim }) =>
+    verbatim ? `(${name.split(/\s+/).map(escapeRegExp).join('\\s+')})` : `(${pluralPattern(name, escapeRegExp)})`,
+  );
   const pattern =
-    names.length > 0
-      ? new RegExp(`(?<![\\p{L}\\p{N}])(?:${alternatives.join('|')})(?:e?s)?(?![\\p{L}\\p{N}])`, 'giu')
-      : null;
+    names.length > 0 ? new RegExp(`(?<![\\p{L}\\p{N}])(?:${alternatives.join('|')})(?![\\p{L}\\p{N}])`, 'giu') : null;
 
   const find: TermFinder = (text) => {
     if (!pattern) {
@@ -220,6 +223,24 @@ export function DetailTrail({ termId, children, label }: { termId?: string; chil
           <TermScopeContext.Provider value={{ enabled: true, open }}>{children}</TermScopeContext.Provider>
         </span>
       )}
+    </span>
+  );
+}
+
+/** Links to glossary entries, below a footnote about words that are also terms. */
+export function GlossaryLinks({ termIds }: { termIds: string[] }) {
+  const { glossary } = useReferences();
+
+  return (
+    <span className="detail-see-also">
+      {termIds.map((termId) => (
+        <span key={termId} className="detail-see-also-item">
+          See glossary entry for{' '}
+          <GlossaryTerm termId={termId}>
+            <em>{glossary[termId]?.name}</em>
+          </GlossaryTerm>
+        </span>
+      ))}
     </span>
   );
 }

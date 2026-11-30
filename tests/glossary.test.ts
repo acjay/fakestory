@@ -36,6 +36,47 @@ describe('glossary import', () => {
     expect(definitions).toEqual({ d1: { definition: [text('A 3:2 ratio.')], synonyms: ['fifth', 'P5'] } });
   });
 
+  it('reads the name to use, and other names, separated by a semicolon', () => {
+    const definitions = selectGlossary([
+      comment('d1', 'Glossary (use: scale): A set of notes.'),
+      comment('d2', 'Glossary (Use: perfect fifth; also: fifth, P5): A 3:2 ratio.'),
+    ]);
+
+    expect(definitions).toEqual({
+      d1: { definition: [text('A set of notes.')], name: 'scale', synonyms: [] },
+      d2: { definition: [text('A 3:2 ratio.')], name: 'perfect fifth', synonyms: ['fifth', 'P5'] },
+    });
+  });
+
+  it('names an entry by "use:", keeping the anchored words as another name unless they are its plural', () => {
+    const { glossary } = buildGlossary([anchor('d1', 'scales'), anchor('d2', 'fifths')], {
+      d1: { definition: [text('A set of notes.')], name: 'scale', synonyms: [] },
+      d2: { definition: [text('A 3:2 ratio.')], name: 'perfect fifth', synonyms: ['P5'] },
+    });
+
+    expect(glossary).toEqual({
+      scale: { name: 'scale', definition: [text('A set of notes.')] },
+      'perfect-fifth': { name: 'perfect fifth', synonyms: ['fifths', 'P5'], definition: [text('A 3:2 ratio.')] },
+    });
+  });
+
+  it('names an entry in the singular, unless "(sic)"', () => {
+    const definitions = selectGlossary([
+      comment('d1', 'Glossary: Rates of vibration.'),
+      comment('d2', 'Glossary (sic; also: Pythagoras): A philosopher.'),
+    ]);
+    expect(definitions.d2).toEqual({ definition: [text('A philosopher.')], synonyms: ['Pythagoras'], verbatim: true });
+
+    const { glossary } = buildGlossary([anchor('d1', 'frequencies'), anchor('d2', 'Pythagoreans')], {
+      ...definitions,
+      d2: { ...definitions.d2, synonyms: [] },
+    });
+    expect(glossary).toEqual({
+      frequency: { name: 'frequency', definition: [text('Rates of vibration.')] },
+      pythagoreans: { name: 'Pythagoreans', verbatim: true, definition: [text('A philosopher.')] },
+    });
+  });
+
   it('names each entry after its anchored words', () => {
     const { glossary, problems } = buildGlossary([anchor('d1', ' perfect fifth ')], {
       d1: { definition: [text('A 3:2 ratio.')], synonyms: ['fifth'] },

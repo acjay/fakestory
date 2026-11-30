@@ -4,24 +4,33 @@
  * The author comments on a term where the story introduces it, starting the
  * comment with "Glossary: " and then the definition, e.g. "Glossary: The
  * interval between two notes whose frequencies are in a 3:2 ratio." on the
- * words "perfect fifth". The commented words name the entry. Other names
- * for it go in parentheses, e.g. "Glossary (also: fifth, P5): …". Like
- * footnotes, only the first comment of an open discussion counts.
+ * words "perfect fifth". The commented words name the entry, unless the
+ * comment names it with "use:", e.g. "Glossary (use: scale): …" on "scales".
+ * Other names for it go after "also:", e.g. "Glossary (also: fifth, P5): …",
+ * and both can be given, separated by a semicolon:
+ * "Glossary (use: scale; also: mode): …". Like footnotes, only the first
+ * comment of an open discussion counts.
+ *
+ * Plurals are handled: an entry on "perfect fifths" is named "perfect fifth",
+ * and found as either (src/plurals.ts). Where those rules go wrong, "(sic)"
+ * takes the words as they are, and finds them only as written:
+ * "Glossary (sic): …", or "Glossary (sic; also: …): …".
  *
  * The reader then finds the term's other uses itself, in the story and in
  * footnotes and other definitions (see src/glossary.tsx).
  */
 
 import type { GlossaryEntry, RichText } from '../src/model.ts';
+import { singular } from '../src/plurals.ts';
 import { firstComments, removeLeadingCharacters, type MarkdownAnchor, type NotionComment } from './footnotes.ts';
 
 export const GLOSSARY_PREFIX = 'Glossary: ';
 
-/** "Glossary: " or "Glossary (also: fifth, P5): ", with the other names. */
-const PREFIX_PATTERN = /^Glossary(?:\s*\(also:([^)]*)\))?: /;
+/** "Glossary: ", or with settings in parentheses: "Glossary (use: scale; also: mode): ". */
+const PREFIX_PATTERN = /^Glossary(?:\s*\(([^)]*)\))?: /;
 
-/** A glossary comment: its definition, and any other names for the term. */
-export type GlossaryDefinition = { definition: RichText[]; synonyms: string[] };
+/** A glossary comment: its definition, the name it gives the term, if any, other names, and "(sic)". */
+export type GlossaryDefinition = { definition: RichText[]; name?: string; synonyms: string[]; verbatim?: boolean };
 
 /** The definition in each glossary discussion, by discussion ID. */
 export function selectGlossary(comments: NotionComment[]): Record<string, GlossaryDefinition> {
@@ -31,14 +40,40 @@ export function selectGlossary(comments: NotionComment[]): Record<string, Glossa
     const prefix = text.match(PREFIX_PATTERN);
 
     if (prefix) {
-      const synonyms = (prefix[1] ?? '')
-        .split(',')
-        .map((name) => name.trim())
-        .filter(Boolean);
-      definitions[id] = { definition: removeLeadingCharacters(comment.rich_text, prefix[0].length), synonyms };
+      definitions[id] = {
+        definition: removeLeadingCharacters(comment.rich_text, prefix[0].length),
+        ...parseSettings(prefix[1] ?? ''),
+      };
     }
   }
   return definitions;
+}
+
+/** The settings in parentheses, e.g. "use: scale; also: mode, key", or "sic". */
+function parseSettings(settings: string): Omit<GlossaryDefinition, 'definition'> {
+  let name: string | undefined;
+  const synonyms: string[] = [];
+  let verbatim = false;
+
+  for (const part of settings.split(';')) {
+    if (/^\s*sic\s*$/i.test(part)) {
+      verbatim = true;
+      continue;
+    }
+    const [, key, value] = part.match(/^\s*(use|also)\s*:(.*)$/i) ?? [];
+    if (key?.toLowerCase() === 'use') {
+      name = value.trim() || undefined;
+    } else if (key) {
+      synonyms.push(
+        ...value
+          .split(',')
+          .map((each) => each.trim())
+          .filter(Boolean),
+      );
+    }
+  }
+
+  return { ...(name ? { name } : {}), synonyms, ...(verbatim ? { verbatim } : {}) };
 }
 
 export type GlossaryResult = {
@@ -70,12 +105,21 @@ export function buildGlossary(
       named.add(discussionId);
 
       const where = `Glossary entry ${discussionId} in block ${anchor.blockId}`;
-      const name = anchor.text.trim();
+      // Named by "use:", if given, or else by the anchored words, in the singular
+      // unless "(sic)". With "use:", the anchored words are another name, unless
+      // they're just its plural (e.g. "scales"), which matches anyway.
+      const { definition, verbatim } = definitions[discussionId];
+      const anchored = anchor.text.trim();
+      const name = definitions[discussionId].name ?? (verbatim ? anchored : singular(anchored));
       const id = termId(name);
-      const { definition, synonyms } = definitions[discussionId];
+      const isSameName = termId(verbatim ? anchored : singular(anchored)) === id;
+      const synonyms = [
+        ...(isSameName ? [] : [anchored]),
+        ...definitions[discussionId].synonyms.filter((synonym) => termId(synonym) !== termId(anchored)),
+      ];
 
       if (!id) {
-        problems.push(`${where}: its anchored text has no words.`);
+        problems.push(`${where}: its name has no words.`);
         continue;
       }
       const taken = [name, ...synonyms].map(termId).filter((key) => owners.has(key));
@@ -87,7 +131,12 @@ export function buildGlossary(
       for (const key of [name, ...synonyms].map(termId)) {
         owners.set(key, id);
       }
-      glossary[id] = { name, definition, ...(synonyms.length > 0 ? { synonyms } : {}) };
+      glossary[id] = {
+        name,
+        definition,
+        ...(synonyms.length > 0 ? { synonyms } : {}),
+        ...(verbatim ? { verbatim } : {}),
+      };
     }
   }
 

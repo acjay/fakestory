@@ -61,6 +61,9 @@ export type GlossaryEntry = {
   /** Other names for it, e.g. "fifth" for "perfect fifth", which open it too. */
   synonyms?: string[];
 
+  /** Found only as written, not in the plural: "(sic)" in its comment. */
+  verbatim?: boolean;
+
   definition: RichText[];
 };
 
