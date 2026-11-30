@@ -245,7 +245,8 @@ describe('scale generator tunes', () => {
       />,
     );
 
-    expect(html.match(/class="scale-generator-play"/g)).toHaveLength(3);
+    expect(html.match(/class="scale-generator-play"/g)).toHaveLength(4); // and Stop
+    expect(html).toMatch(/disabled=""[^>]*>■ Stop/); // nothing playing yet
     expect(html).toContain('▶ Linus and Lucy');
     expect(html).toContain('▶ Amazing Grace');
     expect(html).toContain('▶ Taps');

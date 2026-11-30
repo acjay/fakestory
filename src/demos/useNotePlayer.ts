@@ -69,5 +69,12 @@ export function useNotePlayer() {
     }
   }
 
-  return { tone, playing: parts[MAIN] ?? null, parts, error, play };
+  /** Stop everything this demo is playing, in every part. */
+  function stop() {
+    sounds.current.forEach((sound) => sound.stop());
+    sounds.current.clear();
+    setParts({});
+  }
+
+  return { tone, playing: parts[MAIN] ?? null, parts, error, play, stop };
 }

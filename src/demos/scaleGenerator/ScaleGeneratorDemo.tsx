@@ -60,7 +60,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   const [captions] = useState(() => captionsFromParams(params));
   const [startSize] = useState(size);
   const [octave, setOctave] = useState<OctaveChoice>(0);
-  const { tone, playing, parts, error, play } = useNotePlayer();
+  const { tone, playing, parts, error, play, stop } = useNotePlayer();
 
   // Modes: which note is at the top, and the turn that brings it there. The
   // circle's rotation only ever adds up (or down), so going round past α it
@@ -79,8 +79,10 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   const stopScale = () => scaleTimers.current.splice(0).forEach(clearTimeout);
   useEffect(() => stopScale, []);
 
-  // Pieces in this scale, if the URL names any, to play on the circle.
+  // Pieces in this scale, if the URL names any, to play on the circle, and
+  // the one playing, until it ends or is stopped.
   const [tunes] = useState(() => tunesFromParams(params));
+  const [playingTune, setPlayingTune] = useState<string | null>(null);
 
   // While Shift and/or Ctrl/⌘ are held, the octave they'd play in instead
   // of the chosen one, highlighted on the control.
@@ -184,6 +186,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
    */
   function playTune(tune: Tune) {
     stopScale();
+    setPlayingTune(tune.name);
     const playOctave = octaveFor(octave, { shift: false, down: false });
     const msPerBeat = 60_000 / tune.beatsPerMinute;
 
@@ -213,6 +216,17 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
         }
       }
     }
+
+    // Done once the last notes have rung out (a second, as the player strikes them).
+    const lastBeat = Math.max(...[...tune.melody, ...(tune.bass ?? [])].map((event) => event.beat));
+    scaleTimers.current.push(setTimeout(() => setPlayingTune(null), lastBeat * msPerBeat + 1000));
+  }
+
+  /** Stop the tune: the notes to come, and those sounding now. */
+  function stopTune() {
+    stopScale();
+    stop();
+    setPlayingTune(null);
   }
 
   /**
@@ -312,10 +326,19 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
       {tunes.length > 0 && (
         <div className="demo-toolbar scale-generator-modes">
           {tunes.map((tune) => (
-            <button key={tune.name} type="button" className="scale-generator-play" onClick={() => playTune(tune)}>
+            <button
+              key={tune.name}
+              type="button"
+              className="scale-generator-play"
+              aria-pressed={playingTune === tune.name}
+              onClick={() => playTune(tune)}
+            >
               ▶ {tune.name}
             </button>
           ))}
+          <button type="button" className="scale-generator-play" disabled={!playingTune} onClick={stopTune}>
+            ■ Stop
+          </button>
         </div>
       )}
 
