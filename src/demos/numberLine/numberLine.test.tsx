@@ -227,3 +227,15 @@ describe('number line demo', () => {
     expect(render('scale=hertz')).toContain('aria-label="β2, 600 Hz"');
   });
 });
+
+describe('number line rings', () => {
+  it('rings the notes the URL names', () => {
+    expect(configFromParams(new URLSearchParams('notes=α1,α2&ring=α2')).ringed).toEqual(['α2']);
+    expect(configFromParams(new URLSearchParams('notes=α1,α2')).ringed).toEqual([]);
+
+    const html = renderToStaticMarkup(
+      <NumberLineDemo params={new URLSearchParams('notes=α0,α1,α2&scale=hertz&ring=α0')} title="An octave down" />,
+    );
+    expect(html.match(/class="number-line-ring"/g)).toHaveLength(1);
+  });
+});

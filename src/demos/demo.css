@@ -546,6 +546,14 @@
   stroke-width: 3;
 }
 
+/* Hovered: a thin outline, like a hovered note button; playing makes it thicker. */
+@media (hover: hover) {
+  .octave-circle-note:hover .octave-circle-focus {
+    stroke: var(--demo-text);
+    stroke-width: 2;
+  }
+}
+
 .octave-circle-note:focus-visible .octave-circle-focus {
   stroke: var(--demo-accent);
 }
@@ -842,6 +850,14 @@
   stroke-width: 3;
 }
 
+/* Hovered: a thin outline, like a hovered note button; playing makes it thicker. */
+@media (hover: hover) {
+  .number-line-note:hover .number-line-focus {
+    stroke: var(--demo-text);
+    stroke-width: 2;
+  }
+}
+
 .number-line-note:focus-visible .number-line-focus {
   stroke: var(--demo-accent);
 }
@@ -867,6 +883,11 @@
   gap: 4px;
   min-height: 0;
   padding: 10px 14px;
+}
+
+/* Hovered: an outline, like the playing one but lighter. */
+.demo .note-button:hover:not([aria-pressed='true']) {
+  border-color: var(--demo-text);
 }
 
 /* Playing: outlined rather than filled, so the note colors stay visible. */
@@ -1378,4 +1399,11 @@
 
 .circle-of-fifths-step.is-small {
   font-size: 12px;
+}
+
+/* A note pointed out on the number line, e.g. the one added. */
+.number-line-ring {
+  fill: none;
+  stroke-width: 3;
+  pointer-events: none;
 }

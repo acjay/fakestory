@@ -253,11 +253,16 @@ export const DEMOS: Record<string, DemoEntry> = {
           'What each step of a step-through says, after “Step 2 of 4:”. Steps without one say which notes they add.',
       },
       { name: 'gaps', values: '1', description: 'Label the gap between neighboring notes.' },
+      {
+        name: 'ring',
+        values: 'notes, e.g. α2',
+        description: 'A ring around these notes, in their color, e.g. to point out the one added.',
+      },
     ],
     // The six CodePen number lines this demo replaces (see legacy-demos/README.md).
     variants: [
-      { name: 'An octave up', title: 'An octave up', query: 'notes=α1,α2&scale=hertz' },
-      { name: 'An octave down', title: 'An octave down', query: 'notes=α0,α1,α2&scale=hertz' },
+      { name: 'An octave up', title: 'An octave up', query: 'notes=α1,α2&scale=hertz&ring=α2' },
+      { name: 'An octave down', title: 'An octave down', query: 'notes=α0,α1,α2&scale=hertz&ring=α0' },
       {
         name: 'Our happy interval, by hertz',
         title: 'Our happy interval, by hertz',
