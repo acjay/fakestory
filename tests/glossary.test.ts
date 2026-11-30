@@ -60,6 +60,23 @@ describe('glossary import', () => {
     });
   });
 
+  it('names an entry in the singular, unless "(sic)"', () => {
+    const definitions = selectGlossary([
+      comment('d1', 'Glossary: Rates of vibration.'),
+      comment('d2', 'Glossary (sic; also: Pythagoras): A philosopher.'),
+    ]);
+    expect(definitions.d2).toEqual({ definition: [text('A philosopher.')], synonyms: ['Pythagoras'], verbatim: true });
+
+    const { glossary } = buildGlossary([anchor('d1', 'frequencies'), anchor('d2', 'Pythagoreans')], {
+      ...definitions,
+      d2: { ...definitions.d2, synonyms: [] },
+    });
+    expect(glossary).toEqual({
+      frequency: { name: 'frequency', definition: [text('Rates of vibration.')] },
+      pythagoreans: { name: 'Pythagoreans', verbatim: true, definition: [text('A philosopher.')] },
+    });
+  });
+
   it('names each entry after its anchored words', () => {
     const { glossary, problems } = buildGlossary([anchor('d1', ' perfect fifth ')], {
       d1: { definition: [text('A 3:2 ratio.')], synonyms: ['fifth'] },

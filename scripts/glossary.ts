@@ -11,11 +11,17 @@
  * "Glossary (use: scale; also: mode): …". Like footnotes, only the first
  * comment of an open discussion counts.
  *
+ * Plurals are handled: an entry on "perfect fifths" is named "perfect fifth",
+ * and found as either (src/plurals.ts). Where those rules go wrong, "(sic)"
+ * takes the words as they are, and finds them only as written:
+ * "Glossary (sic): …", or "Glossary (sic; also: …): …".
+ *
  * The reader then finds the term's other uses itself, in the story and in
  * footnotes and other definitions (see src/glossary.tsx).
  */
 
 import type { GlossaryEntry, RichText } from '../src/model.ts';
+import { singular } from '../src/plurals.ts';
 import { firstComments, removeLeadingCharacters, type MarkdownAnchor, type NotionComment } from './footnotes.ts';
 
 export const GLOSSARY_PREFIX = 'Glossary: ';
@@ -23,8 +29,8 @@ export const GLOSSARY_PREFIX = 'Glossary: ';
 /** "Glossary: ", or with settings in parentheses: "Glossary (use: scale; also: mode): ". */
 const PREFIX_PATTERN = /^Glossary(?:\s*\(([^)]*)\))?: /;
 
-/** A glossary comment: its definition, the name it gives the term, if any, and other names. */
-export type GlossaryDefinition = { definition: RichText[]; name?: string; synonyms: string[] };
+/** A glossary comment: its definition, the name it gives the term, if any, other names, and "(sic)". */
+export type GlossaryDefinition = { definition: RichText[]; name?: string; synonyms: string[]; verbatim?: boolean };
 
 /** The definition in each glossary discussion, by discussion ID. */
 export function selectGlossary(comments: NotionComment[]): Record<string, GlossaryDefinition> {
@@ -43,12 +49,17 @@ export function selectGlossary(comments: NotionComment[]): Record<string, Glossa
   return definitions;
 }
 
-/** The settings in parentheses, e.g. "use: scale; also: mode, key". */
-function parseSettings(settings: string): { name?: string; synonyms: string[] } {
+/** The settings in parentheses, e.g. "use: scale; also: mode, key", or "sic". */
+function parseSettings(settings: string): Omit<GlossaryDefinition, 'definition'> {
   let name: string | undefined;
   const synonyms: string[] = [];
+  let verbatim = false;
 
   for (const part of settings.split(';')) {
+    if (/^\s*sic\s*$/i.test(part)) {
+      verbatim = true;
+      continue;
+    }
     const [, key, value] = part.match(/^\s*(use|also)\s*:(.*)$/i) ?? [];
     if (key?.toLowerCase() === 'use') {
       name = value.trim() || undefined;
@@ -62,7 +73,7 @@ function parseSettings(settings: string): { name?: string; synonyms: string[] } 
     }
   }
 
-  return { ...(name ? { name } : {}), synonyms };
+  return { ...(name ? { name } : {}), synonyms, ...(verbatim ? { verbatim } : {}) };
 }
 
 export type GlossaryResult = {
@@ -94,13 +105,14 @@ export function buildGlossary(
       named.add(discussionId);
 
       const where = `Glossary entry ${discussionId} in block ${anchor.blockId}`;
-      // Named by "use:", if given; the anchored words are then another name,
-      // unless they're just its plural (e.g. "scales"), which matches anyway.
+      // Named by "use:", if given, or else by the anchored words, in the singular
+      // unless "(sic)". With "use:", the anchored words are another name, unless
+      // they're just its plural (e.g. "scales"), which matches anyway.
+      const { definition, verbatim } = definitions[discussionId];
       const anchored = anchor.text.trim();
-      const name = definitions[discussionId].name ?? anchored;
+      const name = definitions[discussionId].name ?? (verbatim ? anchored : singular(anchored));
       const id = termId(name);
-      const { definition } = definitions[discussionId];
-      const isSameName = [id, `${id}s`, `${id}es`].includes(termId(anchored));
+      const isSameName = termId(verbatim ? anchored : singular(anchored)) === id;
       const synonyms = [
         ...(isSameName ? [] : [anchored]),
         ...definitions[discussionId].synonyms.filter((synonym) => termId(synonym) !== termId(anchored)),
@@ -119,7 +131,12 @@ export function buildGlossary(
       for (const key of [name, ...synonyms].map(termId)) {
         owners.set(key, id);
       }
-      glossary[id] = { name, definition, ...(synonyms.length > 0 ? { synonyms } : {}) };
+      glossary[id] = {
+        name,
+        definition,
+        ...(synonyms.length > 0 ? { synonyms } : {}),
+        ...(verbatim ? { verbatim } : {}),
+      };
     }
   }
 

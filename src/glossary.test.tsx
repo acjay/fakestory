@@ -48,6 +48,20 @@ describe('finding glossary terms', () => {
     ]);
   });
 
+  it('finds "-ies" plurals, and only the written form of a "(sic)" entry', () => {
+    const find = termFinder({
+      frequency: { name: 'frequency', definition: [] },
+      pythagoras: { name: 'Pythagoras', verbatim: true, definition: [] },
+    });
+
+    expect(find('Frequencies, Pythagoras, Pythagorases.')).toEqual([
+      { termId: 'frequency', text: 'Frequencies' },
+      ', ',
+      { termId: 'pythagoras', text: 'Pythagoras' },
+      ', Pythagorases.',
+    ]);
+  });
+
   it('leaves text alone when there is no glossary', () => {
     expect(termFinder({})('perfect fifth')).toEqual(['perfect fifth']);
   });
