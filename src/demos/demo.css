@@ -1395,6 +1395,119 @@
   pointer-events: none;
 }
 
+/* --- Pure tone ----------------------------------------------------------- */
+
+.pure-tone-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 480px) {
+  .pure-tone-controls {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
+
+.pure-tone-controls input[type='range'] {
+  width: 100%;
+}
+
+.pure-tone-controls output {
+  font-variant-numeric: tabular-nums;
+}
+
+.pure-tone-bounds {
+  display: flex;
+  justify-content: space-between;
+  color: var(--demo-muted);
+  font-size: 12px;
+}
+
+.pure-tone-plot {
+  margin: 16px 0 12px;
+}
+
+.pure-tone-plot-label,
+.pure-tone-axis {
+  margin: 0 0 4px;
+  color: var(--demo-muted);
+  font-size: 13px;
+}
+
+.pure-tone-axis {
+  margin: 4px 0 0;
+  text-align: center;
+}
+
+.pure-tone-svg {
+  display: block;
+  max-width: 100%;
+  background: var(--demo-surface);
+  border: 1px solid var(--demo-border);
+  border-radius: 8px;
+}
+
+.pure-tone-grid {
+  stroke: var(--demo-zero);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.pure-tone-zero {
+  stroke: var(--demo-line-muted);
+  stroke-width: 1;
+}
+
+.pure-tone-tick {
+  fill: var(--demo-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pure-tone-played,
+.pure-tone-future {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.pure-tone-played {
+  stroke: var(--demo-line);
+}
+
+.pure-tone-future {
+  stroke: var(--demo-line-muted);
+}
+
+.pure-tone-cursor {
+  stroke: var(--demo-accent);
+  stroke-width: 1.5;
+  opacity: 0.5;
+}
+
+.pure-tone-cursor-dot {
+  fill: var(--demo-accent);
+}
+
+.pure-tone-transport {
+  align-items: center;
+}
+
+.pure-tone-clock {
+  margin-left: auto;
+  color: var(--demo-muted);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pure-tone-transport button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 /* --- Clang --------------------------------------------------------------- */
 
 .clang-length {

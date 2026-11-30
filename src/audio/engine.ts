@@ -55,6 +55,12 @@ export type PlayOptions = {
    * A struck sound lasts `duration`, 1 second by default.
    */
   articulation?: Articulation;
+
+  /**
+   * How loud, from 0 (silent) to 1 (the even loudness every sound plays at,
+   * the default). For a demo of amplitude itself.
+   */
+  level?: number;
 };
 
 /** A playing sound. */
@@ -65,8 +71,10 @@ export type Sound = {
    * Change a sustained sound while it plays, e.g. as the reader drags a
    * slider. Frequencies and partial levels glide to their new values, so the
    * change is smooth. Pass the same number of frequencies as were played.
+   * `level` changes the sound's level too (see `PlayOptions.level`); if
+   * omitted, it stays as it was.
    */
-  update(frequencies: number[], voice: Voice): void;
+  update(frequencies: number[], voice: Voice, level?: number): void;
 
   /** Resolves once the sound has fully ended, whether stopped or finished. */
   finished: Promise<void>;
@@ -133,7 +141,7 @@ export class AudioEngine {
    */
   async play(
     frequencies: number[],
-    { owner, voice = DEFAULT_VOICE, duration, articulation = 'sustain' }: PlayOptions,
+    { owner, voice = DEFAULT_VOICE, duration, articulation = 'sustain', level = 1 }: PlayOptions,
   ): Promise<Sound> {
     const context = await this.readyContext();
 
@@ -150,11 +158,13 @@ export class AudioEngine {
     // One gain for everything sounding together, so a chord as a whole is
     // as loud as a single note, and every voice sounds equally loud.
     const envelope = envelopeFor(voice, articulation, duration);
-    const scale = loudnessScale(
-      frequencies.flatMap((frequency) => partialsOf(voice, frequency)),
-      envelope.kind === 'struck' ? 'struck' : 'sustain',
-      envelope.kind === 'struck' ? envelope.duration : undefined,
-    );
+    let currentLevel = clampLevel(level);
+    const scale =
+      loudnessScale(
+        frequencies.flatMap((frequency) => partialsOf(voice, frequency)),
+        envelope.kind === 'struck' ? 'struck' : 'sustain',
+        envelope.kind === 'struck' ? envelope.duration : undefined,
+      ) * currentLevel;
     const notes = frequencies.map((frequency) =>
       this.startNote(context, frequency, voice, scale, start, envelope, duration),
     );
@@ -202,9 +212,11 @@ export class AudioEngine {
         }
       },
 
-      update: (newFrequencies, newVoice) => {
+      update: (newFrequencies, newVoice, newLevel) => {
         const now = context.currentTime;
-        const newScale = loudnessScale(newFrequencies.flatMap((frequency) => partialsOf(newVoice, frequency)));
+        currentLevel = newLevel === undefined ? currentLevel : clampLevel(newLevel);
+        const newScale =
+          loudnessScale(newFrequencies.flatMap((frequency) => partialsOf(newVoice, frequency))) * currentLevel;
 
         notes.forEach((n, i) => {
           const frequency = newFrequencies[i];
@@ -413,4 +425,9 @@ let sharedEngine: AudioEngine | null = null;
 export function audioEngine(): AudioEngine {
   sharedEngine ??= new AudioEngine();
   return sharedEngine;
+}
+
+/** A level within 0 to 1. */
+function clampLevel(level: number): number {
+  return Math.min(1, Math.max(0, Number.isFinite(level) ? level : 1));
 }
