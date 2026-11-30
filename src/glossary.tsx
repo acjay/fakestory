@@ -30,8 +30,8 @@ const finders = new WeakMap<Record<string, GlossaryEntry>, TermFinder>();
 
 /**
  * Splits text into plain text and uses of the glossary's terms: whole words,
- * in any case, also in the plural ("perfect fifths"). Longer terms win where
- * they overlap ("perfect fifth" over "fifth").
+ * in any case, also in the plural ("perfect fifths"), by their names or other
+ * names. Longer names win where they overlap ("perfect fifth" over "fifth").
  */
 export function termFinder(glossary: Record<string, GlossaryEntry>): TermFinder {
   const cached = finders.get(glossary);
@@ -39,10 +39,17 @@ export function termFinder(glossary: Record<string, GlossaryEntry>): TermFinder 
     return cached;
   }
 
-  const ids = Object.keys(glossary).sort((a, b) => glossary[b].name.length - glossary[a].name.length);
-  const alternatives = ids.map((id) => `(${glossary[id].name.trim().split(/\s+/).map(escapeRegExp).join('\\s+')})`);
+  // Every name, other names included, longest first, so the longest match wins.
+  const names = Object.entries(glossary)
+    .flatMap(([termId, entry]) =>
+      [entry.name, ...(entry.synonyms ?? [])].map((name) => ({ termId, name: name.trim() })),
+    )
+    .filter(({ name }) => name)
+    .sort((a, b) => b.name.length - a.name.length);
+  const ids = names.map(({ termId }) => termId);
+  const alternatives = names.map(({ name }) => `(${name.split(/\s+/).map(escapeRegExp).join('\\s+')})`);
   const pattern =
-    ids.length > 0
+    names.length > 0
       ? new RegExp(`(?<![\\p{L}\\p{N}])(?:${alternatives.join('|')})(?:e?s)?(?![\\p{L}\\p{N}])`, 'giu')
       : null;
 

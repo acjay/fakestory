@@ -4,8 +4,9 @@
  * The author comments on a term where the story introduces it, starting the
  * comment with "Glossary: " and then the definition, e.g. "Glossary: The
  * interval between two notes whose frequencies are in a 3:2 ratio." on the
- * words "perfect fifth". The commented words name the entry. Like footnotes,
- * only the first comment of an open discussion counts.
+ * words "perfect fifth". The commented words name the entry. Other names
+ * for it go in parentheses, e.g. "Glossary (also: fifth, P5): …". Like
+ * footnotes, only the first comment of an open discussion counts.
  *
  * The reader then finds the term's other uses itself, in the story and in
  * footnotes and other definitions (see src/glossary.tsx).
@@ -16,14 +17,25 @@ import { firstComments, removeLeadingCharacters, type MarkdownAnchor, type Notio
 
 export const GLOSSARY_PREFIX = 'Glossary: ';
 
+/** "Glossary: " or "Glossary (also: fifth, P5): ", with the other names. */
+const PREFIX_PATTERN = /^Glossary(?:\s*\(also:([^)]*)\))?: /;
+
+/** A glossary comment: its definition, and any other names for the term. */
+export type GlossaryDefinition = { definition: RichText[]; synonyms: string[] };
+
 /** The definition in each glossary discussion, by discussion ID. */
-export function selectGlossary(comments: NotionComment[]): Record<string, RichText[]> {
-  const definitions: Record<string, RichText[]> = {};
+export function selectGlossary(comments: NotionComment[]): Record<string, GlossaryDefinition> {
+  const definitions: Record<string, GlossaryDefinition> = {};
   for (const [id, comment] of firstComments(comments)) {
     const text = comment.rich_text.map((run) => run.plain_text).join('');
+    const prefix = text.match(PREFIX_PATTERN);
 
-    if (text.startsWith(GLOSSARY_PREFIX)) {
-      definitions[id] = removeLeadingCharacters(comment.rich_text, GLOSSARY_PREFIX.length);
+    if (prefix) {
+      const synonyms = (prefix[1] ?? '')
+        .split(',')
+        .map((name) => name.trim())
+        .filter(Boolean);
+      definitions[id] = { definition: removeLeadingCharacters(comment.rich_text, prefix[0].length), synonyms };
     }
   }
   return definitions;
@@ -37,25 +49,45 @@ export type GlossaryResult = {
   problems: string[];
 };
 
-/** Name each definition after the words it's anchored to. */
-export function buildGlossary(anchors: MarkdownAnchor[], definitions: Record<string, RichText[]>): GlossaryResult {
+/**
+ * Name each definition after the words it's anchored to. Every name, other
+ * names included, must belong to one term only, so a use of it can't be
+ * ambiguous.
+ */
+export function buildGlossary(
+  anchors: MarkdownAnchor[],
+  definitions: Record<string, GlossaryDefinition>,
+): GlossaryResult {
   const glossary: Record<string, GlossaryEntry> = {};
   const problems: string[] = [];
   const named = new Set<string>();
+
+  // Every name in use, as an ID ("perfect-fifth"), and the term it belongs to.
+  const owners = new Map<string, string>();
 
   for (const anchor of anchors) {
     for (const discussionId of anchor.discussionIds.filter((id) => id in definitions)) {
       named.add(discussionId);
 
+      const where = `Glossary entry ${discussionId} in block ${anchor.blockId}`;
       const name = anchor.text.trim();
       const id = termId(name);
+      const { definition, synonyms } = definitions[discussionId];
+
       if (!id) {
-        problems.push(`Glossary entry ${discussionId} in block ${anchor.blockId}: its anchored text has no words.`);
-      } else if (glossary[id]) {
-        problems.push(`Glossary entry ${discussionId} in block ${anchor.blockId}: the term is already defined.`);
-      } else {
-        glossary[id] = { name, definition: definitions[discussionId] };
+        problems.push(`${where}: its anchored text has no words.`);
+        continue;
       }
+      const taken = [name, ...synonyms].map(termId).filter((key) => owners.has(key));
+      if (taken.length > 0) {
+        problems.push(`${where}: ${taken.length === 1 ? 'a name is' : 'names are'} already used by another term.`);
+        continue;
+      }
+
+      for (const key of [name, ...synonyms].map(termId)) {
+        owners.set(key, id);
+      }
+      glossary[id] = { name, definition, ...(synonyms.length > 0 ? { synonyms } : {}) };
     }
   }
 

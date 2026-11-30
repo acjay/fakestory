@@ -27,24 +27,42 @@ describe('glossary import', () => {
       comment('d2', 'Footnote: not a definition.'),
     ]);
 
-    expect(definitions).toEqual({ d1: [text('A 3:2 ratio.')] });
+    expect(definitions).toEqual({ d1: { definition: [text('A 3:2 ratio.')], synonyms: [] } });
+  });
+
+  it('reads other names for the term from parentheses', () => {
+    const definitions = selectGlossary([comment('d1', 'Glossary (also: fifth,  P5 ): A 3:2 ratio.')]);
+
+    expect(definitions).toEqual({ d1: { definition: [text('A 3:2 ratio.')], synonyms: ['fifth', 'P5'] } });
   });
 
   it('names each entry after its anchored words', () => {
-    const { glossary, problems } = buildGlossary([anchor('d1', ' perfect fifth ')], { d1: [text('A 3:2 ratio.')] });
+    const { glossary, problems } = buildGlossary([anchor('d1', ' perfect fifth ')], {
+      d1: { definition: [text('A 3:2 ratio.')], synonyms: ['fifth'] },
+    });
 
-    expect(glossary).toEqual({ 'perfect-fifth': { name: 'perfect fifth', definition: [text('A 3:2 ratio.')] } });
+    expect(glossary).toEqual({
+      'perfect-fifth': { name: 'perfect fifth', synonyms: ['fifth'], definition: [text('A 3:2 ratio.')] },
+    });
     expect(problems).toEqual([]);
   });
 
-  it('reports terms defined twice, and definitions with no anchor', () => {
-    const definitions = { d1: [text('One.')], d2: [text('Two.')], d3: [text('Three.')] };
-    const { glossary, problems } = buildGlossary([anchor('d1', 'Fifth'), anchor('d2', 'fifth')], definitions);
+  it('reports names used twice, other names included, and definitions with no anchor', () => {
+    const entry = (content: string, synonyms: string[] = []) => ({ definition: [text(content)], synonyms });
+    const definitions = {
+      d1: entry('One.', ['P5']),
+      d2: entry('Two.'),
+      d3: entry('Three.', ['p5']),
+      d4: entry('Four.'),
+    };
+    const anchors = [anchor('d1', 'Fifth'), anchor('d2', 'fifth'), anchor('d3', 'perfect fifth')];
+    const { glossary, problems } = buildGlossary(anchors, definitions);
 
     expect(Object.keys(glossary)).toEqual(['fifth']);
     expect(problems).toEqual([
-      'Glossary entry d2 in block block: the term is already defined.',
-      'Glossary entry d3: no anchored text found in the page Markdown.',
+      'Glossary entry d2 in block block: a name is already used by another term.',
+      'Glossary entry d3 in block block: a name is already used by another term.',
+      'Glossary entry d4: no anchored text found in the page Markdown.',
     ]);
   });
 

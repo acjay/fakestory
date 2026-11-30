@@ -34,6 +34,20 @@ describe('finding glossary terms', () => {
     expect(find('perfect  fifth')).toEqual([{ termId: 'perfect-fifth', text: 'perfect  fifth' }]);
   });
 
+  it('finds terms by their other names', () => {
+    const withSynonyms = termFinder({
+      'perfect-fifth': { name: 'perfect fifth', synonyms: ['P5', 'just fifth'], definition: [] },
+    });
+
+    expect(withSynonyms('A P5, or just fifths.')).toEqual([
+      'A ',
+      { termId: 'perfect-fifth', text: 'P5' },
+      ', or ',
+      { termId: 'perfect-fifth', text: 'just fifths' },
+      '.',
+    ]);
+  });
+
   it('leaves text alone when there is no glossary', () => {
     expect(termFinder({})('perfect fifth')).toEqual(['perfect fifth']);
   });

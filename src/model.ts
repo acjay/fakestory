@@ -57,6 +57,10 @@ export type Block = {
 export type GlossaryEntry = {
   /** The term, as written where the story introduces it. */
   name: string;
+
+  /** Other names for it, e.g. "fifth" for "perfect fifth", which open it too. */
+  synonyms?: string[];
+
   definition: RichText[];
 };
 

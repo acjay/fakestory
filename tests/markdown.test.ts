@@ -170,11 +170,13 @@ describe('story Markdown glossary', () => {
   it('lists the terms at the end, alphabetically', () => {
     const glossary = {
       octave: { name: 'octave', definition: [text('A 2:1 ratio.')] },
-      fifth: { name: 'fifth', definition: [text('A 3:2 ratio.')] },
+      fifth: { name: 'fifth', synonyms: ['P5'], definition: [text('A 3:2 ratio.')] },
     };
     const markdown = renderStoryMarkdown({ ...story([paragraph(text('Hi'))]), glossary });
 
-    expect(markdown).toMatch(/Hi\n\n## Glossary\n\n\*\*fifth\*\*: A 3:2 ratio\.\n\n\*\*octave\*\*: A 2:1 ratio\.\n$/);
+    expect(markdown).toMatch(
+      /Hi\n\n## Glossary\n\n\*\*fifth\*\* \(also: P5\): A 3:2 ratio\.\n\n\*\*octave\*\*: A 2:1 ratio\.\n$/,
+    );
   });
 });
 
