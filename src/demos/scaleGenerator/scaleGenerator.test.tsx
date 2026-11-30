@@ -228,6 +228,15 @@ describe('scale generator tunes', () => {
     expect([...letters].sort()).toEqual(['α', 'β', 'γ', 'δ', 'ε']);
   });
 
+  it('plays Taps in 24 notes, on just the major triad: α, β and ε', () => {
+    const tune = tuneFromParams(new URLSearchParams('tune=taps'))!;
+    const names = tune.melody.flatMap((event) => event.notes);
+    const letters = new Set(names.map((name) => tuneNote(name, pentatonic)?.note.label));
+
+    expect(names).toHaveLength(24);
+    expect([...letters].sort()).toEqual(['α', 'β', 'ε']);
+  });
+
   it('shows a play button for the tune', () => {
     const html = renderToStaticMarkup(
       <ScaleGeneratorDemo params={new URLSearchParams('size=5&fixed=1&tune=linus-and-lucy')} title="Linus and Lucy" />,

@@ -126,9 +126,52 @@ const AMAZING_GRACE: Tune = {
   ],
 };
 
+/**
+ * "Taps", the bugle call (1862), at ♩ = 40, sounding in B♭ as a B♭ bugle
+ * plays it. A bugle can only play its harmonic series, and Taps uses the 3rd
+ * to 6th harmonics: a major triad (here B♭, D, F, and F an octave up), from
+ * the major pentatonic, which it shares with every bugle call. With α as B♭:
+ * β is F and ε is D. Each fermata gets an extra beat.
+ */
+const TAPS: Tune = {
+  name: 'Taps',
+  tonicFrequency: 233.08, // B♭3
+  beatsPerMinute: 40,
+  melody: [
+    { beat: 0, notes: ['β1'] },
+    { beat: 0.75, notes: ['β1'] },
+    { beat: 1, notes: ['α2'] }, // held
+
+    { beat: 5, notes: ['β1'] },
+    { beat: 5.75, notes: ['α2'] },
+    { beat: 6, notes: ['ε2'] }, // held
+
+    { beat: 10, notes: ['β1'] },
+    { beat: 10.5, notes: ['α2'] },
+    { beat: 11, notes: ['ε2'] },
+    { beat: 12, notes: ['β1'] },
+    { beat: 12.5, notes: ['α2'] },
+    { beat: 13, notes: ['ε2'] },
+    { beat: 14, notes: ['β1'] },
+    { beat: 14.5, notes: ['α2'] },
+    { beat: 15, notes: ['ε2'] }, // held
+
+    { beat: 19, notes: ['α2'] },
+    { beat: 19.75, notes: ['ε2'] },
+    { beat: 20, notes: ['β2'] },
+    { beat: 22, notes: ['ε2'] },
+    { beat: 23, notes: ['α2'] },
+    { beat: 24, notes: ['β1'] },
+    { beat: 27, notes: ['β1'] },
+    { beat: 27.75, notes: ['β1'] },
+    { beat: 28, notes: ['α2'] }, // held
+  ],
+};
+
 export const TUNES: Record<string, Tune> = {
   'linus-and-lucy': LINUS_AND_LUCY,
   'amazing-grace': AMAZING_GRACE,
+  taps: TAPS,
 };
 
 /** The tune to play, from `?tune=linus-and-lucy`, if there's one by that name. */
