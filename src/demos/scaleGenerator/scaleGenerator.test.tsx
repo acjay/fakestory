@@ -19,7 +19,7 @@ import {
   statisticsTable,
 } from './model';
 import { ScaleGeneratorDemo } from './ScaleGeneratorDemo';
-import { tunesFromParams, tuneNote } from './tunes';
+import { tunesFromParams, tuneNote, tuneNoteInScale } from './tunes';
 
 describe('scale generator model', () => {
   it('starts at 12 notes, or the size in the embed URL', () => {
@@ -289,6 +289,39 @@ describe('the diatonic scale from any chromatic note', () => {
 
     expect([...letters].sort()).toEqual(['α', 'β', 'γ', 'δ', 'ε', 'ζ', 'η']);
     expect(html).toContain('▶ Joy to the World');
+  });
+
+  it('plays Joy to the World in the scale picked out, from its 5th note', () => {
+    const tune = tunesFromParams(new URLSearchParams('tune=joy-to-the-world'))[0];
+    const inScale = (index: number) =>
+      tune.melody.map((event) => {
+        const placed = tuneNoteInScale(
+          event.notes[0],
+          chromaticScaleFrom(chromatic, index, LYDIAN_STEPS),
+          pythagoreanDiatonicCents(),
+          tune.keyDegree!,
+        )!;
+        return [placed.note.label, Math.round(placed.cents)];
+      });
+
+    // From α, as written: β2 η2 ε2 γ2 α2 ζ1 δ1 β1, in C major.
+    expect(inScale(0)).toEqual([
+      ['β', 1902],
+      ['η', 1812],
+      ['ε', 1608],
+      ['γ', 1404],
+      ['α', 1200],
+      ['ζ', 1110],
+      ['δ', 906],
+      ['β', 702],
+    ]);
+
+    // From θ, the 5th note is ι: the tune starts and ends there, at the same pitch, but
+    // the notes between are tuned differently.
+    const fromTheta = inScale(1);
+    expect(fromTheta[0]).toEqual(['ι', 1902]);
+    expect(fromTheta[7]).toEqual(['ι', 702]);
+    expect(fromTheta.map(([, cents]) => cents)).not.toEqual(inScale(0).map(([, cents]) => cents));
   });
 
   it('shows the scale’s notes, gaps and differences in a table', () => {

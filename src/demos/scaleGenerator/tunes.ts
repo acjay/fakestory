@@ -26,6 +26,14 @@ export type Tune = {
   /** The pitch of α1, the key's tonic, in hertz. */
   tonicFrequency: number;
 
+  /**
+   * For a tune in the diatonic scale: which of its degrees (0 to 6, from α)
+   * is the tune's key note, e.g. 4, β, for one in the major scale. With it,
+   * a demo that picks the diatonic scale from another note can play the
+   * tune in that version of the scale, from its own 5th note.
+   */
+  keyDegree?: number;
+
   beatsPerMinute: number;
 
   /** In order. Each sounds until the next one in its part. */
@@ -183,6 +191,7 @@ const TAPS: Tune = {
  */
 const JOY_TO_THE_WORLD: Tune = {
   name: 'Joy to the World',
+  keyDegree: 4, // C, β: the 5th note of our diatonic scale
   tonicFrequency: 174.61, // F3
   beatsPerMinute: 96,
   melody: [
@@ -211,6 +220,35 @@ export const TUNES: Record<string, Tune> = {
  */
 export function tunesFromParams(params: URLSearchParams): Tune[] {
   return (params.get('tune') ?? '').split(',').flatMap((name) => TUNES[name.trim()] ?? []);
+}
+
+/** Our diatonic scale's letters, in order of pitch from α: its degrees, 0 to 6. */
+const DIATONIC_DEGREES = ['α', 'γ', 'ε', 'η', 'β', 'δ', 'ζ'];
+
+/**
+ * A note of a tune, moved into another version of the diatonic scale: the
+ * same scale degree and octave (counting from α1, as the tune is written),
+ * in `scale`, the diatonic scale picked out from another starting note
+ * (its 8 notes with their cents above that note). Its cents are kept
+ * relative to where the tune's own key note, `keyDegree`, falls, so the key
+ * note sounds where it always does and only the tuning around it changes.
+ * Null for a note outside the diatonic scale.
+ */
+export function tuneNoteInScale<T>(
+  name: string,
+  scale: { note: T; cents: number }[],
+  normalScale: number[],
+  keyDegree: number,
+): { note: T; cents: number } | null {
+  const [, letter, octave] = name.match(/^(\p{Script=Greek})(-?\d+)$/u) ?? [];
+  const degree = DIATONIC_DEGREES.indexOf(letter);
+  if (degree === -1) {
+    return null;
+  }
+
+  const octaves = Number(octave) - 1;
+  const cents = scale[degree].cents - scale[keyDegree].cents + normalScale[keyDegree] + 1200 * octaves;
+  return { note: scale[degree].note, cents };
 }
 
 /**

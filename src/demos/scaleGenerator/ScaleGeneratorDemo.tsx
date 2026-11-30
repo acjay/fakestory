@@ -54,7 +54,7 @@ import {
   type OctaveChoice,
 } from './model';
 
-import { tunesFromParams, tuneNote, type Tune } from './tunes';
+import { tunesFromParams, tuneNote, tuneNoteInScale, type Tune } from './tunes';
 
 import '../demo.css';
 
@@ -212,7 +212,15 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
       ['bass', tune.bass ?? []],
     ] as const) {
       for (const event of events) {
-        const notes = event.notes.flatMap((name) => tuneNote(name, aroundOctave) ?? []);
+        // With a diatonic scale picked out, a diatonic tune plays in that version of the
+        // scale, from its 5th note (or whichever is the tune's key note), its key note at
+        // its usual pitch, so you hear how the tuning around it changes.
+        const notes = event.notes.flatMap(
+          (name) =>
+            (diatonicScale && tune.keyDegree !== undefined
+              ? tuneNoteInScale(name, diatonicScale, NORMAL_DIATONIC, tune.keyDegree)
+              : tuneNote(name, aroundOctave)) ?? [],
+        );
         const sound = () =>
           void play(
             notes.map(({ cents }) => tune.tonicFrequency * 2 ** (cents / 1200 + playOctave)),
