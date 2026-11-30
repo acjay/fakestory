@@ -13,6 +13,7 @@
 import type { ComponentType } from 'react';
 
 import { HarmonicToneDemo } from './harmonicTone/HarmonicToneDemo';
+import { IntervalLinesDemo } from './intervalLines/IntervalLinesDemo';
 import { NoteButtonsDemo } from './noteButtons/NoteButtonsDemo';
 import { NumberLineDemo } from './numberLine/NumberLineDemo';
 import { ScaleGeneratorDemo } from './scaleGenerator/ScaleGeneratorDemo';
@@ -228,6 +229,27 @@ export const DEMOS: Record<string, DemoEntry> = {
       { name: 'More evenness: 12 notes', title: 'More evenness', query: 'fifths=12&gaps=1' },
     ],
     Component: NumberLineDemo,
+  },
+
+  'interval-lines': {
+    title: 'Interval lines',
+    description:
+      'A stack of number lines over the same notes, each lighting up one pair and the interval between them, with a button to play it.',
+    parameters: [
+      {
+        name: 'notes',
+        values: 'notes, e.g. α1,γ1,β1',
+        description: 'The notes every line shows. Default α1 to η2: the seven notes, and those a fifth above them.',
+      },
+      {
+        name: 'pairs',
+        values: 'two notes each, | between',
+        description:
+          'One line per pair, in this order, e.g. α1,β1|β1,γ2. Default: the ascending fifth from each note of the home octave. A pair whose interval differs from most is shown in red.',
+      },
+    ],
+    variants: [{ name: 'The fifth, perfect or not', title: 'Our fifths', query: '' }],
+    Component: IntervalLinesDemo,
   },
 
   'note-buttons': {
