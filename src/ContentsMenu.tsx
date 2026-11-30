@@ -10,14 +10,22 @@ import { useState } from 'react';
 import type { ContentsPart } from './contents';
 import { HeaderMenu } from './HeaderMenu';
 
-export function ContentsMenu({ parts }: { parts: ContentsPart[] }) {
+export function ContentsMenu({
+  parts,
+  hrefFor = (anchor) => `#${anchor}`,
+}: {
+  parts: ContentsPart[];
+
+  /** Where a heading is, by its anchor: on this page by default, or e.g. on its own page. */
+  hrefFor?: (anchor: string) => string;
+}) {
   if (parts.length === 0) {
     return null;
   }
 
   return (
     <HeaderMenu label="Contents" icon={<ContentsIcon />}>
-      {(close) => <ContentsPanel parts={parts} onJump={close} />}
+      {(close) => <ContentsPanel parts={parts} onJump={close} hrefFor={hrefFor} />}
     </HeaderMenu>
   );
 }
@@ -27,9 +35,11 @@ export function ContentsPanel({
   parts,
   onJump,
   initialPart = null,
+  hrefFor = (anchor) => `#${anchor}`,
 }: {
   parts: ContentsPart[];
   onJump?: () => void;
+  hrefFor?: (anchor: string) => string;
 
   /** Which part's sections to show at first (for tests); by default, the list of parts. */
   initialPart?: number | null;
@@ -43,13 +53,13 @@ export function ContentsPanel({
         <button type="button" className="header-menu-item contents-back" onClick={() => setOpenPart(null)}>
           <span aria-hidden="true">‹</span> All parts
         </button>
-        <a href={`#${part.anchor}`} className="header-menu-item contents-part-start" onClick={onJump}>
+        <a href={hrefFor(part.anchor)} className="header-menu-item contents-part-start" onClick={onJump}>
           {part.title}
         </a>
         <ul className="header-menu-list contents-sections">
           {part.sections.map((section) => (
             <li key={section.anchor}>
-              <a href={`#${section.anchor}`} className="header-menu-item" onClick={onJump}>
+              <a href={hrefFor(section.anchor)} className="header-menu-item" onClick={onJump}>
                 {section.title}
               </a>
             </li>
@@ -78,7 +88,7 @@ export function ContentsPanel({
                 </span>
               </button>
             ) : (
-              <a href={`#${each.anchor}`} className="header-menu-item" onClick={onJump}>
+              <a href={hrefFor(each.anchor)} className="header-menu-item" onClick={onJump}>
                 {each.title}
               </a>
             )}

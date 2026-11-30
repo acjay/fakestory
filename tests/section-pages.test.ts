@@ -1,0 +1,65 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+
+import type { Block, Story } from '../src/model.ts';
+import { pageHref, pagesByAnchor, sectionPages, START_PAGE } from '../src/sectionPages.ts';
+import { SectionReader } from '../src/SectionReader.tsx';
+import { buildStoryLinks } from '../src/storyLinks.tsx';
+
+const heading = (id: string, type: string, text: string): Block => ({
+  id,
+  type,
+  [type]: { rich_text: [{ type: 'text', plain_text: text }] },
+});
+const paragraph = (id: string, text: string): Block => ({
+  id,
+  type: 'paragraph',
+  paragraph: { rich_text: [{ type: 'text', plain_text: text }] },
+});
+
+const blocks = [
+  paragraph('p0', 'Opening words'),
+  heading('h1', 'heading_1', 'Part 1: Tones'),
+  paragraph('p1', 'The part’s introduction'),
+  heading('h2', 'heading_2', 'Hertz and cents'),
+  paragraph('p2', 'About cents'),
+  heading('h3', 'heading_3', 'Too deep for a page'),
+  heading('h4', 'heading_2', 'Our first scale'),
+];
+const story: Story = { title: 'The Story', blocks, glossary: {}, footnotes: {} };
+const links = buildStoryLinks(blocks);
+
+describe('section pages', () => {
+  it('start a page at each part and section, after an opening page', () => {
+    const pages = sectionPages(blocks, links, 'The Story');
+
+    expect(pages.map((page) => [page.id, page.title, page.partTitle, page.blocks.length])).toEqual([
+      [START_PAGE, 'The Story', null, 1],
+      ['part-1-tones', 'Part 1: Tones', null, 2],
+      ['hertz-and-cents', 'Hertz and cents', 'Part 1: Tones', 3],
+      ['our-first-scale', 'Our first scale', 'Part 1: Tones', 1],
+    ]);
+    expect(pagesByAnchor(pages, links).get('too-deep-for-a-page')).toBe('hertz-and-cents');
+  });
+
+  it('have addresses under /sections/', () => {
+    expect(pageHref(START_PAGE)).toBe('/sections/');
+    expect(pageHref('hertz-and-cents')).toBe('/sections/?s=hertz-and-cents');
+    expect(pageHref('hertz-and-cents', 'too-deep-for-a-page')).toBe('/sections/?s=hertz-and-cents#too-deep-for-a-page');
+  });
+
+  it('show one page, with links to the ones either side', () => {
+    const html = renderToStaticMarkup(createElement(SectionReader, { story, pageId: 'hertz-and-cents' }));
+
+    expect(html).toContain('About cents');
+    expect(html).not.toContain('Opening words');
+    expect(html).toContain('<p class="section-page-part">Part 1: Tones</p>');
+    expect(html).toContain('href="/sections/?s=part-1-tones" rel="prev"');
+    expect(html).toContain('href="/sections/?s=our-first-scale" rel="next"');
+  });
+
+  it('open on the first page for an unknown one', () => {
+    expect(renderToStaticMarkup(createElement(SectionReader, { story, pageId: 'gone' }))).toContain('Opening words');
+  });
+});

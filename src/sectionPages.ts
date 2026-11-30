@@ -1,0 +1,73 @@
+/**
+ * The story split into pages, one per section, for reading a section at a
+ * time (see SectionReader). A new page starts at each of the story's parts
+ * (Notion's top-level headings) and sections (the next level down), so a
+ * part's page holds its introduction, before its first section. Anything
+ * before the first heading is the opening page.
+ */
+
+import type { Block } from './model';
+import { textOf, type StoryLinks } from './storyLinks';
+
+export type SectionPage = {
+  /** In its URL: the anchor of the heading it starts with, or "start" for the opening. */
+  id: string;
+  title: string;
+
+  /** The part a section belongs to, e.g. "Part 4: Notation"; none for a part's own page. */
+  partTitle: string | null;
+
+  blocks: Block[];
+};
+
+export const START_PAGE = 'start';
+
+export function sectionPages(blocks: Block[], links: Pick<StoryLinks, 'anchorFor'>, storyTitle: string): SectionPage[] {
+  const pages: SectionPage[] = [{ id: START_PAGE, title: storyTitle, partTitle: null, blocks: [] }];
+  let partTitle: string | null = null;
+
+  for (const block of blocks) {
+    const anchor = links.anchorFor(block.id);
+    const isPart = block.type === 'heading_1';
+    const isSection = block.type === 'heading_2';
+
+    if ((isPart || isSection) && anchor) {
+      const title = textOf(block).trim();
+      if (isPart) {
+        partTitle = title;
+      }
+      pages.push({ id: anchor, title, partTitle: isPart ? null : partTitle, blocks: [] });
+    }
+
+    pages[pages.length - 1].blocks.push(block);
+  }
+
+  // No opening page if the story starts with a heading.
+  return pages[0].blocks.length > 0 ? pages : pages.slice(1);
+}
+
+/** Which page each anchor in the story is on, e.g. a heading's or a linked block's. */
+export function pagesByAnchor(pages: SectionPage[], links: Pick<StoryLinks, 'anchorFor'>): Map<string, string> {
+  const byAnchor = new Map<string, string>();
+
+  const visit = (list: Block[], page: string) => {
+    for (const block of list) {
+      const anchor = links.anchorFor(block.id);
+      if (anchor) {
+        byAnchor.set(anchor, page);
+      }
+      visit(block.children ?? [], page);
+    }
+  };
+  for (const page of pages) {
+    visit(page.blocks, page.id);
+  }
+
+  return byAnchor;
+}
+
+/** The address of a page, e.g. "?s=hertz-and-cents", and of a place on it, with "#anchor". */
+export function pageHref(page: string, anchor?: string): string {
+  const query = page === START_PAGE ? '' : `?s=${encodeURIComponent(page)}`;
+  return `/sections/${query}${anchor && anchor !== page ? `#${anchor}` : ''}`;
+}

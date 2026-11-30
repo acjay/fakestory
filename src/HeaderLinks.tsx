@@ -13,19 +13,32 @@ const LINKS = [
   { href: 'https://acjay.com', label: 'Author’s website, acjay.com', Icon: AcjayIcon },
 ];
 
-export function LinksMenu() {
+/** A link to the other way of reading the story: all on one page, or a section at a time. */
+export type AlternateView = { href: string; label: string };
+
+export function LinksMenu({ alternate }: { alternate?: AlternateView }) {
   return (
     <HeaderMenu label="Links" icon={<LinkIcon />}>
-      {(close) => <LinksList onFollow={close} />}
+      {(close) => <LinksList onFollow={close} alternate={alternate} />}
     </HeaderMenu>
   );
 }
 
 /** The links, each with its icon and name: the links menu's panel. */
-export function LinksList({ onFollow }: { onFollow?: () => void }) {
+export function LinksList({ onFollow, alternate }: { onFollow?: () => void; alternate?: AlternateView }) {
   return (
     <nav aria-label="Elsewhere">
       <ul className="header-menu-list">
+        {alternate && (
+          <li>
+            <a href={alternate.href} className="header-menu-item" onClick={onFollow}>
+              <span className="header-menu-item-icon">
+                <PagesIcon />
+              </span>
+              {alternate.label}
+            </a>
+          </li>
+        )}
         {LINKS.map(({ href, label, Icon }) => (
           <li key={href}>
             <a href={href} className="header-menu-item" onClick={onFollow}>
@@ -94,6 +107,24 @@ function AcjayIcon() {
         <polygon points="682,596 1374,183 1608,916 1366,829 1248,1150 1373,1118 1099,1281 1311,702 1442,749 1307,364 986,564 1120,613 934,1129 761,1206 947,694" />
         <polygon points="1089,810 1172,979 1054,1303 1320,1402 627,1827 391,1077 642,1168 673,1082 582,1099 822,945 694,1295 557,1245 695,1631 1016,1432 881,1384" />
       </g>
+    </svg>
+  );
+}
+
+/** Pages, for the other way of reading the story, from Lucide's "book-open" (ISC). */
+function PagesIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M12 7v14" />
+      <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
     </svg>
   );
 }
