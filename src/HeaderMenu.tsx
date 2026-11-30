@@ -15,11 +15,15 @@ import { usePopup } from './usePopup';
 export function HeaderMenu({
   label,
   icon,
+  wide = false,
   children,
 }: {
   /** What the button opens, e.g. "Links", for its label and tooltip. */
   label: string;
   icon: ReactNode;
+
+  /** A wider panel, e.g. for settings. */
+  wide?: boolean;
 
   /** The panel's content, given a way to close it, e.g. after choosing an item. */
   children: (close: () => void) => ReactNode;
@@ -41,7 +45,7 @@ export function HeaderMenu({
       </button>
 
       {open && (
-        <div id={popupId} className="header-menu-panel" role="region" aria-label={label}>
+        <div id={popupId} className={`header-menu-panel${wide ? ' is-wide' : ''}`} role="region" aria-label={label}>
           {children(() => setOpen(false))}
         </div>
       )}

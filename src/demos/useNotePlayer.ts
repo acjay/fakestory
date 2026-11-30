@@ -9,7 +9,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 
 import { audioEngine, AudioUnavailableError, type Sound } from '../audio/engine';
-import { toneVoice } from '../audio/toneSettings';
+import { isSoundOn, toneVoice } from '../audio/toneSettings';
 import { useToneSettings } from './useToneSettings';
 
 export type Playing = {
@@ -47,6 +47,11 @@ export function useNotePlayer() {
   async function play(frequencies: number | number[], now: Playing, { part = MAIN }: { part?: string } = {}) {
     sounds.current.get(part)?.stop();
     setError(null);
+
+    // Muted from the controls: nothing plays, or lights up as if it did.
+    if (!isSoundOn()) {
+      return;
+    }
 
     try {
       const started = await audioEngine().play([frequencies].flat(), {

@@ -2,10 +2,15 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
 import { fixture } from './fixture';
+import { storyContents } from './contents';
+import { ContentsPanel } from './ContentsMenu';
+import { ControlsPanel } from './ControlsMenu';
 import { LinksList } from './HeaderLinks';
 import { parseGlossaryLink, safeHref } from './links';
 import type { Block, RichText, Story } from './model';
+import { NoteButtonsDemo } from './demos/noteButtons/NoteButtonsDemo';
 import { Reader } from './Reader';
+import { buildStoryLinks } from './storyLinks';
 
 // No images are committed for tests: pretend one exists.
 vi.mock('./storyImages', () => ({
@@ -201,5 +206,64 @@ describe('header', () => {
     expect(html).toContain('Source code on GitHub');
     expect(html).toContain('<a href="/demos/" class="header-menu-item">');
     expect(html).toContain('<a href="https://acjay.com" class="header-menu-item">');
+  });
+
+  it('has a controls menu: the sound switch, and the tone settings a step further in', () => {
+    const html = renderToStaticMarkup(<Reader story={fixture} />);
+    const overview = renderToStaticMarkup(<ControlsPanel />);
+    const tone = renderToStaticMarkup(<ControlsPanel initialView="tone" />);
+
+    expect(html).toMatch(/<button type="button" class="header-menu-button" aria-label="Controls"/);
+    expect(overview).toMatch(/role="switch" class="controls-switch" aria-checked="true"[^>]*>On</);
+    expect(overview).toContain('aria-label="Tone: 200 Hz, Odd only · 1/n, 16 harmonics"');
+    expect(overview).not.toContain('aria-label="Harmonic profile"'); // a step further in
+    expect(tone).toContain('aria-label="Harmonic profile"');
+    expect(tone).toContain('Controls</button>'); // the way back
+  });
+
+  it('leaves out the demos’ own ♪ button in the story, but not on their own pages', () => {
+    const embed = (url: string): Block => ({ id: 'e', type: 'embed', embed: { url } });
+    const story = { ...fixture, blocks: [embed('https://fakestory.alanjay1.workers.dev/demos/note-buttons/')] };
+
+    expect(renderToStaticMarkup(<Reader story={story} />)).not.toContain('tone-settings-button');
+    expect(renderToStaticMarkup(<NoteButtonsDemo params={new URLSearchParams('')} title="Alone" />)).toContain(
+      'tone-settings-button',
+    );
+  });
+
+  it('has a table of contents: the parts, then a part’s sections', () => {
+    const heading = (id: string, type: string, text: string): Block => ({
+      id,
+      type,
+      [type]: { rich_text: [{ type: 'text', plain_text: text }] },
+    });
+    const blocks = [
+      heading('a1', 'heading_1', 'Part 1: Tones'),
+      heading('a2', 'heading_2', 'Hertz and cents'),
+      heading('a3', 'heading_3', 'Too deep'),
+      heading('a4', 'heading_2', 'Our first scale'),
+      heading('b1', 'heading_1', 'Conclusion'),
+    ];
+    const parts = storyContents(blocks, buildStoryLinks(blocks));
+
+    expect(parts).toEqual([
+      {
+        title: 'Part 1: Tones',
+        anchor: 'part-1-tones',
+        sections: [
+          { title: 'Hertz and cents', anchor: 'hertz-and-cents' },
+          { title: 'Our first scale', anchor: 'our-first-scale' },
+        ],
+      },
+      { title: 'Conclusion', anchor: 'conclusion', sections: [] },
+    ]);
+
+    const list = renderToStaticMarkup(<ContentsPanel parts={parts} />);
+    expect(list).toContain('aria-label="Part 1: Tones: 2 sections"');
+    expect(list).toContain('<a href="#conclusion" class="header-menu-item">Conclusion</a>');
+
+    const sections = renderToStaticMarkup(<ContentsPanel parts={parts} initialPart={0} />);
+    expect(sections).toContain('All parts');
+    expect(sections).toContain('<a href="#hertz-and-cents" class="header-menu-item">Hertz and cents</a>');
   });
 });
