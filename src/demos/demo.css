@@ -1249,3 +1249,8 @@
 .circle-of-fifths-step.is-odd {
   fill: var(--demo-error);
 }
+
+/* Room held for a step-through's notes still to come: space, but nothing shown. */
+.scale-notes-to-come {
+  visibility: hidden;
+}

@@ -431,6 +431,24 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
                 </tbody>
               </table>
             </div>
+
+            {/* In a step-through, room below for the notes still to come, so the demo (and the
+                page under it) doesn't grow as they're added. Invisible rows the same size. */}
+            {captions && maxSize > size && (
+              <table className="scale-generator-table scale-generator-notes scale-notes-to-come" aria-hidden="true">
+                <tbody>
+                  {Array.from({ length: maxSize - size }, (_, i) => (
+                    <tr key={i}>
+                      <th scope="row">
+                        <span className="scale-note-swatch" />
+                        &nbsp;
+                      </th>
+                      <td>&nbsp;</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
           </div>
         )}
 
