@@ -229,6 +229,12 @@ export const DEMOS: Record<string, DemoEntry> = {
         description:
           'Notes by Greek letter and octave. Use | between buttons and , to join the notes one button plays together. Default α1.',
       },
+      {
+        name: 'grid',
+        values: 'notes, e.g. α,γ,ε,β,δ',
+        description:
+          'Instead of buttons, a table of every pair of these notes: the first down the side, the second across the top. Each cell plays the pair, with the interval up from the first to the second in cents and as a ratio.',
+      },
     ],
     // The four CodePen pens this demo replaces (see legacy-demos/README.md).
     variants: [
@@ -236,6 +242,7 @@ export const DEMOS: Record<string, DemoEntry> = {
       { name: 'An octave up', title: 'An octave up', query: 'buttons=α2' },
       { name: 'An octave down', title: 'An octave down', query: 'buttons=α0' },
       { name: 'Two-note harmonies', title: 'Two-note harmonies', query: 'buttons=α1,γ1|α1,β1' },
+      { name: 'Every pair in the pentatonic scale', title: 'Pentatonic harmonies', query: 'grid=α,γ,ε,β,δ' },
     ],
     Component: NoteButtonsDemo,
   },
