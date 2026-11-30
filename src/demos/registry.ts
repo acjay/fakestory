@@ -122,6 +122,11 @@ export const DEMOS: Record<string, DemoEntry> = {
           'With modes, keep the circle still: shifting moves where the scale starts around it, and everything plays at its real pitch, transposed.',
       },
       {
+        name: 'scale',
+        values: '0',
+        description: 'With modes, leave out the button that plays the scale, e.g. when there’s a tune to play instead.',
+      },
+      {
         name: 'diatonic',
         values: 'lydian',
         description:
@@ -140,9 +145,14 @@ export const DEMOS: Record<string, DemoEntry> = {
       { name: 'The pentatonic circle', title: 'Five notes on the octave circle', query: 'size=5&fixed=1' },
       { name: 'The pentatonic scale from any note', title: 'Starting from any note', query: 'size=5&modes=1' },
       {
-        name: 'The diatonic scale from any chromatic note',
+        name: 'The diatonic scale from any chromatic note, at the same pitch',
         title: 'The diatonic scale on any note',
-        query: 'size=12&modes=1&turn=0&diatonic=lydian&tune=joy-to-the-world',
+        query: 'size=12&modes=1&pinned=1&diatonic=lydian',
+      },
+      {
+        name: 'Transposing Joy to the World around the chromatic notes',
+        title: 'Joy to the World, in every key',
+        query: 'size=12&modes=1&turn=0&diatonic=lydian&scale=0&tune=joy-to-the-world',
       },
       {
         name: 'Pentatonic songs',

@@ -83,6 +83,9 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   const turnProgress = useSlide(turn.count, turn.count > 0, TURN_MS);
   // With turn=0, the circle stays still and only the scale's notes move round it.
   const [turns] = useState(() => turnsFromParams(params));
+
+  // With scale=0, no button to play the scale, e.g. when the demo plays a tune instead.
+  const [hasScaleButton] = useState(() => params.get('scale') !== '0');
   const rotation = hasModes && turns ? turn.from + (turn.to - turn.from) * turnProgress : 0;
 
   // The notes of a scale being played, one after another.
@@ -381,7 +384,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
         <div className="demo-toolbar scale-generator-modes">
           <div className="demo-stepper" role="group" aria-labelledby={`${modesId}-label`}>
             <span id={`${modesId}-label`} className="scale-generator-modes-label">
-              Shift start note
+              {turns ? 'Shift start note' : 'Shift root note'}
             </span>
             {/* Each names the note it would put at the top. */}
             <button type="button" aria-label={`Start on ${noteAt(-1).label}`} onClick={() => shiftStart(-1)}>
@@ -391,12 +394,14 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
               <MathText text={noteAt(1).label} /> →
             </button>
           </div>
-          <button type="button" className="scale-generator-play" onClick={playScale}>
-            {/* Says which note it starts on, and announces it when that changes. */}▶ Play the scale from{' '}
-            <span aria-live="polite">
-              <MathText text={aroundOctave[startIndex].label} />
-            </span>
-          </button>
+          {hasScaleButton && (
+            <button type="button" className="scale-generator-play" onClick={playScale}>
+              {/* Says which note it starts on, and announces it when that changes. */}▶ Play the scale from{' '}
+              <span aria-live="polite">
+                <MathText text={aroundOctave[startIndex].label} />
+              </span>
+            </button>
+          )}
 
           {/* Any pieces to play, beside the scale. */}
           {tunes.map((tune) => (
