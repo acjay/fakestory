@@ -22,6 +22,9 @@ export type SectionPage = {
 
 export const START_PAGE = 'start';
 
+/** The glossary's page, at /glossary/: not one of the story's sections, and outside their order. */
+export const GLOSSARY_PAGE = 'glossary';
+
 export function sectionPages(blocks: Block[], links: Pick<StoryLinks, 'anchorFor'>, storyTitle: string): SectionPage[] {
   const pages: SectionPage[] = [{ id: START_PAGE, title: storyTitle, partTitle: null, blocks: [] }];
   let partTitle: string | null = null;
