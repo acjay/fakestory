@@ -248,7 +248,7 @@ export const DEMOS: Record<string, DemoEntry> = {
           'One line per pair, in this order, e.g. α1,β1|β1,γ2. Default: the ascending fifth from each note of the home octave. A pair whose interval differs from most is shown in red.',
       },
     ],
-    variants: [{ name: 'The fifth, perfect or not', title: 'Diatonic fifths', query: '' }],
+    variants: [{ name: 'The fifth, perfect or not', title: 'One of these things is not like the other', query: '' }],
     Component: IntervalLinesDemo,
   },
 

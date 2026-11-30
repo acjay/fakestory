@@ -4,14 +4,17 @@
  * the pair. Every other note is faded, but the gaps between neighbors stay
  * labeled, so you can see what each interval is made of. Built to show the
  * ascending fifths among the seven notes, and the one that isn't perfect.
+ *
+ * As elsewhere, Shift plays a pair an octave up, Ctrl/⌘ an octave down.
  */
 
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 
 import { noteFrequency } from '../../music/notes';
 import { DemoError } from '../DemoError';
 import { DemoHeader } from '../DemoHeader';
 import { MathText } from '../MathText';
+import { OCTAVE_SHORTCUTS, octaveFor } from '../scaleGenerator/model';
 import { useNotePlayer } from '../useNotePlayer';
 import { NoteLabel, NoteLetterTitle } from '../views/NoteLabel';
 import { isOddSize, notesFromParams, pairsFromParams, type IntervalPair, type LineNote } from './model';
@@ -23,9 +26,12 @@ export function IntervalLinesDemo({ params, title }: { params: URLSearchParams; 
   const [pairs] = useState(() => pairsFromParams(params));
   const { tone, playing, error, play } = useNotePlayer();
 
-  function playPair(pair: IntervalPair) {
+  /** Play a pair together, an octave up or down with Shift or Ctrl/⌘ held. */
+  function playPair(pair: IntervalPair, event: MouseEvent) {
+    const octave = octaveFor(0, { shift: event.shiftKey, down: event.ctrlKey || event.metaKey });
+
     void play(
-      [pair.lower, pair.upper].map((n) => noteFrequency(n.note, tone.baseFrequency)),
+      [pair.lower, pair.upper].map((n) => noteFrequency(n.note, tone.baseFrequency) * 2 ** octave),
       { id: pair.label, text: `Playing ${pair.lower.name} and ${pair.upper.name}` },
     );
   }
@@ -47,10 +53,22 @@ export function IntervalLinesDemo({ params, title }: { params: URLSearchParams; 
                   type="button"
                   className="note-button interval-line-play"
                   aria-label={`Play ${pair.lower.name} and ${pair.upper.name} together, ${cents} cents apart`}
+                  aria-description={OCTAVE_SHORTCUTS}
+                  title={OCTAVE_SHORTCUTS}
                   aria-pressed={isSounding}
-                  onClick={() => playPair(pair)}
+                  onClick={(event) => playPair(pair, event)}
                 >
-                  ▶ <MathText text={pair.lower.name} /> & <MathText text={pair.upper.name} />
+                  <span aria-hidden="true">▶</span>
+                  {/* The two notes as their circles, as on the lines. */}
+                  {[pair.lower, pair.upper].map((n) => (
+                    <span
+                      key={n.name}
+                      className="note-button-swatch interval-line-swatch"
+                      style={{ background: n.color.css, color: n.color.text }}
+                    >
+                      <MathText text={n.name} />
+                    </span>
+                  ))}
                 </button>
                 <IntervalLine notes={notes} pair={pair} isOdd={isOddSize(pair, pairs)} isSounding={isSounding} />
               </li>

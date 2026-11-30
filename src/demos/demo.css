@@ -1117,7 +1117,7 @@
 /* A play button, then its line. */
 .interval-line {
   display: grid;
-  grid-template-columns: 7.5em 1fr;
+  grid-template-columns: max-content 1fr;
   align-items: center;
   gap: 10px;
 }
@@ -1125,7 +1125,7 @@
 .demo .interval-line-play {
   flex-direction: row;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   padding: 6px 8px;
   white-space: nowrap;
 }
@@ -1196,6 +1196,13 @@
   pointer-events: none;
 }
 
+/* The pair's notes in the button, a little smaller than on note buttons. */
+.interval-line-swatch {
+  min-width: 30px;
+  height: 30px;
+  font-size: 14px;
+}
+
 /* On a phone, narrower buttons leave the lines more room. */
 @media (max-width: 480px) {
   .interval-lines {
@@ -1203,8 +1210,13 @@
   }
 
   .interval-line {
-    grid-template-columns: 5.2em 1fr;
     gap: 6px;
+  }
+
+  .interval-line-swatch {
+    min-width: 26px;
+    height: 26px;
+    font-size: 12px;
   }
 
   .demo .interval-line-play {
