@@ -196,6 +196,8 @@ export const DEMOS: Record<string, DemoEntry> = {
     ],
     // The six CodePen number lines this demo replaces (see legacy-demos/README.md).
     variants: [
+      { name: 'An octave up', title: 'An octave up', query: 'notes=α1,α2&scale=hertz' },
+      { name: 'An octave down', title: 'An octave down', query: 'notes=α0,α1,α2&scale=hertz' },
       {
         name: 'Our happy interval, by hertz',
         title: 'Our happy interval, by hertz',
@@ -250,8 +252,6 @@ export const DEMOS: Record<string, DemoEntry> = {
     // The four CodePen pens this demo replaces (see legacy-demos/README.md).
     variants: [
       { name: 'Our base tone', title: 'Our base tone', query: 'buttons=α1' },
-      { name: 'An octave up', title: 'An octave up', query: 'buttons=α2' },
-      { name: 'An octave down', title: 'An octave down', query: 'buttons=α0' },
       { name: 'Two-note harmonies', title: 'Two-note harmonies', query: 'buttons=α1,γ1|α1,β1' },
       { name: 'Every pair in the pentatonic scale', title: 'Pentatonic harmonies', query: 'grid=α,γ,ε,β,δ' },
     ],
