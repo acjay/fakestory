@@ -17,11 +17,7 @@ export function NoteLabel({ name, ...text }: { name: string } & SVGProps<SVGText
 
   return (
     <text {...text}>
-      {/* The letter's name as a tooltip, e.g. "alpha: 1st Greek letter". */}
-      <tspan className="note-label-letter">
-        {greekLetterTitle(letter) && <title>{greekLetterTitle(letter)}</title>}
-        {letter}
-      </tspan>
+      <tspan className="note-label-letter">{letter}</tspan>
       {octave && (
         // Lowered like a subscript, then the baseline restored for what follows.
         <tspan className="note-label-octave" dy="0.3em">
@@ -30,4 +26,15 @@ export function NoteLabel({ name, ...text }: { name: string } & SVGProps<SVGText
       )}
     </text>
   );
+}
+
+/**
+ * The tooltip for a note's mark: its letter's name, e.g. "alpha: 1st Greek
+ * letter". It goes on the whole mark, as the mark's first child: the label
+ * itself ignores the pointer, so clicks reach the mark, and so would never
+ * show a tooltip of its own.
+ */
+export function NoteLetterTitle({ name }: { name: string }) {
+  const title = greekLetterTitle(name.match(/^\p{Script=Greek}/u)?.[0] ?? '');
+  return title ? <title>{title}</title> : null;
 }

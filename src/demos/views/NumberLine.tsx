@@ -11,7 +11,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type RefObject } from 'react';
 
 import type { PitchColor } from '../../music/colors';
-import { NoteLabel } from './NoteLabel';
+import { NoteLabel, NoteLetterTitle } from './NoteLabel';
 
 export type LineMark = {
   id: string;
@@ -254,6 +254,7 @@ export function NumberLine({
                 }
               }}
             >
+              <NoteLetterTitle name={mark.label} />
               <line className="number-line-tick" x1={markX} y1={LINE_Y - 6} x2={markX} y2={LINE_Y + 6} />
               {/* A ring pulsing out from the note while it sounds. */}
               {isPlaying && (
