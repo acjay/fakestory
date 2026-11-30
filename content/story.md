@@ -179,13 +179,13 @@ Every note has a fundamental frequency. We’re going to start our journey with 
 
 If you double α1’s frequency to <dynamic-content expr="base tone + octave">400Hz</dynamic-content>, you get a new note that sounds almost exactly alike, just “higher”. We say the new note is an [*octave*](https://fakestory.music/terminology/octave)[^0d83e202] above the first one. We’ll call it $\alpha_2$.
 
-**Demo:** [An octave up](https://fakestory.alanjay1.workers.dev/demos/note-buttons/?buttons=%CE%B12&title=An%20octave%20up) (note-buttons: `buttons=α2`)
+**Demo:** [An octave up](https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B11,%CE%B12&scale=hertz&title=An%20octave%20up) (number-line: `notes=α1,α2`, `scale=hertz`)
 
 [^0d83e202]: Octave is a musical term, coming from the idea of 8 notes. We'll see where that comes from many sections ahead. I'm mostly going to avoid using terms ahead of time, but octave isn't worth avoiding.
 
 If you divide its frequency in half, you get a new note at <dynamic-content expr="base tone - octave">100Hz</dynamic-content>, an octave below. We’ll call it $\alpha_0$. 
 
-**Demo:** [An octave down](https://fakestory.alanjay1.workers.dev/demos/note-buttons/?buttons=%CE%B10&title=An%20octave%20down) (note-buttons: `buttons=α0`)
+**Demo:** [An octave down](https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B10,%CE%B11,%CE%B12&scale=hertz&title=An%20octave%20down) (number-line: `notes=α0,α1,α2`, `scale=hertz`)
 
 In music, we consider notes an octave apart to be basically interchangeable, especially from the standpoint of harmony. This idea is called *octave equivalence*.
 
@@ -294,13 +294,17 @@ This is a good time to tell you that this idea of stacking happy intervals and t
 
 For the first time since we only had two notes, we have a roughly equal division of the octave. No gap is more than twice any other.
 
+### The pentatonic scale
+
 This five pitch collection is very special in music. It is called the *pentatonic* (5-tone) *scale*. It’s very familiar to people who play lead guitar, it appears in music from many different cultures. You can do *a lot* melodically with a pentatonic scale.
 
-The other nice thing about the pentatonic scale is that if you play any two notes together, they sound pretty good, especially if they aren’t separated by one of the small 204 cent gaps. So now we have some basic two-note harmonies.
+The other nice thing about the pentatonic scale is that if you play any two notes together, they sound pretty good, especially if they aren’t separated by one of the small 204 cent gaps. In this demo, you can hear every possible combo, and as you can see, you can’t really go wrong:
 
-(Insert table to play all the 2-note combinations, with their distances in cents and ratios)
+**Demo:** [Pentatonic harmonies](https://fakestory.alanjay1.workers.dev/demos/note-buttons/?grid=%CE%B1,%CE%B3,%CE%B5,%CE%B2,%CE%B4&title=Pentatonic%20harmonies) (note-buttons: `grid=α,γ,ε,β,δ`)
 
-(Examples are the melody of the introductory section of Claire de Lune and the song Linus and Lucy. Need to confirm.)
+Here are some famous songs that fit within the pentatonic scale:
+
+**Demo:** [Pentatonic songs](https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=5&fixed=1&tune=linus-and-lucy,amazing-grace,taps&title=Pentatonic%20songs) (scale-generator: `size=5`, `fixed=1`, `tune=linus-and-lucy,amazing-grace,taps`)
 
 This is our first scale that gives us melodic and harmonic options to work with, but having only 5 pitches is a bit limiting.
 
@@ -316,31 +320,23 @@ This representation shows that scales divide up an octave, emphasizing that no n
 
 [^34524cf5]: In tonal music, we’re accustomed to having a tonic note, which serves as the starting point of the scale. In my understanding of the older Western style of modal music, there was one extended scale (or multiple overlapping scales) and individual pieces were written in modes, which had a reciting tone and a final tone.
 
-α1 has been special to us in this discussion because it’s our starting note for generating all the rest of the notes, but musically speaking, that’s not important[^f023d11d]. We’ll see later on that there are reasons other notes could stand out as our focal points.
+α1 has been special to us in this discussion because it’s our starting note for generating all the rest of the notes. But, musically speaking, it’s that not important[^f023d11d]. We’ll see later on that there are reasons other notes could stand out as our focal points.
 
 [^f023d11d]: Imagine you have a harp designed with strings that are tuned to the pentatonic scale across a few octaves. You might choose to start and end a piece you’re composing on any of the strings. The person who designed the instrument started with a base note, but that’s not necessarily something that the composers and performers care about.
 
-From this pentatonic scale type, I could build a specific pentatonic scale by saying let’s start our sequence at α with a base frequency of <dynamic-content expr="base tone">200Hz</dynamic-content>, and then generate the other 4 pitches by adding the correct intervals. Or, I could say let’s start our sequence at ε with a base frequency of <dynamic-content expr="base tone">200Hz</dynamic-content>. Or I could say let’s start our sequence at α with a base frequency of 250Hz. I hope you get the idea of the things you can play with.
+From this pentatonic scale type, we could build a specific pentatonic scale by saying let’s start our sequence on a note with our base frequency of <dynamic-content expr="base tone">200Hz</dynamic-content>, and then adding the intervals starting from *α*. Or, instead, we could add the intervals starting from any of our four other notes.
 
-(Insert demo of scales with different starting notes and frequencies)
+**Demo:** [Same starting pitch, different scale](https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=5&modes=1&pinned=1&title=Same%20starting%20pitch%2C%20different%20scale) (scale-generator: `size=5`, `modes=1`, `pinned=1`)
 
-Varying the choice of starting note for a scale defines different *modes* of the scale type, and we’ll come back to modes in a later section. 
-
-I want you to think of a scale as being a circle of pitches, extending backwards and forwards indefinitely from any given pitch. Going clockwise will increase the pitch and every time you complete a trip around the circle, you will have gone up an octave. Vice versa for counterclockwise.
-
-Put another way, what defines a scale to us is the sequence of *spacings* between the pitches, which add up to 1200 cents.
+Varying the choice of starting note for a scale defines different *modes* of the scale type, and we’ll come back to modes in a later section. But you can see how each mode has a different vibe. But the scale, in theory can start on any note and go upward or downward any number of steps, as long as the intervals are taken in order. Put another way, what defines a scale to us is the sequence of *spacings* between the pitches, which add up to 1200 cents.
 
 ### Onwards to 7 tones
 
 If we take our happy interval process two steps further, it breaks up those 294 cent gaps:
 
-**Demo:** [Onwards to 7 notes](https://fakestory.alanjay1.workers.dev/demos/number-line/?fifths=7&gaps=1&title=Onwards%20to%207%20notes) (number-line: `fifths=7`, `gaps=1`)
+**Demo:** [Adding our 6th and 7th notes](https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=5&max=7&table=notes&captions=Start%20with%20%CE%B1,%20%CE%B2,%20%CE%B3,%20%CE%B4%20and%20%CE%B5%7CAdd%20702%20cents%20to%20%CE%B5%20to%20get%20%CE%B6%7CAdd%20702%20cents%20to%20%CE%B6%20to%20get%20%CE%B7&title=Adding%20our%206th%20and%207th%20notes) (scale-generator: `size=5`, `max=7`, `table=notes`, `captions=Start with α, β, γ, δ and ε|Add 702 cents to ε to get ζ|Add 702 cents to ζ to get η`)
 
-Arranged in a circle:
-
-(got overwritten, need to recreate)
-
-This set of intervals is called the *diatonic scale*, and starting from α. You have surely noticed this sounds like the major scale, but let’s not get ahead of ourselves! We have a long way to go before we get to the major scale[^1f82b33b].
+This set of intervals is called the *diatonic scale*. You have surely noticed this sounds like the major scale, but let’s not get ahead of ourselves! We have a long way to go before we get to the major scale[^1f82b33b].
 
 [^1f82b33b]: This scale is known as the *Lydian mode* of the diatonic scale. Most musicians learn about this much later than the major scale (Ionian mode) and minor scale (Aeolian mode). But in this Fake Story, as well as actual history, Lydian comes first. We’ll discuss later how the major scale came to supercede it.
 
@@ -352,35 +348,31 @@ This 7-note scale has many of the same advantages of the pentatonic scale. It’
 
 Also, we can finally justify some familiar terminology for our happy interval. If α1 is the first note in our diatonic scale, then β1 is the fifth note. The gap is called a fifth because of their positions in the scale, and it’s called a *perfect* fifth because the notes sound right together. Here are our perfect fifths:
 
-α1 (at 0 cents) + 702 cents → β1 (at 702 cents)
-
-β1 (at 702 cents) + 702 cents → γ2 (at 1404 cents)
-
-γ1 (at 204 cents) + 702 cents → δ1 (at 906 cents)
-
-δ1 (at 906 cents) + 702 cents → ε2 (at 1608 cents)
-
-ε1 (at 408 cents) + 702 cents → ζ1 (at 1110 cents)
-
-ζ1 (at 1110 cents) + 702 cents → η2 (at 1812 cents)
-
-Embed: <https://codepen.io/acjay/embed/poMjpJy?default-tab=result&theme-id=light>
-
-This is just every pair of our Greek letter notes in alphabetical order, but with some of these intervals crossing into the next octave.
+**Demo:** [Diatonic fifths](https://fakestory.alanjay1.workers.dev/demos/interval-lines/?title=Diatonic%20fifths) (interval-lines)
 
 To summarize, we use this Pythagorean method to generate our diatonic scale, we call the happy interval a “fifth” because of the distance between the notes once we have 7 tones in our scale. 
 
 The final note we created was η1 at 612 cents, which is 584 below to α2. But since our scale is stopping on η, α will always be the next note and is considered its fifth. Because it is a smaller interval than a perfect fifth, it is called a diminished fifth. As a harmony, the diminished fifth sounds significantly less pleasant than the perfect fifth.
 
+### The diatonic circle of fifths
+
+Instead of ordering the notes as they appear in the octave, we can arrange them in the sequence they were generated, with the final diminished fifth returning back to α. This is known as the *diatonic circle of fifths*.
+
+**Demo:** [The diatonic circle of fifths](https://fakestory.alanjay1.workers.dev/demos/circle-of-fifths/?title=The%20diatonic%20circle%20of%20fifths) (circle-of-fifths)
+
+I dropped the circle so that we don’t confuse this with the octave circle. In this representation, there are no spaces between the notes where more notes could fit, just these 7 notes.
+
 ### Keys and modes
 
 We briefly discussed musical *key*. On a basic level, it’s the idea that if you’re writing music using a scale, you usually have one note that is the “home” note of the piece. It’s called the *tonic* and it defines the key of a piece. The key *also* specifies a particular scale. 
 
-The uneveness of the diatonic scale is one of its most interesting features Because the diatonic scale has different gap sizes, it sounds really different which of these notes is picked to be the tonic.
+The uneveness of the diatonic scale is one of its most interesting features. Because the diatonic scale has different gap sizes, it sounds different which of these notes is picked to be the tonic.
 
-To put a finer point on it, although we built our diatonic scale starting from α1,  *musically,* there’s no reason α1 has to be the focal point of a piece. Picking any of the other 6 notes as the tonic results in very different vibes. We’ll talk much more about this as we go, but I wanted to introduce this concept early on.
+To put a finer point on it, although we built our diatonic scale starting from α1,  *musically,* there’s no reason α1 has to be the focal point of a piece. As we saw with the pentatonic scale, picking any of the other 6 notes as the tonic results in different vibes. 
 
-(insert demo of the 7 modes)
+**Demo:** [Diatonic modes](https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=7&modes=1&pinned=1&title=Diatonic%20modes) (scale-generator: `size=7`, `modes=1`, `pinned=1`)
+
+Note that when you shift the scale to have β as our base note, it plays the major scale we’re all familiar with.
 
 ---
 
@@ -392,7 +384,11 @@ So far, we only have half the story of where our keyboard comes from. Now we nee
 
 ### Why stop at 7?
 
-You might have noticed a pattern in this process of expanding our set of tones. As we add tones at the next perfect fifth, it keeps breaking up one of the largest remaining gaps. We have 5 gaps of 204 cents, so if we add 5 more tones, we will end up with:
+You might have noticed a pattern in this process of expanding our set of tones. As we add tones at the next perfect fifth, it keeps breaking up one of the largest remaining gaps. In the diatonic scale, we have 5 gaps of 204 cents, so let’s add 5 more tones to break those up:
+
+**Demo:** [From 7 notes to 12](https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=7&max=12&table=notes&captions=Start%20with%20the%20seven%20diatonic%20notes,%20%CE%B1%20to%20%CE%B7%7CAdd%20702%20cents%20to%20%CE%B7%20to%20get%20%CE%B8%7CAdd%20702%20cents%20to%20%CE%B8%20to%20get%20%CE%B9%7CAdd%20702%20cents%20to%20%CE%B9%20to%20get%20%CE%BA%7CAdd%20702%20cents%20to%20%CE%BA%20to%20get%20%CE%BB%7CAdd%20702%20cents%20to%20%CE%BB%20to%20get%20%CE%BC&title=From%207%20notes%20to%2012) (scale-generator: `size=7`, `max=12`, `table=notes`, `captions=Start with the seven diatonic notes, α to η|Add 702 cents to η to get θ|Add 702 cents to θ to get ι|Add 702 cents to ι to get κ|Add 702 cents to κ to get λ|Add 702 cents to λ to get μ`)
+
+Shown horizontally, here’s where we have ended up:
 
 **Demo:** [More evenness](https://fakestory.alanjay1.workers.dev/demos/number-line/?fifths=12&gaps=1&title=More%20evenness) (number-line: `fifths=12`, `gaps=1`)
 
@@ -400,34 +396,68 @@ Wow, so now our gap sizes are only 90 and 114 cents. That *almost* completely eq
 
 The basic unit of the chromatic scale is the semitone, which represents one step in the chromatic scale, ignoring for now the fact that the semitones are not uniform in size.
 
-If we took this process one more step, we would get ν1 at 24 cents. That’s a very small distance from α1. So much so that maybe we just consider these notes to be the same. If we terminate the process of Pythagorean tuning at 12 steps, we get the familiar circle of fifths:
+### Pushing our luck
 
-(insert circle of fifths diagram, labeled with the gaps, showing how the final gap is smaller than it should be)
+Just to see, let’s take this process one more step:
 
-Note again that the final gap is smaller than the others.
+**Demo:** [Adding a 13th note](https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=12&max=13&table=notes&captions=Start%20with%20the%20twelve%20chromatic%20notes,%20%CE%B1%20to%20%CE%BC%7CAdd%20702%20cents%20to%20%CE%BC%20to%20get%20%CE%BD&title=Adding%20a%2013th%20note) (scale-generator: `size=12`, `max=13`, `table=notes`, `captions=Start with the twelve chromatic notes, α to μ|Add 702 cents to μ to get ν`)
 
-People do compose music using the chromatic scale[^685d73fd], but not that often. It is complex and cumbersome to deal write music that treats all 12 tones as equals, at all times. In practice, it is much more common to use more manageable scales[^efe28878], like the diatonic or pentatonic scales, at any one time. The idea of *key* in music is effectively the selection of a smaller scale out of the chromatic scale for a song or section of a song. Some say the chromatic scale is better thought of as a gamut than a proper scale.
+Our new note ν1 is a very small distance from α1:
+
+**Demo:** [Almost the same note](https://fakestory.alanjay1.workers.dev/demos/note-buttons/?buttons=%CE%B11%7C%CE%BD1&title=Almost%20the%20same%20note) (note-buttons: `buttons=α1|ν1`)
+
+These aren’t exactly the same sound, but they are close enough that it is reasonable to consider these notes to be the same, and stop at 12 notes.
+
+### The chromatic circle of fifths
+
+If we terminate the process of Pythagorean tuning at 12 steps, we get the familiar circle of fifths (it will look more familiar later on, when we start using the standard note names):
+
+**Demo:** [The circle of fifths](https://fakestory.alanjay1.workers.dev/demos/circle-of-fifths/?size=12&title=The%20circle%20of%20fifths) (circle-of-fifths: `size=12`)
+
+Note again that the final gap is smaller than the others[^b5c69ad9].
+
+[^b5c69ad9]: This was historically called the *wolf fifth*, because it sounds like an out-of-tune perfect fifth. The difference between the wolf fifth and a perfectly tuned perfect fifth is called the *Pythagorean comma*.
+
+**Demo:** [The chromatic fifths](https://chromatic-fifth-dyads-fakestory.alanjay1.workers.dev/demos/note-buttons/?label=cents&buttons=%CE%B11,%CE%B21%7C%CE%B81,%CE%B91%7C%CE%B31,%CE%B41%7C%CE%BA1,%CE%BB1%7C%CE%B51,%CE%B61%7C%CE%BC1,%CE%B12%7C%CE%B71,%CE%B82%7C%CE%B21,%CE%B32%7C%CE%B91,%CE%BA2%7C%CE%B41,%CE%B52%7C%CE%BB1,%CE%BC2%7C%CE%B61,%CE%B72&title=The%20chromatic%20fifths) (note-buttons: `label=cents`, `buttons=α1,β1|θ1,ι1|γ1,δ1|κ1,λ1|ε1,ζ1|μ1,α2|η1,θ2|β1,γ2|ι1,κ2|δ1,ε2|λ1,μ2|ζ1,η2`)
+
+People do compose music using the chromatic scale[^685d73fd], but not that often. It is complex and cumbersome to deal write music that treats all 12 tones as equals, at all times. In practice, it is much more common to use more manageable scales[^efe28878], like the diatonic or pentatonic scales, at any one time. The idea of *key* in music is effectively the selection of a smaller scale out of the chromatic scale for a song or section of a song. I would argue that for most music, the chromatic scale is better thought of as a gamut than a proper scale.
 
 [^685d73fd]: There’s an interesting point to be made that composers have always been interested in the full 12-tone scale, before and after the advent of tonality.
 [^efe28878]: Many different cultures independently developed the pentatonic and diatonic scales. It’s extremely likely that [the chromatic scale was independently discovered many times](https://en.wikipedia.org/wiki/Chromatic_scale#Non-Western_cultures), too. But the Western musical world is unique in incorporating the chromatic scale into the core of its musical theory, as the “parent” scale of many pentatonic and diatonic scales. Some non-expert research on my part indicates that there was a brief period where the chromatic scale had caught on (e.g. [the works of Carlo Gesualdo](https://en.wikipedia.org/wiki/Carlo_Gesualdo)), but major/minor tonality had not yet emerged. I believe major/minor tonality is what really made the chromatic scale stick.
 
 Lastly, I want to note that even though the pentatonic and diatonic scales are the predecessors of the chromatic scale, it’s possible (and common) to pick other subsets of the full 12 tones as the scale for a piece of music.
 
+### Integrating the diatonic and chromatic scales
+
+The roughly equal spacing of its notes is one of the great things about the chromatic scale. This means that we can make versions of our diatonic scale starting on any of the 12 notes, which results in different sequences of 90 and 114 cent gaps. 
+
+The diatonic scale has two gap sizes, the half step and the whole step. Let’s ignore the slightly different gap sizes in the chromatic scale and consider them all to be a chromatic step. We can map the diatonic half step to any chromatic step and the diatonic whole step to two consecutive chromatic steps. Now we can render a version of our diatonic scale, starting from any of the 12 chromatic scale notes:
+
+**Demo:** [The diatonic scale on any note](https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=12&modes=1&pinned=1&diatonic=lydian&title=The%20diatonic%20scale%20on%20any%20note) (scale-generator: `size=12`, `modes=1`, `pinned=1`, `diatonic=lydian`)
+
+Just to call out what we’re doing here, we’re shifting the chromatic scale around so that any of its 12 notes can be anchored at our <dynamic-content expr="base tone">200Hz</dynamic-content> base frequency. Then, we are mapping the diatonic steps to the other chromatic notes. Note that the tuning of some of the notes in some of the 12 versions of the scale is different from the original diatonic scale.
+
+This may be confusing because we previously used α as the starting note for generating both scales. Here, we’re using any of the notes as the starting point of our diatonic scale, but instead of generating the rest of the diatonic scale by stacking perfect fifths, we are using the sequence of step sizes to build it.
+
+In other words, we can now think of the diatonic scale as something that exists independent of exact tuning. Instead, we are redefining it a specific way of dividing an octave into half and whole steps, where the exact sizes of those steps are determined separately—in this case, by the chromatic scale that is produced by 12 steps of Pythagorean tuning. Later on, we will look at other tunings of the chromatic scale, which can similarly be liberated from Pythagorean tuning.
+
 ### Transposition and modulation
 
-One of the great things about the chromatic scale is that because it’s roughly equally spaced, we can make versions of our diatonic scale starting on any of the 12 notes, which results in different sequences of 90 and 114 cent gaps. In the following demo, whichever pitch you click will be assigned to 200Hz, and the diatonic scale will play using the gaps.
-
-(Insert table)
-
-This unlocks *transposition* and *modulation*. Transposition is performing a song with a different starting note than it was originally written in. Maybe this is to move it to a better range for a vocalist, or to be easier to play on a particular instrument.
-
-(Example of the Simpson’s Theme in different keys)
+The ability to produce multiple copies of the diatonic scale out of the chromatic scale unlocks *transposition* and *modulation*. Transposition is performing a song with a different starting note than it was originally written in, which shifts the entire piece up or down in pitch. Maybe this is to move it to a better range for a vocalist, or to be easier to play on a particular instrument.
 
 Modulation is the compositional technique of changing to a different scale in the middle of a song.
 
-(Example of Livin’ On A Prayer or Dance With Somebody)
+The song Joy to the World hits every note in the diatonic scale. You can hear how it sounds when it is transposed to be played in a diatonic scale based on a different note than α.
 
-But you can see in our table that the choice of the starting note affects the gaps in the diatonic scale, so a transposed song would sound different in each version scale, which isn’t great. We’ll see a compromise that fixes this later.
+**Demo:** [Joy to the World, in every key](https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=12&modes=1&turn=0&diatonic=lydian&scale=0&tune=joy-to-the-world&title=Joy%20to%20the%20World,%20in%20every%20key) (scale-generator: `size=12`, `modes=1`, `turn=0`, `diatonic=lydian`, `scale=0`, `tune=joy-to-the-world`)
+
+If you have a keen ear you may note that the song sounds slightly different in each tuning, which isn’t great. This may be a little more obvious if, instead of transposing the song, we play it over a retuned diatonic scale:
+
+**Demo:** [Joy to the World, at the same pitch](https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=12&modes=1&pinned=1&diatonic=lydian&scale=0&tune=joy-to-the-world&title=Joy%20to%20the%20World,%20at%20the%20same%20pitch) (scale-generator: `size=12`, `modes=1`, `pinned=1`, `diatonic=lydian`, `scale=0`, `tune=joy-to-the-world`)
+
+Ideally, we don’t want music to sound “differently tuned” when we transpose it. Later on, we will see a compromise to address this.
+
+But to my ear, the difference is still pretty subtle. To me, this is because our demo is of a single note melody. At this point in our story, we haven’t dealt much with harmony. I would argue that tuning began to matter more as musicians became more focused on harmony.
 
 ### Beyond the chromatic scale
 
@@ -437,16 +467,16 @@ Now that we’ve covered this process in exhaustive detail, here’s a demo that
 
 We can see here that stacking our perfect fifths gives us an ever more packed octave, and all of the most interesting stopping points happen when:
 
-- the biggest remaining gap size shrinks, and 
-- we only have two different gap sizes. 
+- the biggest gap size shrinks compared to the previous scale size, and 
+- there are only two different gap sizes. 
 
 After 12 tones, you have to go all the way to 17 to get to the next point of only having 2 gap sizes, but the improvement in the largest gap size is only 24 cents. We would have to go all the way to 29 tones to eliminate all 90 cent gaps. The 13th tone introduces an gap of 23 cents, but if we wanted every gap to be at most that size, we’d have to make it all the way up to 53 tones!
 
-We’re in ridiculous territory now. Although, as you might imagine, there are musicians who have experimented with scales this large.
+We’re in ridiculous territory now. It would be really challenging to design instruments that can divide the octave into more than 12 notes. Although, as you might imagine, there are musicians who have experimented with larger scales.
 
 Hopefully this illustrates how special the 12 tone scale is, in terms of how evenly it splits the octave. To me, this makes a pretty convincing case for why the 12-tone chromatic scale became the pitch collection from which we build other scales.
 
-But what if I told you that the perfect fifth isn’t the only interesting interval? Letting go of the need to generate scales *only* by perfect fifths opens up a whole new world of possibilities.
+But what if I told you that the perfect fifth isn’t the only interesting interval? Letting go of the need to generate scales *only* by perfect fifths opens up a whole new world of possibilities. If you are eager to get to that, you can [skip to part 5](/p/965fc5b8e2dc4c979ee582f68d17c408#a4e2c6635bba40a893ca689cd1adcc6f). Otherwise, next up, we will explore notation.
 
 ---
 
@@ -706,7 +736,7 @@ One way to look at this is that α and β have *one relationship*, which has two
 
 It is pretty common to stack one perfect fifth and one perfect fourth. Guitarists know these as “power chords”, and pianists often play these on their left hand:
 
-$α_1$, $α^{3:2}$, and $α^{3:2 \rightarrow 4:3}$ (same as $α_2$)
+$α_1$, $α_1^{3:2}$, and $α_1^{3:2 \rightarrow 4:3}$ (same as $α_2$)
 
 $α_1$, $α_1^{4:3}$, and $α_1^{4:3 \rightarrow 3:2}$ (same as $α_2$)
 
