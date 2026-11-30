@@ -10,7 +10,8 @@
     "typecheck": "tsc -b",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "import:notion": "node scripts/import-notion.ts"
+    "import:notion": "node scripts/import-notion.ts",
+    "render:markdown": "node scripts/render-markdown.ts"
   },
   "dependencies": {
     "katex": "^0.16.22",
