@@ -479,6 +479,28 @@ describe('audio engine', () => {
     expect(highGain.gain.events.at(-1)).toEqual(['target', 0, 11, 0.012]);
   });
 
+  it('plays at a level, and changes it as it plays', async () => {
+    const voice: Voice = { kind: 'partials', amplitudes: [1] };
+    const sound = await env.engine.play([200], { owner: 'a', voice, level: 0.5 });
+    const [, gain] = env.context.gains;
+    const full = loudnessScale(partialsOf(voice, 200));
+
+    expect(gain.gain.value).toBeCloseTo(full * 0.5, 12);
+
+    env.context.currentTime = 11;
+    sound.update([200], voice, 0.25);
+    expect(gain.gain.events.at(-1)).toEqual(['target', expect.closeTo(full * 0.25, 12), 11, 0.012]);
+
+    // Without a level, it stays as it was.
+    sound.update([300], voice);
+    expect(gain.gain.events.at(-1)).toEqual([
+      'target',
+      expect.closeTo(loudnessScale(partialsOf(voice, 300)) * 0.25, 12),
+      11,
+      0.012,
+    ]);
+  });
+
   it('ends on its own after a duration, fading out first', async () => {
     await env.engine.play([200], { owner: 'a', duration: 1 });
     const [oscillator] = env.context.oscillators;
