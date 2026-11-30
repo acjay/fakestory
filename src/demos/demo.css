@@ -1375,3 +1375,7 @@
 .octave-circle-ring-sounding.is-dashed {
   stroke-dasharray: 5 4;
 }
+
+.circle-of-fifths-step.is-small {
+  font-size: 12px;
+}

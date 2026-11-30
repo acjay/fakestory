@@ -294,7 +294,10 @@ export const DEMOS: Record<string, DemoEntry> = {
     parameters: [
       { name: 'size', values: '2–24', description: 'How many notes, from α. Default 7, the diatonic scale.' },
     ],
-    variants: [{ name: 'The diatonic circle of fifths', title: 'The diatonic circle of fifths', query: '' }],
+    variants: [
+      { name: 'The diatonic circle of fifths', title: 'The diatonic circle of fifths', query: '' },
+      { name: 'The 12-tone circle of fifths', title: 'The circle of fifths', query: 'size=12' },
+    ],
     Component: CircleOfFifthsDemo,
   },
 
