@@ -8,11 +8,11 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rollupOptions: {
-      // The reading page, the story a section at a time, the demo index, and one standalone page per demo (demos/<slug>/index.html).
+      // The reading page (the story a section at a time), the whole story on one page, the demo index, and one standalone page per demo (demos/<slug>/index.html).
       // The dev-only harness pages are deliberately not listed.
       input: {
         main: resolve('index.html'),
-        sections: resolve('sections/index.html'),
+        all: resolve('all/index.html'),
         demos: resolve('demos/index.html'),
         ...demoPages(),
       },

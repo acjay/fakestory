@@ -1,6 +1,6 @@
 /**
  * The story split into pages, one per section, for reading a section at a
- * time (see SectionReader). A new page starts at each of the story's parts
+ * time (see SectionReader), the site's main way of reading it. A new page starts at each of the story's parts
  * (Notion's top-level headings) and sections (the next level down), so a
  * part's page holds its introduction, before its first section. Anything
  * before the first heading is the opening page.
@@ -42,6 +42,13 @@ export function sectionPages(blocks: Block[], links: Pick<StoryLinks, 'anchorFor
     pages[pages.length - 1].blocks.push(block);
   }
 
+  // A divider closing a page (as before a new part in Notion) has nothing left to divide.
+  for (const page of pages) {
+    if (page.blocks.at(-1)?.type === 'divider') {
+      page.blocks.pop();
+    }
+  }
+
   // No opening page if the story starts with a heading.
   return pages[0].blocks.length > 0 ? pages : pages.slice(1);
 }
@@ -66,8 +73,13 @@ export function pagesByAnchor(pages: SectionPage[], links: Pick<StoryLinks, 'anc
   return byAnchor;
 }
 
-/** The address of a page, e.g. "?s=hertz-and-cents", and of a place on it, with "#anchor". */
+/** The address of a page, e.g. "/?s=hertz-and-cents", and of a place on it, with "#anchor". */
 export function pageHref(page: string, anchor?: string): string {
   const query = page === START_PAGE ? '' : `?s=${encodeURIComponent(page)}`;
-  return `/sections/${query}${anchor && anchor !== page ? `#${anchor}` : ''}`;
+  return `/${query}${anchor && anchor !== page ? `#${anchor}` : ''}`;
+}
+
+/** The whole story on one page, at a place in it. */
+export function allOnOnePageHref(anchor?: string): string {
+  return `/all/${anchor ? `#${anchor}` : ''}`;
 }

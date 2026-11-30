@@ -1,8 +1,8 @@
 /**
  * The story a section at a time: each part and section on its own page
  * (see sectionPages.ts), with links to the pages before and after it. Pages
- * are /sections/?s=<heading anchor>; the opening page is /sections/. An
- * alternative to reading it all on one page (Reader), with the same header.
+ * are /?s=<heading anchor>; the opening page is /. The site's main way of
+ * reading the story; it's also all on one page, at /all/ (Reader).
  *
  * Links within the story go to the page their target is on, and the
  * contents menu lists pages rather than places on one page.
@@ -16,7 +16,7 @@ import { InStoryContext } from './demos/inStory';
 import type { Story } from './model';
 import { SiteHeader } from './Reader';
 import { ReferencesProvider } from './references';
-import { pageHref, pagesByAnchor, sectionPages, START_PAGE, type SectionPage } from './sectionPages';
+import { allOnOnePageHref, pageHref, pagesByAnchor, sectionPages, START_PAGE, type SectionPage } from './sectionPages';
 import { buildStoryLinks, StoryLinksProvider, type StoryLinks } from './storyLinks';
 
 export function SectionReader({ story, pageId }: { story: Story; pageId: string | null }) {
@@ -46,6 +46,18 @@ export function SectionReader({ story, pageId }: { story: Story; pageId: string 
     [links, pageOf, page.id],
   );
 
+  // An address for a place without its page (e.g. "/#the-sharps", from a link to the story
+  // on one page) goes to the page that place is on.
+  const hashTarget =
+    pageId === null && typeof location !== 'undefined' && location.hash
+      ? pageOf.get(decodeURIComponent(location.hash.slice(1)))
+      : undefined;
+  useEffect(() => {
+    if (hashTarget && hashTarget !== START_PAGE) {
+      location.replace(pageHref(hashTarget, decodeURIComponent(location.hash.slice(1))));
+    }
+  }, [hashTarget]);
+
   // The page's title in the browser, and its place, if the address names one.
   useEffect(() => {
     document.title = page.id === START_PAGE ? story.title : `${page.title} · ${story.title}`;
@@ -60,7 +72,15 @@ export function SectionReader({ story, pageId }: { story: Story; pageId: string 
           <SiteHeader
             contents={contents}
             hrefFor={(anchor) => pageHref(pageOf.get(anchor) ?? START_PAGE, anchor)}
-            alternate={{ href: `/#${page.id === START_PAGE ? 'main' : page.id}`, label: 'Read it all on one page' }}
+            current={page.id === START_PAGE ? null : page.id}
+            alternate={{
+              href: allOnOnePageHref(page.id === START_PAGE ? undefined : page.id),
+              label: 'Read it all on one page',
+            }}
+            pager={{
+              previous: pages[index - 1] && { href: pageHref(pages[index - 1].id), title: pages[index - 1].title },
+              next: pages[index + 1] && { href: pageHref(pages[index + 1].id), title: pages[index + 1].title },
+            }}
           />
 
           <InStoryContext.Provider value={true}>

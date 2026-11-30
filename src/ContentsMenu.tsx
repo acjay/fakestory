@@ -2,7 +2,8 @@
  * The table of contents in the site header. It starts with the story's
  * parts. Choosing a part with sections shows them, with a way back to the
  * parts and a link to the part's own start; choosing any heading jumps there
- * and closes the menu.
+ * and closes the menu. Reading a section at a time, it opens on the current
+ * page's part, with that page marked.
  */
 
 import { useState } from 'react';
@@ -10,42 +11,59 @@ import { useState } from 'react';
 import type { ContentsPart } from './contents';
 import { HeaderMenu } from './HeaderMenu';
 
-export function ContentsMenu({
-  parts,
-  hrefFor = (anchor) => `#${anchor}`,
-}: {
+/** A link at the foot of the menu, e.g. to the other way of reading the story. */
+export type ContentsFooter = { href: string; label: string };
+
+type ContentsProps = {
   parts: ContentsPart[];
 
   /** Where a heading is, by its anchor: on this page by default, or e.g. on its own page. */
   hrefFor?: (anchor: string) => string;
-}) {
-  if (parts.length === 0) {
+
+  /** The anchor of the page being read, if it's one of the headings: its part opens, and it's marked. */
+  current?: string | null;
+
+  footer?: ContentsFooter;
+};
+
+export function ContentsMenu(props: ContentsProps) {
+  if (props.parts.length === 0) {
     return null;
   }
 
   return (
     <HeaderMenu label="Contents" icon={<ContentsIcon />}>
-      {(close) => <ContentsPanel parts={parts} onJump={close} hrefFor={hrefFor} />}
+      {(close) => <ContentsPanel {...props} onJump={close} />}
     </HeaderMenu>
   );
 }
 
-/** The menu's panel: the parts, or one part's sections. */
+/** The menu's panel: the parts, or one part's sections, and the footer link. */
 export function ContentsPanel({
   parts,
   onJump,
-  initialPart = null,
   hrefFor = (anchor) => `#${anchor}`,
-}: {
-  parts: ContentsPart[];
-  onJump?: () => void;
-  hrefFor?: (anchor: string) => string;
-
-  /** Which part's sections to show at first (for tests); by default, the list of parts. */
-  initialPart?: number | null;
-}) {
-  const [openPart, setOpenPart] = useState<number | null>(initialPart);
+  current = null,
+  footer,
+}: ContentsProps & { onJump?: () => void }) {
+  // Open on the current page's part, if there is one.
+  const currentPart = parts.findIndex(
+    (part) => part.anchor === current || part.sections.some((section) => section.anchor === current),
+  );
+  const [openPart, setOpenPart] = useState<number | null>(currentPart === -1 ? null : currentPart);
   const part = openPart === null ? null : parts[openPart];
+
+  // The current page's link is marked, for sight and for screen readers.
+  const marked = (anchor: string) => ({
+    className: `header-menu-item${anchor === current ? ' is-current' : ''}`,
+    'aria-current': anchor === current ? ('page' as const) : undefined,
+  });
+
+  const footerLink = footer && (
+    <a href={footer.href} className="header-menu-item contents-footer" onClick={onJump}>
+      {footer.label}
+    </a>
+  );
 
   if (part) {
     return (
@@ -53,18 +71,24 @@ export function ContentsPanel({
         <button type="button" className="header-menu-item contents-back" onClick={() => setOpenPart(null)}>
           <span aria-hidden="true">‹</span> All parts
         </button>
-        <a href={hrefFor(part.anchor)} className="header-menu-item contents-part-start" onClick={onJump}>
+        <a
+          href={hrefFor(part.anchor)}
+          className={`header-menu-item contents-part-start${part.anchor === current ? ' is-current' : ''}`}
+          aria-current={part.anchor === current ? 'page' : undefined}
+          onClick={onJump}
+        >
           {part.title}
         </a>
         <ul className="header-menu-list contents-sections">
           {part.sections.map((section) => (
             <li key={section.anchor}>
-              <a href={hrefFor(section.anchor)} className="header-menu-item" onClick={onJump}>
+              <a href={hrefFor(section.anchor)} onClick={onJump} {...marked(section.anchor)}>
                 {section.title}
               </a>
             </li>
           ))}
         </ul>
+        {footerLink}
       </nav>
     );
   }
@@ -78,7 +102,7 @@ export function ContentsPanel({
             {each.sections.length > 0 ? (
               <button
                 type="button"
-                className="header-menu-item contents-part"
+                className={`header-menu-item contents-part${index === currentPart ? ' is-current' : ''}`}
                 aria-label={`${each.title}: ${each.sections.length} sections`}
                 onClick={() => setOpenPart(index)}
               >
@@ -88,13 +112,14 @@ export function ContentsPanel({
                 </span>
               </button>
             ) : (
-              <a href={hrefFor(each.anchor)} className="header-menu-item" onClick={onJump}>
+              <a href={hrefFor(each.anchor)} onClick={onJump} {...marked(each.anchor)}>
                 {each.title}
               </a>
             )}
           </li>
         ))}
       </ul>
+      {footerLink}
     </nav>
   );
 }

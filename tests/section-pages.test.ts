@@ -43,10 +43,17 @@ describe('section pages', () => {
     expect(pagesByAnchor(pages, links).get('too-deep-for-a-page')).toBe('hertz-and-cents');
   });
 
-  it('have addresses under /sections/', () => {
-    expect(pageHref(START_PAGE)).toBe('/sections/');
-    expect(pageHref('hertz-and-cents')).toBe('/sections/?s=hertz-and-cents');
-    expect(pageHref('hertz-and-cents', 'too-deep-for-a-page')).toBe('/sections/?s=hertz-and-cents#too-deep-for-a-page');
+  it('leave out a divider that closes a page', () => {
+    const withDivider = [...blocks.slice(0, 6), { id: 'd', type: 'divider', divider: {} }, ...blocks.slice(6)];
+    const pages = sectionPages(withDivider, buildStoryLinks(withDivider), 'The Story');
+
+    expect(pages[2].blocks.map((block) => block.type)).toEqual(['heading_2', 'paragraph', 'heading_3']);
+  });
+
+  it('have addresses at the site’s root', () => {
+    expect(pageHref(START_PAGE)).toBe('/');
+    expect(pageHref('hertz-and-cents')).toBe('/?s=hertz-and-cents');
+    expect(pageHref('hertz-and-cents', 'too-deep-for-a-page')).toBe('/?s=hertz-and-cents#too-deep-for-a-page');
   });
 
   it('show one page, with links to the ones either side', () => {
@@ -55,8 +62,9 @@ describe('section pages', () => {
     expect(html).toContain('About cents');
     expect(html).not.toContain('Opening words');
     expect(html).toContain('<p class="section-page-part">Part 1: Tones</p>');
-    expect(html).toContain('href="/sections/?s=part-1-tones" rel="prev"');
-    expect(html).toContain('href="/sections/?s=our-first-scale" rel="next"');
+    expect(html).toContain('href="/?s=part-1-tones" rel="prev"');
+    expect(html).toContain('href="/?s=our-first-scale" rel="next"');
+    expect(html).toContain('aria-label="Next: Our first scale"'); // and in the header
   });
 
   it('open on the first page for an unknown one', () => {

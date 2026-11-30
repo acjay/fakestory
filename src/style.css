@@ -739,3 +739,92 @@ th {
     border-color: #46524b;
   }
 }
+
+/* --- Layout: one centered column of text, with room either side for demos -- */
+
+/* Nothing reaches past the window (the header's backdrop does, on purpose). */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* The page and header are only as wide as the widest content, demos and
+   tables; text sits in a narrower column, centered in it. */
+.shell {
+  max-width: 996px;
+}
+.hero,
+.reading > *,
+.section-page-part,
+.section-page-links {
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.reading {
+  max-width: none;
+}
+.reading > .demo-embed,
+.reading > .table-wrapper,
+.reading > .columns,
+.reading > .embed-placeholder {
+  max-width: none;
+}
+
+/* Columns' content can't push them wider than the page. */
+.column {
+  min-width: 0;
+}
+
+/* Previous and next in the header, reading a section at a time. */
+.header-pager {
+  display: flex;
+  margin-right: 8px;
+  padding-right: 8px;
+  border-right: 1px solid #d4d6cf;
+}
+.header-pager .header-menu-button {
+  font-size: 26px;
+  line-height: 1;
+  text-decoration: none;
+}
+.header-pager .is-disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.header-pager .is-disabled:hover {
+  background: none;
+}
+
+/* The page being read, in the contents menu. */
+.header-menu-item.is-current {
+  background: rgb(127 127 127 / 0.14);
+  font-weight: 600;
+}
+.contents-footer {
+  margin-top: 6px;
+  border-top: 1px solid #d4d6cf;
+  border-radius: 0 0 6px 6px;
+  color: #5c6760;
+}
+@media (prefers-color-scheme: dark) {
+  .header-pager,
+  .contents-footer {
+    border-color: #46524b;
+  }
+  .contents-footer {
+    color: #b4c0b8;
+  }
+}
+
+/* On a phone with previous and next in the header, the brand is just its
+   mark, so the buttons have room. */
+@media (max-width: 480px) {
+  .site-header:has(.header-pager) .brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
