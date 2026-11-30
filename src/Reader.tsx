@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 
 import { Blocks } from './BlockView';
-import { HeaderLinks } from './HeaderLinks';
+import { LinksMenu } from './HeaderLinks';
 import type { Story } from './model';
 import { ReferencesProvider } from './references';
 import { buildStoryLinks, StoryLinksProvider } from './storyLinks';
@@ -17,6 +17,7 @@ export function Reader({ story }: { story: Story }) {
     <ReferencesProvider value={{ glossary: story.glossary, footnotes: story.footnotes }}>
       <StoryLinksProvider value={links}>
         <main id="main" className="shell">
+          {/* Stays at the top as the story scrolls, with its menus. */}
           <header className="site-header">
             <a href="#main" className="brand">
               <span className="brand-mark" aria-hidden="true">
@@ -29,7 +30,7 @@ export function Reader({ story }: { story: Story }) {
               </span>
             </a>
             <div className="site-header-end">
-              <HeaderLinks />
+              <LinksMenu />
             </div>
           </header>
 

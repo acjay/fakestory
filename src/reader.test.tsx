@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
 import { fixture } from './fixture';
+import { LinksList } from './HeaderLinks';
 import { parseGlossaryLink, safeHref } from './links';
 import type { Block, RichText, Story } from './model';
 import { Reader } from './Reader';
@@ -185,13 +186,20 @@ describe('images', () => {
 });
 
 describe('header', () => {
-  it('links to the source, the demos and the author’s website, with labels for icon-only links', () => {
+  it('has a links menu, closed to begin with', () => {
     const html = renderToStaticMarkup(<Reader story={fixture} />);
 
-    expect(html).toContain(
-      '<a href="https://github.com/acjay/fakestory" class="header-link" aria-label="Source code on GitHub"',
+    expect(html).toMatch(
+      /<button type="button" class="header-menu-button" aria-label="Links"[^>]*aria-expanded="false"/,
     );
-    expect(html).toContain('<a href="/demos/" class="header-link" aria-label="Interactive demos"');
-    expect(html).toContain('<a href="https://acjay.com" class="header-link" aria-label="Author’s website, acjay.com"');
+  });
+
+  it('links to the source, the demos and the author’s website from that menu, with their names', () => {
+    const html = renderToStaticMarkup(<LinksList />);
+
+    expect(html).toContain('<a href="https://github.com/acjay/fakestory" class="header-menu-item">');
+    expect(html).toContain('Source code on GitHub');
+    expect(html).toContain('<a href="/demos/" class="header-menu-item">');
+    expect(html).toContain('<a href="https://acjay.com" class="header-menu-item">');
   });
 });

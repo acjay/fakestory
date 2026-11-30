@@ -12,7 +12,9 @@
 
 import type { ComponentType } from 'react';
 
+import { CircleOfFifthsDemo } from './circleOfFifths/CircleOfFifthsDemo';
 import { HarmonicToneDemo } from './harmonicTone/HarmonicToneDemo';
+import { IntervalLinesDemo } from './intervalLines/IntervalLinesDemo';
 import { NoteButtonsDemo } from './noteButtons/NoteButtonsDemo';
 import { NumberLineDemo } from './numberLine/NumberLineDemo';
 import { ScaleGeneratorDemo } from './scaleGenerator/ScaleGeneratorDemo';
@@ -196,6 +198,8 @@ export const DEMOS: Record<string, DemoEntry> = {
     ],
     // The six CodePen number lines this demo replaces (see legacy-demos/README.md).
     variants: [
+      { name: 'An octave up', title: 'An octave up', query: 'notes=α1,α2&scale=hertz' },
+      { name: 'An octave down', title: 'An octave down', query: 'notes=α0,α1,α2&scale=hertz' },
       {
         name: 'Our happy interval, by hertz',
         title: 'Our happy interval, by hertz',
@@ -230,6 +234,38 @@ export const DEMOS: Record<string, DemoEntry> = {
     Component: NumberLineDemo,
   },
 
+  'circle-of-fifths': {
+    title: 'Circle of fifths',
+    description:
+      'The scale’s notes in the order the fifths stack them, around a circle, with the cents from each to the next. Click a note to hear it.',
+    parameters: [
+      { name: 'size', values: '2–24', description: 'How many notes, from α. Default 7, the diatonic scale.' },
+    ],
+    variants: [{ name: 'The diatonic circle of fifths', title: 'The diatonic circle of fifths', query: '' }],
+    Component: CircleOfFifthsDemo,
+  },
+
+  'interval-lines': {
+    title: 'Interval lines',
+    description:
+      'A stack of number lines over the same notes, each lighting up one pair and the interval between them, with a button to play it.',
+    parameters: [
+      {
+        name: 'notes',
+        values: 'notes, e.g. α1,γ1,β1',
+        description: 'The notes every line shows. Default α1 to η2: the seven notes, and those a fifth above them.',
+      },
+      {
+        name: 'pairs',
+        values: 'two notes each, | between',
+        description:
+          'One line per pair, in this order, e.g. α1,β1|β1,γ2. Default: the ascending fifth from each note of the home octave. A pair whose interval differs from most is shown in red.',
+      },
+    ],
+    variants: [{ name: 'The fifth, perfect or not', title: 'One of these things is not like the other', query: '' }],
+    Component: IntervalLinesDemo,
+  },
+
   'note-buttons': {
     title: 'Note buttons',
     description: 'Buttons that play a note, or a few notes together, in the reader’s tone.',
@@ -250,8 +286,6 @@ export const DEMOS: Record<string, DemoEntry> = {
     // The four CodePen pens this demo replaces (see legacy-demos/README.md).
     variants: [
       { name: 'Our base tone', title: 'Our base tone', query: 'buttons=α1' },
-      { name: 'An octave up', title: 'An octave up', query: 'buttons=α2' },
-      { name: 'An octave down', title: 'An octave down', query: 'buttons=α0' },
       { name: 'Two-note harmonies', title: 'Two-note harmonies', query: 'buttons=α1,γ1|α1,β1' },
       { name: 'Every pair in the pentatonic scale', title: 'Pentatonic harmonies', query: 'grid=α,γ,ε,β,δ' },
     ],

@@ -1,10 +1,13 @@
 :root {
+  /* The page, and panels over it (the header's menus), in light mode. */
+  --page-background: #f8f7f3;
+  --panel-background: #ffffff;
   font-family:
     system-ui,
     -apple-system,
     sans-serif;
   color: #252725;
-  background: #f8f7f3;
+  background: var(--page-background);
   font-synthesis: none;
 }
 * {
@@ -26,12 +29,26 @@ a {
   margin: auto;
   padding: 0 48px;
 }
+/* The header stays at the top while reading: compact, and opaque edge to
+   edge (its background reaches past the page column on wide screens). */
 .site-header {
-  min-height: 110px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  min-height: 68px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid #d4d6cf;
+}
+/* Its background, behind it and reaching past the page column on both sides
+   (a backdrop rather than a clip, so its menus' panels can hang below it). */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0 -100vmax;
+  z-index: -1;
+  background: var(--page-background);
 }
 .brand {
   display: flex;
@@ -65,32 +82,90 @@ a {
 .site-header-end {
   display: flex;
   align-items: center;
-  gap: 20px;
-}
-.header-links {
-  display: flex;
   gap: 4px;
 }
-/* Icon-only links, with a comfortable tap target around each icon. */
-.header-link {
+
+/* --- Header menus: an icon button, and a panel below it ------------------ */
+
+.header-menu {
+  position: relative;
+}
+/* Icon-only, with a comfortable tap target around the icon. */
+.header-menu-button {
   display: grid;
   place-items: center;
   width: 40px;
   height: 40px;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
   color: inherit;
+  background: none;
+  cursor: pointer;
 }
-.header-link:hover {
+.header-menu-button:hover,
+.header-menu-button[aria-expanded='true'] {
   background: rgb(127 127 127 / 0.14);
 }
-.header-link svg {
+.header-menu-button svg {
   width: 22px;
   height: 22px;
 }
+.header-menu-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 11;
+  min-width: 260px;
+  max-width: min(360px, calc(100vw - 32px));
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  padding: 8px;
+  background: var(--panel-background);
+  border: 1px solid #d4d6cf;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.12);
+  font-size: 15px;
+  line-height: 1.3;
+}
+.header-menu-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* Menu-sized, not the story's list text. */
+  font-size: inherit;
+  line-height: inherit;
+}
+.header-menu-list li {
+  margin: 0;
+}
+.header-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: inherit;
+  text-decoration: none;
+}
+.header-menu-item:hover {
+  background: rgb(127 127 127 / 0.12);
+}
+.header-menu-item-icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+}
+.header-menu-item-icon svg {
+  width: 20px;
+  height: 20px;
+}
 /* The acjay.com logo's thin strokes need a little more size to read. */
-.header-link .acjay-icon {
-  width: 27px;
-  height: 27px;
+.header-menu-item-icon .acjay-icon {
+  width: 24px;
+  height: 24px;
 }
 .hero {
   padding: 64px 0 44px;
@@ -436,9 +511,9 @@ th {
   display: block;
   overflow-x: auto;
 }
-/* Jumping to a heading or block keeps it clear of the top edge. */
+/* Jumping to a heading or block keeps it clear of the sticky header. */
 [id] {
-  scroll-margin-top: 24px;
+  scroll-margin-top: 92px;
 }
 
 .story-image {
@@ -475,13 +550,7 @@ th {
     padding: 0 22px;
   }
   .site-header {
-    min-height: 84px;
-  }
-  .site-header-end {
-    gap: 8px;
-  }
-  .header-links {
-    gap: 0;
+    min-height: 60px;
   }
   .hero {
     padding: 40px 0 28px;
@@ -500,8 +569,12 @@ th {
 }
 @media (prefers-color-scheme: dark) {
   :root {
+    --page-background: #191d1b;
+    --panel-background: #232a26;
     color: #eeefea;
-    background: #191d1b;
+  }
+  .header-menu-panel {
+    border-color: #46524b;
   }
   .site-header,
   .reading {
