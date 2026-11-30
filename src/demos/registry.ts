@@ -17,6 +17,7 @@ import { HarmonicToneDemo } from './harmonicTone/HarmonicToneDemo';
 import { IntervalLinesDemo } from './intervalLines/IntervalLinesDemo';
 import { NoteButtonsDemo } from './noteButtons/NoteButtonsDemo';
 import { NumberLineDemo } from './numberLine/NumberLineDemo';
+import { PureToneDemo } from './pureTone/PureToneDemo';
 import { ScaleGeneratorDemo } from './scaleGenerator/ScaleGeneratorDemo';
 
 export type DemoComponent = ComponentType<{
@@ -48,6 +49,25 @@ export type DemoEntry = {
 };
 
 export const DEMOS: Record<string, DemoEntry> = {
+  'pure-tone': {
+    title: 'Pure tone',
+    description:
+      'Hear a sine wave and watch it 100 times slower: set its frequency and amplitude, and change them as it plays.',
+    parameters: [
+      {
+        name: 'frequency',
+        values: '100–1000',
+        description: 'Starting frequency in hertz, in steps of 10. Default 100.',
+      },
+      { name: 'amplitude', values: '0–100', description: 'Starting amplitude, in percent. Default 50.' },
+    ],
+    variants: [
+      { name: 'Higher', query: 'frequency=400' },
+      { name: 'Louder', query: 'amplitude=100' },
+    ],
+    Component: PureToneDemo,
+  },
+
   'harmonic-tone': {
     title: 'Harmonic tone',
     description:
