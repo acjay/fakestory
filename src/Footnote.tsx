@@ -1,6 +1,7 @@
-import type { MouseEvent, ReactNode } from 'react';
+import { useRef, type MouseEvent, type ReactNode } from 'react';
 
-import { usePopup } from './usePopup';
+import { DetailTrail } from './glossary';
+import { useKeepInWindow, usePopup } from './usePopup';
 
 type Props = {
   /** The anchored text, rendered as normal prose. */
@@ -30,6 +31,8 @@ type Props = {
  */
 export function Footnote({ children, note, label = 'Footnote', marker = true }: Props) {
   const { open, toggle, containerRef, popupId } = usePopup<HTMLSpanElement>();
+  const popupRef = useRef<HTMLSpanElement>(null);
+  useKeepInWindow(popupRef, open);
 
   // One handler for the whole unit. Clicks on the ♪ button land here too, as
   // does pressing Enter or Space on it, since those fire a click that bubbles.
@@ -76,8 +79,8 @@ export function Footnote({ children, note, label = 'Footnote', marker = true }: 
         )}
 
         {open && (
-          <span id={popupId} className="detail-body">
-            <span>{note}</span>
+          <span id={popupId} className="detail-body" ref={popupRef}>
+            <DetailTrail label={label}>{note}</DetailTrail>
           </span>
         )}
       </span>

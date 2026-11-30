@@ -27,7 +27,10 @@ const block = (id: string, type: string, rich_text: RichText[], children?: Block
 export const fixture: Story = {
   title: 'The Fake Story of Music',
   glossary: {
-    octave: { name: 'Octave', definition: 'The interval between two pitches whose frequencies are in a 2:1 ratio.' },
+    octave: {
+      name: 'octave',
+      definition: [text('The interval between two pitches whose frequencies are in a 2:1 ratio.')],
+    },
   },
   footnotes: {
     'frequency-ratio': [text('The ratio describes a relationship between frequencies, not a fixed pitch.')],
@@ -62,7 +65,7 @@ export const fixture: Story = {
             block('h-octave', 'heading_2', [text('A familiar distance')]),
             block('p-octave', 'paragraph', [
               text('Double a frequency and the pitch rises by an '),
-              text('octave', { href: 'https://fakestory.music/terminology/octave' }),
+              text('octave'),
               text('. The relationship can be written as '),
               equation('f_2 = 2f_1'),
               text('. As a ratio, that is '),

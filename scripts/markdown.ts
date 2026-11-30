@@ -15,7 +15,8 @@
  * - math as $…$ and $$…$$, which GitHub displays;
  * - dynamic numbers as <dynamic-content expr="…">200Hz</dynamic-content>, so a
  *   change to an expression shows in the diff even when the number doesn't.
- *   GitHub drops the unknown tag when rendering and shows only the number.
+ *   GitHub drops the unknown tag when rendering and shows only the number;
+ * - the glossary, if there is one, as a last section, its terms in order.
  */
 
 import type { Block, RichText, Story } from '../src/model.ts';
@@ -28,8 +29,24 @@ export function renderStoryMarkdown(story: Story): string {
   const footnotes = new Footnotes(story);
 
   const body = renderBlocks(story.blocks, footnotes, { topLevel: true });
+  const glossary = renderGlossary(story, footnotes);
 
-  return `${[HEADER, `# ${escapeText(story.title)}`, ...body].join('\n\n')}\n`;
+  return `${[HEADER, `# ${escapeText(story.title)}`, ...body, ...glossary].join('\n\n')}\n`;
+}
+
+/** The glossary's terms, alphabetically, each with its definition. */
+function renderGlossary(story: Story, footnotes: Footnotes): string[] {
+  const entries = Object.values(story.glossary).sort((a, b) => a.name.localeCompare(b.name));
+  if (entries.length === 0) {
+    return [];
+  }
+
+  const terms = entries.map(
+    (entry) =>
+      `**${escapeText(entry.name)}**${entry.synonyms ? ` (also: ${entry.synonyms.map(escapeText).join(', ')})` : ''}: ` +
+      renderRichText(entry.definition, footnotes).join('<br>'),
+  );
+  return ['## Glossary', ...terms, ...footnotes.takeDefinitions()];
 }
 
 /**
