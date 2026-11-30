@@ -7,6 +7,8 @@ The site is a static Cloudflare Worker: no server code, just the files `npm run 
 - **`main` deploys to production**, at `https://fakestory.<your-subdomain>.workers.dev`. It's public, and holds only what's in the repository: the reader with the story committed in `content/`, and the demos.
 - **Every other branch gets a preview build** with its own URL, and pull requests get a comment linking to it. Previews are open to anyone with the link; they're kept out of search engines but aren't secret.
 
+The story is read a section at a time, each at its own address (e.g. `/hertz-and-cents/`). After `vite build`, `scripts/prerender.ts` writes each section's page, already drawn, to `dist/<section>/index.html`, so it shows before the site's script loads; once loaded, the script switches between sections without loading another file.
+
 Builds show the story committed in `content/story.json` (or the invented fixture before the first import). The Notion import runs on your own machine, and Cloudflare never gets a Notion token. Publishing a content change works like a code change: see [publishing.md](publishing.md).
 
 ## What's in the repository

@@ -1,14 +1,19 @@
 /**
  * The story a section at a time: each part and section on its own page
  * (see sectionPages.ts), with links to the pages before and after it. Pages
- * are /?s=<heading anchor>; the opening page is /. The site's main way of
+ * are /<heading anchor>/; the opening page is /. The site's main way of
  * reading the story; it's also all on one page, at /all/ (Reader).
+ *
+ * The build renders each page to its own HTML file (scripts/prerender.ts), so
+ * a page shows before its script runs. Once it has, links between pages
+ * switch the page in place, without loading another file.
  *
  * Links within the story go to the page their target is on, and the
  * contents menu lists pages rather than places on one page.
  */
 
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 import { Blocks } from './BlockView';
 import { storyContents } from './contents';
@@ -16,14 +21,27 @@ import { InStoryContext } from './demos/inStory';
 import type { Story } from './model';
 import { SiteHeader } from './Reader';
 import { ReferencesProvider } from './references';
-import { allOnOnePageHref, pageHref, pagesByAnchor, sectionPages, START_PAGE, type SectionPage } from './sectionPages';
+import {
+  allOnOnePageHref,
+  pageHref,
+  pageIdFromPath,
+  pagesByAnchor,
+  pageTitle,
+  sectionPages,
+  START_PAGE,
+  type SectionPage,
+} from './sectionPages';
 import { buildStoryLinks, StoryLinksProvider, type StoryLinks } from './storyLinks';
 
-export function SectionReader({ story, pageId }: { story: Story; pageId: string | null }) {
+/** `pageId` is the page to open on, from the address; null for the opening page. */
+export function SectionReader({ story, pageId: initialPageId }: { story: Story; pageId: string | null }) {
   const links = useMemo(() => buildStoryLinks(story.blocks), [story.blocks]);
   const contents = useMemo(() => storyContents(story.blocks, links), [story.blocks, links]);
   const pages = useMemo(() => sectionPages(story.blocks, links, story.title), [story.blocks, links, story.title]);
   const pageOf = useMemo(() => pagesByAnchor(pages, links), [pages, links]);
+
+  const [pageId, setPageId] = useState(initialPageId);
+  useInPlaceNavigation(pages, setPageId);
 
   // An unknown page (e.g. a section renamed in Notion) opens on the first.
   const index = Math.max(
@@ -47,22 +65,20 @@ export function SectionReader({ story, pageId }: { story: Story; pageId: string 
   );
 
   // An address for a place without its page (e.g. "/#the-sharps", from a link to the story
-  // on one page) goes to the page that place is on.
-  const hashTarget =
-    pageId === null && typeof location !== 'undefined' && location.hash
-      ? pageOf.get(decodeURIComponent(location.hash.slice(1)))
-      : undefined;
+  // on one page) shows the page that place is on.
   useEffect(() => {
-    if (hashTarget && hashTarget !== START_PAGE) {
-      location.replace(pageHref(hashTarget, decodeURIComponent(location.hash.slice(1))));
+    const anchor = decodeURIComponent(location.hash.slice(1));
+    const target = initialPageId === null && anchor ? pageOf.get(anchor) : undefined;
+    if (target && target !== START_PAGE) {
+      history.replaceState(null, '', pageHref(target, anchor));
+      flushSync(() => setPageId(target));
     }
-  }, [hashTarget]);
+    scrollToHash();
+  }, [initialPageId, pageOf]);
 
-  // The page's title in the browser, and its place, if the address names one.
+  // The page's title in the browser.
   useEffect(() => {
-    document.title = page.id === START_PAGE ? story.title : `${page.title} · ${story.title}`;
-    const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
-    target?.scrollIntoView();
+    document.title = pageTitle(page, story.title);
   }, [page, story.title]);
 
   return (
@@ -126,4 +142,69 @@ function PageLinks({ previous, next }: { previous?: SectionPage; next?: SectionP
       )}
     </nav>
   );
+}
+
+/**
+ * Follows links to other pages of the story in place: the address changes and
+ * the new page shows, without loading another file. Back and forward work
+ * the same way. Links elsewhere, and clicks meant for a new tab, are left to
+ * the browser.
+ */
+function useInPlaceNavigation(pages: SectionPage[], show: (pageId: string | null) => void) {
+  useEffect(() => {
+    const pageIds = new Set(pages.map((page) => page.id));
+
+    const onClick = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+      const link = event.target instanceof Element ? event.target.closest('a') : null;
+      if (!link || link.target || link.hasAttribute('download')) {
+        return;
+      }
+
+      // Only addresses of this story's pages: not /all/, /demos/, or other sites.
+      const url = new URL(link.href, location.href);
+      const pageId = pageIdFromPath(url.pathname);
+      if (url.origin !== location.origin || (pageId !== null && !pageIds.has(pageId))) {
+        return;
+      }
+
+      // A place on this page: the browser jumps there itself.
+      if (url.pathname === location.pathname && url.hash) {
+        return;
+      }
+
+      event.preventDefault();
+      history.pushState(null, '', url.href);
+      flushSync(() => show(pageId));
+      if (!scrollToHash()) {
+        scrollTo(0, 0);
+      }
+    };
+
+    // Back and forward. Drawn at once, so the browser can put back where the reader was.
+    const onPopState = () => flushSync(() => show(pageIdFromPath(location.pathname)));
+
+    document.addEventListener('click', onClick);
+    addEventListener('popstate', onPopState);
+    return () => {
+      document.removeEventListener('click', onClick);
+      removeEventListener('popstate', onPopState);
+    };
+  }, [pages, show]);
+}
+
+/** Scrolls to the place the address names, if it's on the page. Returns whether it did. */
+function scrollToHash(): boolean {
+  const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  target?.scrollIntoView();
+  return target !== null;
 }

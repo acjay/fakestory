@@ -73,10 +73,21 @@ export function pagesByAnchor(pages: SectionPage[], links: Pick<StoryLinks, 'anc
   return byAnchor;
 }
 
-/** The address of a page, e.g. "/?s=hertz-and-cents", and of a place on it, with "#anchor". */
+/** The address of a page, e.g. "/hertz-and-cents/", and of a place on it, with "#anchor". */
 export function pageHref(page: string, anchor?: string): string {
-  const query = page === START_PAGE ? '' : `?s=${encodeURIComponent(page)}`;
-  return `/${query}${anchor && anchor !== page ? `#${anchor}` : ''}`;
+  const path = page === START_PAGE ? '/' : `/${encodeURIComponent(page)}/`;
+  return `${path}${anchor && anchor !== page ? `#${anchor}` : ''}`;
+}
+
+/** The page an address's path names, e.g. "hertz-and-cents" for "/hertz-and-cents/"; null for "/". */
+export function pageIdFromPath(pathname: string): string | null {
+  const id = decodeURIComponent(pathname.replace(/^\/+|\/+$/g, ''));
+  return id === '' ? null : id;
+}
+
+/** A page's title in the browser. */
+export function pageTitle(page: SectionPage, storyTitle: string): string {
+  return page.id === START_PAGE ? storyTitle : `${page.title} · ${storyTitle}`;
 }
 
 /** The whole story on one page, at a place in it. */

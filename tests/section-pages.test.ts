@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import type { Block, Story } from '../src/model.ts';
-import { pageHref, pagesByAnchor, sectionPages, START_PAGE } from '../src/sectionPages.ts';
+import { pageHref, pageIdFromPath, pagesByAnchor, sectionPages, START_PAGE } from '../src/sectionPages.ts';
 import { SectionReader } from '../src/SectionReader.tsx';
 import { buildStoryLinks } from '../src/storyLinks.tsx';
 
@@ -52,8 +52,14 @@ describe('section pages', () => {
 
   it('have addresses at the site’s root', () => {
     expect(pageHref(START_PAGE)).toBe('/');
-    expect(pageHref('hertz-and-cents')).toBe('/?s=hertz-and-cents');
-    expect(pageHref('hertz-and-cents', 'too-deep-for-a-page')).toBe('/?s=hertz-and-cents#too-deep-for-a-page');
+    expect(pageHref('hertz-and-cents')).toBe('/hertz-and-cents/');
+    expect(pageHref('hertz-and-cents', 'too-deep-for-a-page')).toBe('/hertz-and-cents/#too-deep-for-a-page');
+  });
+
+  it('are named by their address’s path', () => {
+    expect(pageIdFromPath('/')).toBeNull();
+    expect(pageIdFromPath('/hertz-and-cents/')).toBe('hertz-and-cents');
+    expect(pageIdFromPath('/hertz-and-cents')).toBe('hertz-and-cents');
   });
 
   it('show one page, with links to the ones either side', () => {
@@ -62,8 +68,8 @@ describe('section pages', () => {
     expect(html).toContain('About cents');
     expect(html).not.toContain('Opening words');
     expect(html).toContain('<p class="section-page-part">Part 1: Tones</p>');
-    expect(html).toContain('href="/?s=part-1-tones" rel="prev"');
-    expect(html).toContain('href="/?s=our-first-scale" rel="next"');
+    expect(html).toContain('href="/part-1-tones/" rel="prev"');
+    expect(html).toContain('href="/our-first-scale/" rel="next"');
     expect(html).toContain('aria-label="Next: Our first scale"'); // and in the header
   });
 
