@@ -7,6 +7,9 @@
  * and plays the scale from there: the same spacings, from another note.
  * With `pinned=1` too, the scale always starts at the base tone, so only its
  * shape changes.
+ *
+ * With `tune=linus-and-lucy` (or several, comma-separated), a button for
+ * each plays an excerpt of a real piece in the scale, lighting up its notes on the circle as they sound.
  */
 
 import { useEffect, useId, useRef, useState } from 'react';
@@ -43,6 +46,8 @@ import {
   type OctaveChoice,
 } from './model';
 
+import { tunesFromParams, tuneNote, type Tune } from './tunes';
+
 import '../demo.css';
 
 export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams; title: string }) {
@@ -55,7 +60,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   const [captions] = useState(() => captionsFromParams(params));
   const [startSize] = useState(size);
   const [octave, setOctave] = useState<OctaveChoice>(0);
-  const { tone, playing, error, play } = useNotePlayer();
+  const { tone, playing, parts, error, play, stop } = useNotePlayer();
 
   // Modes: which note is at the top, and the turn that brings it there. The
   // circle's rotation only ever adds up (or down), so going round past α it
@@ -73,6 +78,11 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   const scaleTimers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const stopScale = () => scaleTimers.current.splice(0).forEach(clearTimeout);
   useEffect(() => stopScale, []);
+
+  // Pieces in this scale, if the URL names any, to play on the circle, and
+  // the one playing, until it ends or is stopped.
+  const [tunes] = useState(() => tunesFromParams(params));
+  const [playingTune, setPlayingTune] = useState<string | null>(null);
 
   // While Shift and/or Ctrl/⌘ are held, the octave they'd play in instead
   // of the chosen one, highlighted on the control.
@@ -171,6 +181,55 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   }
 
   /**
+   * Play the tune: each dyad (or note) at its beat, at the pitch of the
+   * piece's key, with its notes lit up on the circle while they sound.
+   */
+  function playTune(tune: Tune) {
+    stopScale();
+    setPlayingTune(tune.name);
+    const playOctave = octaveFor(octave, { shift: false, down: false });
+    const msPerBeat = 60_000 / tune.beatsPerMinute;
+
+    // The melody, then the bass alongside it, each in its own part.
+    for (const [part, events] of [
+      ['melody', tune.melody],
+      ['bass', tune.bass ?? []],
+    ] as const) {
+      for (const event of events) {
+        const notes = event.notes.flatMap((name) => tuneNote(name, aroundOctave) ?? []);
+        const sound = () =>
+          void play(
+            notes.map(({ cents }) => tune.tonicFrequency * 2 ** (cents / 1200 + playOctave)),
+            {
+              id: notes.map(({ note }) => note.id).join(' '),
+              ids: notes.map(({ note }) => note.id),
+              text: `Playing ${tune.name}`,
+            },
+            { part: part === 'melody' ? undefined : part },
+          );
+
+        // The first notes right away, from the click, so browsers allow the sound.
+        if (event.beat === 0) {
+          sound();
+        } else {
+          scaleTimers.current.push(setTimeout(sound, event.beat * msPerBeat));
+        }
+      }
+    }
+
+    // Done once the last notes have rung out (a second, as the player strikes them).
+    const lastBeat = Math.max(...[...tune.melody, ...(tune.bass ?? [])].map((event) => event.beat));
+    scaleTimers.current.push(setTimeout(() => setPlayingTune(null), lastBeat * msPerBeat + 1000));
+  }
+
+  /** Stop the tune: the notes to come, and those sounding now. */
+  function stopTune() {
+    stopScale();
+    stop();
+    setPlayingTune(null);
+  }
+
+  /**
    * Play the scale from the note at the top, up to that note an octave
    * higher. Pinned, the starting note sounds at the base tone, and the rest
    * keep their spacing from it.
@@ -263,6 +322,26 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
         </div>
       )}
 
+      {/* A button for each piece; starting one stops any other. */}
+      {tunes.length > 0 && (
+        <div className="demo-toolbar scale-generator-modes">
+          {tunes.map((tune) => (
+            <button
+              key={tune.name}
+              type="button"
+              className="scale-generator-play"
+              aria-pressed={playingTune === tune.name}
+              onClick={() => playTune(tune)}
+            >
+              ▶ {tune.name}
+            </button>
+          ))}
+          <button type="button" className="scale-generator-play" disabled={!playingTune} onClick={stopTune}>
+            ■ Stop
+          </button>
+        </div>
+      )}
+
       {/* Modes: which note the scale starts on, and a button to hear it from there. */}
       {hasModes && (
         <div className="demo-toolbar scale-generator-modes">
@@ -301,6 +380,8 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
             rotation={rotation}
             rotates={hasModes}
             playingId={playing?.id}
+            playingIds={playing?.ids}
+            ringedIds={parts.bass?.ids}
             onActivate={playNote}
             label={
               hasModes

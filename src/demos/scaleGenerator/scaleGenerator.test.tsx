@@ -16,6 +16,7 @@ import {
   statisticsTable,
 } from './model';
 import { ScaleGeneratorDemo } from './ScaleGeneratorDemo';
+import { tunesFromParams, tuneNote } from './tunes';
 
 describe('scale generator model', () => {
   it('starts at 12 notes, or the size in the embed URL', () => {
@@ -196,5 +197,58 @@ describe('scale generator modes', () => {
     expect(html).toMatch(/Play the scale from.*β/);
     expect(html).toContain('turned to start on β');
     expect(html).not.toContain('Add a fifth above the last note');
+  });
+});
+
+describe('scale generator tunes', () => {
+  const pentatonic = [...circleNotes(5)].sort((a, b) => a.cents - b.cents);
+
+  it('names notes by letter and octave, above the tonic', () => {
+    expect(tuneNote('α1', pentatonic)).toMatchObject({ note: { label: 'α' }, cents: 0 });
+    expect(Math.round(tuneNote('ε2', pentatonic)!.cents)).toBe(1608);
+    expect(tuneNote('ζ1', pentatonic)).toBeNull(); // not in a 5-note scale
+  });
+
+  it('plays Linus and Lucy entirely within the pentatonic, melody and bass', () => {
+    const tune = tunesFromParams(new URLSearchParams('tune=linus-and-lucy'))[0];
+
+    for (const part of [tune.melody, tune.bass!]) {
+      expect(part.flatMap((event) => event.notes).every((name) => tuneNote(name, pentatonic))).toBe(true);
+      expect(part.map((event) => event.beat)).toEqual([...part.map((event) => event.beat)].sort((a, b) => a - b));
+    }
+    expect(tuneNote('δ-1', pentatonic)!.cents).toBeCloseTo(906 - 2400, 0); // the bass's low F
+  });
+
+  it('plays Amazing Grace using every note of the pentatonic, and only those', () => {
+    const tune = tunesFromParams(new URLSearchParams('tune=amazing-grace'))[0];
+    const letters = new Set(
+      tune.melody.flatMap((event) => event.notes).map((name) => tuneNote(name, pentatonic)?.note.label),
+    );
+
+    expect([...letters].sort()).toEqual(['α', 'β', 'γ', 'δ', 'ε']);
+  });
+
+  it('plays Taps in 24 notes, on just the major triad: α, β and ε', () => {
+    const tune = tunesFromParams(new URLSearchParams('tune=taps'))[0];
+    const names = tune.melody.flatMap((event) => event.notes);
+    const letters = new Set(names.map((name) => tuneNote(name, pentatonic)?.note.label));
+
+    expect(names).toHaveLength(24);
+    expect([...letters].sort()).toEqual(['α', 'β', 'ε']);
+  });
+
+  it('offers a button for each tune in the URL', () => {
+    const html = renderToStaticMarkup(
+      <ScaleGeneratorDemo
+        params={new URLSearchParams('size=5&fixed=1&tune=linus-and-lucy,amazing-grace,taps,nope')}
+        title="Pentatonic songs"
+      />,
+    );
+
+    expect(html.match(/class="scale-generator-play"/g)).toHaveLength(4); // and Stop
+    expect(html).toMatch(/disabled=""[^>]*>■ Stop/); // nothing playing yet
+    expect(html).toContain('▶ Linus and Lucy');
+    expect(html).toContain('▶ Amazing Grace');
+    expect(html).toContain('▶ Taps');
   });
 });
