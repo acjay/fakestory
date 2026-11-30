@@ -205,13 +205,17 @@ describe('header', () => {
     expect(html).toContain('<a href="https://acjay.com" class="header-menu-item">');
   });
 
-  it('has a controls menu, with the sound switch and the tone settings', () => {
+  it('has a controls menu: the sound switch, and the tone settings a step further in', () => {
     const html = renderToStaticMarkup(<Reader story={fixture} />);
-    const panel = renderToStaticMarkup(<ControlsPanel />);
+    const overview = renderToStaticMarkup(<ControlsPanel />);
+    const tone = renderToStaticMarkup(<ControlsPanel initialView="tone" />);
 
     expect(html).toMatch(/<button type="button" class="header-menu-button" aria-label="Controls"/);
-    expect(panel).toMatch(/role="switch" class="controls-switch" aria-checked="true"[^>]*>On</);
-    expect(panel).toContain('aria-label="Harmonic profile"');
+    expect(overview).toMatch(/role="switch" class="controls-switch" aria-checked="true"[^>]*>On</);
+    expect(overview).toContain('aria-label="Tone: 200 Hz, Odd only · 1/n, 16 harmonics"');
+    expect(overview).not.toContain('aria-label="Harmonic profile"'); // a step further in
+    expect(tone).toContain('aria-label="Harmonic profile"');
+    expect(tone).toContain('Controls</button>'); // the way back
   });
 
   it('leaves out the demos’ own ♪ button in the story, but not on their own pages', () => {

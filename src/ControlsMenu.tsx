@@ -6,8 +6,11 @@
  * audio/toneSettings.ts).
  */
 
+import { useState } from 'react';
+
 import { audioEngine } from './audio/engine';
 import { toneStore } from './audio/toneSettings';
+import { PROFILE_LABELS } from './audio/voices';
 import { ToneSettingsFields } from './demos/ToneSettingsControl';
 import { useToneSettings } from './demos/useToneSettings';
 import { HeaderMenu } from './HeaderMenu';
@@ -22,9 +25,14 @@ export function ControlsMenu() {
   );
 }
 
-/** The menu's panel: the sound switch, then the tone settings. */
-export function ControlsPanel() {
+/**
+ * The menu's panel. It opens on the overview: the sound switch, and a row
+ * summarizing the tone. Choosing that row opens the tone settings in their
+ * own view, a little wider so they aren't cramped, with a way back.
+ */
+export function ControlsPanel({ initialView = 'overview' }: { initialView?: 'overview' | 'tone' }) {
   const tone = useToneSettings();
+  const [view, setView] = useState(initialView);
 
   function setSound(on: boolean) {
     toneStore().set({ sound: on });
@@ -34,8 +42,22 @@ export function ControlsPanel() {
     }
   }
 
+  if (view === 'tone') {
+    return (
+      // The demos' look, so the tone settings appear as they do in a demo.
+      <div className="demo controls-panel is-tone">
+        <button type="button" className="header-menu-item controls-back" onClick={() => setView('overview')}>
+          <span aria-hidden="true">‹</span> Controls
+        </button>
+        <p className="controls-heading">Tone, for every demo and note</p>
+        <div className="tone-settings-panel controls-tone">
+          <ToneSettingsFields />
+        </div>
+      </div>
+    );
+  }
+
   return (
-    // The demos' look, so the tone settings appear as they do in a demo.
     <div className="demo controls-panel">
       <div className="controls-row">
         <span className="controls-label" id="controls-sound-label">
@@ -53,10 +75,18 @@ export function ControlsPanel() {
         </button>
       </div>
 
-      <p className="controls-heading">Tone, for every demo and note</p>
-      <div className="tone-settings-panel controls-tone">
-        <ToneSettingsFields />
-      </div>
+      {/* The tone, summarized; its settings are a step further in. */}
+      <button
+        type="button"
+        className="header-menu-item controls-row controls-open-tone"
+        aria-label={`Tone: ${tone.baseFrequency} Hz, ${PROFILE_LABELS[tone.profile]}, ${tone.partials} harmonics`}
+        onClick={() => setView('tone')}
+      >
+        <span className="controls-label">Tone</span>
+        <span className="controls-summary" aria-hidden="true">
+          {tone.baseFrequency} Hz ›
+        </span>
+      </button>
     </div>
   );
 }
