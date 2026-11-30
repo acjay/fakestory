@@ -93,14 +93,35 @@ describe('story Markdown', () => {
     expect(body([paragraph(...runs)])).toBe('at <dynamic-content expr="base tone + octave">400Hz</dynamic-content>');
   });
 
-  it('numbers footnotes in reading order, with definitions at the end', () => {
+  it('labels footnotes by the end of their ID, defining each after the block that first cites it', () => {
+    const noteA = '1185fa8f-f6f5-804c-8587-001ca2de46a9';
+    const noteB = '1185fa8f-f6f5-809a-a194-001c2f698be2';
     const blocks = [
-      paragraph(text('First', { footnote: 'b' }), text(' then '), text('second', { footnote: 'a' })),
-      paragraph(text('First again', { footnote: 'b' })),
+      paragraph(text('First', { footnote: noteB }), text(' then '), text('second', { footnote: noteA })),
+      paragraph(text('No notes')),
+      paragraph(text('First again', { footnote: noteB })),
     ];
-    const footnotes = { a: [text('Note A')], b: [text('Note B')] };
+    const footnotes = { [noteA]: [text('Note A')], [noteB]: [text('Note B')] };
 
-    expect(body(blocks, footnotes)).toBe('First[^1] then second[^2]\n\nFirst again[^1]\n\n[^1]: Note B\n[^2]: Note A');
+    expect(body(blocks, footnotes)).toBe(
+      'First[^2f698be2] then second[^a2de46a9]\n\n[^2f698be2]: Note B\n[^a2de46a9]: Note A\n\n' +
+        'No notes\n\nFirst again[^2f698be2]',
+    );
+  });
+
+  it('lengthens footnote labels that would clash', () => {
+    const blocks = [paragraph(text('One', { footnote: 'aaaa-12345678' }), text('Two', { footnote: 'bbbb-12345678' }))];
+    const footnotes = { 'aaaa-12345678': [text('A')], 'bbbb-12345678': [text('B')] };
+
+    expect(body(blocks, footnotes)).toBe('One[^a12345678]Two[^b12345678]\n\n[^a12345678]: A\n[^b12345678]: B');
+  });
+
+  it('keeps footnote definitions out of lists', () => {
+    const item = (content: string, footnote?: string) =>
+      block('bulleted_list_item', { rich_text: [text(content, { footnote })] });
+    const blocks = [item('One', 'note-00000001'), item('Two')];
+
+    expect(body(blocks, { 'note-00000001': [text('A')] })).toBe('- One[^00000001]\n- Two\n\n[^00000001]: A');
   });
 
   it('keeps lists tight and nests children under their item', () => {
