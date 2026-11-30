@@ -114,6 +114,13 @@ export const DEMOS: Record<string, DemoEntry> = {
           'size=4&max=5&table=notes&captions=' + ['Start with α, β, γ and δ', 'Add 702 cents to δ to get ε'].join('|'),
       },
       {
+        name: 'Adding our 6th and 7th notes (step-through)',
+        title: 'Adding our 6th and 7th notes',
+        query:
+          'size=5&max=7&table=notes&captions=' +
+          ['Start with α, β, γ, δ and ε', 'Add 702 cents to ε to get ζ', 'Add 702 cents to ζ to get η'].join('|'),
+      },
+      {
         name: 'From α to β to γ (step-through)',
         title: 'From α to β to γ',
         query:
@@ -184,7 +191,6 @@ export const DEMOS: Record<string, DemoEntry> = {
           ].join('|'),
       },
       { name: 'The quest for even spacing: 5 notes', title: 'The quest for even spacing', query: 'fifths=5&gaps=1' },
-      { name: 'Onwards to 7 notes', title: 'Onwards to 7 notes', query: 'fifths=7&gaps=1' },
       { name: 'More evenness: 12 notes', title: 'More evenness', query: 'fifths=12&gaps=1' },
     ],
     Component: NumberLineDemo,
