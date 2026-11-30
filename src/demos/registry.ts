@@ -116,7 +116,10 @@ export const DEMOS: Record<string, DemoEntry> = {
         description: 'Which scale Play plays: the white keys, C to C (default), or every key.',
       },
     ],
-    variants: [{ name: 'The chromatic scale', query: 'scale=chromatic' }],
+    variants: [
+      { name: 'The diatonic scale', query: 'scale=diatonic', title: 'The diatonic scale' },
+      { name: 'The chromatic scale', query: 'scale=chromatic', title: 'The chromatic scale' },
+    ],
     Component: KeyboardDemo,
   },
 
