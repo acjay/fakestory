@@ -28,7 +28,7 @@ Which story section embeds which pen is tracked privately in Notion, because the
 
 ## Migration checklist
 
-Each pen and the rebuilt demo that replaces it. To migrate an embed, replace the CodePen embed in Notion with the new URL on production (`https://fakestory.alanjay1.workers.dev`), then check it in the story's preview.
+Each pen and the rebuilt demo that replaces it. To migrate an embed, replace the CodePen embed in Notion with the new URL on production (`https://fakestory.music`), then check it in the story's preview.
 
 | Pen | Replacement | Status |
 | --- | --- | --- |

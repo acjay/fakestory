@@ -15,7 +15,7 @@ The list of demos lives in `src/demos/registry.ts`.
 
 ## Embedding a demo in Notion
 
-1. Copy the demo's **production** URL from the `/demos/` index, e.g. `https://fakestory.alanjay1.workers.dev/demos/harmonic-tone/`, with any parameters.
+1. Copy the demo's **production** URL from the `/demos/` index, e.g. `https://fakestory.music/demos/harmonic-tone/`, with any parameters. (Embeds made earlier, on `https://fakestory.alanjay1.workers.dev`, keep working: both hosts serve production, and the site recognizes both.)
 2. In Notion, paste it and choose **Embed**. Drag the embed's bottom edge to fit the demo's height.
 3. Put the title and explanation in ordinary Notion blocks around the embed, not inside the demo. That keeps the prose editable in Notion and part of the story's text.
 
