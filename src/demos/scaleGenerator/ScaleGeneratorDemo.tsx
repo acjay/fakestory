@@ -8,8 +8,8 @@
  * With `pinned=1` too, the scale always starts at the base tone, so only its
  * shape changes.
  *
- * With `tune=linus-and-lucy`, a button plays an excerpt of a real piece in
- * the scale, lighting up its notes on the circle as they sound.
+ * With `tune=linus-and-lucy` (or several, comma-separated), a button for
+ * each plays an excerpt of a real piece in the scale, lighting up its notes on the circle as they sound.
  */
 
 import { useEffect, useId, useRef, useState } from 'react';
@@ -46,7 +46,7 @@ import {
   type OctaveChoice,
 } from './model';
 
-import { tuneFromParams, tuneNote } from './tunes';
+import { tunesFromParams, tuneNote, type Tune } from './tunes';
 
 import '../demo.css';
 
@@ -79,8 +79,8 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   const stopScale = () => scaleTimers.current.splice(0).forEach(clearTimeout);
   useEffect(() => stopScale, []);
 
-  // A piece in this scale, if the URL names one, to play on the circle.
-  const [tune] = useState(() => tuneFromParams(params));
+  // Pieces in this scale, if the URL names any, to play on the circle.
+  const [tunes] = useState(() => tunesFromParams(params));
 
   // While Shift and/or Ctrl/⌘ are held, the octave they'd play in instead
   // of the chosen one, highlighted on the control.
@@ -182,10 +182,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
    * Play the tune: each dyad (or note) at its beat, at the pitch of the
    * piece's key, with its notes lit up on the circle while they sound.
    */
-  function playTune() {
-    if (!tune) {
-      return;
-    }
+  function playTune(tune: Tune) {
     stopScale();
     const playOctave = octaveFor(octave, { shift: false, down: false });
     const msPerBeat = 60_000 / tune.beatsPerMinute;
@@ -311,15 +308,18 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
         </div>
       )}
 
-      {/* Modes: which note the scale starts on, and a button to hear it from there. */}
-      {tune && (
+      {/* A button for each piece; starting one stops any other. */}
+      {tunes.length > 0 && (
         <div className="demo-toolbar scale-generator-modes">
-          <button type="button" className="scale-generator-play" onClick={playTune}>
-            ▶ Play {tune.name}
-          </button>
+          {tunes.map((tune) => (
+            <button key={tune.name} type="button" className="scale-generator-play" onClick={() => playTune(tune)}>
+              ▶ {tune.name}
+            </button>
+          ))}
         </div>
       )}
 
+      {/* Modes: which note the scale starts on, and a button to hear it from there. */}
       {hasModes && (
         <div className="demo-toolbar scale-generator-modes">
           <div className="demo-stepper" role="group" aria-labelledby={`${modesId}-label`}>

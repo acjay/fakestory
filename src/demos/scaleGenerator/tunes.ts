@@ -174,9 +174,13 @@ export const TUNES: Record<string, Tune> = {
   taps: TAPS,
 };
 
-/** The tune to play, from `?tune=linus-and-lucy`, if there's one by that name. */
-export function tuneFromParams(params: URLSearchParams): Tune | null {
-  return TUNES[params.get('tune') ?? ''] ?? null;
+/**
+ * The tunes to offer, one button each, from `?tune=linus-and-lucy` or a
+ * comma-separated list, `?tune=linus-and-lucy,amazing-grace,taps`. Names
+ * without a tune are skipped.
+ */
+export function tunesFromParams(params: URLSearchParams): Tune[] {
+  return (params.get('tune') ?? '').split(',').flatMap((name) => TUNES[name.trim()] ?? []);
 }
 
 /**

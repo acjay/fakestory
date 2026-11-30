@@ -16,7 +16,7 @@ import {
   statisticsTable,
 } from './model';
 import { ScaleGeneratorDemo } from './ScaleGeneratorDemo';
-import { tuneFromParams, tuneNote } from './tunes';
+import { tunesFromParams, tuneNote } from './tunes';
 
 describe('scale generator model', () => {
   it('starts at 12 notes, or the size in the embed URL', () => {
@@ -210,7 +210,7 @@ describe('scale generator tunes', () => {
   });
 
   it('plays Linus and Lucy entirely within the pentatonic, melody and bass', () => {
-    const tune = tuneFromParams(new URLSearchParams('tune=linus-and-lucy'))!;
+    const tune = tunesFromParams(new URLSearchParams('tune=linus-and-lucy'))[0];
 
     for (const part of [tune.melody, tune.bass!]) {
       expect(part.flatMap((event) => event.notes).every((name) => tuneNote(name, pentatonic))).toBe(true);
@@ -220,7 +220,7 @@ describe('scale generator tunes', () => {
   });
 
   it('plays Amazing Grace using every note of the pentatonic, and only those', () => {
-    const tune = tuneFromParams(new URLSearchParams('tune=amazing-grace'))!;
+    const tune = tunesFromParams(new URLSearchParams('tune=amazing-grace'))[0];
     const letters = new Set(
       tune.melody.flatMap((event) => event.notes).map((name) => tuneNote(name, pentatonic)?.note.label),
     );
@@ -229,7 +229,7 @@ describe('scale generator tunes', () => {
   });
 
   it('plays Taps in 24 notes, on just the major triad: α, β and ε', () => {
-    const tune = tuneFromParams(new URLSearchParams('tune=taps'))!;
+    const tune = tunesFromParams(new URLSearchParams('tune=taps'))[0];
     const names = tune.melody.flatMap((event) => event.notes);
     const letters = new Set(names.map((name) => tuneNote(name, pentatonic)?.note.label));
 
@@ -237,11 +237,17 @@ describe('scale generator tunes', () => {
     expect([...letters].sort()).toEqual(['α', 'β', 'ε']);
   });
 
-  it('shows a play button for the tune', () => {
+  it('offers a button for each tune in the URL', () => {
     const html = renderToStaticMarkup(
-      <ScaleGeneratorDemo params={new URLSearchParams('size=5&fixed=1&tune=linus-and-lucy')} title="Linus and Lucy" />,
+      <ScaleGeneratorDemo
+        params={new URLSearchParams('size=5&fixed=1&tune=linus-and-lucy,amazing-grace,taps,nope')}
+        title="Pentatonic songs"
+      />,
     );
 
-    expect(html).toContain('▶ Play Linus and Lucy');
+    expect(html.match(/class="scale-generator-play"/g)).toHaveLength(3);
+    expect(html).toContain('▶ Linus and Lucy');
+    expect(html).toContain('▶ Amazing Grace');
+    expect(html).toContain('▶ Taps');
   });
 });
