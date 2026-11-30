@@ -2,71 +2,6 @@
   "title": "The Fake Story of Music",
   "blocks": [
     {
-      "id": "24e5fa8f-f6f5-8000-8e2c-cfda6d210994",
-      "type": "callout",
-      "has_children": false,
-      "callout": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "This is a draft / beta of The Fake Story of Music. Expect revisions and a big overhaul by end of ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "This is a draft / beta of The Fake Story of Music. Expect revisions and a big overhaul by end of ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": "2025",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": true,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "2025",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " 2026!",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " 2026!",
-            "href": null
-          }
-        ],
-        "icon": {
-          "type": "emoji",
-          "emoji": "💡"
-        },
-        "color": "gray_background"
-      }
-    },
-    {
       "id": "14a5fa8f-f6f5-8026-bd41-e7e8ce804112",
       "type": "paragraph",
       "has_children": false,
@@ -623,7 +558,7 @@
                 "text": {
                   "content": "Skip to Part 2 to get directly into scales",
                   "link": {
-                    "url": "/p/3be5fa8ff6f5804a858cf4b26331ccbe"
+                    "url": "/p/965fc5b8e2dc4c979ee582f68d17c408#15e5fa8ff6f580619135dcc5a39a13d9"
                   }
                 },
                 "annotations": {
@@ -635,7 +570,7 @@
                   "color": "default"
                 },
                 "plain_text": "Skip to Part 2 to get directly into scales",
-                "href": "/p/3be5fa8ff6f5804a858cf4b26331ccbe"
+                "href": "/p/965fc5b8e2dc4c979ee582f68d17c408#15e5fa8ff6f580619135dcc5a39a13d9"
               }
             ],
             "color": "default"
@@ -3361,7 +3296,8 @@
                       "color": "default"
                     },
                     "plain_text": "200Hz",
-                    "href": null
+                    "href": null,
+                    "dynamic": "base tone"
                   },
                   {
                     "type": "text",
@@ -3503,7 +3439,8 @@
                       "color": "default"
                     },
                     "plain_text": "400Hz",
-                    "href": null
+                    "href": null,
+                    "dynamic": "base tone + octave"
                   },
                   {
                     "type": "text",
@@ -3672,7 +3609,8 @@
                       "color": "default"
                     },
                     "plain_text": "100Hz",
-                    "href": null
+                    "href": null,
+                    "dynamic": "base tone - octave"
                   },
                   {
                     "type": "text",
@@ -3835,7 +3773,8 @@
               "color": "default"
             },
             "plain_text": "200Hz",
-            "href": null
+            "href": null,
+            "dynamic": "base tone"
           },
           {
             "type": "text",
@@ -3869,7 +3808,8 @@
               "color": "default"
             },
             "plain_text": "200Hz",
-            "href": null
+            "href": null,
+            "dynamic": "base tone"
           },
           {
             "type": "text",
@@ -3989,112 +3929,102 @@
       }
     },
     {
-      "id": "22a5fa8f-f6f5-8000-b903-ebd53abc35e4",
-      "type": "synced_block",
-      "has_children": true,
-      "synced_block": {
-        "synced_from": null
-      },
-      "children": [
-        {
-          "id": "1055fa8f-f6f5-804b-a634-ca222944c093",
-          "type": "paragraph",
-          "has_children": false,
-          "paragraph": {
-            "rich_text": [
-              {
-                "type": "text",
-                "text": {
-                  "content": "We know that two notes sound nice together when they have a lot of overlap in their ",
-                  "link": null
-                },
-                "annotations": {
-                  "bold": false,
-                  "italic": false,
-                  "strikethrough": false,
-                  "underline": false,
-                  "code": false,
-                  "color": "default"
-                },
-                "plain_text": "We know that two notes sound nice together when they have a lot of overlap in their ",
-                "href": null
-              },
-              {
-                "type": "text",
-                "text": {
-                  "content": "overtones",
-                  "link": null
-                },
-                "annotations": {
-                  "bold": false,
-                  "italic": false,
-                  "strikethrough": false,
-                  "underline": false,
-                  "code": false,
-                  "color": "default"
-                },
-                "plain_text": "overtones",
-                "href": null,
-                "footnote": "10f5fa8ff6f580109e9d001cc9d383e2"
-              },
-              {
-                "type": "text",
-                "text": {
-                  "content": ", which happens when notes two notes have fundamental frequencies related by a simple ratio. Besides notes of the same pitch, which have a frequency ratio of 1:1 and notes separated by octaves, which are related by powers of 2, the next best thing you can do in terms of overlap is a frequency ratio of 3:2. We’ll call this ",
-                  "link": null
-                },
-                "annotations": {
-                  "bold": false,
-                  "italic": false,
-                  "strikethrough": false,
-                  "underline": false,
-                  "code": false,
-                  "color": "default"
-                },
-                "plain_text": ", which happens when notes two notes have fundamental frequencies related by a simple ratio. Besides notes of the same pitch, which have a frequency ratio of 1:1 and notes separated by octaves, which are related by powers of 2, the next best thing you can do in terms of overlap is a frequency ratio of 3:2. We’ll call this ",
-                "href": null
-              },
-              {
-                "type": "text",
-                "text": {
-                  "content": "our “happy interval",
-                  "link": null
-                },
-                "annotations": {
-                  "bold": false,
-                  "italic": false,
-                  "strikethrough": false,
-                  "underline": false,
-                  "code": false,
-                  "color": "default"
-                },
-                "plain_text": "our “happy interval",
-                "href": null,
-                "footnote": "10e5fa8ff6f5802994ee001c29194d82"
-              },
-              {
-                "type": "text",
-                "text": {
-                  "content": "”.  We will eventually abandon this terminology, but stick with me.",
-                  "link": null
-                },
-                "annotations": {
-                  "bold": false,
-                  "italic": false,
-                  "strikethrough": false,
-                  "underline": false,
-                  "code": false,
-                  "color": "default"
-                },
-                "plain_text": "”.  We will eventually abandon this terminology, but stick with me.",
-                "href": null
-              }
-            ],
-            "icon": null,
-            "color": "default"
+      "id": "1055fa8f-f6f5-804b-a634-ca222944c093",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "We know that two notes sound nice together when they have a lot of overlap in their ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "We know that two notes sound nice together when they have a lot of overlap in their ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "overtones",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "overtones",
+            "href": null,
+            "footnote": "10f5fa8ff6f580109e9d001cc9d383e2"
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ", which happens when notes two notes have fundamental frequencies related by a simple ratio. Besides notes of the same pitch, which have a frequency ratio of 1:1 and notes separated by octaves, which are related by powers of 2, the next best thing you can do in terms of overlap is a frequency ratio of 3:2. I’ll call this ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ", which happens when notes two notes have fundamental frequencies related by a simple ratio. Besides notes of the same pitch, which have a frequency ratio of 1:1 and notes separated by octaves, which are related by powers of 2, the next best thing you can do in terms of overlap is a frequency ratio of 3:2. I’ll call this ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "our “happy interval",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "our “happy interval",
+            "href": null,
+            "footnote": "10e5fa8ff6f5802994ee001c29194d82"
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "”.  We will eventually abandon this for the more familiar terminology, but stick with me.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "”.  We will eventually abandon this for the more familiar terminology, but stick with me.",
+            "href": null
           }
-        }
-      ]
+        ],
+        "icon": null,
+        "color": "default"
+      }
     },
     {
       "id": "1085fa8f-f6f5-802a-8b4a-f91fdd61a0a9",
@@ -4134,7 +4064,8 @@
               "color": "default"
             },
             "plain_text": "200Hz",
-            "href": null
+            "href": null,
+            "dynamic": "base tone"
           },
           {
             "type": "text",
@@ -4168,7 +4099,8 @@
               "color": "default"
             },
             "plain_text": "200Hz",
-            "href": null
+            "href": null,
+            "dynamic": "base tone"
           },
           {
             "type": "text",
@@ -4202,7 +4134,8 @@
               "color": "default"
             },
             "plain_text": "300Hz",
-            "href": null
+            "href": null,
+            "dynamic": "base tone + perfect fifth"
           },
           {
             "type": "text",
@@ -4313,7 +4246,8 @@
               "color": "default"
             },
             "plain_text": "400Hz",
-            "href": null
+            "href": null,
+            "dynamic": "base tone + octave"
           },
           {
             "type": "text",
@@ -4380,7 +4314,8 @@
               "color": "default"
             },
             "plain_text": "400Hz",
-            "href": null
+            "href": null,
+            "dynamic": "base tone + octave"
           },
           {
             "type": "text",
@@ -4414,7 +4349,8 @@
               "color": "default"
             },
             "plain_text": "600Hz",
-            "href": null
+            "href": null,
+            "dynamic": "base tone + octave + perfect fifth"
           },
           {
             "type": "text",
@@ -5747,45 +5683,7 @@
       }
     },
     {
-      "id": "1625fa8f-f6f5-8006-ada3-eabd3b2e96a4",
-      "type": "synced_block",
-      "has_children": true,
-      "synced_block": {
-        "synced_from": null
-      },
-      "children": [
-        {
-          "id": "1055fa8f-f6f5-80f7-b72a-e04c64c2d0a6",
-          "type": "paragraph",
-          "has_children": false,
-          "paragraph": {
-            "rich_text": [
-              {
-                "type": "text",
-                "text": {
-                  "content": "Let’s repeat the same trick to get some more notes. Using adding our happy interval of 702 cents to γ1, we get our 4th note at 906 cents. We’ll call it δ. It’s less than α2 at 1200 cents, so it’s in our home octave, making it δ1. Now we’ve got: ",
-                  "link": null
-                },
-                "annotations": {
-                  "bold": false,
-                  "italic": false,
-                  "strikethrough": false,
-                  "underline": false,
-                  "code": false,
-                  "color": "default"
-                },
-                "plain_text": "Let’s repeat the same trick to get some more notes. Using adding our happy interval of 702 cents to γ1, we get our 4th note at 906 cents. We’ll call it δ. It’s less than α2 at 1200 cents, so it’s in our home octave, making it δ1. Now we’ve got: ",
-                "href": null
-              }
-            ],
-            "icon": null,
-            "color": "default"
-          }
-        }
-      ]
-    },
-    {
-      "id": "bdee375d-b332-44d4-9030-b65bb8fd8e86",
+      "id": "1055fa8f-f6f5-80f7-b72a-e04c64c2d0a6",
       "type": "paragraph",
       "has_children": false,
       "paragraph": {
@@ -5793,7 +5691,7 @@
           {
             "type": "text",
             "text": {
-              "content": "α1 at 0 cents ",
+              "content": "Let’s repeat the same trick to get some more notes. Adding our happy interval of 702 cents to γ, we get our 4th note. We’ll call it δ: ",
               "link": null
             },
             "annotations": {
@@ -5804,7 +5702,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "α1 at 0 cents ",
+            "plain_text": "Let’s repeat the same trick to get some more notes. Adding our happy interval of 702 cents to γ, we get our 4th note. We’ll call it δ: ",
             "href": null
           }
         ],
@@ -5813,143 +5711,12 @@
       }
     },
     {
-      "id": "1055fa8f-f6f5-80d5-8880-d846494a235e",
-      "type": "paragraph",
+      "id": "4275fa8f-f6f5-80e8-9ee6-d1111829a878",
+      "type": "embed",
       "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "γ1 at 204 cents (204 cent gap)",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "γ1 at 204 cents (204 cent gap)",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "90b3c5e3-f009-45c1-8118-2b29ee973e9b",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "β1 at 702 cents (498 cent gap)",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "β1 at 702 cents (498 cent gap)",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "1055fa8f-f6f5-8089-8567-d7113222eb7f",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "δ1 at 906 cents (204 cent gap)",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "δ1 at 906 cents (204 cent gap)",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "1055fa8f-f6f5-80e8-a97d-f51d426619c3",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "α2 at 1200 cents (294 cent gap).",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "α2 at 1200 cents (294 cent gap).",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "1055fa8f-f6f5-80ac-90e6-c3759e36e826",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "Our spacings are getting better! Now the gap between γ1 and β1 is the outlier. ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "Our spacings are getting better! Now the gap between γ1 and β1 is the outlier. ",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
+      "embed": {
+        "caption": [],
+        "url": "https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=3&max=4&table=notes&captions=Start%20with%20%CE%B1,%20%CE%B2%20and%20%CE%B3%7CAdd%20702%20cents%20to%20%CE%B3%20to%20get%20%CE%B4&title=Adding%20our%204th%20note"
       }
     },
     {
@@ -5961,7 +5728,7 @@
           {
             "type": "text",
             "text": {
-              "content": "I’ll leave the work as an exercise for the reader, but our next note is ε:",
+              "content": "Our next note is ε:",
               "link": null
             },
             "annotations": {
@@ -5972,7 +5739,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "I’ll leave the work as an exercise for the reader, but our next note is ε:",
+            "plain_text": "Our next note is ε:",
             "href": null
           }
         ],
@@ -5981,12 +5748,12 @@
       }
     },
     {
-      "id": "4255fa8f-f6f5-802e-b1a4-e72bb1e2cc4c",
+      "id": "4275fa8f-f6f5-8081-8bf4-c4d8a1931b87",
       "type": "embed",
       "has_children": false,
       "embed": {
         "caption": [],
-        "url": "https://fakestory.alanjay1.workers.dev/demos/number-line/?fifths=5&gaps=1&title=The%20quest%20for%20even%20spacing"
+        "url": "https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=4&max=5&table=notes&captions=Start%20with%20%CE%B1,%20%CE%B2,%20%CE%B3%20and%20%CE%B4%7CAdd%20702%20cents%20to%20%CE%B4%20to%20get%20%CE%B5&title=Adding%20our%205th%20note"
       }
     },
     {
@@ -6062,7 +5829,8 @@
               "color": "default"
             },
             "plain_text": "3-limit tuning",
-            "href": null
+            "href": null,
+            "footnote": "4275fa8ff6f5808cae1e001cecbc1b67"
           },
           {
             "type": "text",
@@ -6681,7 +6449,8 @@
               "color": "default"
             },
             "plain_text": "200Hz",
-            "href": null
+            "href": null,
+            "dynamic": "base tone"
           },
           {
             "type": "text",
@@ -6715,7 +6484,8 @@
               "color": "default"
             },
             "plain_text": "200Hz",
-            "href": null
+            "href": null,
+            "dynamic": "base tone"
           },
           {
             "type": "text",
@@ -8818,15 +8588,6 @@
         ],
         "icon": null,
         "color": "default"
-      }
-    },
-    {
-      "id": "15f5fa8f-f6f5-8011-a3c3-c668855aada1",
-      "type": "embed",
-      "has_children": false,
-      "embed": {
-        "caption": [],
-        "url": "https://codepen.io/acjay/embed/JjgEGOj?default-tab=result&theme-id=light"
       }
     },
     {
@@ -34967,7 +34728,7 @@
       {
         "type": "text",
         "text": {
-          "content": "Many people will recognize this as a perfect fifth. But I’m avoiding using terminology until it makes sense. I don’t want to talk about a “fifth” pitch until we have 4 that come before it. So let’s not get ahead of ourselves.\n\nAlso, don’t take “happy” literally, from an emotional perspective. It is just a shorthand word for the fact that this interval sounds correct and stable.",
+          "content": "You might recognize this as a perfect fifth. But I’m avoiding using terminology until it makes sense. I don’t want to talk about a “fifth” pitch until we have 4 that come before it. So let’s not get ahead of ourselves.\n\nAlso, don’t take “happy” literally, from an emotional perspective. It is just a shorthand word for the fact that this interval sounds correct and stable.",
           "link": null
         },
         "annotations": {
@@ -34978,7 +34739,7 @@
           "code": false,
           "color": "default"
         },
-        "plain_text": "Many people will recognize this as a perfect fifth. But I’m avoiding using terminology until it makes sense. I don’t want to talk about a “fifth” pitch until we have 4 that come before it. So let’s not get ahead of ourselves.\n\nAlso, don’t take “happy” literally, from an emotional perspective. It is just a shorthand word for the fact that this interval sounds correct and stable.",
+        "plain_text": "You might recognize this as a perfect fifth. But I’m avoiding using terminology until it makes sense. I don’t want to talk about a “fifth” pitch until we have 4 that come before it. So let’s not get ahead of ourselves.\n\nAlso, don’t take “happy” literally, from an emotional perspective. It is just a shorthand word for the fact that this interval sounds correct and stable.",
         "href": null
       }
     ],
@@ -35017,6 +34778,25 @@
           "color": "default"
         },
         "plain_text": "Pythagoras didn’t invent this and he also talked about other ways to build scales. But whatever! For the purposes of this piece, when you think “Pythagorean” think of stacks of our happy 3:2 interval.",
+        "href": null
+      }
+    ],
+    "4275fa8ff6f5808cae1e001cecbc1b67": [
+      {
+        "type": "text",
+        "text": {
+          "content": "“3-limit” refers to the fact that all of the ratios that relate the notes produced by Pythagorean tuning have numerators and denominators that only have 2 and 3 as factors. For example, the frequency ratio between β and α is 3:2, γ and α is 9:8, and δ and α is 27:16. \n\nWe will eventually look into tuning systems that allow other prime factors, or irrational ratios.",
+          "link": null
+        },
+        "annotations": {
+          "bold": false,
+          "italic": false,
+          "strikethrough": false,
+          "underline": false,
+          "code": false,
+          "color": "default"
+        },
+        "plain_text": "“3-limit” refers to the fact that all of the ratios that relate the notes produced by Pythagorean tuning have numerators and denominators that only have 2 and 3 as factors. For example, the frequency ratio between β and α is 3:2, γ and α is 9:8, and δ and α is 27:16. \n\nWe will eventually look into tuning systems that allow other prime factors, or irrational ratios.",
         "href": null
       }
     ],

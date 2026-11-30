@@ -2,8 +2,6 @@
 
 # The Fake Story of Music
 
-> 💡 This is a draft / beta of The Fake Story of Music. Expect revisions and a big overhaul by end of ~~2025~~ 2026!
-
 If, like me, you love music and you need to know the *why’s* behind everything, maybe you have wondered:
 
 - Where does our system of major and minor system come from?
@@ -28,7 +26,7 @@ The part of this that’s “fake” is the linearity of it. But the underlying 
 > Continue reading this section for more context on this project, or:
 >
 > - [Skip to Part 1 to understand how musical sound works](Part%201:%20Tones)
-> - [Skip to Part 2 to get directly into scales](/p/3be5fa8ff6f5804a858cf4b26331ccbe)
+> - [Skip to Part 2 to get directly into scales](/p/965fc5b8e2dc4c979ee582f68d17c408#15e5fa8ff6f580619135dcc5a39a13d9)
 
 ### What kind of music are we talking
 
@@ -175,34 +173,34 @@ Instead of using our traditional note naming system, for this section, I'm going
 
 ### The octave
 
-Every note has a fundamental frequency. We’re going to start our journey with a single note at 200Hz, which I’m going to call $\alpha_1$.
+Every note has a fundamental frequency. We’re going to start our journey with a single note at <dynamic-content expr="base tone">200Hz</dynamic-content>, which I’m going to call $\alpha_1$.
 
 **Demo:** [Our base tone](https://fakestory.alanjay1.workers.dev/demos/note-buttons/?buttons=%CE%B11&title=Our%20base%20tone) (note-buttons: `buttons=α1`)
 
-If you double α1’s frequency to 400Hz, you get a new note that sounds almost exactly alike, just “higher”. We say the new note is an [*octave*](https://fakestory.music/terminology/octave)[^0d83e202] above the first one. We’ll call it $\alpha_2$.
+If you double α1’s frequency to <dynamic-content expr="base tone + octave">400Hz</dynamic-content>, you get a new note that sounds almost exactly alike, just “higher”. We say the new note is an [*octave*](https://fakestory.music/terminology/octave)[^0d83e202] above the first one. We’ll call it $\alpha_2$.
 
 **Demo:** [An octave up](https://fakestory.alanjay1.workers.dev/demos/note-buttons/?buttons=%CE%B12&title=An%20octave%20up) (note-buttons: `buttons=α2`)
 
 [^0d83e202]: Octave is a musical term, coming from the idea of 8 notes. We'll see where that comes from many sections ahead. I'm mostly going to avoid using terms ahead of time, but octave isn't worth avoiding.
 
-If you divide its frequency in half, you get a new note at 100Hz, an octave below. We’ll call it $\alpha_0$. 
+If you divide its frequency in half, you get a new note at <dynamic-content expr="base tone - octave">100Hz</dynamic-content>, an octave below. We’ll call it $\alpha_0$. 
 
 **Demo:** [An octave down](https://fakestory.alanjay1.workers.dev/demos/note-buttons/?buttons=%CE%B10&title=An%20octave%20down) (note-buttons: `buttons=α0`)
 
 In music, we consider notes an octave apart to be basically interchangeable, especially from the standpoint of harmony. This idea is called *octave equivalence*.
 
-200Hz will be the base frequency of our scales, with all other pitches defined relative to that. The choice of 200Hz for $\alpha_1$ is completely arbitrary. Everything you’ll read going forward works the exact same with the choice of a different base frequency. To demonstrate this in a concrete way, if you change the base frequency in any of the demos, everything in the text and all of the sound in the demos will adjust.
+<dynamic-content expr="base tone">200Hz</dynamic-content> will be the base frequency of our scales, with all other pitches defined relative to that. The choice of <dynamic-content expr="base tone">200Hz</dynamic-content> for $\alpha_1$ is completely arbitrary. Everything you’ll read going forward works the exact same with the choice of a different base frequency. To demonstrate this in a concrete way, if you change the base frequency in any of the demos, everything in the text and all of the sound in the demos will adjust.
 
 ### Our “happy interval”
 
-We know that two notes sound nice together when they have a lot of overlap in their overtones[^c9d383e2], which happens when notes two notes have fundamental frequencies related by a simple ratio. Besides notes of the same pitch, which have a frequency ratio of 1:1 and notes separated by octaves, which are related by powers of 2, the next best thing you can do in terms of overlap is a frequency ratio of 3:2. We’ll call this our “happy interval[^29194d82]”.  We will eventually abandon this terminology, but stick with me.
+We know that two notes sound nice together when they have a lot of overlap in their overtones[^c9d383e2], which happens when notes two notes have fundamental frequencies related by a simple ratio. Besides notes of the same pitch, which have a frequency ratio of 1:1 and notes separated by octaves, which are related by powers of 2, the next best thing you can do in terms of overlap is a frequency ratio of 3:2. I’ll call this our “happy interval[^29194d82]”.  We will eventually abandon this for the more familiar terminology, but stick with me.
 
 [^c9d383e2]: I'm not going to cover the concepts of overtones and harmonics. I've seen lots of good explainers on this, Ave I don't think I have a unique take on it. Hopefully, you can trust me that simple ratios make notes sound good together. Todo: include links to good explainers, ideally, with demos. 
-[^29194d82]: Many people will recognize this as a perfect fifth. But I’m avoiding using terminology until it makes sense. I don’t want to talk about a “fifth” pitch until we have 4 that come before it. So let’s not get ahead of ourselves.<br><br>Also, don’t take “happy” literally, from an emotional perspective. It is just a shorthand word for the fact that this interval sounds correct and stable.
+[^29194d82]: You might recognize this as a perfect fifth. But I’m avoiding using terminology until it makes sense. I don’t want to talk about a “fifth” pitch until we have 4 that come before it. So let’s not get ahead of ourselves.<br><br>Also, don’t take “happy” literally, from an emotional perspective. It is just a shorthand word for the fact that this interval sounds correct and stable.
 
-Since α1 is at 200Hz, our second note will be at 200Hz \* 3/2 = 300Hz. We’ll call this $\beta_1$.
+Since α1 is at <dynamic-content expr="base tone">200Hz</dynamic-content>, our second note will be at <dynamic-content expr="base tone">200Hz</dynamic-content> \* 3/2 = <dynamic-content expr="base tone + perfect fifth">300Hz</dynamic-content>. We’ll call this $\beta_1$.
 
-$\alpha_2$ is at 400Hz, so $\beta_2$ is at 400Hz \* 3/2 = 600Hz.
+$\alpha_2$ is at <dynamic-content expr="base tone + octave">400Hz</dynamic-content>, so $\beta_2$ is at <dynamic-content expr="base tone + octave">400Hz</dynamic-content> \* 3/2 = <dynamic-content expr="base tone + octave + perfect fifth">600Hz</dynamic-content>.
 
 Also notice that $\beta_2$ is twice the frequency of $\beta_1$. It is an octave above $\beta_1$, just like $\alpha_2$ is an octave above $\alpha_1$. When I play with these notes, compared to the octave example, it sounds more “colorful”. Having our β notes in the mix kind of highlights just how alike the octave notes sound.
 
@@ -281,27 +279,18 @@ To restate a crucial fact, we have two different orderings of notes to keep in m
 
 ### The quest for even spacing
 
-Let’s repeat the same trick to get some more notes. Using adding our happy interval of 702 cents to γ1, we get our 4th note at 906 cents. We’ll call it δ. It’s less than α2 at 1200 cents, so it’s in our home octave, making it δ1. Now we’ve got: 
+Let’s repeat the same trick to get some more notes. Adding our happy interval of 702 cents to γ, we get our 4th note. We’ll call it δ: 
 
-α1 at 0 cents 
+**Demo:** [Adding our 4th note](https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=3&max=4&table=notes&captions=Start%20with%20%CE%B1,%20%CE%B2%20and%20%CE%B3%7CAdd%20702%20cents%20to%20%CE%B3%20to%20get%20%CE%B4&title=Adding%20our%204th%20note) (scale-generator: `size=3`, `max=4`, `table=notes`, `captions=Start with α, β and γ|Add 702 cents to γ to get δ`)
 
-γ1 at 204 cents (204 cent gap)
+Our next note is ε:
 
-β1 at 702 cents (498 cent gap)
+**Demo:** [Adding our 5th note](https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=4&max=5&table=notes&captions=Start%20with%20%CE%B1,%20%CE%B2,%20%CE%B3%20and%20%CE%B4%7CAdd%20702%20cents%20to%20%CE%B4%20to%20get%20%CE%B5&title=Adding%20our%205th%20note) (scale-generator: `size=4`, `max=5`, `table=notes`, `captions=Start with α, β, γ and δ|Add 702 cents to δ to get ε`)
 
-δ1 at 906 cents (204 cent gap)
-
-α2 at 1200 cents (294 cent gap).
-
-Our spacings are getting better! Now the gap between γ1 and β1 is the outlier. 
-
-I’ll leave the work as an exercise for the reader, but our next note is ε:
-
-**Demo:** [The quest for even spacing](https://fakestory.alanjay1.workers.dev/demos/number-line/?fifths=5&gaps=1&title=The%20quest%20for%20even%20spacing) (number-line: `fifths=5`, `gaps=1`)
-
-This is a good time to tell you that this idea of stacking happy intervals and then normalizing everything back to a single octave is called *Pythagorean tuning*[^7c255779], or sometimes, *3-limit tuning*.
+This is a good time to tell you that this idea of stacking happy intervals and then normalizing everything back to a single octave is called *Pythagorean tuning*[^7c255779], or sometimes, *3-limit tuning*[^ecbc1b67].
 
 [^7c255779]: Pythagoras didn’t invent this and he also talked about other ways to build scales. But whatever! For the purposes of this piece, when you think “Pythagorean” think of stacks of our happy 3:2 interval.
+[^ecbc1b67]: “3-limit” refers to the fact that all of the ratios that relate the notes produced by Pythagorean tuning have numerators and denominators that only have 2 and 3 as factors. For example, the frequency ratio between β and α is 3:2, γ and α is 9:8, and δ and α is 27:16. <br><br>We will eventually look into tuning systems that allow other prime factors, or irrational ratios.
 
 For the first time since we only had two notes, we have a roughly equal division of the octave. No gap is more than twice any other.
 
@@ -331,7 +320,7 @@ This representation shows that scales divide up an octave, emphasizing that no n
 
 [^f023d11d]: Imagine you have a harp designed with strings that are tuned to the pentatonic scale across a few octaves. You might choose to start and end a piece you’re composing on any of the strings. The person who designed the instrument started with a base note, but that’s not necessarily something that the composers and performers care about.
 
-From this pentatonic scale type, I could build a specific pentatonic scale by saying let’s start our sequence at α with a base frequency of 200Hz, and then generate the other 4 pitches by adding the correct intervals. Or, I could say let’s start our sequence at ε with a base frequency of 200Hz. Or I could say let’s start our sequence at α with a base frequency of 250Hz. I hope you get the idea of the things you can play with.
+From this pentatonic scale type, I could build a specific pentatonic scale by saying let’s start our sequence at α with a base frequency of <dynamic-content expr="base tone">200Hz</dynamic-content>, and then generate the other 4 pitches by adding the correct intervals. Or, I could say let’s start our sequence at ε with a base frequency of <dynamic-content expr="base tone">200Hz</dynamic-content>. Or I could say let’s start our sequence at α with a base frequency of 250Hz. I hope you get the idea of the things you can play with.
 
 (Insert demo of scales with different starting notes and frequencies)
 
@@ -443,8 +432,6 @@ But you can see in our table that the choice of the starting note affects the ga
 ### Beyond the chromatic scale
 
 Now that we’ve covered this process in exhaustive detail, here’s a demo that will let you play with generating Pythagorean scales using of any size. Notice at what points it feels like the circle is evenly divided. Play around with different scale sizes:
-
-Embed: <https://codepen.io/acjay/embed/JjgEGOj?default-tab=result&theme-id=light>
 
 **Demo:** [The ever-tightening circle](https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=12&title=The%20ever-tightening%20circle) (scale-generator: `size=12`)
 
