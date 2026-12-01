@@ -80,7 +80,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer">
       <p>
-        © {COPYRIGHT_YEAR} Alan Johnson. The story is all rights reserved.{' '}
+        © {COPYRIGHT_YEAR} <a href="https://acjay.com">Alan Johnson</a>. The story is all rights reserved.{' '}
         <a href="https://github.com/acjay/fakestory">The site’s code</a> is open source, under the MIT License.
       </p>
     </footer>

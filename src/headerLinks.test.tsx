@@ -15,6 +15,12 @@ describe('the links menu', () => {
     expect(html).toContain('Pull request #100');
   });
 
+  it('starts with a way to get in touch', () => {
+    expect(renderToStaticMarkup(<LinksList />)).toMatch(
+      /^<nav[^>]*><ul[^>]*><li><a href="https:\/\/acjay.com\/contact\/#content"[^>]*>.*?Tell me what you think!<\/a>/,
+    );
+  });
+
   it('has no such link elsewhere', () => {
     expect(renderToStaticMarkup(<LinksList />)).not.toContain('header-menu-preview');
   });
