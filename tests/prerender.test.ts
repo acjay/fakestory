@@ -17,7 +17,12 @@ describe('prerendered pages', () => {
     for (const page of sections.slice(1)) {
       expect(page.html).toContain('class="reading section-page"');
       expect(page.title).toMatch(/ · /);
-      expect(page.head).toContain(`<meta property="og:url" content="https://fakestory.music${page.path}" />`);
+      // Each names its own address, except an unreleased section's, which
+      // shows its part's page, and names that page's address.
+      const url = page.head.match(/<meta property="og:url" content="([^"]+)"/)?.[1];
+      const named = pages.find((other) => `https://fakestory.music${other.path}` === url);
+      expect(named?.head).toContain(`<meta property="og:url" content="${url}" />`);
+      expect(named === page || named?.html === page.html).toBe(true);
     }
   });
 

@@ -1,16 +1,7 @@
-# Link-preview fetchers for chat and social apps may read the pages, so links
-# to the site show its title and image. They only fetch a page someone shared.
-User-agent: TelegramBot
-User-agent: Twitterbot
-User-agent: facebookexternalhit
-User-agent: Facebot
-User-agent: WhatsApp
-User-agent: Slackbot-LinkExpanding
-User-agent: Discordbot
-User-agent: LinkedInBot
-Allow: /
-
-# Everything else, search engines included, stays out until launch. Pages also
-# send X-Robots-Tag: noindex (public/_headers).
+# Everyone may read the site, search engines included. Cloudflare adds its own
+# rules above these, keeping AI training crawlers out.
+#
+# Preview builds replace this file with one that keeps search engines out
+# (scripts/robots.ts).
 User-agent: *
-Disallow: /
+Allow: /
