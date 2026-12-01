@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { noteCents, parseNote } from '../../music/notes';
 import { ModeExcerptsDemo } from './ModeExcerptsDemo';
-import { EXCERPTS, excerptsFromParams, toScale } from './model';
+import { EXCERPTS, excerptsFromParams, homeNoteFromParams, toScale } from './model';
 
 const cents = (name: string) => noteCents(parseNote(name)!);
 
@@ -23,6 +23,8 @@ describe('the diatonic excerpts', () => {
     const excerpt = toScale({
       start: 'β',
       tempo: 60,
+      bar: 4,
+      pickup: 0,
       notes: [74, 73, 71, 69, 67, 66, 64, 62].map((midi, beat) => [
         beat,
         1,
@@ -49,6 +51,20 @@ describe('the diatonic excerpts', () => {
       expect(cents(excerpt.drone)).toBeLessThanOrEqual(pitches[0]);
       expect(pitches[0] - cents(excerpt.drone)).toBeLessThan(1200);
     }
+  });
+
+  it('know where each bar starts, after any pickup, for a pulsed home note', () => {
+    const byStart = Object.fromEntries(EXCERPTS.map((excerpt) => [excerpt.start, excerpt]));
+
+    expect(byStart['β'].downbeats).toEqual([0, 2, 4, 6, 8, 10, 12, 14]); // 2/4
+    expect(byStart['γ'].downbeats.slice(0, 3)).toEqual([0.5, 3.5, 6.5]); // 6/8, after an eighth-note pickup
+    expect(byStart['ε'].downbeats.slice(0, 3)).toEqual([1, 5, 9]); // 2/2, after a quarter-note pickup
+  });
+
+  it('sound the home note as a drone by default, or pulsed, or not at all', () => {
+    expect(homeNoteFromParams(new URLSearchParams())).toBe('drone');
+    expect(homeNoteFromParams(new URLSearchParams('home=pulse'))).toBe('pulse');
+    expect(homeNoteFromParams(new URLSearchParams('home=off'))).toBe('off');
   });
 
   it('can offer only some of them', () => {

@@ -5,29 +5,43 @@
  * circles the note the excerpt is centered on, which a soft drone holds
  * underneath, so the ear hears it as home.
  *
+ * The home note can instead pulse on each bar's downbeat, or be left out
+ * (`home=pulse` or `home=off` to begin with; the reader can switch).
+ *
  * Excerpts are labeled only by that note, e.g. β, not by the name of their
  * mode: the story introduces those itself. With `start=β,δ`, only those
  * excerpts are offered.
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 import { DemoError } from '../DemoError';
 import { DemoHeader } from '../DemoHeader';
 import { MathText } from '../MathText';
 import { useNotePlayer } from '../useNotePlayer';
 import { OctaveCircle, type CircleNote } from '../views/OctaveCircle';
-import { CIRCLE_NOTES, excerptsFromParams, frequencyOf, type Excerpt } from './model';
+import {
+  CIRCLE_NOTES,
+  excerptsFromParams,
+  frequencyOf,
+  HOME_NOTES,
+  homeNoteFromParams,
+  type Excerpt,
+  type HomeNote,
+} from './model';
 
 import '../demo.css';
 import './modeExcerpts.css';
 
-/** How loud the drone is, next to the melody. */
-const DRONE_LEVEL = 0.35;
+/** How loud the home note is, next to the melody: held, it's quieter still. */
+const DRONE_LEVEL = 0.18;
+const PULSE_LEVEL = 0.3;
 
 export function ModeExcerptsDemo({ params, title }: { params: URLSearchParams; title: string }) {
   const [excerpts] = useState(() => excerptsFromParams(params));
   const { tone, playing, error, play, stop } = useNotePlayer();
+  const [homeNote, setHomeNote] = useState<HomeNote>(() => homeNoteFromParams(params));
+  const homeNoteId = useId();
 
   // The excerpt playing, or the last one played: its note stays circled.
   const [chosen, setChosen] = useState<Excerpt | null>(null);
@@ -42,7 +56,7 @@ export function ModeExcerptsDemo({ params, title }: { params: URLSearchParams; t
   // Stop the notes to come when the demo goes away.
   useEffect(() => clearTimers, []);
 
-  function playExcerpt(excerpt: Excerpt) {
+  function playExcerpt(excerpt: Excerpt, home: HomeNote = homeNote) {
     clearTimers();
     stop();
     setChosen(excerpt);
@@ -51,25 +65,46 @@ export function ModeExcerptsDemo({ params, title }: { params: URLSearchParams; t
     const secondsPerBeat = 60 / excerpt.beatsPerMinute;
     const text = `Playing the excerpt centered on ${excerpt.start}`;
 
-    // The drone first, for the whole excerpt, then each note at its beat. Notes on the
-    // first beat play right away, from the click, so browsers allow the sound.
-    void play(
-      frequencyOf(excerpt.drone, tone.baseFrequency),
-      { id: 'drone', text },
-      { part: 'drone', articulation: 'sustain', level: DRONE_LEVEL, duration: excerpt.length * secondsPerBeat + 0.5 },
-    );
+    // Something to play at a beat. On the first beat, it plays right away, from the
+    // click, so browsers allow the sound.
+    const at = (beat: number, sound: () => void) => {
+      if (beat === 0) {
+        sound();
+      } else {
+        timers.current.push(setTimeout(sound, beat * secondsPerBeat * 1000));
+      }
+    };
+
+    // The home note, in a part of its own: held for the whole excerpt, or struck on each downbeat.
+    const homeFrequency = frequencyOf(excerpt.drone, tone.baseFrequency);
+    if (home === 'drone') {
+      void play(
+        homeFrequency,
+        { id: 'home', text },
+        { part: 'home', articulation: 'sustain', level: DRONE_LEVEL, duration: excerpt.length * secondsPerBeat + 0.5 },
+      );
+    } else if (home === 'pulse') {
+      const barBeats = (excerpt.downbeats[1] ?? excerpt.length) - excerpt.downbeats[0];
+      for (const downbeat of excerpt.downbeats) {
+        at(downbeat, () =>
+          play(
+            homeFrequency,
+            { id: 'home', text },
+            { part: 'home', level: PULSE_LEVEL, duration: barBeats * secondsPerBeat },
+          ),
+        );
+      }
+    }
+
+    // Then the melody, each note at its beat.
     for (const note of excerpt.melody) {
-      const start = () =>
-        void play(
+      at(note.beat, () =>
+        play(
           frequencyOf(note.name, tone.baseFrequency),
           { id: note.letter, text },
           { duration: Math.max(note.beats * secondsPerBeat, 0.3) },
-        );
-      if (note.beat === 0) {
-        start();
-      } else {
-        timers.current.push(setTimeout(start, note.beat * secondsPerBeat * 1000));
-      }
+        ),
+      );
     }
     timers.current.push(setTimeout(() => setIsPlaying(false), excerpt.length * secondsPerBeat * 1000 + 500));
   }
@@ -78,6 +113,14 @@ export function ModeExcerptsDemo({ params, title }: { params: URLSearchParams; t
     clearTimers();
     stop();
     setIsPlaying(false);
+  }
+
+  /** Switch how the home note sounds: an excerpt that's playing starts again with it. */
+  function chooseHomeNote(home: HomeNote) {
+    setHomeNote(home);
+    if (isPlaying && chosen) {
+      playExcerpt(chosen, home);
+    }
   }
 
   /** A note of the scale on its own, from the circle, in the melodies' octave. */
@@ -113,6 +156,20 @@ export function ModeExcerptsDemo({ params, title }: { params: URLSearchParams; t
         <button type="button" className="mode-excerpts-play" disabled={!isPlaying} onClick={stopExcerpt}>
           ■ Stop
         </button>
+      </div>
+
+      {/* How the home note sounds under the melody. */}
+      <div className="demo-toolbar mode-excerpts-home">
+        <div className="demo-segmented" role="group" aria-labelledby={homeNoteId}>
+          <span id={homeNoteId} className="demo-segmented-label">
+            Home note
+          </span>
+          {HOME_NOTES.map(({ value, label }) => (
+            <button key={value} type="button" aria-pressed={homeNote === value} onClick={() => chooseHomeNote(value)}>
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
 
       <p className="demo-status" role="status">

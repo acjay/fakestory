@@ -49,17 +49,43 @@ export type Excerpt = {
   beatsPerMinute: number;
   melody: ExcerptNote[];
 
-  /** A soft drone on its starting note, under the melody, so the ear hears that note as home. */
+  /**
+   * Its starting note, under the melody, so the ear hears that note as home:
+   * held as a soft drone, or pulsed on each downbeat.
+   */
   drone: string;
+
+  /** When each bar starts, in beats: where a pulsed home note sounds. */
+  downbeats: number[];
 
   /** How long it lasts, in beats. */
   length: number;
 };
 
-/** An excerpt as stored: its notes as [onset, duration, MIDI number, degree]. */
+/** How the home note sounds under the melody: held, struck on each downbeat, or not at all. */
+export type HomeNote = 'drone' | 'pulse' | 'off';
+
+export const HOME_NOTES: { value: HomeNote; label: string }[] = [
+  { value: 'drone', label: 'Drone' },
+  { value: 'pulse', label: 'Pulse' },
+  { value: 'off', label: 'Off' },
+];
+
+/** The home note from the URL: `home=pulse` or `home=off`, or a drone by default. */
+export function homeNoteFromParams(params: URLSearchParams): HomeNote {
+  const value = params.get('home');
+  return value === 'pulse' || value === 'off' ? value : 'drone';
+}
+
+/**
+ * An excerpt as stored: its notes as [onset, duration, MIDI number, degree],
+ * its bar's length in beats, and any pickup before the first full bar.
+ */
 type StoredExcerpt = {
   start: string;
   tempo: number;
+  bar: number;
+  pickup: number;
   notes: [number, number, number, string][];
 };
 
@@ -76,7 +102,7 @@ export const EXCERPTS: Excerpt[] = (excerptData as unknown as StoredExcerpt[])
  * degrees above the starting note, in the octave nearest its own pitch, and
  * the whole melody then moves by octaves to sit in one comfortable range.
  */
-export function toScale({ start, tempo, notes }: StoredExcerpt): Excerpt {
+export function toScale({ start, tempo, bar, pickup, notes }: StoredExcerpt): Excerpt {
   const startIndex = ASCENDING.findIndex((pitchClass) => pitchClass.name === start);
 
   // A note on the tonic, to measure every other note's pitch from.
@@ -106,12 +132,17 @@ export function toScale({ start, tempo, notes }: StoredExcerpt): Excerpt {
   const lowest = Math.min(...placed.map((note) => note.cents + shift));
   const droneCents = tonicCents + Math.floor((lowest - tonicCents) / 1200) * 1200;
 
+  // Each full bar's first beat, after any pickup.
+  const length = Math.max(...melody.map((note) => note.beat + note.beats));
+  const downbeats = Array.from({ length: Math.ceil((length - pickup) / bar) }, (_, index) => pickup + index * bar);
+
   return {
     start,
     beatsPerMinute: tempo,
     melody,
     drone: noteName(start, droneCents),
-    length: Math.max(...melody.map((note) => note.beat + note.beats)),
+    downbeats,
+    length,
   };
 }
 

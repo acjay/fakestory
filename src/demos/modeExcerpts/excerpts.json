@@ -8,6 +8,8 @@
     "license": "CC0 (OpenScore).",
     "tonic": "F",
     "tempo": 80,
+    "bar": 4,
+    "pickup": 0,
     "notes": [
       [0.0, 0.5, 65, "1"],
       [0.5, 0.5, 67, "2"],
@@ -37,6 +39,8 @@
     "license": "Public domain (Mutopia: typesetter placed edition in PD).",
     "tonic": "D",
     "tempo": 100,
+    "bar": 2,
+    "pickup": 0,
     "notes": [
       [0.0, 1.0, 74, "1"],
       [1.0, 0.75, 73, "7"],
@@ -68,6 +72,8 @@
     "license": "Melody public domain; ABC transcription distributed with music21 (BSD-licensed corpus).",
     "tonic": "D",
     "tempo": 165,
+    "bar": 3,
+    "pickup": 0.5,
     "notes": [
       [0.0, 0.25, 81, "5"],
       [0.25, 0.25, 79, "4"],
@@ -126,6 +132,8 @@
     "license": "Melody public domain; this ABC transcription is CC0.",
     "tonic": "D",
     "tempo": 150,
+    "bar": 4,
+    "pickup": 0,
     "notes": [
       [0.0, 1.0, 69, "5"],
       [1.0, 0.5, 69, "5"],
@@ -174,6 +182,8 @@
     "license": "Melody public domain; ABC transcription distributed with music21 (BSD-licensed corpus).",
     "tonic": "A",
     "tempo": 220,
+    "bar": 4,
+    "pickup": 1,
     "notes": [
       [0.0, 0.5, 69, "1"],
       [0.5, 0.5, 65, "b6"],
@@ -245,6 +255,8 @@
     "license": "Public domain music; music21 corpus encoding (BSD).",
     "tonic": "E",
     "tempo": 72,
+    "bar": 4,
+    "pickup": 0,
     "notes": [
       [0.0, 2.0, 71, "5"],
       [2.0, 2.0, 71, "5"],
@@ -267,6 +279,8 @@
     "license": "CC0.",
     "tonic": "B",
     "tempo": 88,
+    "bar": 4,
+    "pickup": 0,
     "notes": [
       [0.0, 1.0, 59, "1"],
       [1.0, 1.0, 60, "b2"],
