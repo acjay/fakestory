@@ -34067,14 +34067,300 @@
       ]
     },
     {
-      "id": "1605fa8f-f6f5-80b8-9921-d1c3db377ac0",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [],
-        "icon": null,
-        "color": "default"
-      }
+      "id": "4295fa8f-f6f5-80ff-a33a-cfd9a08e471d",
+      "type": "child_page",
+      "has_children": true,
+      "child_page": {
+        "title": "About the Fake Story of Music"
+      },
+      "children": [
+        {
+          "id": "4295fa8f-f6f5-8017-90c8-c7f112247a61",
+          "type": "paragraph",
+          "has_children": false,
+          "paragraph": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Thank you for visiting! ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Thank you for visiting! ",
+                "href": null
+              }
+            ],
+            "icon": null,
+            "color": "default"
+          }
+        },
+        {
+          "id": "4295fa8f-f6f5-8057-8a8c-ebc6c359d870",
+          "type": "paragraph",
+          "has_children": false,
+          "paragraph": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "The Fake Story of Music is created by me, ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "The Fake Story of Music is created by me, ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "Alan Johnson",
+                  "link": {
+                    "url": "http://acjay.com/"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Alan Johnson",
+                "href": "http://acjay.com/"
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": ". For some background on where this project came from, ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": ". For some background on where this project came from, ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "check out the preface",
+                  "link": {
+                    "url": "https://acjay.com/the-fake-story-of-music-preface/"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "check out the preface",
+                "href": "https://acjay.com/the-fake-story-of-music-preface/"
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": ".",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": ".",
+                "href": null
+              }
+            ],
+            "icon": null,
+            "color": "default"
+          }
+        },
+        {
+          "id": "4295fa8f-f6f5-804e-be5b-cbc4e64f6246",
+          "type": "paragraph",
+          "has_children": false,
+          "paragraph": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "All of the published text was typed by me, without use of AI.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "All of the published text was typed by me, without use of AI.",
+                "href": null
+              }
+            ],
+            "icon": null,
+            "color": "default"
+          }
+        },
+        {
+          "id": "4295fa8f-f6f5-80d1-bfda-c1126ba459ac",
+          "type": "paragraph",
+          "has_children": false,
+          "paragraph": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "On the other hand, I heavily used AI agents to execute ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "On the other hand, I heavily used AI agents to execute ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "the coding",
+                  "link": {
+                    "url": "https://github.com/acjay/fakestory/"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "the coding",
+                "href": "https://github.com/acjay/fakestory/"
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": " to realize my conceptual designs for ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": " to realize my conceptual designs for ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "the demos",
+                  "link": {
+                    "url": "https://fakestory.music/demos/"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "the demos",
+                "href": "https://fakestory.music/demos/"
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": " and the website, itself.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": " and the website, itself.",
+                "href": null
+              }
+            ],
+            "icon": null,
+            "color": "default"
+          }
+        },
+        {
+          "id": "4295fa8f-f6f5-808c-98d4-fcaf0944b944",
+          "type": "paragraph",
+          "has_children": false,
+          "paragraph": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "I would love to hear your thoughts and feedback.",
+                  "link": {
+                    "url": "https://acjay.com/contact/#content"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "I would love to hear your thoughts and feedback.",
+                "href": "https://acjay.com/contact/#content"
+              }
+            ],
+            "icon": null,
+            "color": "default"
+          }
+        }
+      ]
     }
   ],
   "annotations": {
