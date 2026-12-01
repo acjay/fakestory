@@ -10,7 +10,7 @@
 import { useState } from 'react';
 
 import { audioEngine } from './audio/engine';
-import { toneStore } from './audio/toneSettings';
+import { formatBase, toneStore } from './audio/toneSettings';
 import { PROFILE_LABELS } from './audio/voices';
 import { ToneSettingsFields } from './demos/ToneSettingsControl';
 import { useToneSettings } from './demos/useToneSettings';
@@ -93,12 +93,12 @@ export function ControlsPanel({ initialView = 'overview' }: { initialView?: 'ove
       <button
         type="button"
         className="header-menu-item controls-row controls-open-tone"
-        aria-label={`Tone: ${tone.baseFrequency} Hz, ${PROFILE_LABELS[tone.profile]}, ${tone.partials} harmonics`}
+        aria-label={`Tone: ${formatBase(tone.baseFrequency)} Hz, ${PROFILE_LABELS[tone.profile]}, ${tone.partials} harmonics`}
         onClick={() => setView('tone')}
       >
         <span className="controls-label">Tone</span>
         <span className="controls-summary" aria-hidden="true">
-          {tone.baseFrequency} Hz ›
+          {formatBase(tone.baseFrequency)} Hz ›
         </span>
       </button>
     </div>

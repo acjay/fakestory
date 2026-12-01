@@ -6,7 +6,7 @@
 
 import { useId } from 'react';
 
-import { TONE_LIMITS, toneStore } from '../audio/toneSettings';
+import { formatBase, TONE_LIMITS, toneStore } from '../audio/toneSettings';
 import { NumberField } from './NumberField';
 import { useToneSettings } from './useToneSettings';
 
@@ -24,7 +24,7 @@ export function BaseToneField({ label = 'Base (α1)' }: { label?: string }) {
         min={TONE_LIMITS.minFrequency}
         max={TONE_LIMITS.maxFrequency}
         value={tone.baseFrequency}
-        aria-valuetext={`${tone.baseFrequency} hertz`}
+        aria-valuetext={`${formatBase(tone.baseFrequency)} hertz`}
         onChange={(event) => store.set({ baseFrequency: Number(event.target.value) })}
       />
       <span className="demo-number">
@@ -32,6 +32,7 @@ export function BaseToneField({ label = 'Base (α1)' }: { label?: string }) {
           min={TONE_LIMITS.minFrequency}
           max={TONE_LIMITS.maxFrequency}
           value={tone.baseFrequency}
+          format={formatBase}
           aria-label="Base frequency in hertz"
           onChange={(baseFrequency) => store.set({ baseFrequency })}
         />

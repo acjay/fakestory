@@ -40,6 +40,28 @@ export const TONE_LIMITS = {
   maxPartials: 16,
 };
 
+/**
+ * Concert pitch: the base frequency that tunes ε1 to 220 Hz, the A below
+ * middle C in the A440 standard. In equal temperament ε1 is 400 cents above
+ * α1, so α1 is 220 Hz down a third of an octave: 174.61 Hz.
+ */
+export const CONCERT_PITCH_BASE = roundBase(220 / 2 ** (400 / 1200));
+
+/** Whether a base frequency is concert pitch. */
+export function isConcertPitch(baseFrequency: number): boolean {
+  return Math.abs(baseFrequency - CONCERT_PITCH_BASE) < 0.005;
+}
+
+/** Base frequencies keep two decimals: enough for concert pitch's 174.61 Hz. */
+function roundBase(hertz: number): number {
+  return Math.round(hertz * 100) / 100;
+}
+
+/** A base frequency for display: "200", "174.61". */
+export function formatBase(hertz: number): string {
+  return String(roundBase(hertz));
+}
+
 const STORAGE_KEY = 'fakestory.tone';
 
 const PROFILES: HarmonicProfile[] = ['sawtooth', 'square', 'triangle'];
@@ -64,7 +86,7 @@ export function normalizeTone(value: unknown): ToneSettings {
   return {
     baseFrequency:
       Number.isFinite(frequency) && frequency >= minFrequency && frequency <= maxFrequency
-        ? Math.round(frequency)
+        ? roundBase(frequency)
         : DEFAULT_TONE.baseFrequency,
     profile: PROFILES.includes(input.profile as HarmonicProfile)
       ? (input.profile as HarmonicProfile)

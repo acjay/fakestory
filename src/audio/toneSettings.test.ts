@@ -42,7 +42,7 @@ describe('tone settings', () => {
     });
     expect(normalizeTone({ baseFrequency: '110.4', partials: 2.5 })).toEqual({
       ...DEFAULT_TONE,
-      baseFrequency: 110,
+      baseFrequency: 110.4,
     });
     expect(normalizeTone(null)).toEqual(DEFAULT_TONE);
   });
