@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import { CONCERT_PITCH_BASE, formatBase, isConcertPitch } from '../../audio/toneSettings';
+import { noteFrequency, parseNote } from '../../music/notes';
 import { demoFromUrl } from '../registry';
 import { BaseToneDemo } from './BaseToneDemo';
 
@@ -10,12 +11,12 @@ describe('the base tone demo', () => {
     expect(demoFromUrl('https://fakestory.music/demos/base-tone/')?.slug).toBe('base-tone');
   });
 
-  it('knows concert pitch: the base that puts ε1, 400 cents up, at 220 Hz', () => {
-    expect(CONCERT_PITCH_BASE).toBe(174.61);
-    expect(CONCERT_PITCH_BASE * 2 ** (400 / 1200)).toBeCloseTo(220, 1);
-    expect(isConcertPitch(174.61)).toBe(true);
-    expect(isConcertPitch(175)).toBe(false);
-    expect(formatBase(174.61)).toBe('174.61');
+  it('knows concert pitch: the base that puts ε1 at 220 Hz, as every demo plays it', () => {
+    expect(CONCERT_PITCH_BASE).toBe(173.83);
+    expect(noteFrequency(parseNote('ε1')!, CONCERT_PITCH_BASE)).toBeCloseTo(220, 2);
+    expect(isConcertPitch(173.83)).toBe(true);
+    expect(isConcertPitch(174.61)).toBe(false);
+    expect(formatBase(173.83)).toBe('173.83');
     expect(formatBase(200)).toBe('200');
   });
 
