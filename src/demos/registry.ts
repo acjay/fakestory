@@ -17,6 +17,7 @@ import { HarmonicCompatibilityDemo } from './harmonicCompatibility/HarmonicCompa
 import { ClangDemo } from './clang/ClangDemo';
 import { HarmonicToneDemo } from './harmonicTone/HarmonicToneDemo';
 import { IntervalLinesDemo } from './intervalLines/IntervalLinesDemo';
+import { KeyboardDemo } from './keyboard/KeyboardDemo';
 import { NoteButtonsDemo } from './noteButtons/NoteButtonsDemo';
 import { NumberLineDemo } from './numberLine/NumberLineDemo';
 import { PureToneDemo } from './pureTone/PureToneDemo';
@@ -133,6 +134,24 @@ export const DEMOS: Record<string, DemoEntry> = {
     parameters: [],
     variants: [],
     Component: ClangDemo,
+  },
+
+  keyboard: {
+    title: 'Keyboard',
+    description:
+      'One octave of a piano keyboard that plays a scale, lighting each key in turn: the diatonic scale on the white keys, or the chromatic scale on every key. Any key plays when pressed.',
+    parameters: [
+      {
+        name: 'scale',
+        values: 'diatonic, chromatic',
+        description: 'Which scale Play plays: the white keys, C to C (default), or every key.',
+      },
+    ],
+    variants: [
+      { name: 'The diatonic scale', query: 'scale=diatonic', title: 'The diatonic scale' },
+      { name: 'The chromatic scale', query: 'scale=chromatic', title: 'The chromatic scale' },
+    ],
+    Component: KeyboardDemo,
   },
 
   'scale-generator': {
