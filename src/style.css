@@ -851,7 +851,8 @@ body {
 .hero,
 .reading > *,
 .section-page-part,
-.section-page-links {
+.section-page-links,
+.site-footer {
   max-width: 680px;
   margin-left: auto;
   margin-right: auto;
@@ -1040,5 +1041,28 @@ body {
 @media (prefers-color-scheme: dark) {
   .header-menu-preview {
     border-color: #46524b;
+  }
+}
+
+/* The foot of every page: the copyright, small and quiet. */
+.site-footer {
+  margin-top: 0;
+  margin-bottom: 32px;
+  padding-top: 16px;
+  border-top: 1px solid #d4d6cf;
+  color: #5c6760;
+}
+.site-footer p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.site-footer a {
+  color: inherit;
+}
+@media (prefers-color-scheme: dark) {
+  .site-footer {
+    border-color: #46524b;
+    color: #b4c0b8;
   }
 }
