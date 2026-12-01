@@ -4,7 +4,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { renderStoryMarkdown } from '../scripts/markdown.ts';
-import type { Block, RichText, Story } from '../src/model.ts';
+import { storyFrom } from '../src/annotations.ts';
+import type { Block, RichText, Story, StoredStory } from '../src/model.ts';
 
 const text = (content: string, extra: Partial<RichText> = {}): RichText => ({
   type: 'text',
@@ -184,7 +185,7 @@ describe('content/story.md', () => {
   const content = join(import.meta.dirname, '..', 'content');
 
   it.runIf(existsSync(join(content, 'story.json')))('matches content/story.json', () => {
-    const snapshot = JSON.parse(readFileSync(join(content, 'story.json'), 'utf8')) as Story;
+    const snapshot = storyFrom(JSON.parse(readFileSync(join(content, 'story.json'), 'utf8')) as StoredStory);
     const markdown = readFileSync(join(content, 'story.md'), 'utf8');
 
     // If this fails, re-run the import, or render story.md from story.json

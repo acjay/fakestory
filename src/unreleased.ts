@@ -1,7 +1,7 @@
 /**
- * Unreleased parts: the author marks a part's heading in Notion
- * with an "Unreleased:" comment (see scripts/unreleased.ts), and the import
- * sets `unreleased` on it. Such a part keeps its heading and introduction,
+ * Unreleased parts: the author marks a part's heading in Notion with an
+ * "Unreleased:" comment, which sets `unreleased` on it as the story loads
+ * (see src/annotations.ts). Such a part keeps its heading and introduction,
  * followed by a "Coming soon" callout that lists its sections' titles.
  *
  * A section can be marked the same way, in a part that's released: it keeps

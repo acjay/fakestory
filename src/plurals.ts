@@ -2,7 +2,7 @@
  * English plurals, for glossary terms: a term is named in the singular, and
  * found in the text in either form. Simple rules for the regular plurals,
  * which cover most music terms ("fifths", "frequencies", "pitches"); a term
- * the rules get wrong can opt out with "(sic)" (see scripts/glossary.ts).
+ * the rules get wrong can opt out with "(sic)" (see src/annotations.ts).
  */
 
 /** Words that look plural but aren't, or are the same in both. */

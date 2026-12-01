@@ -26,12 +26,11 @@
 import { mkdir, rename, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 
-import type { Block, RichText, Story } from '../src/model.ts';
-import { markUnreleased, selectUnreleased } from './unreleased.ts';
-import { anchorDynamics, selectDynamics } from './dynamic.ts';
+import { interpretAnnotations } from '../src/annotations.ts';
+import type { Block, RichText, StoredStory } from '../src/model.ts';
+import { findAnchors, firstComments, type NotionComment } from './anchors.ts';
+import { anchorAnnotations, selectAnnotations, type BlockComment } from './annotations.ts';
 import { renderStoryMarkdown } from './markdown.ts';
-import { anchorFootnotes, findAnchors, selectFootnotes, type NotionComment } from './footnotes.ts';
-import { buildGlossary, selectGlossary } from './glossary.ts';
 import { localizeImages, writeImages } from './images.ts';
 import { publishedStory, serializeStory } from './snapshot.ts';
 
@@ -63,40 +62,39 @@ async function importNotion() {
   const blocks = await client.tree(pageId, (count) => status.update(`Fetching blocks… ${count} so far`));
   status.done(`Fetched ${plural(countBlocks(blocks), 'block')}`);
 
-  // 2. Footnotes: anchors come from the page Markdown, note text from the
-  //    comments on each anchored block.
+  // 2. Annotations (footnotes and the like): anchors come from the page
+  //    Markdown, and what they say from the comments on each anchored block.
   status.update('Fetching page Markdown…');
   const markdown = await client.pageMarkdown(pageId);
   const anchors = findAnchors(markdown.markdown);
   status.done(`Fetched page Markdown: ${plural(anchors.length, 'commented span')}`);
 
   const commentedBlocks = [...new Set(anchors.map((anchor) => anchor.blockId))];
-  const comments: NotionComment[] = [];
+  const comments: BlockComment[] = [];
   for (const [index, blockId] of commentedBlocks.entries()) {
     status.update(`Fetching comments… block ${index + 1} of ${commentedBlocks.length}`);
-    comments.push(...(await client.comments(blockId)));
+    comments.push(...(await client.comments(blockId)).map((comment) => ({ ...comment, block_id: blockId })));
   }
   status.done(`Fetched ${plural(comments.length, 'comment')} from ${plural(commentedBlocks.length, 'block')}`);
 
-  const footnotes = anchorFootnotes(blocks, anchors, selectFootnotes(comments));
-  const dynamics = anchorDynamics(footnotes.blocks, anchors, selectDynamics(comments));
-  const unreleased = markUnreleased(dynamics.blocks, anchors, selectUnreleased(comments));
-  const glossary = buildGlossary(anchors, selectGlossary(comments));
+  const annotations = selectAnnotations(comments);
+  const anchored = anchorAnnotations(blocks, anchors, annotations);
 
   // 3. Images: downloaded now, written only once the import is known to be complete.
-  const images = await localizeImages(unreleased.blocks, fetch, (done, total) =>
+  const images = await localizeImages(anchored.blocks, fetch, (done, total) =>
     status.update(`Downloading images… ${done} of ${total}`),
   );
   status.done(`Downloaded ${plural(images.files.length, 'image')}`);
 
-  const story: Story = { title, blocks: images.blocks, glossary: glossary.glossary, footnotes: footnotes.footnotes };
+  // What the site will make of the annotations, to check them now.
+  const stored: StoredStory = { title, blocks: images.blocks, annotations };
+  const { story, problems: annotationProblems } = interpretAnnotations(stored);
 
   // 4. Report. Counts and IDs only, never story text, so the output is safe to share.
   console.log('');
   console.log('Block counts:', countBlockTypes(blocks));
-  console.log(`Footnotes anchored: ${Object.keys(story.footnotes).length}.`);
-  console.log(`Dynamic numbers marked: ${dynamics.count}.`);
-  console.log(`Parts and sections unreleased: ${unreleased.count}.`);
+  console.log('Annotations:', countAnnotations(annotations));
+  console.log(`Footnotes: ${Object.keys(story.footnotes).length}.`);
   console.log(`Glossary entries: ${Object.keys(story.glossary).length}.`);
   if (images.uncaptioned.length > 0) {
     console.warn(
@@ -107,10 +105,9 @@ async function importNotion() {
 
   // 5. Save, but never pass off a partial snapshot as complete.
   const problems = [
-    ...incompleteSnapshotProblems(markdown, footnotes.problems),
-    ...dynamics.problems,
-    ...unreleased.problems,
-    ...glossary.problems,
+    ...incompleteSnapshotProblems(markdown, anchored.problems),
+    ...annotationProblems,
+    ...renamedAnnotationProblems(comments),
     ...images.problems,
   ];
   for (const problem of problems) {
@@ -125,7 +122,7 @@ async function importNotion() {
   }
 
   await writeImages(dirname(STORY_FILE), images.files);
-  await writeStory(story);
+  await writeStory(stored);
   console.log(
     `Saved ${relative(process.cwd(), STORY_FILE)} and story.md, with ${plural(images.files.length, 'image')} in content/images/`,
   );
@@ -202,10 +199,11 @@ function createStatus() {
  * interrupted run never leaves a half-written snapshot, and the last good
  * snapshot survives until a new one is complete.
  */
-async function writeStory(story: Story) {
+async function writeStory(stored: StoredStory) {
+  const published = publishedStory(stored);
   const files = [
-    { path: STORY_FILE, contents: serializeStory(story) },
-    { path: MARKDOWN_FILE, contents: renderStoryMarkdown(publishedStory(story)) },
+    { path: STORY_FILE, contents: serializeStory(published) },
+    { path: MARKDOWN_FILE, contents: renderStoryMarkdown(interpretAnnotations(published).story) },
   ];
 
   await mkdir(dirname(STORY_FILE), { recursive: true });
@@ -216,6 +214,25 @@ async function writeStory(story: Story) {
   for (const file of files) {
     await rename(`${file.path}.tmp`, file.path);
   }
+}
+
+/**
+ * Comments in an earlier form that no longer counts: "Coming soon" is now
+ * "Unreleased:". Left alone, the import would release the part it's on.
+ */
+export function renamedAnnotationProblems(comments: NotionComment[]): string[] {
+  return [...firstComments(comments)]
+    .filter(([, comment]) => /^\s*coming soon\s*$/i.test(comment.rich_text.map((run) => run.plain_text).join('')))
+    .map(([id]) => `Comment ${id} says "Coming soon": write "Unreleased:" instead.`);
+}
+
+/** How many annotations of each kind, e.g. { footnote: 30, glossary: 12 }. */
+function countAnnotations(annotations: StoredStory['annotations'] = {}): Record<string, number> {
+  const counts: Record<string, number> = {};
+  for (const { name } of Object.values(annotations)) {
+    counts[name] = (counts[name] ?? 0) + 1;
+  }
+  return counts;
 }
 
 function plural(count: number, noun: string): string {

@@ -7,7 +7,7 @@
  * popup instead of a new one, with a back button to where the reader came
  * from, so they can drill down through definitions and find their way back.
  *
- * Entries come from "Glossary: " comments in Notion (scripts/glossary.ts).
+ * Entries come from "Glossary: " comments in Notion (src/annotations.ts).
  */
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
