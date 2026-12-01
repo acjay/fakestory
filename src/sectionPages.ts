@@ -6,7 +6,7 @@
  * before the first heading is the opening page.
  */
 
-import { isUnreleased } from './comingSoon';
+import { isLeftOut } from './unreleased';
 import type { Block } from './model';
 import { textOf, type StoryLinks } from './storyLinks';
 
@@ -33,8 +33,8 @@ export function sectionPages(blocks: Block[], links: Pick<StoryLinks, 'anchorFor
   for (const block of blocks) {
     const anchor = links.anchorFor(block.id);
     const isPart = block.type === 'heading_1';
-    // A section left out (coming soon) stays on its part's page, for its anchor.
-    const isSection = block.type === 'heading_2' && !isUnreleased(block);
+    // A section left out (unreleased) stays on its part's page, for its anchor.
+    const isSection = block.type === 'heading_2' && !isLeftOut(block);
 
     if ((isPart || isSection) && anchor) {
       const title = textOf(block).trim();

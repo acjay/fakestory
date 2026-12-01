@@ -220,7 +220,7 @@ describe('interpreting annotations', () => {
         u3: annotation('Unreleased:', 'paragraph'),
       });
 
-      expect(story.blocks.map((block) => block.coming_soon)).toEqual([true, true, undefined]);
+      expect(story.blocks.map((block) => block.unreleased)).toEqual([true, true, undefined]);
       expect(problems).toEqual(["Unreleased u3 in block paragraph: not on a part's or a section's heading."]);
     });
   });

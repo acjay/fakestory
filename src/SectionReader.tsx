@@ -16,7 +16,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { flushSync } from 'react-dom';
 
 import { Blocks } from './BlockView';
-import { isUnreleased, revealsUnreleased, useComingSoon } from './comingSoon';
+import { isLeftOut, revealsUnreleased, useUnreleased } from './unreleased';
 import { GlossaryPage } from './glossary';
 import { storyContents } from './contents';
 import { InStoryContext } from './demos/inStory';
@@ -38,15 +38,15 @@ import { buildStoryLinks, StoryLinksProvider, type StoryLinks } from './storyLin
 
 /** `pageId` is the page to open on, from the address; null for the opening page. */
 export function SectionReader({ story: fullStory, pageId: initialPageId }: { story: Story; pageId: string | null }) {
-  const story = useComingSoon(fullStory);
+  const story = useUnreleased(fullStory);
   const links = useMemo(() => buildStoryLinks(story.blocks), [story.blocks]);
   const contents = useMemo(() => storyContents(story.blocks, links), [story.blocks, links]);
   const pages = useMemo(() => sectionPages(story.blocks, links, story.title), [story.blocks, links, story.title]);
   const pageOf = useMemo(() => pagesByAnchor(pages, links), [pages, links]);
 
-  // Sections left out (their part coming soon): links to them go to their part's page, with no place on it.
+  // Sections left out (their part unreleased): links to them go to their part's page, with no place on it.
   const leftOut = useMemo(
-    () => new Set(story.blocks.filter(isUnreleased).flatMap((block) => links.anchorFor(block.id) ?? [])),
+    () => new Set(story.blocks.filter(isLeftOut).flatMap((block) => links.anchorFor(block.id) ?? [])),
     [story.blocks, links],
   );
 
@@ -57,7 +57,7 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
   const isGlossary = pageId === GLOSSARY_PAGE;
 
   // An address naming a place rather than a page (e.g. a section of a part
-  // that's coming soon) opens the page it's on; an unknown one, the first.
+  // that's unreleased) opens the page it's on; an unknown one, the first.
   const resolvedId = pages.some((each) => each.id === pageId) ? pageId : pageId && pageOf.get(pageId);
   const index = Math.max(
     0,

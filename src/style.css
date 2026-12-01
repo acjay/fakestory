@@ -1008,26 +1008,26 @@ body {
   }
 }
 
-/* A part that's coming soon (see comingSoon.ts): the yellow callout, titled. */
-.coming-soon .callout-body > p {
+/* A part that's unreleased (see unreleased.ts): the yellow callout, titled. */
+.unreleased .callout-body > p {
   margin: 0 0 8px;
 }
-.coming-soon-title {
+.unreleased-title {
   font-weight: 700;
 }
-.coming-soon-sections {
+.unreleased-sections {
   color: #5c6760;
   font-size: 15px;
 }
-.coming-soon-preview {
+.unreleased-preview {
   margin-top: 12px !important;
   font-size: 13px;
   font-style: italic;
   color: #5c6760;
 }
 @media (prefers-color-scheme: dark) {
-  .coming-soon-sections,
-  .coming-soon-preview {
+  .unreleased-sections,
+  .unreleased-preview {
     color: #b4c0b8;
   }
 }

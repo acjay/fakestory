@@ -16,7 +16,7 @@
  * - `Glossary (use: name; also: other, names; sic): definition` on a term
  *   where the story introduces it (src/glossary.tsx).
  * - `Unreleased:` on a part's or a section's heading: left out until it's
- *   ready (src/comingSoon.ts).
+ *   ready (src/unreleased.ts).
  *
  * Anything else is kept, and ignored.
  */
@@ -84,14 +84,12 @@ export function interpretAnnotations(stored: StoredStory): Interpreted {
         glossary.add(label, text, annotation);
         break;
 
-      // "Coming soon" was this kind's earlier name.
-      case 'unreleased':
-      case 'coming-soon': {
+      case 'unreleased': {
         const heading = blocks.find((block) => sameId(block.id, annotation.block));
         if (!heading || (heading.type !== 'heading_1' && heading.type !== 'heading_2')) {
           problems.push(`${label}: not on a part's or a section's heading.`);
         } else {
-          heading.coming_soon = true;
+          heading.unreleased = true;
         }
         break;
       }
@@ -226,7 +224,7 @@ function plainText(runs: RichText[]): string {
   return runs.map((run) => run.plain_text).join('');
 }
 
-/** "coming-soon" → "Coming soon", for problems. */
+/** "demo-link" → "Demo link", for problems. */
 function titleCase(name: string): string {
   const words = name.replace(/-/g, ' ');
   return words.charAt(0).toUpperCase() + words.slice(1);

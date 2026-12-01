@@ -79,10 +79,10 @@ export type Block = {
   children?: Block[];
 
   /** Our extension: a part (heading_1) or section (heading_2) marked "Unreleased:" in Notion (see annotations.ts). */
-  coming_soon?: boolean;
+  unreleased?: boolean;
 
   /** Our extension: a section heading kept only for the table of contents, its section left out. */
-  unreleased?: boolean;
+  left_out?: boolean;
 
   [typeKey: string]: unknown;
 };
