@@ -18,7 +18,14 @@
     "not_found_handling": "none",
   },
 
-  // Production at fakestory.<account>.workers.dev; previews get their own URLs.
+  // Production at https://fakestory.music, a Custom Domain: Cloudflare creates its
+  // DNS record and certificate on deploy. The domain must be an active zone in
+  // this Cloudflare account (see docs/hosting.md). Previews don't use it: they
+  // stay on workers.dev.
+  "routes": [{ "pattern": "fakestory.music", "custom_domain": true }],
+
+  // Production also stays at fakestory.<account>.workers.dev, where the story's
+  // existing demo embeds point; previews get their own URLs there.
   "workers_dev": true,
   "preview_urls": true,
 

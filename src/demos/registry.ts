@@ -13,6 +13,7 @@
 import type { ComponentType } from 'react';
 
 import { CircleOfFifthsDemo } from './circleOfFifths/CircleOfFifthsDemo';
+import { HarmonicCompatibilityDemo } from './harmonicCompatibility/HarmonicCompatibilityDemo';
 import { ClangDemo } from './clang/ClangDemo';
 import { HarmonicToneDemo } from './harmonicTone/HarmonicToneDemo';
 import { IntervalLinesDemo } from './intervalLines/IntervalLinesDemo';
@@ -94,6 +95,36 @@ export const DEMOS: Record<string, DemoEntry> = {
       { name: 'All 16 harmonics', query: 'through=16' },
     ],
     Component: HarmonicToneDemo,
+  },
+
+  'harmonic-compatibility': {
+    title: 'Harmonic compatibility',
+    description:
+      'Two harmonic tones, a root and a multiple of it: hear them together, and see which of their harmonics share a frequency.',
+    parameters: [
+      { name: 'root', values: '80–400', description: 'The root’s frequency in hertz. Default 100.' },
+      {
+        name: 'ratio',
+        values: '0.5–3, or e.g. 3:2',
+        description: 'The second note’s frequency over the root’s, as a number or a ratio. Default 3:2.',
+      },
+      {
+        name: 'profile',
+        values: 'sawtooth, square, triangle',
+        description: 'The root’s harmonic recipe: all harmonics at 1/n, odd at 1/n, or odd at 1/n². Default sawtooth.',
+      },
+      {
+        name: 'profile2',
+        values: 'sawtooth, square, triangle',
+        description: 'The second note’s recipe. Default sawtooth.',
+      },
+    ],
+    variants: [
+      { name: 'An octave', query: 'ratio=2:1' },
+      { name: 'A major third', query: 'ratio=5:4' },
+      { name: 'Slightly out of tune', query: 'ratio=1.51' },
+    ],
+    Component: HarmonicCompatibilityDemo,
   },
 
   clang: {
@@ -436,13 +467,13 @@ export const DEMOS: Record<string, DemoEntry> = {
 };
 
 /**
- * Hosts whose /demos/ URLs are ours: production on Cloudflare, plus
- * `fakestory.music`, a placeholder for a future custom domain. The page's own
- * host also counts, for local development and preview builds. Embeds in the
- * story should point at production, e.g.
- * https://fakestory.alanjay1.workers.dev/demos/harmonic-tone/.
+ * Hosts whose /demos/ URLs are ours: production, at its custom domain and at
+ * its workers.dev address, where the story's earlier embeds point. The page's
+ * own host also counts, for local development and preview builds. Embeds in
+ * the story should point at production, e.g.
+ * https://fakestory.music/demos/harmonic-tone/.
  */
-export const DEMO_HOSTS = ['fakestory.alanjay1.workers.dev', 'fakestory.music'];
+export const DEMO_HOSTS = ['fakestory.music', 'fakestory.alanjay1.workers.dev'];
 
 const DEMO_PATH = /^\/demos\/([a-z0-9-]+)\/?$/;
 
