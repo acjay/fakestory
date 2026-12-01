@@ -1,5 +1,6 @@
+import { storyFrom } from './annotations';
 import { fixture } from './fixture';
-import type { Story } from './model';
+import type { Story, StoredStory } from './model';
 
 /**
  * The published story, if there is one: content/story.json, written by
@@ -8,10 +9,16 @@ import type { Story } from './model';
  * committed story. Until the first import, there's no file, and the reader
  * shows the invented fixture instead.
  */
-const published = import.meta.glob<Story>('/content/story.json', { eager: true, import: 'default' });
+const published = import.meta.glob<StoredStory>('/content/story.json', { eager: true, import: 'default' });
+
+/** The story as saved, before its annotations are turned into footnotes and the like. */
+const stored: StoredStory | undefined = published['/content/story.json'];
+
+// Interpreted once: the story never changes while the site runs.
+const story = stored ? storyFrom(stored) : fixture;
 
 export function currentStory(): Story {
-  return published['/content/story.json'] ?? fixture;
+  return story;
 }
 
 /** Kept async so the reader could load content lazily later without changing callers. */

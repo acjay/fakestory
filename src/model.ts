@@ -38,6 +38,33 @@ export type RichText = {
    * the importer from "Dynamic: " comments (see src/music/dynamicNumbers.ts).
    */
   dynamic?: string;
+
+  /**
+   * Our extension: the annotations anchored to this run, by ID (see
+   * `Annotation`). Set by the importer; the reader derives `footnote` and
+   * `dynamic` from them (see src/annotations.ts).
+   */
+  annotation_ids?: string[];
+};
+
+/**
+ * A Notion comment that tells the site to do something, e.g. "Footnote: …" or
+ * "Glossary (use: scale): …" (see scripts/annotations.ts for the format).
+ * Saved whether or not the site knows its kind yet, so a new kind needs no
+ * re-import.
+ */
+export type Annotation = {
+  /** Its kind, as a lowercase slug, e.g. "footnote" or "unreleased". */
+  name: string;
+
+  /** What's in its parentheses: flags (`true`) and values, by lowercase key. */
+  attributes?: Record<string, string | true>;
+
+  /** The rich text after the colon, possibly empty. */
+  body: RichText[];
+
+  /** The block its comment is on. Its words, if any, carry its ID in `RichText.annotation_ids`. */
+  block: string;
 };
 
 /**
@@ -51,7 +78,7 @@ export type Block = {
   has_children?: boolean;
   children?: Block[];
 
-  /** Our extension: a part (heading_1) marked "Coming soon" in Notion (see comingSoon.ts). */
+  /** Our extension: a part (heading_1) or section (heading_2) marked "Unreleased:" in Notion (see annotations.ts). */
   coming_soon?: boolean;
 
   /** Our extension: a section heading kept only for the table of contents, its section left out. */
@@ -87,3 +114,14 @@ export type Story = References & {
   title: string;
   blocks: Block[];
 };
+
+/**
+ * The story as the import saves it (content/story.json): blocks and
+ * annotations, which the reader turns into a `Story` (src/annotations.ts).
+ * Snapshots from before annotations have the footnotes and glossary instead.
+ */
+export type StoredStory = {
+  title: string;
+  blocks: Block[];
+  annotations?: Record<string, Annotation>;
+} & Partial<References>;

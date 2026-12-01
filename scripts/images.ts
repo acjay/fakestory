@@ -17,7 +17,7 @@ import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 import type { Block, RichText } from '../src/model.ts';
-import { normalizeId } from './footnotes.ts';
+import { normalizeId } from './anchors.ts';
 
 /** File extensions for the image types we accept, by Content-Type. */
 const EXTENSIONS: Record<string, string> = {

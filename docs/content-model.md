@@ -29,9 +29,9 @@ The story's notes are currently Notion comments. Whether they can be migrated de
 
 ### Decisions
 
-- **Only comments that start with `Footnote: ` are footnotes.** Everything else is an editorial note and is never published. The prefix is removed from the rendered note.
-- **Only a thread's first comment can be a footnote.** Replies are discussion and are never published (for example, an `Idea: ...` reply under a footnote).
-- **The block tree is the source of truth; page Markdown is used only to locate footnote anchors.** Each anchor's `discussion://PAGE/BLOCK/DISCUSSION` URL names its block. The importer finds the span's text among that block's rich-text runs (using its position in the Markdown paragraph when the phrase repeats) and splits runs so the footnote covers exactly those words. Rendering from Markdown was rejected: it lacks per-block IDs (needed for stable links and per-block diffs), can be truncated or omit unknown blocks, and would need a parser for an evolving format.
+- **Comments of the form `Name (attributes): body` are annotations, saved generically** (scripts/annotations.ts), and the site decides what each kind does as the story loads (src/annotations.ts). `Footnote: ` makes a footnote, with the prefix removed from the rendered note. Unknown kinds are kept, so a new kind needs no re-import. Comments of any other form are editorial notes and are never published.
+- **Only a thread's first comment can be an annotation.** Replies are discussion and are never published (for example, an `Idea: ...` reply under a footnote).
+- **The block tree is the source of truth; page Markdown is used only to locate annotation anchors.** Each anchor's `discussion://PAGE/BLOCK/DISCUSSION` URL names its block. The importer finds the span's text among that block's rich-text runs (using its position in the Markdown paragraph when the phrase repeats) and splits runs so the annotation covers exactly those words, listing its ID in the runs' `annotation_ids`. Rendering from Markdown was rejected: it lacks per-block IDs (needed for stable links and per-block diffs), can be truncated or omit unknown blocks, and would need a parser for an evolving format.
 - **Resolved comments are ignored.** That matches what the API returns anyway, since it only lists open comments.
 
 ## Before a real reader or preview

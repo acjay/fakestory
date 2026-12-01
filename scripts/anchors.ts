@@ -1,31 +1,24 @@
 /**
- * Footnote import: turns Notion comments into footnotes anchored to exact text.
+ * Comment anchors: which words in the block tree each Notion comment is on.
  *
  * Notion's block API doesn't say which words a comment is attached to, but the
  * page Markdown does, by wrapping them in a span:
  *
  *   As they say, <span discussion-urls="discussion://PAGE/BLOCK/DISCUSSION">“the map…”</span>
  *
- * So the import has three steps, run in this order:
+ * So the import:
  *
- *   1. `findAnchors`: find every commented span in the page Markdown.
- *   2. `selectFootnotes`: decide which discussions are footnotes, from their comments.
- *   3. `anchorFootnotes`: mark the anchored words in the block tree, splitting
+ *   1. `findAnchors`: finds every commented span in the page Markdown;
+ *   2. reads the comments as annotations (scripts/annotations.ts);
+ *   3. `markAnchor`: marks each annotation's words in the block tree, splitting
  *      rich-text runs where an anchor starts or ends mid-run.
  *
  * The block tree stays the source of truth; Markdown is only used to locate
  * anchors. Anything that can't be matched is reported, never silently dropped.
  * Problems mention IDs only, never story text, so they're safe to print.
- *
- * Editorial rules (see docs/content-model.md):
- *   - Only an open discussion whose first comment starts with "Footnote: " is a footnote.
- *   - Replies, and comments without the prefix, are never published.
- *   - The prefix is removed from the rendered note.
  */
 
 import type { Block, RichText } from '../src/model.ts';
-
-export const FOOTNOTE_PREFIX = 'Footnote: ';
 
 // ---------------------------------------------------------------------------
 // 1. Find anchors in the page Markdown
@@ -159,7 +152,7 @@ function decodeEntities(text: string): string {
 }
 
 // ---------------------------------------------------------------------------
-// 2. Select footnotes from comments
+// 2. Comments (read as annotations: see scripts/annotations.ts)
 // ---------------------------------------------------------------------------
 
 /** The parts of a Notion comment we use. */
@@ -169,13 +162,9 @@ export type NotionComment = {
   rich_text: RichText[];
 };
 
-/**
- * Pick the discussions that are footnotes, and their note text. A discussion
- * is a footnote only if its first comment starts with "Footnote: ".
- */
 /** The earliest comment in each discussion, by discussion ID: the one that says what it is. */
-export function firstComments(comments: NotionComment[]): Map<string, NotionComment> {
-  const first = new Map<string, NotionComment>();
+export function firstComments<Comment extends NotionComment>(comments: Comment[]): Map<string, Comment> {
+  const first = new Map<string, Comment>();
   for (const comment of comments) {
     const id = normalizeId(comment.discussion_id);
     const current = first.get(id);
@@ -187,19 +176,7 @@ export function firstComments(comments: NotionComment[]): Map<string, NotionComm
   return first;
 }
 
-export function selectFootnotes(comments: NotionComment[]): Record<string, RichText[]> {
-  const footnotes: Record<string, RichText[]> = {};
-  for (const [id, comment] of firstComments(comments)) {
-    const text = comment.rich_text.map((run) => run.plain_text).join('');
-
-    if (text.startsWith(FOOTNOTE_PREFIX)) {
-      footnotes[id] = removeLeadingCharacters(comment.rich_text, FOOTNOTE_PREFIX.length);
-    }
-  }
-
-  return footnotes;
-}
-
+/** Runs without their first `count` characters, e.g. an annotation's "Footnote: ". */
 export function removeLeadingCharacters(runs: RichText[], count: number): RichText[] {
   const result: RichText[] = [];
   let remaining = count;
@@ -222,61 +199,11 @@ export function removeLeadingCharacters(runs: RichText[], count: number): RichTe
 // 3. Mark anchored text in the block tree
 // ---------------------------------------------------------------------------
 
-export type AnchorResult = {
-  /** A copy of the block tree with `footnote` set on anchored runs. */
-  blocks: Block[];
-
-  /** The footnotes that were anchored. Unanchored footnotes are left out. */
-  footnotes: Record<string, RichText[]>;
-
-  /** Anything that couldn't be matched, described by ID only. */
-  problems: string[];
-};
-
-export function anchorFootnotes(
-  blocks: Block[],
-  anchors: MarkdownAnchor[],
-  footnotes: Record<string, RichText[]>,
-): AnchorResult {
-  const tree = structuredClone(blocks);
-  const blocksById = indexBlocks(tree);
-  const anchored: Record<string, RichText[]> = {};
-  const problems: string[] = [];
-  const failed = new Set<string>();
-
-  for (const anchor of anchors) {
-    // Discussions that aren't footnotes are ordinary comments: skip them.
-    for (const footnoteId of anchor.discussionIds.filter((id) => id in footnotes)) {
-      const problem = markAnchor(blocksById.get(anchor.blockId), anchor, { key: 'footnote', value: footnoteId });
-
-      if (problem) {
-        problems.push(`Footnote ${footnoteId} in block ${anchor.blockId}: ${problem}`);
-        failed.add(footnoteId);
-      } else {
-        anchored[footnoteId] = footnotes[footnoteId];
-      }
-    }
-  }
-
-  // E.g. a footnote comment on a whole block rather than on selected text.
-  for (const footnoteId of Object.keys(footnotes)) {
-    if (!(footnoteId in anchored) && !failed.has(footnoteId)) {
-      problems.push(`Footnote ${footnoteId}: no anchored text found in the page Markdown.`);
-    }
-  }
-
-  return { blocks: tree, footnotes: anchored, problems };
-}
-
-/** Mark one anchor's runs within its block. Returns a problem, or null on success. */
-/** What to set on the runs an anchor covers: a footnote's ID, or a dynamic number's expression. */
-export type RunMark = { key: 'footnote' | 'dynamic'; value: string };
-
 /**
- * Mark the text an anchor covers in its block, splitting runs at its edges.
- * Returns a problem, or null once marked.
+ * Mark the text an anchor covers in its block with an annotation's ID,
+ * splitting runs at its edges. Returns a problem, or null once marked.
  */
-export function markAnchor(block: Block | undefined, anchor: MarkdownAnchor, mark: RunMark): string | null {
+export function markAnchor(block: Block | undefined, anchor: MarkdownAnchor, id: string): string | null {
   if (!block) {
     return 'block not found.';
   }
@@ -303,12 +230,7 @@ export function markAnchor(block: Block | undefined, anchor: MarkdownAnchor, mar
     }
 
     const start = nthIndexOf(text, anchor.text, remaining);
-    const result = markRuns(slot.runs, start, start + anchor.text.length, mark);
-    if (typeof result === 'string') {
-      return result;
-    }
-
-    slot.replace(result);
+    slot.replace(markRuns(slot.runs, start, start + anchor.text.length, id));
     return null;
   }
 
@@ -340,32 +262,19 @@ function textSlots(block: Block): TextSlot[] {
   return [{ runs: data.rich_text, replace: (updated) => (data.rich_text = updated) }];
 }
 
-/**
- * Split runs at an anchor's edges and mark every run inside it. Returns the
- * new runs, or a problem if the anchor overlaps a different mark of the same
- * kind (e.g. another footnote).
- */
-function markRuns(runs: RichText[], start: number, end: number, mark: RunMark): RichText[] | string {
+/** Split runs at an anchor's edges and add the annotation's ID to every run inside it. */
+function markRuns(runs: RichText[], start: number, end: number, id: string): RichText[] {
   const split = splitRunsAt(splitRunsAt(runs, start), end);
 
   let offset = 0;
-  for (const run of split) {
+  return split.map((run) => {
     const runStart = offset;
     offset += run.plain_text.length;
 
     const overlapsAnchor = runStart < end && offset > start;
-    if (!overlapsAnchor) {
-      continue;
-    }
-
-    const existing = run[mark.key];
-    if (existing && existing !== mark.value) {
-      return `overlaps ${mark.key === 'footnote' ? 'footnote' : 'dynamic number'} ${existing}; kept the earlier one.`;
-    }
-    run[mark.key] = mark.value;
-  }
-
-  return split;
+    const ids = run.annotation_ids ?? [];
+    return overlapsAnchor && !ids.includes(id) ? { ...run, annotation_ids: [...ids, id] } : run;
+  });
 }
 
 /**

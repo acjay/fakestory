@@ -13,7 +13,7 @@
  * subtask 06.
  */
 
-import type { Block, Story } from '../src/model.ts';
+import type { Block, StoredStory } from '../src/model.ts';
 
 /** Fields every Notion block carries that the reader never uses. */
 const BOOKKEEPING = new Set([
@@ -28,7 +28,7 @@ const BOOKKEEPING = new Set([
   'request_id',
 ]);
 
-export function publishedStory(story: Story): Story {
+export function publishedStory<S extends StoredStory>(story: S): S {
   return { ...story, blocks: story.blocks.map(publishedBlock) };
 }
 
@@ -86,6 +86,6 @@ export function isSignedUrl(value: unknown): boolean {
 }
 
 /** The snapshot as committed: stable, readable JSON with a trailing newline. */
-export function serializeStory(story: Story): string {
+export function serializeStory(story: StoredStory): string {
   return `${JSON.stringify(publishedStory(story), null, 2)}\n`;
 }
