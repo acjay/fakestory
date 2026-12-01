@@ -25,7 +25,7 @@ describe('the base tone demo', () => {
 
     expect(html.match(/type="radio"/g)).toHaveLength(2);
     expect(html).toMatch(/base-tone-option is-chosen.*My own base tone/);
-    expect(html).toContain('Concert pitch: set A3 = ');
+    expect(html).toContain('A440 concert pitch: set A3 = ');
     expect(html).toContain('= 220 Hz');
   });
 });
