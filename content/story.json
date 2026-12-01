@@ -1805,21 +1805,12 @@
       }
     },
     {
-      "id": "e0fc12fb-740a-4e4f-97df-c472d5e4c29b",
+      "id": "4285fa8f-f6f5-8077-824b-f04dae67b3f2",
       "type": "embed",
       "has_children": false,
       "embed": {
-        "caption": []
-      }
-    },
-    {
-      "id": "3ff5fa8f-f6f5-8056-a6a6-c8f8f92cbfa7",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [],
-        "icon": null,
-        "color": "default"
+        "caption": [],
+        "url": "https://fakestory.alanjay1.workers.dev/demos/pure-tone/"
       }
     },
     {
@@ -2324,11 +2315,12 @@
       }
     },
     {
-      "id": "2aadf398-e205-4903-8abb-cf0047d60751",
+      "id": "4285fa8f-f6f5-8078-a8fe-d310e864bd5a",
       "type": "embed",
       "has_children": false,
       "embed": {
-        "caption": []
+        "caption": [],
+        "url": "https://fakestory.alanjay1.workers.dev/demos/clang/"
       }
     },
     {
@@ -2484,11 +2476,12 @@
       }
     },
     {
-      "id": "1655fa8f-f6f5-83c1-86a7-0192f53bf526",
+      "id": "4285fa8f-f6f5-808e-a13a-dca9855fe374",
       "type": "embed",
       "has_children": false,
       "embed": {
-        "caption": []
+        "caption": [],
+        "url": "https://fakestory.alanjay1.workers.dev/demos/harmonic-compatibility"
       }
     },
     {
@@ -2872,11 +2865,12 @@
       }
     },
     {
-      "id": "2d35fa8f-f6f5-8318-af6e-81402ac5f246",
+      "id": "4295fa8f-f6f5-806d-b258-defb15d1f342",
       "type": "embed",
       "has_children": false,
       "embed": {
-        "caption": []
+        "caption": [],
+        "url": "https://fakestory.alanjay1.workers.dev/demos/keyboard/?scale=diatonic&title=The%20diatonic%20scale"
       }
     },
     {
@@ -2908,31 +2902,12 @@
       }
     },
     {
-      "id": "1185fa8f-f6f5-80dc-b1ca-e8081dd99fa8",
-      "type": "paragraph",
+      "id": "4295fa8f-f6f5-80e4-928c-cec1ca2fd525",
+      "type": "embed",
       "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "(insert demo of keyboard with chromatic scale being played, keys highlighted as it plays)",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "(insert demo of keyboard with chromatic scale being played, keys highlighted as it plays)",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
+      "embed": {
+        "caption": [],
+        "url": "https://fakestory.alanjay1.workers.dev/demos/keyboard/?scale=chromatic&title=The%20chromatic%20scale"
       }
     },
     {
@@ -34765,8 +34740,8 @@
         }
       ]
     },
-    "scales": {
-      "name": "scales",
+    "scale": {
+      "name": "scale",
       "definition": [
         {
           "type": "text",

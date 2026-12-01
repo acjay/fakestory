@@ -90,7 +90,7 @@ A tone is a sound that has an identifiable *pitch*, which is its sense of relati
 
 The most basic tone is a pure tone, which can be modeled by a sine function with a single frequency. Sound is created by variations in sound pressure and the *frequency* of a pure tone is how many times per second the sound pressure drops and rises around its average level. Frequency is the main determinant of the quality of sound we hear as pitch. The size of those variations is called the *amplitude* of the wave, and determines how loud the sound is.
 
-*(Embedded file)*
+**Demo:** [pure-tone](https://fakestory.alanjay1.workers.dev/demos/pure-tone/) (pure-tone)
 
 ### Anatomy of a tone
 
@@ -116,7 +116,7 @@ Woodwind, brass, and string instruments naturally produce harmonic tones, as doe
 
 [^77972d32]: Saying “sounds metallic” actually gets the causality backwards. As it turns out, most objects in the world are not very resonant. Things like metal plates and solid blocks are some of the few things we normally encounter that are resonant and nonharmonic, so in our minds we think nonharmonic sounds are metallic, rather than metallic things sounding nonharmonic.
 
-*(Embedded file)*
+**Demo:** [clang](https://fakestory.alanjay1.workers.dev/demos/clang/) (clang)
 
 ### Sonic compatibility
 
@@ -124,7 +124,7 @@ Much could be said about tones on their own. This is what differentiates instrum
 
 But this series focuses on how tones work together. Tones that sound good together are called *consonant*, and those that don’t are *dissonant*. Generally, consonant combinations of tones tend to have strong overlap of their partials. For harmonic tones, the overlap is greatest when the fundamental frequencies of the tones are close to ratios with small, whole numbers. This is because the partials of each tone are related to their fundamental frequencies by whole numbers.
 
-*(Embedded file)*
+**Demo:** [harmonic-compatibility](https://fakestory.alanjay1.workers.dev/demos/harmonic-compatibility) (harmonic-compatibility)
 
 ### Harmonic instruments
 
@@ -151,11 +151,11 @@ Western music is based on the idea of scales, which are collections of possible 
 
 If you only count the white keys, you get a 7-note scale, called the diatonic scale.  These notes are unequally spaced. Some have a black key between them and some don't.
 
-*(Embedded file)*
+**Demo:** [The diatonic scale](https://fakestory.alanjay1.workers.dev/demos/keyboard/?scale=diatonic&title=The%20diatonic%20scale) (keyboard: `scale=diatonic`)
 
 If you count all of the keys, you get a 12-note scale, called the chromatic scale. These notes are equally spaced, either approximately or exactly, depending on choice of tuning. 
 
-(insert demo of keyboard with chromatic scale being played, keys highlighted as it plays)
+**Demo:** [The chromatic scale](https://fakestory.alanjay1.workers.dev/demos/keyboard/?scale=chromatic&title=The%20chromatic%20scale) (keyboard: `scale=chromatic`)
 
 Modern music uses both of these scales *at the same time*. Most songs are heavily based on the diatonic scale, but use the additional 5 notes from chromatic scale to make pieces more interesting, which is known as *chromaticism*. In diatonic music, the use of non-diatonic notes requires justification. If you take a music theory class, you learn a bunch of these techniques. 
 
@@ -1211,4 +1211,4 @@ There’s so much I had to omit to keep this project on track, which is worth fu
 
 **Pythagorean tuning** (also: 3-limit tuning): A process of generating a collection of notes. The process starts with a base tone. The second tone is a 3:2 frequency ratio above the base tone. The third tone is a 3:2 frequency ratio above the second tone. Following this process to 5 notes yields the common pentatonic scale. 7 notes yields the diatonic scale (specifically in the Lydian mode). 12 notes yields the chromatic scale.
 
-**scales**: A collection of pitches within an octave. A scale is defined by the gaps between its notes. The term can be used to describe a single series of pitches with a fixed starting pitch, or every possible rotation of a sequence of gaps. Sometimes the term *mode* is used for the first definition, and scale for the repeating sequence with no fixed starting note. We adopt this definition for The Fake Story of Music.
+**scale**: A collection of pitches within an octave. A scale is defined by the gaps between its notes. The term can be used to describe a single series of pitches with a fixed starting pitch, or every possible rotation of a sequence of gaps. Sometimes the term *mode* is used for the first definition, and scale for the repeating sequence with no fixed starting note. We adopt this definition for The Fake Story of Music.
