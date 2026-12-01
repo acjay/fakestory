@@ -55,7 +55,7 @@ Every demo works by mouse, touch and keyboard. Where a demo has keyboard shortcu
 
 ## Adding a demo
 
-1. Build it under `src/demos/<slug>/`, as a component that takes `params: URLSearchParams`.
+1. Build it under `src/demos/<slug>/`, as a component that takes `params: URLSearchParams`. Its styles go in a stylesheet beside it, e.g. `src/demos/keyboard/keyboard.css`, imported right after the shared `../demo.css`. Keep `demo.css` for what every demo shares (tokens, controls, the header, panels), so demos built at the same time don't conflict over it.
 2. Add it to `DEMOS` in `src/demos/registry.ts`, with a title, a one-line description and its parameters. These appear on the `/demos/` index.
 3. Add `demos/<slug>/index.html`, copied from an existing demo, with `data-demo="<slug>"`. The build picks it up automatically.
 4. After merging, embed its production URL in Notion. Embeds of it anywhere in the story now render the demo.

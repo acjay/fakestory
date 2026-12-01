@@ -1,6 +1,10 @@
 /*
  * The demos' shared look. Every demo uses these tokens and building blocks,
  * so they read as one family, inside the story and when embedded alone.
+ *
+ * Styles for one demo or view live beside it instead, e.g.
+ * keyboard/keyboard.css or views/OctaveCircle.css, and are imported after
+ * this file, so they come later in the cascade.
  */
 .demo {
   --demo-text: #1f2622;
