@@ -5,9 +5,13 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
 import { themeChoice } from './scripts/postcss-theme-choice';
+import { previewLink } from './scripts/previewLink';
 
-export default defineConfig({
+export default defineConfig(async () => ({
   plugins: [react()],
+
+  // On a preview build, its pull request, for the links menu (see scripts/previewLink.ts).
+  define: { __PREVIEW_LINK__: JSON.stringify(await previewLink()) },
 
   // Dark mode follows the reader's choice in the controls menu, as well as the system's.
   css: { postcss: { plugins: [themeChoice()] } },
@@ -24,7 +28,7 @@ export default defineConfig({
       },
     },
   },
-});
+}));
 
 /** Every demos/<slug>/index.html, keyed for the build as demos/<slug>. */
 function demoPages(): Record<string, string> {

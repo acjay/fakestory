@@ -1007,3 +1007,15 @@ body {
     color: #a5d1bb;
   }
 }
+
+/* On a preview build, its pull request, set apart above the site's own links. */
+.header-menu-preview {
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #d4d6cf;
+}
+@media (prefers-color-scheme: dark) {
+  .header-menu-preview {
+    border-color: #46524b;
+  }
+}
