@@ -1,0 +1,53 @@
+<!doctype html>
+<!--
+  The site's share image (public/share.png), shown in link previews: the site
+  header's brand (see .brand in src/style.css), scaled up. Rendered at
+  1200×630 by scripts/share-image.ts.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        display: grid;
+        place-items: center;
+        background: #f8f7f3;
+        color: #252725;
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+      }
+
+      /* The header's brand, about 5½ times its size. */
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 70px;
+        font-size: 84px;
+        font-weight: 700;
+        line-height: 1.15;
+      }
+      .mark {
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        width: 232px;
+        height: 232px;
+        border-radius: 50%;
+        background: #264c45;
+        color: #f8f7f3;
+        font-size: 168px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="brand">
+      <span class="mark">♫</span>
+      <span>The Fake Story<br />of Music</span>
+    </div>
+  </body>
+</html>

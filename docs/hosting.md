@@ -17,7 +17,8 @@ Builds show the story committed in `content/story.json` (or the invented fixture
 - `public/_headers`: HTTP headers for every page.
   - A strict Content Security Policy: only the site's own scripts, styles, fonts and images.
   - `frame-ancestors`: demo pages (`/demos/*`) may be embedded anywhere, which Notion needs; every other page may only be framed by the site itself.
-  - `X-Robots-Tag: noindex` everywhere until launch. `public/robots.txt` says the same.
+  - `X-Robots-Tag: noindex` everywhere until launch. `public/robots.txt` says the same, except to the link-preview fetchers of chat and social apps.
+- Link previews: every page carries Open Graph tags (title, description, address, image), written by the build for the story's pages (`src/shareTags.ts`) and fixed in `all/index.html` and `demos/index.html`. The image is `public/share.png`, rendered from `scripts/share-image.html` by `scripts/share-image.ts`. Apps cache previews, sometimes for days: Telegram's [@WebpageBot](https://t.me/WebpageBot) refreshes one, as do Facebook's [Sharing Debugger](https://developers.facebook.com/tools/debug/) and LinkedIn's [Post Inspector](https://www.linkedin.com/post-inspector/).
 - `.node-version`: the Node version builds use (22.18 or later, for the TypeScript build scripts).
 
 ## One-time setup in Cloudflare

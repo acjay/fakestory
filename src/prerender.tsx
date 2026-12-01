@@ -11,6 +11,7 @@ import { renderToString } from 'react-dom/server';
 import { currentStory } from './loadStory';
 import { SectionReader } from './SectionReader';
 import { GLOSSARY_PAGE, pageHref, pageTitle, sectionPages, START_PAGE } from './sectionPages';
+import { pageDescription, shareTags, SITE_DESCRIPTION } from './shareTags';
 import { buildStoryLinks } from './storyLinks';
 
 export type RenderedPage = {
@@ -18,6 +19,9 @@ export type RenderedPage = {
   path: string;
   title: string;
   html: string;
+
+  /** Tags for its <head>: what link previews show (see shareTags.ts). */
+  head: string;
 };
 
 export function renderPages(): RenderedPage[] {
@@ -31,16 +35,34 @@ export function renderPages(): RenderedPage[] {
       </StrictMode>,
     );
 
-  const sections = pages.map((page) => ({
-    path: pageHref(page.id),
-    title: pageTitle(page, story.title),
-    html: render(page.id === START_PAGE ? null : page.id),
-  }));
+  const sections = pages.map((page) => {
+    const path = pageHref(page.id);
+    const title = pageTitle(page, story.title);
+    // The opening page speaks for the whole story.
+    const description = page.id === START_PAGE ? SITE_DESCRIPTION : pageDescription(page.blocks);
+    return {
+      path,
+      title,
+      html: render(page.id === START_PAGE ? null : page.id),
+      head: shareTags({ title, path, description }),
+    };
+  });
 
   // The glossary's page, once there's a glossary.
   const glossary =
     Object.keys(story.glossary).length > 0
-      ? [{ path: pageHref(GLOSSARY_PAGE), title: `Glossary · ${story.title}`, html: render(GLOSSARY_PAGE) }]
+      ? [
+          {
+            path: pageHref(GLOSSARY_PAGE),
+            title: `Glossary · ${story.title}`,
+            html: render(GLOSSARY_PAGE),
+            head: shareTags({
+              title: `Glossary · ${story.title}`,
+              path: pageHref(GLOSSARY_PAGE),
+              description: `The terms used in ${story.title}, with what they mean.`,
+            }),
+          },
+        ]
       : [];
 
   return [...sections, ...glossary];

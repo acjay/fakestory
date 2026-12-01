@@ -17,6 +17,7 @@ describe('prerendered pages', () => {
     for (const page of sections.slice(1)) {
       expect(page.html).toContain('class="reading section-page"');
       expect(page.title).toMatch(/ · /);
+      expect(page.head).toContain(`<meta property="og:url" content="https://fakestory.music${page.path}" />`);
     }
   });
 
