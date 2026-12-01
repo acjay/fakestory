@@ -26,6 +26,7 @@ import { ReferencesProvider } from './references';
 import {
   allOnOnePageHref,
   GLOSSARY_PAGE,
+  NOT_FOUND_PAGE,
   pageHref,
   pageIdFromPath,
   pagesByAnchor,
@@ -57,14 +58,18 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
   const isGlossary = pageId === GLOSSARY_PAGE;
 
   // An address naming a place rather than a page (e.g. a section of a part
-  // that's unreleased) opens the page it's on; an unknown one, the first.
+  // that's unreleased) opens the page it's on; an unknown one says it's not found.
   const resolvedId = pages.some((each) => each.id === pageId) ? pageId : pageId && pageOf.get(pageId);
+  const isNotFound = !isGlossary && pageId !== null && !resolvedId;
   const index = Math.max(
     0,
     pages.findIndex((each) => each.id === (resolvedId ?? START_PAGE)),
   );
   const page = pages[index];
-  const currentId = isGlossary ? GLOSSARY_PAGE : page.id;
+
+  // Pages that aren't one of the story's sections.
+  const isOwnPage = isGlossary || isNotFound;
+  const currentId = isGlossary ? GLOSSARY_PAGE : isNotFound ? NOT_FOUND_PAGE : page.id;
 
   // Links within the story: to a place on this page, or to the page it's on.
   const pageLinks: StoryLinks = useMemo(
@@ -102,8 +107,12 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
 
   // The page's title in the browser.
   useEffect(() => {
-    document.title = isGlossary ? `Glossary · ${story.title}` : pageTitle(page, story.title);
-  }, [isGlossary, page, story.title]);
+    document.title = isGlossary
+      ? `Glossary · ${story.title}`
+      : isNotFound
+        ? notFoundTitle(story.title)
+        : pageTitle(page, story.title);
+  }, [isGlossary, isNotFound, page, story.title]);
 
   return (
     <ReferencesProvider value={{ glossary: story.glossary, footnotes: story.footnotes }}>
@@ -112,15 +121,15 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
           <SiteHeader
             contents={contents}
             hrefFor={(anchor) => pageHref(pageOf.get(anchor) ?? START_PAGE, leftOut.has(anchor) ? undefined : anchor)}
-            current={isGlossary || page.id === START_PAGE ? null : page.id}
+            current={isOwnPage || page.id === START_PAGE ? null : page.id}
             alternate={{
-              href: allOnOnePageHref(isGlossary || page.id === START_PAGE ? undefined : page.id),
+              href: allOnOnePageHref(isOwnPage || page.id === START_PAGE ? undefined : page.id),
               label: 'Read it all on one page',
             }}
             hasGlossary={Object.keys(story.glossary).length > 0}
             homeHref="/"
             pager={
-              isGlossary
+              isOwnPage
                 ? undefined
                 : {
                     previous: pages[index - 1] && {
@@ -137,6 +146,8 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
               <article>
                 <GlossaryPage />
               </article>
+            ) : isNotFound ? (
+              <NotFound />
             ) : (
               <article>
                 {page.id === START_PAGE ? (
@@ -158,6 +169,28 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
         </main>
       </StoryLinksProvider>
     </ReferencesProvider>
+  );
+}
+
+/** The browser's title for the not-found page. */
+export function notFoundTitle(storyTitle: string): string {
+  return `Page not found · ${storyTitle}`;
+}
+
+/** For an address that isn't one of the site's, e.g. mistyped. */
+function NotFound() {
+  return (
+    <article>
+      <div className="reading section-page not-found">
+        <section className="section-heading">
+          <h2>Page not found</h2>
+        </section>
+        <p>There’s nothing at this address. It may have been mistyped, or the page may have moved.</p>
+        <p>
+          <a href="/">Start reading from the beginning</a>, or pick a part from the contents menu above.
+        </p>
+      </div>
+    </article>
   );
 }
 

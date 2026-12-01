@@ -1,0 +1,51 @@
+<!doctype html>
+<!--
+  The site's icons: the header's ♫ mark (see .brand-mark in src/style.css).
+  Rendered by scripts/icons.ts at each size. A round mark on transparency for
+  browser tabs, or with ?square, filling the square, for phones' home screens,
+  which round the corners themselves.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: transparent;
+      }
+      .mark {
+        display: grid;
+        place-items: center;
+        width: 100vw;
+        height: 100vh;
+        border-radius: 50%;
+        background: #264c45;
+        color: #f8f7f3;
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        /* A little larger than in the header (23px in 42px), to read at tab size. */
+        font-size: calc(100vw * 0.66);
+        line-height: 1;
+      }
+      /* The glyph sits low and right of its box: centered by eye. */
+      .mark span {
+        display: block;
+        transform: translate(0.8vw, -5.7vw);
+      }
+      .square .mark {
+        border-radius: 0;
+        font-size: calc(100vw * 0.58);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mark"><span>♫</span></div>
+    <script>
+      if (location.search.includes('square')) document.body.classList.add('square');
+    </script>
+  </body>
+</html>

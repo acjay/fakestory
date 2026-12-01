@@ -9,7 +9,7 @@
  */
 
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import react from '@vitejs/plugin-react';
@@ -29,8 +29,9 @@ await build({
   build: { ssr: 'src/prerender.tsx', outDir: serverBuild, emptyOutDir: true },
 });
 
-const { renderPages } = (await import(pathToFileURL(join(serverBuild, 'prerender.js')).href)) as {
+const { renderPages, sitemap } = (await import(pathToFileURL(join(serverBuild, 'prerender.js')).href)) as {
   renderPages: () => RenderedPage[];
+  sitemap: (pages: RenderedPage[]) => string;
 };
 
 // The opening page's file, as Vite built it: its scripts and styles, and an empty root.
@@ -40,8 +41,10 @@ if (!template.includes(emptyRoot)) {
   throw new Error(`dist/index.html has no ${emptyRoot} to draw the page into`);
 }
 
-for (const page of renderPages()) {
-  const file = join(dist, page.path, 'index.html');
+const pages = renderPages();
+for (const page of pages) {
+  // Most pages are a folder's index.html; the not-found page is dist/404.html.
+  const file = page.path.endsWith('.html') ? join(dist, page.path) : join(dist, page.path, 'index.html');
 
   // A section named like one of the site's own folders (e.g. "demos") would replace it.
   if (page.path !== '/' && existsSync(file)) {
@@ -52,12 +55,15 @@ for (const page of renderPages()) {
     .replace(/<title>.*?<\/title>/, `<title>${escapeHtml(page.title)}</title>\n    ${page.head}`)
     .replace(emptyRoot, `<div id="root">${page.html}</div>`);
 
-  mkdirSync(join(dist, page.path), { recursive: true });
+  mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
 }
 
+// The sitemap, for search engines: every page's own address.
+writeFileSync(join(dist, 'sitemap.xml'), sitemap(pages));
+
 rmSync(serverBuild, { recursive: true, force: true });
-console.log('Prerendered the story’s pages');
+console.log('Prerendered the story’s pages, the not-found page and the sitemap');
 
 function escapeHtml(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

@@ -14,8 +14,8 @@
     // /demos/harmonic-tone and /demos/harmonic-tone/ both serve its index.html.
     "html_handling": "auto-trailing-slash",
 
-    // Unknown paths get a plain 404, not the reading page.
-    "not_found_handling": "none",
+    // Unknown paths get dist/404.html, the reader's "Page not found", with a 404 status.
+    "not_found_handling": "404-page",
   },
 
   // Production at https://fakestory.music, a Custom Domain: Cloudflare creates its

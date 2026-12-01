@@ -26,6 +26,12 @@ export const START_PAGE = 'start';
 /** The glossary's page, at /glossary/: not one of the story's sections, and outside their order. */
 export const GLOSSARY_PAGE = 'glossary';
 
+/**
+ * The page for an address that isn't one of the site's (dist/404.html, which
+ * Cloudflare serves for any of them). Any unknown page ID shows it too.
+ */
+export const NOT_FOUND_PAGE = '404';
+
 export function sectionPages(blocks: Block[], links: Pick<StoryLinks, 'anchorFor'>, storyTitle: string): SectionPage[] {
   const pages: SectionPage[] = [{ id: START_PAGE, title: storyTitle, partTitle: null, blocks: [] }];
   let partTitle: string | null = null;

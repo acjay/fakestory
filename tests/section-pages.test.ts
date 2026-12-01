@@ -73,7 +73,12 @@ describe('section pages', () => {
     expect(html).toContain('aria-label="Next: Our first scale"'); // and in the header
   });
 
-  it('open on the first page for an unknown one', () => {
-    expect(renderToStaticMarkup(createElement(SectionReader, { story, pageId: 'gone' }))).toContain('Opening words');
+  it('say an unknown one is not found, with a way back', () => {
+    const html = renderToStaticMarkup(createElement(SectionReader, { story, pageId: 'gone' }));
+
+    expect(html).toContain('<h2>Page not found</h2>');
+    expect(html).toContain('<a href="/">Start reading from the beginning</a>');
+    expect(html).not.toContain('Opening words');
+    expect(html).not.toContain('rel="next"');
   });
 });

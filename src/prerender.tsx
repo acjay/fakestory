@@ -11,8 +11,17 @@ import { renderToString } from 'react-dom/server';
 import { isLeftOut, withUnreleased } from './unreleased';
 import { currentStory } from './loadStory';
 import { SectionReader } from './SectionReader';
-import { GLOSSARY_PAGE, pageHref, pageTitle, sectionPages, START_PAGE, type SectionPage } from './sectionPages';
-import { pageDescription, shareTags, SITE_DESCRIPTION } from './shareTags';
+import { notFoundTitle } from './SectionReader';
+import {
+  GLOSSARY_PAGE,
+  NOT_FOUND_PAGE,
+  pageHref,
+  pageTitle,
+  sectionPages,
+  START_PAGE,
+  type SectionPage,
+} from './sectionPages';
+import { pageDescription, shareTags, SITE_DESCRIPTION, SITE_URL } from './shareTags';
 import { buildStoryLinks } from './storyLinks';
 
 export type RenderedPage = {
@@ -23,7 +32,13 @@ export type RenderedPage = {
 
   /** Tags for its <head>: what link previews show (see shareTags.ts). */
   head: string;
+
+  /** Left out of the sitemap: an address showing another page, or the not-found page. */
+  unlisted?: true;
 };
+
+/** Where the not-found page is written; Cloudflare serves it for any unknown address. */
+export const NOT_FOUND_PATH = '/404.html';
 
 export function renderPages(): RenderedPage[] {
   const fullStory = currentStory();
@@ -51,7 +66,10 @@ export function renderPages(): RenderedPage[] {
     // its part's page, whose address the page then takes (see SectionReader).
     const leftOut = page.blocks.filter(isLeftOut).flatMap((block) => links.anchorFor(block.id) ?? []);
 
-    return [{ path, title, html, head }, ...leftOut.map((anchor) => ({ path: pageHref(anchor), title, html, head }))];
+    return [
+      { path, title, html, head },
+      ...leftOut.map((anchor) => ({ path: pageHref(anchor), title, html, head, unlisted: true as const })),
+    ];
   });
 
   // The glossary's page, once there's a glossary.
@@ -71,7 +89,35 @@ export function renderPages(): RenderedPage[] {
         ]
       : [];
 
-  return [...sections, ...glossary];
+  // For addresses that aren't the site's. Kept out of searches, though its 404 status does that too.
+  const notFound: RenderedPage = {
+    path: NOT_FOUND_PATH,
+    title: notFoundTitle(story.title),
+    html: render(NOT_FOUND_PAGE),
+    head: '<meta name="robots" content="noindex" />',
+    unlisted: true,
+  };
+
+  return [...sections, ...glossary, notFound];
+}
+
+/** The sitemap: every page's own address, for search engines (see public/robots.txt). */
+export function sitemap(pages: RenderedPage[]): string {
+  const urls = pages
+    .filter((page) => !page.unlisted)
+    .map((page) => `  <url><loc>${escapeXml(SITE_URL + page.path)}</loc></url>`);
+
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...urls,
+    '</urlset>',
+    '',
+  ].join('\n');
+}
+
+function escapeXml(text: string): string {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 /**
