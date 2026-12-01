@@ -1,0 +1,120 @@
+/* Keyboard demo. Loaded after the shared base, demo.css. */
+
+/* The play button and status beside the keys, to keep the demo short. */
+.keyboard-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.keyboard-side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 0 0 auto;
+  width: 132px;
+}
+
+.keyboard-status {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* One octave, shaped like a piano's: white keys about 4½ times as long as they're wide. */
+.keyboard {
+  --keyboard-white: #fdfcf9;
+  --keyboard-black: #232624;
+  --keyboard-edge: #b4b8b1;
+  --keyboard-lit: #cfe3d8;
+
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  max-width: 400px;
+  aspect-ratio: 8 / 4.5;
+}
+
+@media (prefers-color-scheme: dark) {
+  .keyboard {
+    --keyboard-white: #e9ebe6;
+    --keyboard-black: #101211;
+    --keyboard-edge: #6a7b70;
+    --keyboard-lit: #a5d1bb;
+  }
+}
+
+.demo .keyboard-key {
+  min-height: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.08s;
+}
+
+.demo .keyboard-key.is-white {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 8px;
+  background: var(--keyboard-white);
+  border: 1px solid var(--keyboard-edge);
+  border-right-width: 0;
+  border-radius: 0 0 6px 6px;
+  color: #5c6760;
+  font-size: 13px;
+}
+
+.demo .keyboard-key.is-white.is-last {
+  border-right-width: 1px;
+}
+
+.demo .keyboard-key.is-black {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  width: 7.2%;
+  height: 62%;
+  transform: translateX(-50%);
+  background: var(--keyboard-black);
+  border: 1px solid var(--keyboard-black);
+  border-radius: 0 0 4px 4px;
+  box-shadow: inset 0 -5px 0 rgb(255 255 255 / 0.12);
+}
+
+/* Sounding: lit in the accent, white and black keys alike. */
+.demo .keyboard-key.is-white[aria-pressed='true'] {
+  background: var(--keyboard-lit);
+  box-shadow: inset 0 -5px 0 var(--demo-accent);
+  color: var(--demo-text);
+}
+
+.demo .keyboard-key.is-black[aria-pressed='true'] {
+  background: var(--demo-accent);
+  border-color: var(--demo-accent);
+}
+
+@media (hover: hover) {
+  .demo .keyboard-key.is-white:hover:not([aria-pressed='true']) {
+    background: #f1f3ef;
+  }
+  .demo .keyboard-key.is-black:hover:not([aria-pressed='true']) {
+    background: #3a3f3c;
+  }
+}
+
+/* On a phone: the button above the keys, so they get the whole width. */
+@media (max-width: 480px) {
+  .keyboard-layout {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .keyboard-side {
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+  }
+  .keyboard {
+    width: 100%;
+  }
+}

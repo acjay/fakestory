@@ -16,6 +16,7 @@ import { WaveformPlot } from '../views/WaveformPlot';
 import { CLANG, clangValue, DURATION, GRAPH_WINDOW, LOWEST, PARTIAL_FREQUENCIES } from './model';
 
 import '../demo.css';
+import './clang.css';
 
 export function ClangDemo({ title }: { params: URLSearchParams; title: string }) {
   const [playing, setPlaying] = useState(false);

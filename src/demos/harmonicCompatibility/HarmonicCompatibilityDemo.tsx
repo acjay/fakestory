@@ -37,6 +37,7 @@ import {
 } from './model';
 
 import '../demo.css';
+import './harmonicCompatibility.css';
 
 type Playback = 'idle' | 'pair' | 'root' | 'second' | 'continuous';
 

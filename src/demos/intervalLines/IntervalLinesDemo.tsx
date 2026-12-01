@@ -20,6 +20,7 @@ import { NoteLabel, NoteLetterTitle } from '../views/NoteLabel';
 import { isOddSize, notesFromParams, pairsFromParams, type IntervalPair, type LineNote } from './model';
 
 import '../demo.css';
+import './intervalLines.css';
 
 export function IntervalLinesDemo({ params, title }: { params: URLSearchParams; title: string }) {
   const [notes] = useState(() => notesFromParams(params));

@@ -1,0 +1,96 @@
+/* The octave circle (see OctaveCircle.tsx); the circle of fifths uses it too. Loaded after the shared base, demo.css. */
+
+.octave-circle {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* A playing note's pulse may reach past the tightly sized view. */
+  overflow: visible;
+}
+
+.octave-circle-ring {
+  fill: none;
+  stroke: var(--demo-border);
+  stroke-width: 2;
+}
+
+.octave-circle-gap {
+  fill: var(--demo-muted);
+  font-size: 12px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.octave-circle-tick {
+  stroke: var(--demo-border);
+  stroke-width: 2;
+}
+
+.octave-circle-note {
+  cursor: pointer;
+  outline: none;
+}
+
+.octave-circle-label {
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.octave-circle-focus {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 3;
+}
+
+/* Hovered: a thin outline, like a hovered note button; playing makes it thicker. */
+@media (hover: hover) {
+  .octave-circle-note:hover .octave-circle-focus {
+    stroke: var(--demo-text);
+    stroke-width: 2;
+  }
+}
+
+.octave-circle-note:focus-visible .octave-circle-focus {
+  stroke: var(--demo-accent);
+}
+
+.octave-circle-note-playing .octave-circle-focus {
+  stroke: var(--demo-text);
+  stroke-width: 4;
+}
+
+/* How the newest note got there, on the circle: an arc inside the ring,
+   labeled with the interval, stretching as the note slides. */
+.octave-circle-move {
+  fill: none;
+  stroke: var(--demo-accent);
+  stroke-width: 2;
+}
+
+.octave-circle-move-arrowhead {
+  fill: var(--demo-accent);
+}
+
+.octave-circle-move-label {
+  fill: var(--demo-accent);
+  font-size: 13px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+/* A note sounding in a second part, e.g. a tune's bass: ringed in its color. */
+.octave-circle-ring-sounding {
+  fill: none;
+  stroke-width: 3;
+  pointer-events: none;
+}
+
+/* Ringed notes other than the one set apart (e.g. a scale's first note). */
+.octave-circle-ring-sounding.is-dashed {
+  stroke-dasharray: 5 4;
+}

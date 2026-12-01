@@ -1,0 +1,134 @@
+/* Harmonic compatibility demo. Loaded after the shared base, demo.css. */
+
+.harmonic-compatibility {
+  /* The second note's color: the root uses the line color. */
+  --compatibility-second: #8a5fb0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .harmonic-compatibility {
+    --compatibility-second: #c4a0e6;
+  }
+}
+
+.compatibility-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 550px) {
+  .compatibility-controls {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.compatibility-controls input[type='range'],
+.compatibility-controls select {
+  width: 100%;
+}
+
+.compatibility-controls input[type='number'] {
+  width: 88px;
+}
+
+/* Each note's label is keyed to its stems: solid for the root, dashed for the second. */
+.compatibility-label {
+  padding-left: 8px;
+  border-left: 3px solid var(--demo-line);
+}
+
+.compatibility-label.is-second {
+  border-left: 3px dashed var(--compatibility-second);
+}
+
+.compatibility-presets,
+.compatibility-playback {
+  margin-top: 16px;
+}
+
+.compatibility-panel {
+  margin-top: 20px;
+}
+
+.compatibility-spectrum {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.compatibility-grid {
+  stroke: var(--demo-zero);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.compatibility-base {
+  stroke: var(--demo-line-muted);
+  stroke-width: 1;
+}
+
+.compatibility-tick {
+  fill: var(--demo-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.compatibility-row-label {
+  fill: var(--demo-text);
+  font-size: 14px;
+  font-weight: 600;
+  /* A halo in the panel's color, so the shading of shared frequencies doesn't cross it. */
+  paint-order: stroke;
+  stroke: var(--demo-panel);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+
+.compatibility-match {
+  fill: var(--demo-line);
+  opacity: 0.1;
+}
+
+.compatibility-link {
+  stroke: var(--demo-muted);
+  stroke-dasharray: 2 4;
+  opacity: 0.6;
+}
+
+.compatibility-stem {
+  stroke: var(--demo-line);
+  stroke-width: 2.5;
+}
+
+.compatibility-dot {
+  fill: var(--demo-line);
+}
+
+.compatibility-note.is-second .compatibility-stem {
+  stroke: var(--compatibility-second);
+  stroke-dasharray: 4 2;
+}
+
+.compatibility-note.is-second .compatibility-dot {
+  fill: var(--compatibility-second);
+}
+
+.compatibility-harmonic {
+  cursor: pointer;
+  outline: none;
+}
+
+.compatibility-hit {
+  stroke: transparent;
+  stroke-width: 14;
+}
+
+.compatibility-harmonic:focus-visible .compatibility-hit {
+  stroke: var(--demo-border);
+}
+
+.compatibility-detail {
+  min-height: 24px;
+}

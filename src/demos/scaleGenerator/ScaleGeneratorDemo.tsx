@@ -58,6 +58,7 @@ import {
 import { tunesFromParams, tuneNote, tuneNoteInScale, type Tune } from './tunes';
 
 import '../demo.css';
+import './scaleGenerator.css';
 
 export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams; title: string }) {
   const [maxSize] = useState(() => maxSizeFromParams(params));
