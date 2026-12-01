@@ -1157,6 +1157,18 @@ There’s so much I had to omit to keep this project on track, which is worth fu
   - Tuning and Temperament: A Historical Study
   - Voice Leading: The Science Behind a Musical Art
 
+## 📄 About the Fake Story of Music
+
+Thank you for visiting! 
+
+The Fake Story of Music is created by me, [Alan Johnson](http://acjay.com/). For some background on where this project came from, [check out the preface](https://acjay.com/the-fake-story-of-music-preface/).
+
+All of the published text was typed by me, without use of AI.
+
+On the other hand, I heavily used AI agents to execute [the coding](https://github.com/acjay/fakestory/) to realize my conceptual designs for [the demos](https://fakestory.music/demos/) and the website, itself.
+
+[I would love to hear your thoughts and feedback.](https://acjay.com/contact/#content)
+
 ## Glossary
 
 **octave**: An interval defined by a 2:1 frequency ratio between two tones. Octave is also used to describe the entire space of notes between two notes that are an octave apart.
