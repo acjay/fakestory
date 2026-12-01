@@ -10,7 +10,7 @@ describe('prerendered pages', () => {
   it('give each page its own address, starting at the root', () => {
     expect(pages[0].path).toBe('/');
     expect(new Set(pages.map((page) => page.path)).size).toBe(pages.length);
-    expect(sections.every((page) => /^\/([^/?#]+\/)?$/.test(page.path))).toBe(true);
+    expect(sections.every((page) => /^\/(?:[^/?#]+\/)?$/.test(page.path))).toBe(true);
   });
 
   it('draw each page, with its title', () => {
@@ -19,7 +19,7 @@ describe('prerendered pages', () => {
       expect(page.title).toMatch(/ · /);
       // Each names its own address, except an unreleased section's, which
       // shows its part's page, and names that page's address.
-      const url = page.head.match(/<meta property="og:url" content="([^"]+)"/)?.[1];
+      const url = page.head.match(/<meta property="og:url" content="(?<url>[^"]+)"/)?.groups?.url;
       const named = pages.find((other) => `https://fakestory.music${other.path}` === url);
       expect(named?.head).toContain(`<meta property="og:url" content="${url}" />`);
       expect(named === page || named?.html === page.html).toBe(true);
@@ -53,7 +53,7 @@ describe('prerendered pages', () => {
 
   it('list each page once in the sitemap, by its own address', () => {
     const xml = sitemap(pages);
-    const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+    const urls = [...xml.matchAll(/<loc>(?<url>[^<]+)<\/loc>/g)].map((match) => match.groups!.url);
 
     expect(urls[0]).toBe('https://fakestory.music/');
     expect(new Set(urls).size).toBe(urls.length);

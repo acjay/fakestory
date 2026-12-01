@@ -485,7 +485,7 @@ export const DEMOS: Record<string, DemoEntry> = {
  */
 export const DEMO_HOSTS = ['fakestory.music', 'fakestory.alanjay1.workers.dev'];
 
-const DEMO_PATH = /^\/demos\/([a-z0-9-]+)\/?$/;
+const DEMO_PATH = /^\/demos\/(?<slug>[a-z0-9-]+)\/?$/;
 
 /** Every demo accepts this, for the title in its header bar. */
 export const TITLE_PARAMETER = 'title';
@@ -516,7 +516,7 @@ export function demoFromUrl(
     return null;
   }
 
-  const slug = parsed.pathname.match(DEMO_PATH)?.[1];
+  const slug = parsed.pathname.match(DEMO_PATH)?.groups?.slug;
   const Demo = slug ? DEMOS[slug]?.Component : undefined;
   if (!slug || !Demo) {
     return null;

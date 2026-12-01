@@ -29,7 +29,8 @@ export function expressionRatio(expression: string): number | null {
   const terms = expression
     .trim()
     .toLowerCase()
-    .split(/\s*([+−-])\s*/);
+    // Split at each sign, keeping the signs: ["base tone", "+", "octave"].
+    .split(/\s*(?<sign>[+−-])\s*/);
   if (terms[0] !== BASE) {
     return null;
   }
@@ -37,12 +38,13 @@ export function expressionRatio(expression: string): number | null {
   let ratio = 1;
   for (let i = 1; i < terms.length; i += 2) {
     const sign = terms[i] === '+' ? 1 : -1;
-    const match = terms[i + 1]?.match(/^(?:(\d+)\s+)?(.+?)s?$/);
-    const interval = match ? INTERVALS[match[2]] : undefined;
-    if (!match || interval === undefined) {
+    // E.g. "2 octaves": a count, if any, then the interval, in the singular.
+    const term = terms[i + 1]?.match(/^(?:(?<count>\d+)\s+)?(?<interval>.+?)s?$/)?.groups;
+    const interval = term ? INTERVALS[term.interval] : undefined;
+    if (!term || interval === undefined) {
       return null;
     }
-    ratio *= interval ** (sign * Number(match[1] ?? 1));
+    ratio *= interval ** (sign * Number(term.count ?? 1));
   }
 
   return ratio;

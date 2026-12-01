@@ -46,12 +46,12 @@ export function noteFrequency(n: Note, baseFrequency = DEFAULT_BASE_FREQUENCY): 
  * null for anything else.
  */
 export function parseNote(name: string): Note | null {
-  const match = name.match(/^(\p{Script=Greek})(-?\d+)$/u);
-  const index = match ? GREEK_NAMES.indexOf(match[1]) : -1;
+  const match = name.match(/^(?<letter>\p{Script=Greek})(?<octave>-?\d+)$/u)?.groups;
+  const index = match ? GREEK_NAMES.indexOf(match.letter) : -1;
   if (!match || index === -1) {
     return null;
   }
 
   const pitchClass = pythagoreanPitchClasses(index + 1)[index];
-  return note(pitchClass, Number(match[2]));
+  return note(pitchClass, Number(match.octave));
 }

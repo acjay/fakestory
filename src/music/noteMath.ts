@@ -51,7 +51,7 @@ const LETTERS_BY_COMMAND: Record<string, string> = {
 
 /** A note as KaTeX: "α1" → "\alpha_{1}", or a bare pitch class "α" → "\alpha". */
 export function noteToLatex(name: string): string {
-  const [, letter, octave] = name.match(/^(\p{Script=Greek})(\d*)$/u) ?? [];
+  const { letter = '', octave } = name.match(/^(?<letter>\p{Script=Greek})(?<octave>\d*)$/u)?.groups ?? {};
   const command = LATEX_NAMES[letter] ?? letter;
   return octave ? `${command}_{${octave}}` : command;
 }
@@ -61,13 +61,18 @@ export function noteToLatex(name: string): string {
  * "\beta_{1}" or "β_1" → "β1". Anything more ("α_1^{3:2}") is null.
  */
 export function noteFromLatex(expression: string): string | null {
-  const match = expression.trim().match(/^(?:\\([a-z]+)|(\p{Script=Greek}))\s*_\s*(?:\{\s*(\d+)\s*\}|(\d))$/u);
+  // A letter as a command ("\beta") or itself ("β"), then the octave, braced ("_{1}") or not ("_1").
+  const match = expression
+    .trim()
+    .match(
+      /^(?:\\(?<command>[a-z]+)|(?<letter>\p{Script=Greek}))\s*_\s*(?:\{\s*(?<bracedOctave>\d+)\s*\}|(?<octave>\d))$/u,
+    )?.groups;
   if (!match) {
     return null;
   }
 
-  const letter = match[2] ?? LETTERS_BY_COMMAND[match[1]];
-  return letter && GREEK_NAMES.includes(letter) ? `${letter}${match[3] ?? match[4]}` : null;
+  const letter = match.letter ?? LETTERS_BY_COMMAND[match.command!];
+  return letter && GREEK_NAMES.includes(letter) ? `${letter}${match.bracedOctave ?? match.octave}` : null;
 }
 
 /** A ratio step, e.g. [4, 3] for "4:3": the note that much above the one before. */
@@ -82,32 +87,37 @@ export type RatioStep = [number, number];
  * else.
  */
 export function ratioNoteFromLatex(expression: string): { note: string; steps: RatioStep[] } | null {
+  // The letter, as a command or itself; the octave, if any, braced or not; then the superscript.
   const match = expression
     .trim()
-    .match(/^(\\[a-z]+|\p{Script=Greek})\s*(?:_\s*(?:\{\s*(\d+)\s*\}|(\d)))?\s*\^\s*\{([^{}]*)\}$/u);
+    .match(
+      /^(?<letterPart>\\[a-z]+|\p{Script=Greek})\s*(?:_\s*(?:\{\s*(?<bracedOctave>\d+)\s*\}|(?<octave>\d)))?\s*\^\s*\{(?<superscript>[^{}]*)\}$/u,
+    )?.groups;
   if (!match) {
     return null;
   }
 
-  const [, letterPart, braced, bare, superscript] = match;
+  const { letterPart = '', bracedOctave, octave, superscript = '' } = match;
   const letter = letterPart.startsWith('\\') ? LETTERS_BY_COMMAND[letterPart.slice(1)] : letterPart;
   if (!letter || !GREEK_NAMES.includes(letter)) {
     return null;
   }
 
-  const steps = superscript.split(/\\rightarrow|\\to|→/).map((step) => step.trim().match(/^(\d+)\s*:\s*(\d+)$/));
+  const steps = superscript
+    .split(/\\rightarrow|\\to|→/)
+    .map((step) => step.trim().match(/^(?<above>\d+)\s*:\s*(?<below>\d+)$/)?.groups);
   if (steps.some((step) => !step)) {
     return null;
   }
 
   return {
-    note: `${letter}${braced ?? bare ?? '1'}`,
-    steps: steps.map((step) => [Number(step![1]), Number(step![2])]),
+    note: `${letter}${bracedOctave ?? octave ?? '1'}`,
+    steps: steps.map((step) => [Number(step!.above), Number(step!.below)]),
   };
 }
 
 /** A Greek note letter, with or without an octave, standing alone: "α1" or "α", but not "xα12y". */
-const NOTE_TOKEN = /(?<![\p{L}\p{N}])(\p{Script=Greek})(\d{1,2})?(?![\p{L}\p{N}])/gu;
+const NOTE_TOKEN = /(?<![\p{L}\p{N}])(?<letter>\p{Script=Greek})(?<octave>\d{1,2})?(?![\p{L}\p{N}])/gu;
 
 /**
  * Split plain text into prose and notes, e.g. "at α1 and β1" → ["at ", {α1},
@@ -120,7 +130,8 @@ export function splitNotes(text: string, { bareLetters = false } = {}): (string 
   let last = 0;
 
   for (const match of text.matchAll(NOTE_TOKEN)) {
-    if (!GREEK_NAMES.includes(match[1]) || (!match[2] && !bareLetters)) {
+    const { letter = '', octave } = match.groups ?? {};
+    if (!GREEK_NAMES.includes(letter) || (!octave && !bareLetters)) {
       continue;
     }
     if (match.index > last) {
