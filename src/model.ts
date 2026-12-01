@@ -113,6 +113,17 @@ export type References = {
 export type Story = References & {
   title: string;
   blocks: Block[];
+
+  /** Pages embedded in the story's page, each shown on its own (see subpages.ts), once split off from `blocks`. */
+  subpages?: Subpage[];
+};
+
+/** A page embedded in the story's page in Notion, e.g. "About the Fake Story of Music". */
+export type Subpage = {
+  /** In its address: its title, as a slug, e.g. "about-the-fake-story-of-music". */
+  id: string;
+  title: string;
+  blocks: Block[];
 };
 
 /**

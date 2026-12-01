@@ -1,6 +1,7 @@
 import { storyFrom } from './annotations';
 import { fixture } from './fixture';
 import type { Story, StoredStory } from './model';
+import { withSubpages } from './subpages';
 
 /**
  * The published story, if there is one: content/story.json, written by
@@ -14,8 +15,9 @@ const published = import.meta.glob<StoredStory>('/content/story.json', { eager: 
 /** The story as saved, before its annotations are turned into footnotes and the like. */
 const stored: StoredStory | undefined = published['/content/story.json'];
 
-// Interpreted once: the story never changes while the site runs.
-const story = stored ? storyFrom(stored) : fixture;
+// Interpreted once: the story never changes while the site runs. Its
+// subpages are split off, to be shown on their own pages.
+const story = withSubpages(stored ? storyFrom(stored) : fixture);
 
 export function currentStory(): Story {
   return story;

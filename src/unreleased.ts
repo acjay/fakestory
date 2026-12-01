@@ -109,7 +109,9 @@ export function withUnreleased(story: Story, { hide }: { hide: boolean }): Story
     insertBeforeTrailingDivider(blocks, callout(part));
   }
 
-  return { ...story, blocks, footnotes: hide ? footnotesUsedIn(blocks, story.footnotes) : story.footnotes };
+  // Footnotes still shown: the story's, and its subpages'.
+  const shown = [...blocks, ...(story.subpages ?? []).flatMap((subpage) => subpage.blocks)];
+  return { ...story, blocks, footnotes: hide ? footnotesUsedIn(shown, story.footnotes) : story.footnotes };
 }
 
 export function isUnreleasedPart(block: Block): boolean {

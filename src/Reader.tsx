@@ -9,7 +9,7 @@ import { InStoryContext } from './demos/inStory';
 import { LinksMenu, type AlternateView } from './HeaderLinks';
 import { GLOSSARY_PAGE, pageHref, sectionPages, START_PAGE } from './sectionPages';
 import type { ContentsPart } from './contents';
-import type { Story } from './model';
+import type { Story, Subpage } from './model';
 import { ReferencesProvider } from './references';
 import { buildStoryLinks, StoryLinksProvider } from './storyLinks';
 
@@ -46,6 +46,7 @@ export function Reader({ story: fullStory }: { story: Story }) {
             current={currentPage === START_PAGE ? null : currentPage}
             alternate={{ href: pageHref(currentPage), label: 'Read one section at a time' }}
             hasGlossary={Object.keys(story.glossary).length > 0}
+            subpages={story.subpages}
           />
 
           {/* Demos in the story use the header's controls, not their own ♪ button. */}
@@ -97,6 +98,7 @@ export function SiteHeader({
   current = null,
   alternate,
   hasGlossary = false,
+  subpages = [],
   homeHref,
   pager,
 }: {
@@ -111,6 +113,9 @@ export function SiteHeader({
 
   /** Whether the story has a glossary, linked from the foot of the contents menu too. */
   hasGlossary?: boolean;
+
+  /** Pages embedded in the story's page (e.g. "About…"), linked from the foot of the contents menu, after the glossary. */
+  subpages?: Pick<Subpage, 'id' | 'title'>[];
 
   /** Where the brand goes: the opening page, or (by default) the top of this one. */
   homeHref?: string;
@@ -145,6 +150,7 @@ export function SiteHeader({
           footer={[
             ...(alternate ? [alternate] : []),
             ...(hasGlossary ? [{ href: pageHref(GLOSSARY_PAGE), label: 'Glossary' }] : []),
+            ...subpages.map((subpage) => ({ href: pageHref(subpage.id), label: subpage.title })),
           ]}
         />
         <ControlsMenu />

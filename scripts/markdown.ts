@@ -20,6 +20,7 @@
  */
 
 import type { Block, RichText, Story } from '../src/model.ts';
+import { subpageTitle } from '../src/subpageBlocks.ts';
 
 const HEADER =
   '<!-- Generated from Notion by `npm run import:notion`, from content/story.json. ' +
@@ -215,6 +216,10 @@ function renderBlock(block: Block, footnotes: Footnotes, listNumber: number): st
 
     case 'embed':
       return renderEmbed(data);
+
+    // A page embedded in the story's page: on the site, a page of its own (see src/subpages.ts).
+    case 'child_page':
+      return withChildren(`## 📄 ${escapeText(subpageTitle(block))}`);
 
     default:
       return withChildren(`*(Unsupported block: ${block.type})*`);
