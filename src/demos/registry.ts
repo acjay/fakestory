@@ -19,6 +19,7 @@ import { ClangDemo } from './clang/ClangDemo';
 import { HarmonicToneDemo } from './harmonicTone/HarmonicToneDemo';
 import { IntervalLinesDemo } from './intervalLines/IntervalLinesDemo';
 import { KeyboardDemo } from './keyboard/KeyboardDemo';
+import { ModeExcerptsDemo } from './modeExcerpts/ModeExcerptsDemo';
 import { NoteButtonsDemo } from './noteButtons/NoteButtonsDemo';
 import { NumberLineDemo } from './numberLine/NumberLineDemo';
 import { PureToneDemo } from './pureTone/PureToneDemo';
@@ -153,6 +154,30 @@ export const DEMOS: Record<string, DemoEntry> = {
       { name: 'The chromatic scale', query: 'scale=chromatic', title: 'The chromatic scale' },
     ],
     Component: KeyboardDemo,
+  },
+
+  'diatonic-excerpts': {
+    title: 'Diatonic excerpts',
+    description:
+      'Short pieces of real music, each centered on a different note of the diatonic scale, all played on that one scale: the circle lights up each note as it sounds, and circles the note the piece centers on, sounded underneath on each downbeat, as a soft drone, or not at all.',
+    parameters: [
+      {
+        name: 'start',
+        values: 'α, β, γ, δ, ε, ζ, η',
+        description: 'Which excerpts to offer, by the note each centers on, separated by commas. Default all seven.',
+      },
+      {
+        name: 'home',
+        values: 'drone, pulse, off',
+        description:
+          'How the home note sounds under the melody to begin with: struck on each downbeat (default), held as a drone, or not at all. The reader can switch.',
+      },
+    ],
+    variants: [
+      { name: 'From β and ε', query: 'start=β,ε' },
+      { name: 'Home note as a drone', query: 'home=drone' },
+    ],
+    Component: ModeExcerptsDemo,
   },
 
   'base-tone': {
