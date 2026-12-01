@@ -72,6 +72,17 @@ export function renderPages(): RenderedPage[] {
     ];
   });
 
+  // Each subpage's page, e.g. "About…" (see subpages.ts).
+  const subpages = (story.subpages ?? []).map((subpage) => {
+    const path = pageHref(subpage.id);
+    return {
+      path,
+      title: pageTitle({ ...subpage, partTitle: null }, story.title),
+      html: render(subpage.id),
+      head: shareTags({ title: subpage.title, path, description: pageDescription(subpage.blocks) }),
+    };
+  });
+
   // The glossary's page, once there's a glossary.
   const glossary =
     Object.keys(story.glossary).length > 0
@@ -98,7 +109,7 @@ export function renderPages(): RenderedPage[] {
     unlisted: true,
   };
 
-  return [...sections, ...glossary, notFound];
+  return [...sections, ...subpages, ...glossary, notFound];
 }
 
 /** The sitemap: every page's own address, for search engines (see public/robots.txt). */

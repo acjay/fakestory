@@ -31,6 +31,7 @@ import type { Block, RichText, StoredStory } from '../src/model.ts';
 import { findAnchors, firstComments, type NotionComment } from './anchors.ts';
 import { anchorAnnotations, selectAnnotations, type BlockComment } from './annotations.ts';
 import { renderStoryMarkdown } from './markdown.ts';
+import { isSubpageBlock } from '../src/subpageBlocks.ts';
 import { localizeImages, writeImages } from './images.ts';
 import { publishedStory, serializeStory } from './snapshot.ts';
 
@@ -64,10 +65,24 @@ async function importNotion() {
 
   // 2. Annotations (footnotes and the like): anchors come from the page
   //    Markdown, and what they say from the comments on each anchored block.
+  // The story's page, and each page embedded in it (e.g. "About…"), which the
+  // site shows on its own (see src/subpages.ts), with its own Markdown.
   status.update('Fetching page Markdown…');
-  const markdown = await client.pageMarkdown(pageId);
-  const anchors = findAnchors(markdown.markdown);
-  status.done(`Fetched page Markdown: ${plural(anchors.length, 'commented span')}`);
+  const subpageIds = blocks.filter(isSubpageBlock).map((block) => block.id);
+  const markdowns: PageMarkdown[] = [];
+  for (const id of [pageId, ...subpageIds]) {
+    markdowns.push(await client.pageMarkdown(id));
+  }
+  const anchors = markdowns.flatMap((each) => findAnchors(each.markdown));
+  const markdown: PageMarkdown = {
+    markdown: '',
+    truncated: markdowns.some((each) => each.truncated),
+    unknown_block_ids: markdowns.flatMap((each) => each.unknown_block_ids),
+  };
+  status.done(
+    `Fetched page Markdown${subpageIds.length > 0 ? ` (and ${plural(subpageIds.length, 'subpage')})` : ''}: ` +
+      plural(anchors.length, 'commented span'),
+  );
 
   const commentedBlocks = [...new Set(anchors.map((anchor) => anchor.blockId))];
   const comments: BlockComment[] = [];

@@ -33,7 +33,7 @@ const BLOCK_ID = /[0-9a-f]{32}/g;
 const normalize = (id: string) => id.replaceAll('-', '').toLowerCase();
 
 /** "Part 1: Tones" → "part-1-tones". */
-function slugify(text: string): string {
+export function slugify(text: string): string {
   return (
     text
       .normalize('NFKD')

@@ -40,10 +40,21 @@ import { buildStoryLinks, StoryLinksProvider, type StoryLinks } from './storyLin
 /** `pageId` is the page to open on, from the address; null for the opening page. */
 export function SectionReader({ story: fullStory, pageId: initialPageId }: { story: Story; pageId: string | null }) {
   const story = useUnreleased(fullStory);
-  const links = useMemo(() => buildStoryLinks(story.blocks), [story.blocks]);
+
+  // Subpages (e.g. "About…") have pages too, outside the sections' order (see subpages.ts).
+  const subpages = useMemo(
+    () => (story.subpages ?? []).map((subpage) => ({ ...subpage, partTitle: null })),
+    [story.subpages],
+  );
+
+  // Links and anchors cover the subpages too, after the story, so the story's own anchors don't change.
+  const links = useMemo(
+    () => buildStoryLinks([...story.blocks, ...subpages.flatMap((subpage) => subpage.blocks)]),
+    [story.blocks, subpages],
+  );
   const contents = useMemo(() => storyContents(story.blocks, links), [story.blocks, links]);
   const pages = useMemo(() => sectionPages(story.blocks, links, story.title), [story.blocks, links, story.title]);
-  const pageOf = useMemo(() => pagesByAnchor(pages, links), [pages, links]);
+  const pageOf = useMemo(() => pagesByAnchor([...pages, ...subpages], links), [pages, subpages, links]);
 
   // Sections left out (their part unreleased): links to them go to their part's page, with no place on it.
   const leftOut = useMemo(
@@ -52,14 +63,15 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
   );
 
   const [pageId, setPageId] = useState(initialPageId);
-  useInPlaceNavigation(pages, setPageId);
+  useInPlaceNavigation([...pages, ...subpages], setPageId);
 
   // The glossary has a page too, outside the sections' order.
   const isGlossary = pageId === GLOSSARY_PAGE;
 
   // An address naming a place rather than a page (e.g. a section of a part
   // that's unreleased) opens the page it's on; an unknown one says it's not found.
-  const resolvedId = pages.some((each) => each.id === pageId) ? pageId : pageId && pageOf.get(pageId);
+  const resolvedId = [...pages, ...subpages].some((each) => each.id === pageId) ? pageId : pageId && pageOf.get(pageId);
+  const subpage = subpages.find((each) => each.id === resolvedId);
   const isNotFound = !isGlossary && pageId !== null && !resolvedId;
   const index = Math.max(
     0,
@@ -68,8 +80,8 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
   const page = pages[index];
 
   // Pages that aren't one of the story's sections.
-  const isOwnPage = isGlossary || isNotFound;
-  const currentId = isGlossary ? GLOSSARY_PAGE : isNotFound ? NOT_FOUND_PAGE : page.id;
+  const isOwnPage = isGlossary || isNotFound || Boolean(subpage);
+  const currentId = isGlossary ? GLOSSARY_PAGE : isNotFound ? NOT_FOUND_PAGE : (subpage?.id ?? page.id);
 
   // Links within the story: to a place on this page, or to the page it's on.
   const pageLinks: StoryLinks = useMemo(
@@ -111,8 +123,8 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
       ? `Glossary · ${story.title}`
       : isNotFound
         ? notFoundTitle(story.title)
-        : pageTitle(page, story.title);
-  }, [isGlossary, isNotFound, page, story.title]);
+        : pageTitle(subpage ?? page, story.title);
+  }, [isGlossary, isNotFound, subpage, page, story.title]);
 
   return (
     <ReferencesProvider value={{ glossary: story.glossary, footnotes: story.footnotes }}>
@@ -127,6 +139,7 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
               label: 'Read it all on one page',
             }}
             hasGlossary={Object.keys(story.glossary).length > 0}
+            subpages={subpages}
             homeHref="/"
             pager={
               isOwnPage
@@ -148,6 +161,15 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
               </article>
             ) : isNotFound ? (
               <NotFound />
+            ) : subpage ? (
+              <article>
+                <div className="reading section-page">
+                  <section className="section-heading">
+                    <h2>{subpage.title}</h2>
+                  </section>
+                  <Blocks blocks={subpage.blocks} />
+                </div>
+              </article>
             ) : (
               <article>
                 {page.id === START_PAGE ? (
