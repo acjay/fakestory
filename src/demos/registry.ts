@@ -448,13 +448,13 @@ export const DEMOS: Record<string, DemoEntry> = {
 };
 
 /**
- * Hosts whose /demos/ URLs are ours: production on Cloudflare, plus
- * `fakestory.music`, a placeholder for a future custom domain. The page's own
- * host also counts, for local development and preview builds. Embeds in the
- * story should point at production, e.g.
- * https://fakestory.alanjay1.workers.dev/demos/harmonic-tone/.
+ * Hosts whose /demos/ URLs are ours: production, at its custom domain and at
+ * its workers.dev address, where the story's earlier embeds point. The page's
+ * own host also counts, for local development and preview builds. Embeds in
+ * the story should point at production, e.g.
+ * https://fakestory.music/demos/harmonic-tone/.
  */
-export const DEMO_HOSTS = ['fakestory.alanjay1.workers.dev', 'fakestory.music'];
+export const DEMO_HOSTS = ['fakestory.music', 'fakestory.alanjay1.workers.dev'];
 
 const DEMO_PATH = /^\/demos\/([a-z0-9-]+)\/?$/;
 
