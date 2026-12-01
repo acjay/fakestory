@@ -227,7 +227,7 @@ h1 {
 }
 .reading {
   border-top: 1px solid #d4d6cf;
-  padding: 62px 0 90px;
+  padding: 62px 0 0;
   max-width: 900px;
 }
 .reading > p,
@@ -676,7 +676,7 @@ th {
     padding: 40px 0 28px;
   }
   .reading {
-    padding: 48px 0 64px;
+    padding: 48px 0 0;
   }
   .columns {
     grid-template-columns: 1fr;
