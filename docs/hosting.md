@@ -4,7 +4,7 @@
 
 The site is a static Cloudflare Worker: no server code, just the files `npm run build` produces in `dist/`, served by Cloudflare. [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) connects it to GitHub:
 
-- **`main` deploys to production**, at `https://fakestory.music`, and also at `https://fakestory.alanjay1.workers.dev`. It's public, and holds only what's in the repository: the reader with the story committed in `content/`, and the demos.
+- **`main` deploys to production**, at `https://fakestory.music`, and also at `https://fakestory.alanjay1.workers.dev`. It's public, open to search engines, and holds only what's in the repository: the reader with the story committed in `content/`, and the demos. Pages name `https://fakestory.music` as their canonical address, so searches list that one.
 - **Every other branch gets a preview build** with its own URL, and pull requests get a comment linking to it. Previews are open to anyone with the link; they're kept out of search engines but aren't secret.
 
 The story is read a section at a time, each at its own address (e.g. `/hertz-and-cents/`). After `vite build`, `scripts/prerender.ts` writes each section's page, already drawn, to `dist/<section>/index.html`, so it shows before the site's script loads; once loaded, the script switches between sections without loading another file.
@@ -17,7 +17,7 @@ Builds show the story committed in `content/story.json` (or the invented fixture
 - `public/_headers`: HTTP headers for every page.
   - A strict Content Security Policy: only the site's own scripts, styles, fonts and images.
   - `frame-ancestors`: demo pages (`/demos/*`) may be embedded anywhere, which Notion needs; every other page may only be framed by the site itself.
-  - `X-Robots-Tag: noindex` everywhere until launch. `public/robots.txt` says the same, except to the link-preview fetchers of chat and social apps.
+- `public/robots.txt`: lets every crawler in, search engines included; Cloudflare adds its own rules above it to keep AI training crawlers out. Preview builds get a robots.txt that keeps search engines out instead, but still lets in the link-preview fetchers of chat and social apps (`scripts/robots.ts`). There's deliberately no `X-Robots-Tag: noindex` header: Telegram makes no link preview for a page that sends one.
 - Link previews: every page carries Open Graph tags (title, description, address, image), written by the build for the story's pages (`src/shareTags.ts`) and fixed in `all/index.html` and `demos/index.html`. The image is `public/share.png`, rendered from `scripts/share-image.html` by `scripts/share-image.ts`. Apps cache previews, sometimes for days: Telegram's [@WebpageBot](https://t.me/WebpageBot) refreshes one, as do Facebook's [Sharing Debugger](https://developers.facebook.com/tools/debug/) and LinkedIn's [Post Inspector](https://www.linkedin.com/post-inspector/).
 - `.node-version`: the Node version builds use (22.18 or later, for the TypeScript build scripts).
 

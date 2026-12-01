@@ -6,9 +6,11 @@ import { defineConfig } from 'vite';
 
 import { themeChoice } from './scripts/postcss-theme-choice';
 import { previewLink } from './scripts/previewLink';
+import { previewRobots } from './scripts/robots';
 
 export default defineConfig(async () => ({
-  plugins: [react()],
+  // Preview builds keep search engines out (see scripts/robots.ts).
+  plugins: [react(), previewRobots()],
 
   // On a preview build, its pull request, for the links menu (see scripts/previewLink.ts).
   define: { __PREVIEW_LINK__: JSON.stringify(await previewLink()) },
