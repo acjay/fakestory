@@ -62,7 +62,7 @@ export function BaseToneDemo({ title }: { params: URLSearchParams; title: string
             onChange={() => toneStore().set({ baseFrequency: CONCERT_PITCH_BASE })}
           />
           <span>
-            Concert pitch: set A3 = <MathText text="ε1" /> = 220 Hz
+            A440 concert pitch: set A3 = <MathText text="ε1" /> = 220 Hz
           </span>
         </label>
       </div>
