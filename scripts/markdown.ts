@@ -163,7 +163,8 @@ function renderBlock(block: Block, footnotes: Footnotes, listNumber: number): st
   switch (block.type) {
     // The story's title is the only "#" heading, so Notion's headings start at "##".
     case 'heading_1':
-      return withChildren(`## ${text}`);
+      // A part marked "Coming soon" in Notion: its sections stay out of production.
+      return withChildren(block.coming_soon ? `## ${text}\n\n> 🚧 Coming soon` : `## ${text}`);
     case 'heading_2':
       return withChildren(`### ${text}`);
     case 'heading_3':

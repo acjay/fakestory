@@ -8,6 +8,7 @@
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 
+import { isUnreleased } from './comingSoon';
 import { currentStory } from './loadStory';
 import { SectionReader } from './SectionReader';
 import { GLOSSARY_PAGE, pageHref, pageTitle, sectionPages, START_PAGE, type SectionPage } from './sectionPages';
@@ -35,17 +36,20 @@ export function renderPages(): RenderedPage[] {
       </StrictMode>,
     );
 
-  const sections = pages.map((page) => {
+  const links = buildStoryLinks(story.blocks);
+  const sections = pages.flatMap((page) => {
     const path = pageHref(page.id);
     const title = pageTitle(page, story.title);
     // The opening page speaks for the whole story.
     const description = page.id === START_PAGE ? SITE_DESCRIPTION : pageDescription(page.blocks);
-    return {
-      path,
-      title,
-      html: render(page.id === START_PAGE ? null : page.id),
-      head: shareTags({ title: previewTitle(page), path, description }),
-    };
+    const head = shareTags({ title: previewTitle(page), path, description });
+    const html = render(page.id === START_PAGE ? null : page.id);
+
+    // A section left out (its part coming soon) keeps its address: it shows
+    // its part's page, whose address the page then takes (see SectionReader).
+    const leftOut = page.blocks.filter(isUnreleased).flatMap((block) => links.anchorFor(block.id) ?? []);
+
+    return [{ path, title, html, head }, ...leftOut.map((anchor) => ({ path: pageHref(anchor), title, html, head }))];
   });
 
   // The glossary's page, once there's a glossary.

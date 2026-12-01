@@ -1,3 +1,4 @@
+import { COMING_SOON_BLOCK, isUnreleased, type ComingSoonData } from './comingSoon';
 import { demoFromUrl } from './demos/registry';
 import { MathExpression } from './MathExpression';
 import type { Block, RichText } from './model';
@@ -81,6 +82,11 @@ export function BlockView({ block }: { block: Block }) {
 }
 
 function BlockContent({ block, anchor }: { block: Block; anchor: string | undefined }) {
+  // A section left out (coming soon): its heading is only for the table of contents.
+  if (isUnreleased(block)) {
+    return null;
+  }
+
   const data = typeData(block);
   const richText = (data.rich_text as RichText[] | undefined) ?? [];
   const hasText = richText.length > 0;
@@ -169,6 +175,9 @@ function BlockContent({ block, anchor }: { block: Block; anchor: string | undefi
         </aside>
       );
     }
+
+    case COMING_SOON_BLOCK:
+      return <ComingSoon data={data as ComingSoonData} />;
 
     case 'table':
       return <TableView block={block} />;
@@ -266,5 +275,35 @@ function ImageView({ data }: { data: Record<string, unknown> }) {
         </figcaption>
       )}
     </figure>
+  );
+}
+
+/**
+ * A part that's coming soon: a callout saying so, and what its sections will
+ * cover (see comingSoon.ts).
+ */
+function ComingSoon({ data }: { data: ComingSoonData }) {
+  return (
+    <aside className="callout coming-soon" data-color="yellow_background">
+      <span className="callout-icon" aria-hidden="true">
+        🚧
+      </span>
+      <div className="callout-body">
+        <p className="coming-soon-title">Coming soon</p>
+        <p>This part is under revision and will be released when it’s ready. Thank you for your patience.</p>
+        {data.sections.length > 0 && (
+          <p className="coming-soon-sections">
+            <span className="visually-hidden">Its sections: </span>
+            {data.sections.join(' • ')}
+          </p>
+        )}
+        {data.preview && (
+          <p className="coming-soon-preview">
+            Preview: its sections are still here, on the pages that follow. On the published site they’re left out, and
+            this page is all there is.
+          </p>
+        )}
+      </div>
+    </aside>
   );
 }

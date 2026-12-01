@@ -5,9 +5,11 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
 import { themeChoice } from './scripts/postcss-theme-choice';
+import { unreleasedContent } from './scripts/unreleased';
 
 export default defineConfig({
-  plugins: [react()],
+  // Parts coming soon are left out of production (see scripts/unreleased.ts).
+  plugins: [react(), unreleasedContent()],
 
   // Dark mode follows the reader's choice in the controls menu, as well as the system's.
   css: { postcss: { plugins: [themeChoice()] } },

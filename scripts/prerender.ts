@@ -15,6 +15,8 @@ import { pathToFileURL } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { build } from 'vite';
 
+import { unreleasedContent } from './unreleased.ts';
+
 import type { RenderedPage } from '../src/prerender.tsx';
 
 const dist = resolve('dist');
@@ -25,7 +27,7 @@ const serverBuild = resolve('node_modules/.prerender');
 await build({
   configFile: false,
   logLevel: 'warn',
-  plugins: [react()],
+  plugins: [react(), unreleasedContent()],
   build: { ssr: 'src/prerender.tsx', outDir: serverBuild, emptyOutDir: true },
 });
 

@@ -1,0 +1,76 @@
+/**
+ * Parts that are coming soon: the author comments "Coming soon" on a part's
+ * heading in Notion (on words in it), and the import sets `coming_soon` on
+ * that heading. The site then shows the part's introduction and a "Coming
+ * soon" callout, leaving its sections out of production (src/comingSoon.ts).
+ *
+ * Like footnotes, only the first comment of an open discussion counts, so
+ * resolving the comment releases the part.
+ */
+
+import type { Block } from '../src/model.ts';
+import { firstComments, indexBlocks, type MarkdownAnchor, type NotionComment } from './footnotes.ts';
+
+const COMING_SOON = /^coming soon\b/i;
+
+/** The discussions that mark a part as coming soon. */
+export function selectComingSoon(comments: NotionComment[]): Set<string> {
+  const ids = new Set<string>();
+  for (const [id, comment] of firstComments(comments)) {
+    if (
+      COMING_SOON.test(
+        comment.rich_text
+          .map((run) => run.plain_text)
+          .join('')
+          .trim(),
+      )
+    ) {
+      ids.add(id);
+    }
+  }
+  return ids;
+}
+
+export type ComingSoonResult = {
+  /** A copy of the block tree with `coming_soon` set on the marked parts' headings. */
+  blocks: Block[];
+
+  /** How many parts are coming soon. */
+  count: number;
+
+  /** Comments that couldn't mark a part, by ID only. */
+  problems: string[];
+};
+
+/** Mark each part whose heading has a "Coming soon" comment. */
+export function markComingSoon(blocks: Block[], anchors: MarkdownAnchor[], ids: Set<string>): ComingSoonResult {
+  const tree = structuredClone(blocks);
+  const blocksById = indexBlocks(tree);
+  const problems: string[] = [];
+  const found = new Set<string>();
+  let count = 0;
+
+  for (const anchor of anchors) {
+    for (const id of anchor.discussionIds.filter((discussionId) => ids.has(discussionId))) {
+      found.add(id);
+      const block = blocksById.get(anchor.blockId);
+
+      // Only a part (a top-level heading) can be coming soon.
+      if (!block || block.type !== 'heading_1' || !tree.includes(block)) {
+        problems.push(`"Coming soon" ${id} in block ${anchor.blockId}: not on a part's heading.`);
+      } else if (!block.coming_soon) {
+        block.coming_soon = true;
+        count++;
+      }
+    }
+  }
+
+  // E.g. a comment on the heading as a block, rather than on words in it.
+  for (const id of ids) {
+    if (!found.has(id)) {
+      problems.push(`"Coming soon" ${id}: no anchored text found in the page Markdown.`);
+    }
+  }
+
+  return { blocks: tree, count, problems };
+}
