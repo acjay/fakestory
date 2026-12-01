@@ -291,11 +291,16 @@ function UnreleasedCallout({ data }: { data: UnreleasedData }) {
       <div className="callout-body">
         <p className="unreleased-title">Coming soon</p>
         <p>This {data.kind} is under revision and will be released when it’s ready. Thank you for your patience.</p>
+        {/* What's coming: each section, and the first line of what it's about. */}
         {data.sections.length > 0 && (
-          <p className="unreleased-sections">
-            <span className="visually-hidden">Its sections: </span>
-            {data.sections.join(' • ')}
-          </p>
+          <ul className="unreleased-sections" aria-label="Its sections">
+            {data.sections.map((section) => (
+              <li key={section.title}>
+                <strong>{section.title}</strong>
+                {section.summary && <> – {section.summary}</>}
+              </li>
+            ))}
+          </ul>
         )}
         {data.revealed && (
           <p className="unreleased-preview">

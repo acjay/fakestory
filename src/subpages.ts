@@ -16,7 +16,7 @@ import { isSubpageBlock, subpageTitle } from './subpageBlocks';
 export { isSubpageBlock, subpageTitle };
 
 /** Addresses taken by the site's own pages and folders, which a subpage can't use. */
-const RESERVED = new Set(['all', 'demos', 'glossary', '404', 'start', 'assets']);
+const RESERVED = new Set(['all', 'demos', 'glossary', 'contents', '404', 'start', 'assets']);
 
 /**
  * The story without its subpages, and the subpages on their own. Their IDs

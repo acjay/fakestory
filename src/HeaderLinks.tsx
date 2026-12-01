@@ -1,7 +1,6 @@
 /**
  * The links menu in the site header: a way to get in touch, the demos, the
- * source on GitHub, and the author's website (and on a preview build, its
- * pull request first), each with its icon. Icons are inline SVG in the text
+ * source on GitHub, and the author's website, each with its icon. Icons are inline SVG in the text
  * color (`currentColor`), so they follow light and dark mode and need no
  * image files.
  */
@@ -27,30 +26,10 @@ export function LinksMenu() {
 }
 
 /** The links, each with its icon and name: the links menu's panel. */
-/** On a preview build, its pull request (see scripts/previewLink.ts). */
-// Only the site's build defines it; elsewhere (e.g. the prerender step), there's none.
-const PREVIEW_LINK = typeof __PREVIEW_LINK__ === 'undefined' ? null : __PREVIEW_LINK__;
-
-export function LinksList({
-  onFollow,
-  preview = PREVIEW_LINK,
-}: {
-  onFollow?: () => void;
-  preview?: typeof PREVIEW_LINK;
-}) {
+export function LinksList({ onFollow }: { onFollow?: () => void }) {
   return (
     <nav aria-label="Elsewhere">
       <ul className="header-menu-list">
-        {preview && (
-          <li className="header-menu-preview">
-            <a href={preview.url} className="header-menu-item" onClick={onFollow}>
-              <span className="header-menu-item-icon">
-                <PullRequestIcon />
-              </span>
-              {preview.label}
-            </a>
-          </li>
-        )}
         {LINKS.map(({ href, label, Icon }) => (
           <li key={href}>
             <a href={href} className="header-menu-item" onClick={onFollow}>
@@ -63,26 +42,6 @@ export function LinksList({
         ))}
       </ul>
     </nav>
-  );
-}
-
-/** Two branches merging, from Lucide's "git-pull-request" (ISC). */
-function PullRequestIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="18" cy="18" r="3" />
-      <circle cx="6" cy="6" r="3" />
-      <path d="M13 6h3a2 2 0 0 1 2 2v7" />
-      <line x1="6" x2="6" y1="9" y2="21" />
-    </svg>
   );
 }
 

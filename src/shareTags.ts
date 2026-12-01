@@ -64,9 +64,18 @@ export function shareTags({ title, path, description }: ShareInfo): string {
  * no paragraph.
  */
 export function pageDescription(blocks: Block[]): string {
+  return summaryOf(blocks) ?? SITE_DESCRIPTION;
+}
+
+/**
+ * What some blocks are about, in a line: the first sentence of their first
+ * paragraph, as in link previews. Shown in the contents menu, the contents
+ * page and unreleased parts' callouts. None if there's no paragraph.
+ */
+export function summaryOf(blocks: Block[]): string | undefined {
   const paragraph = blocks.find((block) => block.type === 'paragraph' && textOf(block).trim());
   const text = paragraph ? textOf(paragraph).replace(/\s+/g, ' ').trim() : '';
-  return text ? firstSentence(text) : SITE_DESCRIPTION;
+  return text ? firstSentence(text) : undefined;
 }
 
 /**

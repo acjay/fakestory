@@ -30,7 +30,11 @@ const story: Story = {
     block('p4', 'heading_1', 'Part 4: Notation', { unreleased: true }),
     { id: 'p4p', type: 'paragraph', paragraph: { rich_text: [text('The story of names.', { footnote: 'kept' })] } },
     block('s4a', 'heading_2', 'Snap back to reality'),
-    { id: 's4ap', type: 'paragraph', paragraph: { rich_text: [text('Unreleased words.', { footnote: 'gone' })] } },
+    {
+      id: 's4ap',
+      type: 'paragraph',
+      paragraph: { rich_text: [text('Unreleased words. The rest stays hidden.', { footnote: 'gone' })] },
+    },
     block('s4b', 'heading_2', 'Staves'),
     block('s4bp', 'paragraph', 'More unreleased words.'),
     block('d', 'divider'),
@@ -55,11 +59,15 @@ describe('unreleased parts', () => {
     ]);
     expect(result.blocks.find((b) => b.id === 'p4-unreleased')?.unreleased_callout).toEqual({
       kind: 'part',
-      sections: ['Snap back to reality', 'Staves'],
+      sections: [
+        { title: 'Snap back to reality', summary: 'Unreleased words.' },
+        { title: 'Staves', summary: 'More unreleased words.' },
+      ],
       revealed: false,
     });
     expect(result.blocks.find((b) => b.id === 's4a')?.left_out).toBe(true);
-    expect(JSON.stringify(result)).not.toContain('Unreleased words');
+    // Only each section's first line, for the callout: the rest stays out.
+    expect(JSON.stringify(result)).not.toContain('The rest stays hidden');
     expect(Object.keys(result.footnotes)).toEqual(['kept']);
   });
 
@@ -105,7 +113,7 @@ describe('unreleased parts', () => {
 
     const html = renderToStaticMarkup(<SectionReader story={story} pageId="staves" />);
     expect(html).toContain('Coming soon');
-    expect(html).toContain('Snap back to reality • Staves');
+    expect(html).toContain('<li><strong>Snap back to reality</strong> – Unreleased words.</li>');
     expect(html).toContain('The story of names.');
     expect(html).not.toContain('<h3');
   });
@@ -129,8 +137,8 @@ describe('unreleased parts', () => {
   it('are hidden in the pages drawn ahead of time, whoever asks', () => {
     const html = renderToStaticMarkup(<SectionReader story={story} pageId="part-4-notation" />);
 
-    expect(html).toContain('Snap back to reality • Staves');
-    expect(html).not.toContain('Unreleased words');
+    expect(html).toContain('<li><strong>Snap back to reality</strong> – Unreleased words.</li>');
+    expect(html).not.toContain('The rest stays hidden');
   });
 
   it('can be single sections, in a released part: their page keeps its heading and a callout', () => {

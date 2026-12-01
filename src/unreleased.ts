@@ -17,6 +17,7 @@
 import { useEffect, useMemo, useState } from 'react';
 
 import type { Block, RichText, Story } from './model';
+import { summaryOf } from './shareTags';
 
 /** The callout block this adds: a type of our own, not Notion's. */
 export const UNRELEASED_BLOCK = 'unreleased_callout';
@@ -25,8 +26,8 @@ export type UnreleasedData = {
   /** What's unreleased: a whole part, or one section. */
   kind: 'part' | 'section';
 
-  /** A part's sections' titles, in order; none for a section. */
-  sections: string[];
+  /** A part's sections, in order, each with what it's about; none for a section. */
+  sections: { title: string; summary?: string }[];
 
   /** Whether its sections are showing anyway, through `?unreleased`. */
   revealed: boolean;
@@ -43,13 +44,20 @@ export function withUnreleased(story: Story, { hide }: { hide: boolean }): Story
   let inSection = false;
   let inUnreleasedSection = false; // a section unreleased on its own, in a released part
 
+  // A part's sections: each heading_2 up to the next part, with the first line of what follows it.
   const sectionsOf = (heading: Block) => {
     const start = story.blocks.indexOf(heading) + 1;
     const end = story.blocks.findIndex((block, index) => index >= start && block.type === 'heading_1');
-    return story.blocks
-      .slice(start, end === -1 ? undefined : end)
-      .filter((block) => block.type === 'heading_2')
-      .map(textOf);
+    const partBlocks = story.blocks.slice(start, end === -1 ? undefined : end);
+
+    return partBlocks.flatMap((block, index) => {
+      if (block.type !== 'heading_2') {
+        return [];
+      }
+      const next = partBlocks.findIndex((each, at) => at > index && each.type === 'heading_2');
+      const summary = summaryOf(partBlocks.slice(index + 1, next === -1 ? undefined : next));
+      return [{ title: textOf(block), ...(summary ? { summary } : {}) }];
+    });
   };
 
   const callout = (heading: Block): Block => ({
