@@ -1,12 +1,12 @@
 /**
  * The base tone demo: the reader chooses the base tone (α1) every demo and
  * note plays from, either their own, with the same control as the ♪ tone
- * menu, or concert pitch, which tunes ε1 to 220 Hz (A3 in the A440
+ * menu, or concert pitch, which puts ε1 at exactly 220 Hz (A3 in the A440
  * standard), so the story's notes match their usual names from Part 4 on.
  *
  * The choice is the shared tone setting itself, so it applies everywhere at
  * once and is remembered. Which option is chosen follows the base frequency:
- * concert pitch is 174.61 Hz, set from here or anywhere else.
+ * concert pitch is α1 at 173.83 Hz, set from here or anywhere else.
  * Explanations stay in the story (see the embed contract).
  */
 
