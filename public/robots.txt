@@ -5,3 +5,5 @@
 # (scripts/robots.ts).
 User-agent: *
 Allow: /
+
+Sitemap: https://fakestory.music/sitemap.xml

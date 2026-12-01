@@ -7,10 +7,11 @@ import { defineConfig } from 'vite';
 import { themeChoice } from './scripts/postcss-theme-choice';
 import { previewLink } from './scripts/previewLink';
 import { previewRobots } from './scripts/robots';
+import { siteIcons } from './scripts/siteIcons';
 
 export default defineConfig(async () => ({
-  // Preview builds keep search engines out (see scripts/robots.ts).
-  plugins: [react(), previewRobots()],
+  // Every page links to the site's icons; preview builds keep search engines out (see scripts/robots.ts).
+  plugins: [react(), siteIcons(), previewRobots()],
 
   // On a preview build, its pull request, for the links menu (see scripts/previewLink.ts).
   define: { __PREVIEW_LINK__: JSON.stringify(await previewLink()) },
