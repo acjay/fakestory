@@ -1,8 +1,8 @@
 /**
- * Parts that are coming soon: the author comments "Unreleased:" on a part's
+ * Unreleased parts: the author comments "Unreleased:" on a part's
  * or a section's heading in Notion (on words in it), and the import sets
- * `coming_soon` on that heading. The site then shows the part's introduction and a "Coming
- * soon" callout, leaving its sections out of production (src/comingSoon.ts).
+ * `unreleased` on that heading. The site then shows the part's introduction and a "Coming
+ * soon" callout, leaving its sections out of production (src/unreleased.ts).
  *
  * Like footnotes, only the first comment of an open discussion counts, so
  * resolving the comment releases the part.
@@ -13,8 +13,8 @@ import { firstComments, indexBlocks, type MarkdownAnchor, type NotionComment } f
 
 const UNRELEASED = /^unreleased\s*:/i;
 
-/** The discussions that mark a part as coming soon. */
-export function selectComingSoon(comments: NotionComment[]): Set<string> {
+/** The discussions that mark a part or section as unreleased. */
+export function selectUnreleased(comments: NotionComment[]): Set<string> {
   const ids = new Set<string>();
   for (const [id, comment] of firstComments(comments)) {
     if (
@@ -31,11 +31,11 @@ export function selectComingSoon(comments: NotionComment[]): Set<string> {
   return ids;
 }
 
-export type ComingSoonResult = {
-  /** A copy of the block tree with `coming_soon` set on the marked parts' headings. */
+export type UnreleasedResult = {
+  /** A copy of the block tree with `unreleased` set on the marked parts' headings. */
   blocks: Block[];
 
-  /** How many parts are coming soon. */
+  /** How many parts and sections are unreleased. */
   count: number;
 
   /** Comments that couldn't mark a part, by ID only. */
@@ -43,7 +43,7 @@ export type ComingSoonResult = {
 };
 
 /** Mark each part or section whose heading has an "Unreleased:" comment. */
-export function markComingSoon(blocks: Block[], anchors: MarkdownAnchor[], ids: Set<string>): ComingSoonResult {
+export function markUnreleased(blocks: Block[], anchors: MarkdownAnchor[], ids: Set<string>): UnreleasedResult {
   const tree = structuredClone(blocks);
   const blocksById = indexBlocks(tree);
   const problems: string[] = [];
@@ -55,11 +55,11 @@ export function markComingSoon(blocks: Block[], anchors: MarkdownAnchor[], ids: 
       found.add(id);
       const block = blocksById.get(anchor.blockId);
 
-      // Only a part or a section (a top-level heading) can be coming soon.
+      // Only a part or a section (a top-level heading) can be unreleased.
       if (!block || (block.type !== 'heading_1' && block.type !== 'heading_2') || !tree.includes(block)) {
         problems.push(`"Unreleased:" ${id} in block ${anchor.blockId}: not on a part's or a section's heading.`);
-      } else if (!block.coming_soon) {
-        block.coming_soon = true;
+      } else if (!block.unreleased) {
+        block.unreleased = true;
         count++;
       }
     }

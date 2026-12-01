@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { markComingSoon, selectComingSoon } from '../scripts/comingSoon.ts';
+import { markUnreleased, selectUnreleased } from '../scripts/unreleased.ts';
 import type { MarkdownAnchor, NotionComment } from '../scripts/footnotes.ts';
 import type { Block } from '../src/model.ts';
 
@@ -23,7 +23,7 @@ const blocks: Block[] = [
 
 describe('the "Unreleased:" import', () => {
   it('reads discussions that start with "Unreleased:", in any case', () => {
-    const ids = selectComingSoon([
+    const ids = selectUnreleased([
       comment('a', 'Unreleased:'),
       comment('b', 'unreleased : still polishing'),
       comment('c', 'Coming soon'),
@@ -35,11 +35,11 @@ describe('the "Unreleased:" import', () => {
 
   it('marks parts’ and sections’ headings, and reports comments anywhere else', () => {
     const anchors = [anchor('a', 'part4'), anchor('b', 'section'), anchor('c', 'paragraph')];
-    const result = markComingSoon(blocks, anchors, new Set(['a', 'b', 'c', 'd']));
+    const result = markUnreleased(blocks, anchors, new Set(['a', 'b', 'c', 'd']));
 
-    expect(result.blocks[0].coming_soon).toBe(true);
-    expect(result.blocks[1].coming_soon).toBe(true);
-    expect(blocks[0].coming_soon).toBeUndefined(); // a copy
+    expect(result.blocks[0].unreleased).toBe(true);
+    expect(result.blocks[1].unreleased).toBe(true);
+    expect(blocks[0].unreleased).toBeUndefined(); // a copy
     expect(result.count).toBe(2);
     expect(result.problems).toEqual([
       '"Unreleased:" c in block paragraph: not on a part\'s or a section\'s heading.',

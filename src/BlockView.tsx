@@ -1,4 +1,4 @@
-import { COMING_SOON_BLOCK, isUnreleased, REVEAL_PARAMETER, type ComingSoonData } from './comingSoon';
+import { UNRELEASED_BLOCK, isLeftOut, REVEAL_PARAMETER, type UnreleasedData } from './unreleased';
 import { demoFromUrl } from './demos/registry';
 import { MathExpression } from './MathExpression';
 import type { Block, RichText } from './model';
@@ -82,8 +82,8 @@ export function BlockView({ block }: { block: Block }) {
 }
 
 function BlockContent({ block, anchor }: { block: Block; anchor: string | undefined }) {
-  // A section left out (coming soon): its heading is only for the table of contents.
-  if (isUnreleased(block)) {
+  // A section left out (unreleased): its heading is only for the table of contents.
+  if (isLeftOut(block)) {
     return null;
   }
 
@@ -176,8 +176,8 @@ function BlockContent({ block, anchor }: { block: Block; anchor: string | undefi
       );
     }
 
-    case COMING_SOON_BLOCK:
-      return <ComingSoon data={data as ComingSoonData} />;
+    case UNRELEASED_BLOCK:
+      return <UnreleasedCallout data={data as UnreleasedData} />;
 
     case 'table':
       return <TableView block={block} />;
@@ -279,26 +279,26 @@ function ImageView({ data }: { data: Record<string, unknown> }) {
 }
 
 /**
- * A part that's coming soon: a callout saying so, and what its sections will
- * cover (see comingSoon.ts).
+ * A part that's unreleased: a callout saying so, and what its sections will
+ * cover (see unreleased.ts).
  */
-function ComingSoon({ data }: { data: ComingSoonData }) {
+function UnreleasedCallout({ data }: { data: UnreleasedData }) {
   return (
-    <aside className="callout coming-soon" data-color="yellow_background">
+    <aside className="callout unreleased" data-color="yellow_background">
       <span className="callout-icon" aria-hidden="true">
         🚧
       </span>
       <div className="callout-body">
-        <p className="coming-soon-title">Coming soon</p>
+        <p className="unreleased-title">Coming soon</p>
         <p>This {data.kind} is under revision and will be released when it’s ready. Thank you for your patience.</p>
         {data.sections.length > 0 && (
-          <p className="coming-soon-sections">
+          <p className="unreleased-sections">
             <span className="visually-hidden">Its sections: </span>
             {data.sections.join(' • ')}
           </p>
         )}
         {data.revealed && (
-          <p className="coming-soon-preview">
+          <p className="unreleased-preview">
             {data.kind === 'part'
               ? 'Its sections are showing, on the pages that follow,'
               : 'Its content is showing, below,'}{' '}

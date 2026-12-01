@@ -1,7 +1,7 @@
 /**
- * Parts that are coming soon: the author marks a part's heading in Notion
- * with an "Unreleased:" comment (see scripts/comingSoon.ts), and the import
- * sets `coming_soon` on it. Such a part keeps its heading and introduction,
+ * Unreleased parts: the author marks a part's heading in Notion
+ * with an "Unreleased:" comment (see scripts/unreleased.ts), and the import
+ * sets `unreleased` on it. Such a part keeps its heading and introduction,
  * followed by a "Coming soon" callout that lists its sections' titles.
  *
  * A section can be marked the same way, in a part that's released: it keeps
@@ -19,10 +19,10 @@ import { useEffect, useMemo, useState } from 'react';
 import type { Block, RichText, Story } from './model';
 
 /** The callout block this adds: a type of our own, not Notion's. */
-export const COMING_SOON_BLOCK = 'coming_soon_callout';
+export const UNRELEASED_BLOCK = 'unreleased_callout';
 
-export type ComingSoonData = {
-  /** What's coming soon: a whole part, or one section. */
+export type UnreleasedData = {
+  /** What's unreleased: a whole part, or one section. */
   kind: 'part' | 'section';
 
   /** A part's sections' titles, in order; none for a section. */
@@ -32,16 +32,16 @@ export type ComingSoonData = {
   revealed: boolean;
 };
 
-export function withComingSoon(story: Story, { hide }: { hide: boolean }): Story {
-  // Nothing coming soon, or already applied (its callouts are in).
-  if (!story.blocks.some(isComingSoon) || story.blocks.some((block) => block.type === COMING_SOON_BLOCK)) {
+export function withUnreleased(story: Story, { hide }: { hide: boolean }): Story {
+  // Nothing unreleased, or already applied (its callouts are in).
+  if (!story.blocks.some(isUnreleased) || story.blocks.some((block) => block.type === UNRELEASED_BLOCK)) {
     return story;
   }
 
   const blocks: Block[] = [];
-  let part: Block | null = null; // the coming-soon part being passed through, if any
+  let part: Block | null = null; // the unreleased part being passed through, if any
   let inSection = false;
-  let inComingSoonSection = false; // a section coming soon on its own, in a released part
+  let inUnreleasedSection = false; // a section unreleased on its own, in a released part
 
   const sectionsOf = (heading: Block) => {
     const start = story.blocks.indexOf(heading) + 1;
@@ -53,38 +53,38 @@ export function withComingSoon(story: Story, { hide }: { hide: boolean }): Story
   };
 
   const callout = (heading: Block): Block => ({
-    id: `${heading.id}-coming-soon`,
-    type: COMING_SOON_BLOCK,
-    [COMING_SOON_BLOCK]: {
+    id: `${heading.id}-unreleased`,
+    type: UNRELEASED_BLOCK,
+    [UNRELEASED_BLOCK]: {
       kind: heading.type === 'heading_1' ? 'part' : 'section',
       sections: heading.type === 'heading_1' ? sectionsOf(heading) : [],
       revealed: !hide,
-    } satisfies ComingSoonData,
+    } satisfies UnreleasedData,
   });
 
   for (const block of story.blocks) {
     if (block.type === 'heading_1') {
-      // The end of a coming-soon part with no sections: its callout closes its introduction.
+      // The end of a unreleased part with no sections: its callout closes its introduction.
       if (part && !inSection) {
         insertBeforeTrailingDivider(blocks, callout(part));
       }
-      part = isComingSoonPart(block) ? block : null;
+      part = isUnreleasedPart(block) ? block : null;
       inSection = false;
-      inComingSoonSection = false;
+      inUnreleasedSection = false;
       blocks.push(block);
       continue;
     }
 
-    // A section coming soon on its own: it keeps its page, with its heading and a callout.
+    // A section unreleased on its own: it keeps its page, with its heading and a callout.
     if (!part && block.type === 'heading_2') {
-      inComingSoonSection = block.coming_soon === true;
+      inUnreleasedSection = block.unreleased === true;
       blocks.push(block);
-      if (inComingSoonSection) {
+      if (inUnreleasedSection) {
         blocks.push(callout(block));
       }
       continue;
     }
-    if (inComingSoonSection && hide) {
+    if (inUnreleasedSection && hide) {
       continue;
     }
 
@@ -95,7 +95,7 @@ export function withComingSoon(story: Story, { hide }: { hide: boolean }): Story
         inSection = true;
       }
       // Hidden, the heading stays only for the table of contents.
-      blocks.push(hide ? { id: block.id, type: block.type, [block.type]: block[block.type], unreleased: true } : block);
+      blocks.push(hide ? { id: block.id, type: block.type, [block.type]: block[block.type], left_out: true } : block);
       continue;
     }
 
@@ -112,18 +112,18 @@ export function withComingSoon(story: Story, { hide }: { hide: boolean }): Story
   return { ...story, blocks, footnotes: hide ? footnotesUsedIn(blocks, story.footnotes) : story.footnotes };
 }
 
-export function isComingSoonPart(block: Block): boolean {
-  return block.type === 'heading_1' && block.coming_soon === true;
+export function isUnreleasedPart(block: Block): boolean {
+  return block.type === 'heading_1' && block.unreleased === true;
 }
 
 /** A part or a section marked "Unreleased:". */
-function isComingSoon(block: Block): boolean {
-  return (block.type === 'heading_1' || block.type === 'heading_2') && block.coming_soon === true;
+function isUnreleased(block: Block): boolean {
+  return (block.type === 'heading_1' || block.type === 'heading_2') && block.unreleased === true;
 }
 
 /** A heading that stays only for the table of contents: its section is hidden. */
-export function isUnreleased(block: Block): boolean {
-  return block.unreleased === true;
+export function isLeftOut(block: Block): boolean {
+  return block.left_out === true;
 }
 
 /** A divider at the end of a part's introduction closes the part, so the callout goes before it. */
@@ -203,12 +203,12 @@ function sessionStore(): Storage | null {
 }
 
 /**
- * The story as a reader sees it: parts coming soon with their sections
+ * The story as a reader sees it: unreleased parts with their sections
  * hidden, unless `?unreleased` shows them. Hidden at first, as the build
  * draws the pages ahead of time, then shown once in the browser if asked.
  */
-export function useComingSoon(story: Story): Story {
+export function useUnreleased(story: Story): Story {
   const [reveal, setReveal] = useState(false);
   useEffect(() => setReveal(revealsUnreleased()), []);
-  return useMemo(() => withComingSoon(story, { hide: !reveal }), [story, reveal]);
+  return useMemo(() => withUnreleased(story, { hide: !reveal }), [story, reveal]);
 }
