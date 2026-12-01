@@ -6,8 +6,9 @@ import { storyContents } from './contents';
 import { ContentsMenu } from './ContentsMenu';
 import { ControlsMenu } from './ControlsMenu';
 import { InStoryContext } from './demos/inStory';
+import { DevMenu } from './DevMenu';
 import { LinksMenu, type AlternateView } from './HeaderLinks';
-import { GLOSSARY_PAGE, pageHref, sectionPages, START_PAGE } from './sectionPages';
+import { CONTENTS_PAGE, GLOSSARY_PAGE, pageHref, sectionPages, START_PAGE } from './sectionPages';
 import type { ContentsPart } from './contents';
 import type { Story, Subpage } from './model';
 import { ReferencesProvider } from './references';
@@ -145,6 +146,7 @@ export function SiteHeader({
         )}
         <ContentsMenu
           parts={contents}
+          contentsHref={pageHref(CONTENTS_PAGE)}
           hrefFor={hrefFor}
           current={current}
           footer={[
@@ -155,6 +157,7 @@ export function SiteHeader({
         />
         <ControlsMenu />
         <LinksMenu />
+        <DevMenu />
       </div>
     </header>
   );

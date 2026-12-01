@@ -26,6 +26,9 @@ export const START_PAGE = 'start';
 /** The glossary's page, at /glossary/: not one of the story's sections, and outside their order. */
 export const GLOSSARY_PAGE = 'glossary';
 
+/** The full table of contents, at /contents/: every part and section, with what each is about. */
+export const CONTENTS_PAGE = 'contents';
+
 /**
  * The page for an address that isn't one of the site's (dist/404.html, which
  * Cloudflare serves for any of them). Any unknown page ID shows it too.

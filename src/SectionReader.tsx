@@ -17,6 +17,7 @@ import { flushSync } from 'react-dom';
 
 import { Blocks } from './BlockView';
 import { isLeftOut, revealsUnreleased, useUnreleased } from './unreleased';
+import { ContentsPage } from './ContentsPage';
 import { GlossaryPage } from './glossary';
 import { storyContents } from './contents';
 import { InStoryContext } from './demos/inStory';
@@ -25,6 +26,7 @@ import { SiteFooter, SiteHeader } from './Reader';
 import { ReferencesProvider } from './references';
 import {
   allOnOnePageHref,
+  CONTENTS_PAGE,
   GLOSSARY_PAGE,
   NOT_FOUND_PAGE,
   pageHref,
@@ -68,11 +70,14 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
   // The glossary has a page too, outside the sections' order.
   const isGlossary = pageId === GLOSSARY_PAGE;
 
+  // So does the full table of contents.
+  const isContents = pageId === CONTENTS_PAGE;
+
   // An address naming a place rather than a page (e.g. a section of a part
   // that's unreleased) opens the page it's on; an unknown one says it's not found.
   const resolvedId = [...pages, ...subpages].some((each) => each.id === pageId) ? pageId : pageId && pageOf.get(pageId);
   const subpage = subpages.find((each) => each.id === resolvedId);
-  const isNotFound = !isGlossary && pageId !== null && !resolvedId;
+  const isNotFound = !isGlossary && !isContents && pageId !== null && !resolvedId;
   const index = Math.max(
     0,
     pages.findIndex((each) => each.id === (resolvedId ?? START_PAGE)),
@@ -80,8 +85,14 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
   const page = pages[index];
 
   // Pages that aren't one of the story's sections.
-  const isOwnPage = isGlossary || isNotFound || Boolean(subpage);
-  const currentId = isGlossary ? GLOSSARY_PAGE : isNotFound ? NOT_FOUND_PAGE : (subpage?.id ?? page.id);
+  const isOwnPage = isGlossary || isContents || isNotFound || Boolean(subpage);
+  const currentId = isGlossary
+    ? GLOSSARY_PAGE
+    : isContents
+      ? CONTENTS_PAGE
+      : isNotFound
+        ? NOT_FOUND_PAGE
+        : (subpage?.id ?? page.id);
 
   // Links within the story: to a place on this page, or to the page it's on.
   const pageLinks: StoryLinks = useMemo(
@@ -121,10 +132,16 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
   useEffect(() => {
     document.title = isGlossary
       ? `Glossary · ${story.title}`
-      : isNotFound
-        ? notFoundTitle(story.title)
-        : pageTitle(subpage ?? page, story.title);
-  }, [isGlossary, isNotFound, subpage, page, story.title]);
+      : isContents
+        ? contentsTitle(story.title)
+        : isNotFound
+          ? notFoundTitle(story.title)
+          : pageTitle(subpage ?? page, story.title);
+  }, [isGlossary, isContents, isNotFound, subpage, page, story.title]);
+
+  // Where a heading is: on the page it starts, or a place on the page it's on.
+  const hrefFor = (anchor: string) =>
+    pageHref(pageOf.get(anchor) ?? START_PAGE, leftOut.has(anchor) ? undefined : anchor);
 
   return (
     <ReferencesProvider value={{ glossary: story.glossary, footnotes: story.footnotes }}>
@@ -132,7 +149,7 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
         <main id="main" className="shell">
           <SiteHeader
             contents={contents}
-            hrefFor={(anchor) => pageHref(pageOf.get(anchor) ?? START_PAGE, leftOut.has(anchor) ? undefined : anchor)}
+            hrefFor={hrefFor}
             current={isOwnPage || page.id === START_PAGE ? null : page.id}
             alternate={{
               href: allOnOnePageHref(isOwnPage || page.id === START_PAGE ? undefined : page.id),
@@ -159,6 +176,8 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
               <article>
                 <GlossaryPage />
               </article>
+            ) : isContents ? (
+              <ContentsPage parts={contents} hrefFor={hrefFor} />
             ) : isNotFound ? (
               <NotFound />
             ) : subpage ? (
@@ -194,6 +213,11 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
       </StoryLinksProvider>
     </ReferencesProvider>
   );
+}
+
+/** The browser's title for the full table of contents. */
+export function contentsTitle(storyTitle: string): string {
+  return `Table of contents · ${storyTitle}`;
 }
 
 /** The browser's title for the not-found page. */
@@ -248,7 +272,7 @@ function PageLinks({ previous, next }: { previous?: SectionPage; next?: SectionP
  */
 function useInPlaceNavigation(pages: SectionPage[], show: (pageId: string | null) => void) {
   useEffect(() => {
-    const pageIds = new Set([...pages.map((page) => page.id), GLOSSARY_PAGE]);
+    const pageIds = new Set([...pages.map((page) => page.id), GLOSSARY_PAGE, CONTENTS_PAGE]);
 
     const onClick = (event: MouseEvent) => {
       if (

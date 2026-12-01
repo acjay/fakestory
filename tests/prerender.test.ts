@@ -5,7 +5,7 @@ import { NOT_FOUND_PATH, previewTitle, renderPages, sitemap } from '../src/prere
 
 describe('prerendered pages', () => {
   const pages = renderPages();
-  const sections = pages.filter((page) => page.path !== '/glossary/' && page.path !== NOT_FOUND_PATH);
+  const sections = pages.filter((page) => !['/glossary/', '/contents/', NOT_FOUND_PATH].includes(page.path));
 
   it('give each page its own address, starting at the root', () => {
     expect(pages[0].path).toBe('/');
@@ -59,5 +59,14 @@ describe('prerendered pages', () => {
     expect(new Set(urls).size).toBe(urls.length);
     expect(urls).not.toContain(`https://fakestory.music${NOT_FOUND_PATH}`);
     expect(urls).toEqual(pages.filter((page) => !page.unlisted).map((page) => `https://fakestory.music${page.path}`));
+  });
+
+  it('include the full table of contents, without unreleased parts’ sections', () => {
+    const contents = pages.find((page) => page.path === '/contents/');
+
+    expect(contents?.html).toContain('<h2>Table of contents</h2>');
+    expect(contents?.html).toContain('<p class="contents-outline-summary">');
+    expect(contents?.html).toContain('Part 4: Notation</a><span class="contents-outline-tag">Coming soon</span>');
+    expect(contents?.html).not.toContain('Snap back to reality');
   });
 });

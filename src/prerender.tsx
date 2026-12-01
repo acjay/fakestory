@@ -11,8 +11,9 @@ import { renderToString } from 'react-dom/server';
 import { isLeftOut, withUnreleased } from './unreleased';
 import { currentStory } from './loadStory';
 import { SectionReader } from './SectionReader';
-import { notFoundTitle } from './SectionReader';
+import { contentsTitle, notFoundTitle } from './SectionReader';
 import {
+  CONTENTS_PAGE,
   GLOSSARY_PAGE,
   NOT_FOUND_PAGE,
   pageHref,
@@ -83,6 +84,18 @@ export function renderPages(): RenderedPage[] {
     };
   });
 
+  // The full table of contents.
+  const contentsPage: RenderedPage = {
+    path: pageHref(CONTENTS_PAGE),
+    title: contentsTitle(story.title),
+    html: render(CONTENTS_PAGE),
+    head: shareTags({
+      title: 'Table of contents',
+      path: pageHref(CONTENTS_PAGE),
+      description: `Every part and section of ${story.title}, with what each one is about.`,
+    }),
+  };
+
   // The glossary's page, once there's a glossary.
   const glossary =
     Object.keys(story.glossary).length > 0
@@ -109,7 +122,7 @@ export function renderPages(): RenderedPage[] {
     unlisted: true,
   };
 
-  return [...sections, ...subpages, ...glossary, notFound];
+  return [...sections, contentsPage, ...subpages, ...glossary, notFound];
 }
 
 /** The sitemap: every page's own address, for search engines (see public/robots.txt). */
