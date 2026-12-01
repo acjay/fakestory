@@ -71,10 +71,10 @@ export const HOME_NOTES: { value: HomeNote; label: string }[] = [
   { value: 'off', label: 'Off' },
 ];
 
-/** The home note from the URL: `home=pulse` or `home=off`, or a drone by default. */
+/** The home note from the URL: `home=drone` or `home=off`, or pulsed by default. */
 export function homeNoteFromParams(params: URLSearchParams): HomeNote {
   const value = params.get('home');
-  return value === 'pulse' || value === 'off' ? value : 'drone';
+  return value === 'drone' || value === 'off' ? value : 'pulse';
 }
 
 /**

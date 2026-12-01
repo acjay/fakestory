@@ -2,11 +2,11 @@
  * The mode excerpts demo: short pieces of real music, each centered on a
  * different note of our diatonic scale, all played on that one scale. The
  * octave circle shows the scale, lights up each note as it sounds, and
- * circles the note the excerpt is centered on, which a soft drone holds
- * underneath, so the ear hears it as home.
+ * circles the note the excerpt is centered on, which sounds underneath on
+ * each bar's downbeat, so the ear hears it as home.
  *
- * The home note can instead pulse on each bar's downbeat, or be left out
- * (`home=pulse` or `home=off` to begin with; the reader can switch).
+ * The home note can instead be held as a soft drone, or left out
+ * (`home=drone` or `home=off` to begin with; the reader can switch).
  *
  * Excerpts are labeled only by that note, e.g. β, not by the name of their
  * mode: the story introduces those itself. With `start=β,δ`, only those

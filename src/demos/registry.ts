@@ -159,7 +159,7 @@ export const DEMOS: Record<string, DemoEntry> = {
   'diatonic-excerpts': {
     title: 'Diatonic excerpts',
     description:
-      'Short pieces of real music, each centered on a different note of the diatonic scale, all played on that one scale: the circle lights up each note as it sounds, and circles the note the piece centers on, held underneath by a soft drone, a pulse on each downbeat, or nothing.',
+      'Short pieces of real music, each centered on a different note of the diatonic scale, all played on that one scale: the circle lights up each note as it sounds, and circles the note the piece centers on, sounded underneath on each downbeat, as a soft drone, or not at all.',
     parameters: [
       {
         name: 'start',
@@ -170,12 +170,12 @@ export const DEMOS: Record<string, DemoEntry> = {
         name: 'home',
         values: 'drone, pulse, off',
         description:
-          'How the home note sounds under the melody to begin with: held (default), struck on each downbeat, or not at all. The reader can switch.',
+          'How the home note sounds under the melody to begin with: struck on each downbeat (default), held as a drone, or not at all. The reader can switch.',
       },
     ],
     variants: [
       { name: 'From β and ε', query: 'start=β,ε' },
-      { name: 'Home note pulsed', query: 'home=pulse' },
+      { name: 'Home note as a drone', query: 'home=drone' },
     ],
     Component: ModeExcerptsDemo,
   },

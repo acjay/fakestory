@@ -61,9 +61,9 @@ describe('the diatonic excerpts', () => {
     expect(byStart['ε'].downbeats.slice(0, 3)).toEqual([1, 5, 9]); // 2/2, after a quarter-note pickup
   });
 
-  it('sound the home note as a drone by default, or pulsed, or not at all', () => {
-    expect(homeNoteFromParams(new URLSearchParams())).toBe('drone');
-    expect(homeNoteFromParams(new URLSearchParams('home=pulse'))).toBe('pulse');
+  it('pulse the home note by default, or hold it as a drone, or leave it out', () => {
+    expect(homeNoteFromParams(new URLSearchParams())).toBe('pulse');
+    expect(homeNoteFromParams(new URLSearchParams('home=drone'))).toBe('drone');
     expect(homeNoteFromParams(new URLSearchParams('home=off'))).toBe('off');
   });
 
