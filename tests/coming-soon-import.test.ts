@@ -21,12 +21,13 @@ const blocks: Block[] = [
   { id: 'paragraph', type: 'paragraph', paragraph: { rich_text: [] } },
 ];
 
-describe('the "Coming soon" import', () => {
-  it('reads discussions that start with "Coming soon", in any case', () => {
+describe('the "Unreleased:" import', () => {
+  it('reads discussions that start with "Unreleased:", in any case', () => {
     const ids = selectComingSoon([
-      comment('a', 'Coming soon'),
-      comment('b', 'coming soon!'),
-      comment('c', 'Soon, coming'),
+      comment('a', 'Unreleased:'),
+      comment('b', 'unreleased : still polishing'),
+      comment('c', 'Coming soon'),
+      comment('d', 'Unreleased parts'),
     ]);
 
     expect([...ids]).toEqual(['a', 'b']);
@@ -41,8 +42,8 @@ describe('the "Coming soon" import', () => {
     expect(blocks[0].coming_soon).toBeUndefined(); // a copy
     expect(result.count).toBe(2);
     expect(result.problems).toEqual([
-      '"Coming soon" c in block paragraph: not on a part\'s or a section\'s heading.',
-      '"Coming soon" d: no anchored text found in the page Markdown.',
+      '"Unreleased:" c in block paragraph: not on a part\'s or a section\'s heading.',
+      '"Unreleased:" d: no anchored text found in the page Markdown.',
     ]);
   });
 });

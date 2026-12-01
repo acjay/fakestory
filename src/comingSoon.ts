@@ -1,6 +1,6 @@
 /**
  * Parts that are coming soon: the author marks a part's heading in Notion
- * with a "Coming soon" comment (see scripts/comingSoon.ts), and the import
+ * with an "Unreleased:" comment (see scripts/comingSoon.ts), and the import
  * sets `coming_soon` on it. Such a part keeps its heading and introduction,
  * followed by a "Coming soon" callout that lists its sections' titles.
  *
@@ -116,7 +116,7 @@ export function isComingSoonPart(block: Block): boolean {
   return block.type === 'heading_1' && block.coming_soon === true;
 }
 
-/** A part or a section marked "Coming soon". */
+/** A part or a section marked "Unreleased:". */
 function isComingSoon(block: Block): boolean {
   return (block.type === 'heading_1' || block.type === 'heading_2') && block.coming_soon === true;
 }

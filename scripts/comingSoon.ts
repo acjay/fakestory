@@ -1,5 +1,5 @@
 /**
- * Parts that are coming soon: the author comments "Coming soon" on a part's
+ * Parts that are coming soon: the author comments "Unreleased:" on a part's
  * or a section's heading in Notion (on words in it), and the import sets
  * `coming_soon` on that heading. The site then shows the part's introduction and a "Coming
  * soon" callout, leaving its sections out of production (src/comingSoon.ts).
@@ -11,14 +11,14 @@
 import type { Block } from '../src/model.ts';
 import { firstComments, indexBlocks, type MarkdownAnchor, type NotionComment } from './footnotes.ts';
 
-const COMING_SOON = /^coming soon\b/i;
+const UNRELEASED = /^unreleased\s*:/i;
 
 /** The discussions that mark a part as coming soon. */
 export function selectComingSoon(comments: NotionComment[]): Set<string> {
   const ids = new Set<string>();
   for (const [id, comment] of firstComments(comments)) {
     if (
-      COMING_SOON.test(
+      UNRELEASED.test(
         comment.rich_text
           .map((run) => run.plain_text)
           .join('')
@@ -42,7 +42,7 @@ export type ComingSoonResult = {
   problems: string[];
 };
 
-/** Mark each part whose heading has a "Coming soon" comment. */
+/** Mark each part or section whose heading has an "Unreleased:" comment. */
 export function markComingSoon(blocks: Block[], anchors: MarkdownAnchor[], ids: Set<string>): ComingSoonResult {
   const tree = structuredClone(blocks);
   const blocksById = indexBlocks(tree);
@@ -57,7 +57,7 @@ export function markComingSoon(blocks: Block[], anchors: MarkdownAnchor[], ids: 
 
       // Only a part or a section (a top-level heading) can be coming soon.
       if (!block || (block.type !== 'heading_1' && block.type !== 'heading_2') || !tree.includes(block)) {
-        problems.push(`"Coming soon" ${id} in block ${anchor.blockId}: not on a part's or a section's heading.`);
+        problems.push(`"Unreleased:" ${id} in block ${anchor.blockId}: not on a part's or a section's heading.`);
       } else if (!block.coming_soon) {
         block.coming_soon = true;
         count++;
@@ -68,7 +68,7 @@ export function markComingSoon(blocks: Block[], anchors: MarkdownAnchor[], ids: 
   // E.g. a comment on the heading as a block, rather than on words in it.
   for (const id of ids) {
     if (!found.has(id)) {
-      problems.push(`"Coming soon" ${id}: no anchored text found in the page Markdown.`);
+      problems.push(`"Unreleased:" ${id}: no anchored text found in the page Markdown.`);
     }
   }
 

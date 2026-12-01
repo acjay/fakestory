@@ -96,7 +96,7 @@ async function importNotion() {
   console.log('Block counts:', countBlockTypes(blocks));
   console.log(`Footnotes anchored: ${Object.keys(story.footnotes).length}.`);
   console.log(`Dynamic numbers marked: ${dynamics.count}.`);
-  console.log(`Parts coming soon: ${comingSoon.count}.`);
+  console.log(`Parts and sections unreleased: ${comingSoon.count}.`);
   console.log(`Glossary entries: ${Object.keys(story.glossary).length}.`);
   if (images.uncaptioned.length > 0) {
     console.warn(
