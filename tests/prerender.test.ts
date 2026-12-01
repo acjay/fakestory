@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { currentStory } from '../src/loadStory.ts';
-import { renderPages } from '../src/prerender.tsx';
+import { previewTitle, renderPages } from '../src/prerender.tsx';
 
 describe('prerendered pages', () => {
   const pages = renderPages();
@@ -30,5 +30,12 @@ describe('prerendered pages', () => {
       expect(glossary.html).toContain('<h1 class="glossary-page-title">Glossary</h1>');
       expect(glossary.title).toBe(`Glossary · ${currentStory().title}`);
     }
+  });
+
+  it('title previews by section and part, or a part by its name', () => {
+    const page = { id: 'x', blocks: [] };
+
+    expect(previewTitle({ ...page, title: 'Where we’re going', partTitle: 'Intro' })).toBe('Where we’re going · Intro');
+    expect(previewTitle({ ...page, title: 'Part 1: Tones', partTitle: null })).toBe('Part 1: Tones');
   });
 });

@@ -10,7 +10,7 @@ import { renderToString } from 'react-dom/server';
 
 import { currentStory } from './loadStory';
 import { SectionReader } from './SectionReader';
-import { GLOSSARY_PAGE, pageHref, pageTitle, sectionPages, START_PAGE } from './sectionPages';
+import { GLOSSARY_PAGE, pageHref, pageTitle, sectionPages, START_PAGE, type SectionPage } from './sectionPages';
 import { pageDescription, shareTags, SITE_DESCRIPTION } from './shareTags';
 import { buildStoryLinks } from './storyLinks';
 
@@ -44,8 +44,7 @@ export function renderPages(): RenderedPage[] {
       path,
       title,
       html: render(page.id === START_PAGE ? null : page.id),
-      // Previews show the site's name on its own line, so their title is the page's alone.
-      head: shareTags({ title: page.title, path, description }),
+      head: shareTags({ title: previewTitle(page), path, description }),
     };
   });
 
@@ -67,4 +66,13 @@ export function renderPages(): RenderedPage[] {
       : [];
 
   return [...sections, ...glossary];
+}
+
+/**
+ * A page's title in link previews, which show the site's name on a line of
+ * their own: a section's title and its part, e.g. "Where we're going · Intro",
+ * or a part's own name on its first page.
+ */
+export function previewTitle(page: SectionPage): string {
+  return page.partTitle ? `${page.title} · ${page.partTitle}` : page.title;
 }
