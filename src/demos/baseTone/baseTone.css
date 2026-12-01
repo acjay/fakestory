@@ -1,0 +1,45 @@
+/* Base tone demo. Loaded after the shared base, demo.css. */
+
+.base-tone-options {
+  display: grid;
+  gap: 10px;
+}
+
+/* Each choice is a row, outlined in the accent when it's the one chosen. */
+.base-tone-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  min-height: 56px;
+  padding: 8px 14px;
+  border: 1px solid var(--demo-border);
+  border-radius: 10px;
+  background: var(--demo-surface);
+}
+
+.base-tone-option.is-chosen {
+  border-color: var(--demo-accent);
+  box-shadow: inset 0 0 0 1px var(--demo-accent);
+}
+
+.base-tone-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.base-tone-choice input[type='radio'] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--demo-accent);
+  cursor: pointer;
+}
+
+/* The base tone's slider takes the rest of its row, or a row of its own on a phone. */
+.base-tone-option .tone-settings-frequency {
+  flex: 1 1 280px;
+}

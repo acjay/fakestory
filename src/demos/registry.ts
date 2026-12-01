@@ -12,6 +12,7 @@
 
 import type { ComponentType } from 'react';
 
+import { BaseToneDemo } from './baseTone/BaseToneDemo';
 import { CircleOfFifthsDemo } from './circleOfFifths/CircleOfFifthsDemo';
 import { HarmonicCompatibilityDemo } from './harmonicCompatibility/HarmonicCompatibilityDemo';
 import { ClangDemo } from './clang/ClangDemo';
@@ -152,6 +153,15 @@ export const DEMOS: Record<string, DemoEntry> = {
       { name: 'The chromatic scale', query: 'scale=chromatic', title: 'The chromatic scale' },
     ],
     Component: KeyboardDemo,
+  },
+
+  'base-tone': {
+    title: 'Base tone',
+    description:
+      'Choose the base tone every demo and note plays from: your own, or concert pitch, which tunes ε1 to 220 Hz (A3 in the A440 standard).',
+    parameters: [],
+    variants: [],
+    Component: BaseToneDemo,
   },
 
   'scale-generator': {
