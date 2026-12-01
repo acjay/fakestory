@@ -19,10 +19,14 @@ export const SITE_DESCRIPTION = 'A project exploring why our music system is the
 /** The share image (public/share.png, made from scripts/share-image.html). */
 const IMAGE = { path: '/share.png', width: 1200, height: 630, alt: 'The Fake Story of Music, beside its ♫ mark' };
 
-/** Longest description to show; previews cut them short anyway. */
-const MAX_DESCRIPTION = 200;
+/** Longest description: a first sentence that runs on is cut at a word near here. */
+const MAX_DESCRIPTION = 300;
+
+/** Abbreviations whose period doesn't end a sentence. */
+const ABBREVIATIONS = ['e.g', 'i.e', 'etc', 'vs', 'cf', 'ca', 'approx', 'Mr', 'Mrs', 'Ms', 'Dr', 'St'];
 
 export type ShareInfo = {
+  /** The page's own title, e.g. "Hertz and cents": previews show the site's name separately. */
   title: string;
 
   /** The page's address, e.g. "/hertz-and-cents/". */
@@ -55,15 +59,39 @@ export function shareTags({ title, path, description }: ShareInfo): string {
 }
 
 /**
- * A page's description: the start of its first paragraph, cut at a word near
- * MAX_DESCRIPTION characters. The site's description if it has none.
+ * A page's description: the first sentence of its first paragraph. Sections
+ * lead with a sentence that sums them up. The site's description if it has
+ * no paragraph.
  */
 export function pageDescription(blocks: Block[]): string {
   const paragraph = blocks.find((block) => block.type === 'paragraph' && textOf(block).trim());
   const text = paragraph ? textOf(paragraph).replace(/\s+/g, ' ').trim() : '';
-  if (!text) {
-    return SITE_DESCRIPTION;
+  return text ? firstSentence(text) : SITE_DESCRIPTION;
+}
+
+/**
+ * The first sentence of some text: up to the first ".", "?", "!" or "…"
+ * followed by a space (or the end), with any closing quote or bracket, but
+ * not after an abbreviation like "e.g.". One that runs on past
+ * MAX_DESCRIPTION is cut at a word.
+ */
+export function firstSentence(text: string): string {
+  for (const match of text.matchAll(/[.!?…]+[”’"')\]]*(?=\s|$)/g)) {
+    const before =
+      text
+        .slice(0, match.index)
+        .split(/[\s(“"‘]/)
+        .pop() ?? '';
+    if (match[0].startsWith('.') && ABBREVIATIONS.includes(before)) {
+      continue;
+    }
+    const sentence = text.slice(0, match.index + match[0].length);
+    if (sentence.length <= MAX_DESCRIPTION) {
+      return sentence;
+    }
+    break;
   }
+
   if (text.length <= MAX_DESCRIPTION) {
     return text;
   }

@@ -44,7 +44,8 @@ export function renderPages(): RenderedPage[] {
       path,
       title,
       html: render(page.id === START_PAGE ? null : page.id),
-      head: shareTags({ title, path, description }),
+      // Previews show the site's name on its own line, so their title is the page's alone.
+      head: shareTags({ title: page.title, path, description }),
     };
   });
 
@@ -57,7 +58,7 @@ export function renderPages(): RenderedPage[] {
             title: `Glossary · ${story.title}`,
             html: render(GLOSSARY_PAGE),
             head: shareTags({
-              title: `Glossary · ${story.title}`,
+              title: 'Glossary',
               path: pageHref(GLOSSARY_PAGE),
               description: `The terms used in ${story.title}, with what they mean.`,
             }),
