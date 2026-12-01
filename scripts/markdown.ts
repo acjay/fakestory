@@ -163,9 +163,10 @@ function renderBlock(block: Block, footnotes: Footnotes, listNumber: number): st
   switch (block.type) {
     // The story's title is the only "#" heading, so Notion's headings start at "##".
     case 'heading_1':
-      return withChildren(`## ${text}`);
+      // A part marked "Unreleased:" in Notion: its sections are hidden on the site.
+      return withChildren(block.unreleased ? `## ${text}\n\n> 🚧 Coming soon` : `## ${text}`);
     case 'heading_2':
-      return withChildren(`### ${text}`);
+      return withChildren(block.unreleased ? `### ${text}\n\n> 🚧 Coming soon` : `### ${text}`);
     case 'heading_3':
       return withChildren(`#### ${text}`);
 

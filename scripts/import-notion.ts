@@ -27,6 +27,7 @@ import { mkdir, rename, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 
 import type { Block, RichText, Story } from '../src/model.ts';
+import { markUnreleased, selectUnreleased } from './unreleased.ts';
 import { anchorDynamics, selectDynamics } from './dynamic.ts';
 import { renderStoryMarkdown } from './markdown.ts';
 import { anchorFootnotes, findAnchors, selectFootnotes, type NotionComment } from './footnotes.ts';
@@ -79,10 +80,11 @@ async function importNotion() {
 
   const footnotes = anchorFootnotes(blocks, anchors, selectFootnotes(comments));
   const dynamics = anchorDynamics(footnotes.blocks, anchors, selectDynamics(comments));
+  const unreleased = markUnreleased(dynamics.blocks, anchors, selectUnreleased(comments));
   const glossary = buildGlossary(anchors, selectGlossary(comments));
 
   // 3. Images: downloaded now, written only once the import is known to be complete.
-  const images = await localizeImages(dynamics.blocks, fetch, (done, total) =>
+  const images = await localizeImages(unreleased.blocks, fetch, (done, total) =>
     status.update(`Downloading images… ${done} of ${total}`),
   );
   status.done(`Downloaded ${plural(images.files.length, 'image')}`);
@@ -94,6 +96,7 @@ async function importNotion() {
   console.log('Block counts:', countBlockTypes(blocks));
   console.log(`Footnotes anchored: ${Object.keys(story.footnotes).length}.`);
   console.log(`Dynamic numbers marked: ${dynamics.count}.`);
+  console.log(`Parts and sections unreleased: ${unreleased.count}.`);
   console.log(`Glossary entries: ${Object.keys(story.glossary).length}.`);
   if (images.uncaptioned.length > 0) {
     console.warn(
@@ -106,6 +109,7 @@ async function importNotion() {
   const problems = [
     ...incompleteSnapshotProblems(markdown, footnotes.problems),
     ...dynamics.problems,
+    ...unreleased.problems,
     ...glossary.problems,
     ...images.problems,
   ];

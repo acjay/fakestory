@@ -16,6 +16,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { flushSync } from 'react-dom';
 
 import { Blocks } from './BlockView';
+import { isLeftOut, revealsUnreleased, useUnreleased } from './unreleased';
 import { GlossaryPage } from './glossary';
 import { storyContents } from './contents';
 import { InStoryContext } from './demos/inStory';
@@ -36,11 +37,18 @@ import {
 import { buildStoryLinks, StoryLinksProvider, type StoryLinks } from './storyLinks';
 
 /** `pageId` is the page to open on, from the address; null for the opening page. */
-export function SectionReader({ story, pageId: initialPageId }: { story: Story; pageId: string | null }) {
+export function SectionReader({ story: fullStory, pageId: initialPageId }: { story: Story; pageId: string | null }) {
+  const story = useUnreleased(fullStory);
   const links = useMemo(() => buildStoryLinks(story.blocks), [story.blocks]);
   const contents = useMemo(() => storyContents(story.blocks, links), [story.blocks, links]);
   const pages = useMemo(() => sectionPages(story.blocks, links, story.title), [story.blocks, links, story.title]);
   const pageOf = useMemo(() => pagesByAnchor(pages, links), [pages, links]);
+
+  // Sections left out (their part unreleased): links to them go to their part's page, with no place on it.
+  const leftOut = useMemo(
+    () => new Set(story.blocks.filter(isLeftOut).flatMap((block) => links.anchorFor(block.id) ?? [])),
+    [story.blocks, links],
+  );
 
   const [pageId, setPageId] = useState(initialPageId);
   useInPlaceNavigation(pages, setPageId);
@@ -48,10 +56,12 @@ export function SectionReader({ story, pageId: initialPageId }: { story: Story; 
   // The glossary has a page too, outside the sections' order.
   const isGlossary = pageId === GLOSSARY_PAGE;
 
-  // An unknown page (e.g. a section renamed in Notion) opens on the first.
+  // An address naming a place rather than a page (e.g. a section of a part
+  // that's unreleased) opens the page it's on; an unknown one, the first.
+  const resolvedId = pages.some((each) => each.id === pageId) ? pageId : pageId && pageOf.get(pageId);
   const index = Math.max(
     0,
-    pages.findIndex((page) => page.id === (pageId ?? START_PAGE)),
+    pages.findIndex((each) => each.id === (resolvedId ?? START_PAGE)),
   );
   const page = pages[index];
   const currentId = isGlossary ? GLOSSARY_PAGE : page.id;
@@ -82,6 +92,14 @@ export function SectionReader({ story, pageId: initialPageId }: { story: Story; 
     scrollToHash();
   }, [initialPageId, pageOf]);
 
+  // Opened at a place's address: show the page's own instead. (Not when
+  // unreleased sections are about to show: one of them may be the place.)
+  useEffect(() => {
+    if (!isGlossary && pageId !== null && resolvedId && resolvedId !== pageId && !revealsUnreleased()) {
+      history.replaceState(null, '', pageHref(resolvedId) + location.hash);
+    }
+  }, [isGlossary, pageId, resolvedId]);
+
   // The page's title in the browser.
   useEffect(() => {
     document.title = isGlossary ? `Glossary · ${story.title}` : pageTitle(page, story.title);
@@ -93,7 +111,7 @@ export function SectionReader({ story, pageId: initialPageId }: { story: Story; 
         <main id="main" className="shell">
           <SiteHeader
             contents={contents}
-            hrefFor={(anchor) => pageHref(pageOf.get(anchor) ?? START_PAGE, anchor)}
+            hrefFor={(anchor) => pageHref(pageOf.get(anchor) ?? START_PAGE, leftOut.has(anchor) ? undefined : anchor)}
             current={isGlossary || page.id === START_PAGE ? null : page.id}
             alternate={{
               href: allOnOnePageHref(isGlossary || page.id === START_PAGE ? undefined : page.id),
@@ -198,8 +216,9 @@ function useInPlaceNavigation(pages: SectionPage[], show: (pageId: string | null
         return;
       }
 
-      // A place on this page: the browser jumps there itself.
-      if (url.pathname === location.pathname && url.hash) {
+      // A place on this page: the browser jumps there itself. And an address
+      // with a query (e.g. ?unreleased=0) loads, so the page reads it.
+      if ((url.pathname === location.pathname && url.hash) || url.search) {
         return;
       }
 

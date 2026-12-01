@@ -8,6 +8,7 @@
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 
+import { isLeftOut, withUnreleased } from './unreleased';
 import { currentStory } from './loadStory';
 import { SectionReader } from './SectionReader';
 import { GLOSSARY_PAGE, pageHref, pageTitle, sectionPages, START_PAGE, type SectionPage } from './sectionPages';
@@ -25,27 +26,32 @@ export type RenderedPage = {
 };
 
 export function renderPages(): RenderedPage[] {
-  const story = currentStory();
+  const fullStory = currentStory();
+  // Pages as most readers see them: unreleased sections hidden (see unreleased.ts).
+  const story = withUnreleased(fullStory, { hide: true });
   const pages = sectionPages(story.blocks, buildStoryLinks(story.blocks), story.title);
 
   const render = (pageId: string | null) =>
     renderToString(
       <StrictMode>
-        <SectionReader story={story} pageId={pageId} />
+        <SectionReader story={fullStory} pageId={pageId} />
       </StrictMode>,
     );
 
-  const sections = pages.map((page) => {
+  const links = buildStoryLinks(story.blocks);
+  const sections = pages.flatMap((page) => {
     const path = pageHref(page.id);
     const title = pageTitle(page, story.title);
     // The opening page speaks for the whole story.
     const description = page.id === START_PAGE ? SITE_DESCRIPTION : pageDescription(page.blocks);
-    return {
-      path,
-      title,
-      html: render(page.id === START_PAGE ? null : page.id),
-      head: shareTags({ title: previewTitle(page), path, description }),
-    };
+    const head = shareTags({ title: previewTitle(page), path, description });
+    const html = render(page.id === START_PAGE ? null : page.id);
+
+    // A section left out (its part unreleased) keeps its address: it shows
+    // its part's page, whose address the page then takes (see SectionReader).
+    const leftOut = page.blocks.filter(isLeftOut).flatMap((block) => links.anchorFor(block.id) ?? []);
+
+    return [{ path, title, html, head }, ...leftOut.map((anchor) => ({ path: pageHref(anchor), title, html, head }))];
   });
 
   // The glossary's page, once there's a glossary.

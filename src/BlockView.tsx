@@ -1,3 +1,4 @@
+import { UNRELEASED_BLOCK, isLeftOut, REVEAL_PARAMETER, type UnreleasedData } from './unreleased';
 import { demoFromUrl } from './demos/registry';
 import { MathExpression } from './MathExpression';
 import type { Block, RichText } from './model';
@@ -81,6 +82,11 @@ export function BlockView({ block }: { block: Block }) {
 }
 
 function BlockContent({ block, anchor }: { block: Block; anchor: string | undefined }) {
+  // A section left out (unreleased): its heading is only for the table of contents.
+  if (isLeftOut(block)) {
+    return null;
+  }
+
   const data = typeData(block);
   const richText = (data.rich_text as RichText[] | undefined) ?? [];
   const hasText = richText.length > 0;
@@ -169,6 +175,9 @@ function BlockContent({ block, anchor }: { block: Block; anchor: string | undefi
         </aside>
       );
     }
+
+    case UNRELEASED_BLOCK:
+      return <UnreleasedCallout data={data as UnreleasedData} />;
 
     case 'table':
       return <TableView block={block} />;
@@ -266,5 +275,38 @@ function ImageView({ data }: { data: Record<string, unknown> }) {
         </figcaption>
       )}
     </figure>
+  );
+}
+
+/**
+ * A part that's unreleased: a callout saying so, and what its sections will
+ * cover (see unreleased.ts).
+ */
+function UnreleasedCallout({ data }: { data: UnreleasedData }) {
+  return (
+    <aside className="callout unreleased" data-color="yellow_background">
+      <span className="callout-icon" aria-hidden="true">
+        🚧
+      </span>
+      <div className="callout-body">
+        <p className="unreleased-title">Coming soon</p>
+        <p>This {data.kind} is under revision and will be released when it’s ready. Thank you for your patience.</p>
+        {data.sections.length > 0 && (
+          <p className="unreleased-sections">
+            <span className="visually-hidden">Its sections: </span>
+            {data.sections.join(' • ')}
+          </p>
+        )}
+        {data.revealed && (
+          <p className="unreleased-preview">
+            {data.kind === 'part'
+              ? 'Its sections are showing, on the pages that follow,'
+              : 'Its content is showing, below,'}{' '}
+            from a link with <code>?unreleased</code>. Other readers only see this much.{' '}
+            <a href={`?${REVEAL_PARAMETER}=0`}>Hide it</a>
+          </p>
+        )}
+      </div>
+    </aside>
   );
 }

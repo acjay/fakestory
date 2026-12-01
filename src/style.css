@@ -1008,6 +1008,29 @@ body {
   }
 }
 
+/* A part that's unreleased (see unreleased.ts): the yellow callout, titled. */
+.unreleased .callout-body > p {
+  margin: 0 0 8px;
+}
+.unreleased-title {
+  font-weight: 700;
+}
+.unreleased-sections {
+  color: #5c6760;
+  font-size: 15px;
+}
+.unreleased-preview {
+  margin-top: 12px !important;
+  font-size: 13px;
+  font-style: italic;
+  color: #5c6760;
+}
+@media (prefers-color-scheme: dark) {
+  .unreleased-sections,
+  .unreleased-preview {
+    color: #b4c0b8;
+  }
+}
 /* On a preview build, its pull request, set apart above the site's own links. */
 .header-menu-preview {
   margin-bottom: 6px;
