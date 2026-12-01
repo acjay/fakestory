@@ -1,4 +1,4 @@
-# Republish from Notion: imports the story and opens (or updates) a pull
+# Create PR to update content: imports the story and opens (or updates) a pull
 # request with the new snapshot, so changes can be previewed and published
 # by merging. See docs/publishing.md.
 #
@@ -9,7 +9,7 @@
 #
 # Needs the NOTION_TOKEN secret, and "Allow GitHub Actions to create and
 # approve pull requests" (Settings → Actions → General).
-name: Republish from Notion
+name: Create PR to update content
 
 on:
   workflow_dispatch:
