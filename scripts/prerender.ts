@@ -49,7 +49,7 @@ for (const page of renderPages()) {
   }
 
   const html = template
-    .replace(/<title>.*?<\/title>/, `<title>${escapeHtml(page.title)}</title>`)
+    .replace(/<title>.*?<\/title>/, `<title>${escapeHtml(page.title)}</title>\n    ${page.head}`)
     .replace(emptyRoot, `<div id="root">${page.html}</div>`);
 
   mkdirSync(join(dist, page.path), { recursive: true });
