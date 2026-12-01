@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest';
 
 import { markComingSoon, selectComingSoon } from '../scripts/comingSoon.ts';
 import type { MarkdownAnchor, NotionComment } from '../scripts/footnotes.ts';
-import { hidesUnreleased } from '../scripts/unreleased.ts';
 import type { Block } from '../src/model.ts';
 
 const comment = (discussion: string, content: string): NotionComment => ({
@@ -42,32 +41,5 @@ describe('the "Coming soon" import', () => {
       '"Coming soon" b in block section: not on a part\'s heading.',
       '"Coming soon" c: no anchored text found in the page Markdown.',
     ]);
-  });
-});
-
-describe('which builds leave unreleased parts out', () => {
-  const withEnv = (env: Record<string, string | undefined>, run: () => void) => {
-    const saved = { ...process.env };
-    Object.assign(process.env, env);
-    for (const [key, value] of Object.entries(env)) if (value === undefined) delete process.env[key];
-    try {
-      run();
-    } finally {
-      process.env = saved;
-    }
-  };
-
-  it('production and unknown builds do; previews and development don’t', () => {
-    withEnv({ WORKERS_CI_BRANCH: 'main', SHOW_UNRELEASED: undefined }, () =>
-      expect(hidesUnreleased('build')).toBe(true),
-    );
-    withEnv({ WORKERS_CI_BRANCH: undefined, SHOW_UNRELEASED: undefined }, () =>
-      expect(hidesUnreleased('build')).toBe(true),
-    );
-    withEnv({ WORKERS_CI_BRANCH: 'coming-soon', SHOW_UNRELEASED: undefined }, () =>
-      expect(hidesUnreleased('build')).toBe(false),
-    );
-    withEnv({ WORKERS_CI_BRANCH: 'main', SHOW_UNRELEASED: '1' }, () => expect(hidesUnreleased('build')).toBe(false));
-    withEnv({ WORKERS_CI_BRANCH: 'main' }, () => expect(hidesUnreleased('serve')).toBe(false));
   });
 });

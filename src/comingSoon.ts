@@ -4,14 +4,14 @@
  * sets `coming_soon` on it. Such a part keeps its heading and introduction,
  * followed by a "Coming soon" callout that lists its sections' titles.
  *
- * On the published site, its sections' content is left out entirely, so it
- * isn't in the site at all, only their headings, for the table of contents;
- * links to them land on the part's page. In previews and local development,
- * everything stays, so the parts can be polished in place (see
- * scripts/unreleased.ts for which builds hide them).
- *
- * Type-only imports: this runs in the build's Vite plugin as well as the site.
+ * Its sections are hidden: only their headings stay, for the table of
+ * contents, and links to them land on the part's page. The sections are
+ * still in the site, though, and `?unreleased` on any address shows them, for
+ * the rest of the browser tab (see `revealsUnreleased`); `?unreleased=0`
+ * hides them again.
  */
+
+import { useEffect, useMemo, useState } from 'react';
 
 import type { Block, RichText, Story } from './model';
 
@@ -22,12 +22,13 @@ export type ComingSoonData = {
   /** The part's sections' titles, in order. */
   sections: string[];
 
-  /** True where the sections still show below it (previews), false where they're left out. */
-  preview: boolean;
+  /** Whether its sections are showing anyway, through `?unreleased`. */
+  revealed: boolean;
 };
 
 export function withComingSoon(story: Story, { hide }: { hide: boolean }): Story {
-  if (!story.blocks.some(isComingSoonPart)) {
+  // Nothing coming soon, or already applied (its callouts are in).
+  if (!story.blocks.some(isComingSoonPart) || story.blocks.some((block) => block.type === COMING_SOON_BLOCK)) {
     return story;
   }
 
@@ -47,7 +48,7 @@ export function withComingSoon(story: Story, { hide }: { hide: boolean }): Story
   const callout = (heading: Block): Block => ({
     id: `${heading.id}-coming-soon`,
     type: COMING_SOON_BLOCK,
-    [COMING_SOON_BLOCK]: { sections: sectionsOf(heading), preview: !hide } satisfies ComingSoonData,
+    [COMING_SOON_BLOCK]: { sections: sectionsOf(heading), revealed: !hide } satisfies ComingSoonData,
   });
 
   for (const block of story.blocks) {
@@ -90,7 +91,7 @@ export function isComingSoonPart(block: Block): boolean {
   return block.type === 'heading_1' && block.coming_soon === true;
 }
 
-/** A heading that stays only for the table of contents: its section is left out. */
+/** A heading that stays only for the table of contents: its section is hidden. */
 export function isUnreleased(block: Block): boolean {
   return block.unreleased === true;
 }
@@ -130,4 +131,54 @@ function footnotesUsedIn(blocks: Block[], footnotes: Story['footnotes']): Story[
     visit(footnotes[id]);
   }
   return Object.fromEntries(Object.entries(footnotes).filter(([id]) => used.has(id)));
+}
+
+/** The address parameter that shows unreleased sections, and where that choice lasts. */
+export const REVEAL_PARAMETER = 'unreleased';
+const REVEAL_KEY = 'fakestory.unreleased';
+
+/**
+ * Whether to show parts' unreleased sections: `?unreleased` in the address
+ * says so, and is remembered for the rest of the tab, so moving between
+ * pages keeps them; `?unreleased=0` hides them and forgets. The browser's
+ * address and storage by default; others for tests.
+ */
+export function revealsUnreleased(
+  search = globalThis.location?.search ?? '',
+  storage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> | null = sessionStore(),
+): boolean {
+  const value = new URLSearchParams(search).get(REVEAL_PARAMETER);
+  try {
+    if (value === '0') {
+      storage?.removeItem(REVEAL_KEY);
+      return false;
+    }
+    if (value !== null) {
+      storage?.setItem(REVEAL_KEY, '1');
+      return true;
+    }
+    return storage?.getItem(REVEAL_KEY) === '1';
+  } catch {
+    // Storage blocked: only the address counts.
+    return value !== null && value !== '0';
+  }
+}
+
+function sessionStore(): Storage | null {
+  try {
+    return globalThis.sessionStorage ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * The story as a reader sees it: parts coming soon with their sections
+ * hidden, unless `?unreleased` shows them. Hidden at first, as the build
+ * draws the pages ahead of time, then shown once in the browser if asked.
+ */
+export function useComingSoon(story: Story): Story {
+  const [reveal, setReveal] = useState(false);
+  useEffect(() => setReveal(revealsUnreleased()), []);
+  return useMemo(() => withComingSoon(story, { hide: !reveal }), [story, reveal]);
 }

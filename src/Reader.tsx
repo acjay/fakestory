@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 
 import { Blocks } from './BlockView';
+import { useComingSoon } from './comingSoon';
 import { storyContents } from './contents';
 import { ContentsMenu } from './ContentsMenu';
 import { ControlsMenu } from './ControlsMenu';
@@ -15,7 +16,10 @@ import { buildStoryLinks, StoryLinksProvider } from './storyLinks';
 /**
  * The full page: site header, title, and the story's blocks.
  */
-export function Reader({ story }: { story: Story }) {
+export function Reader({ story: fullStory }: { story: Story }) {
+  // Parts coming soon: their sections hidden, unless ?unreleased (see comingSoon.ts).
+  const story = useComingSoon(fullStory);
+
   // Links within the story, resolved once for the whole page.
   const links = useMemo(() => buildStoryLinks(story.blocks), [story.blocks]);
   const contents = useMemo(() => storyContents(story.blocks, links), [story.blocks, links]);

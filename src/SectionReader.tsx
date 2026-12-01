@@ -16,7 +16,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { flushSync } from 'react-dom';
 
 import { Blocks } from './BlockView';
-import { isUnreleased } from './comingSoon';
+import { isUnreleased, revealsUnreleased, useComingSoon } from './comingSoon';
 import { GlossaryPage } from './glossary';
 import { storyContents } from './contents';
 import { InStoryContext } from './demos/inStory';
@@ -37,7 +37,8 @@ import {
 import { buildStoryLinks, StoryLinksProvider, type StoryLinks } from './storyLinks';
 
 /** `pageId` is the page to open on, from the address; null for the opening page. */
-export function SectionReader({ story, pageId: initialPageId }: { story: Story; pageId: string | null }) {
+export function SectionReader({ story: fullStory, pageId: initialPageId }: { story: Story; pageId: string | null }) {
+  const story = useComingSoon(fullStory);
   const links = useMemo(() => buildStoryLinks(story.blocks), [story.blocks]);
   const contents = useMemo(() => storyContents(story.blocks, links), [story.blocks, links]);
   const pages = useMemo(() => sectionPages(story.blocks, links, story.title), [story.blocks, links, story.title]);
@@ -91,9 +92,10 @@ export function SectionReader({ story, pageId: initialPageId }: { story: Story; 
     scrollToHash();
   }, [initialPageId, pageOf]);
 
-  // Opened at a place's address: show the page's own instead.
+  // Opened at a place's address: show the page's own instead. (Not when
+  // unreleased sections are about to show: one of them may be the place.)
   useEffect(() => {
-    if (!isGlossary && pageId !== null && resolvedId && resolvedId !== pageId) {
+    if (!isGlossary && pageId !== null && resolvedId && resolvedId !== pageId && !revealsUnreleased()) {
       history.replaceState(null, '', pageHref(resolvedId) + location.hash);
     }
   }, [isGlossary, pageId, resolvedId]);
@@ -214,8 +216,9 @@ function useInPlaceNavigation(pages: SectionPage[], show: (pageId: string | null
         return;
       }
 
-      // A place on this page: the browser jumps there itself.
-      if (url.pathname === location.pathname && url.hash) {
+      // A place on this page: the browser jumps there itself. And an address
+      // with a query (e.g. ?unreleased=0) loads, so the page reads it.
+      if ((url.pathname === location.pathname && url.hash) || url.search) {
         return;
       }
 

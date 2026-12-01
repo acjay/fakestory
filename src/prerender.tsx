@@ -8,7 +8,7 @@
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 
-import { isUnreleased } from './comingSoon';
+import { isUnreleased, withComingSoon } from './comingSoon';
 import { currentStory } from './loadStory';
 import { SectionReader } from './SectionReader';
 import { GLOSSARY_PAGE, pageHref, pageTitle, sectionPages, START_PAGE, type SectionPage } from './sectionPages';
@@ -26,13 +26,15 @@ export type RenderedPage = {
 };
 
 export function renderPages(): RenderedPage[] {
-  const story = currentStory();
+  const fullStory = currentStory();
+  // Pages as most readers see them: unreleased sections hidden (see comingSoon.ts).
+  const story = withComingSoon(fullStory, { hide: true });
   const pages = sectionPages(story.blocks, buildStoryLinks(story.blocks), story.title);
 
   const render = (pageId: string | null) =>
     renderToString(
       <StrictMode>
-        <SectionReader story={story} pageId={pageId} />
+        <SectionReader story={fullStory} pageId={pageId} />
       </StrictMode>,
     );
 

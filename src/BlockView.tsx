@@ -1,4 +1,4 @@
-import { COMING_SOON_BLOCK, isUnreleased, type ComingSoonData } from './comingSoon';
+import { COMING_SOON_BLOCK, isUnreleased, REVEAL_PARAMETER, type ComingSoonData } from './comingSoon';
 import { demoFromUrl } from './demos/registry';
 import { MathExpression } from './MathExpression';
 import type { Block, RichText } from './model';
@@ -297,10 +297,10 @@ function ComingSoon({ data }: { data: ComingSoonData }) {
             {data.sections.join(' • ')}
           </p>
         )}
-        {data.preview && (
+        {data.revealed && (
           <p className="coming-soon-preview">
-            Preview: its sections are still here, on the pages that follow. On the published site they’re left out, and
-            this page is all there is.
+            Its sections are showing, from a link with <code>?unreleased</code>, on the pages that follow. Other readers
+            only see this page. <a href={`?${REVEAL_PARAMETER}=0`}>Hide them</a>
           </p>
         )}
       </div>
