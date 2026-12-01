@@ -21,7 +21,7 @@ import { GlossaryPage } from './glossary';
 import { storyContents } from './contents';
 import { InStoryContext } from './demos/inStory';
 import type { Story } from './model';
-import { SiteHeader } from './Reader';
+import { SiteFooter, SiteHeader } from './Reader';
 import { ReferencesProvider } from './references';
 import {
   allOnOnePageHref,
@@ -166,6 +166,8 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
               </article>
             )}
           </InStoryContext.Provider>
+
+          <SiteFooter />
         </main>
       </StoryLinksProvider>
     </ReferencesProvider>

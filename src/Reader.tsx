@@ -60,9 +60,30 @@ export function Reader({ story: fullStory }: { story: Story }) {
               </div>
             </article>
           </InStoryContext.Provider>
+
+          <SiteFooter />
         </main>
       </StoryLinksProvider>
     </ReferencesProvider>
+  );
+}
+
+/** The year the story's copyright starts. */
+const COPYRIGHT_YEAR = 2026;
+
+/**
+ * The foot of every page: who the story belongs to. The site's code is open
+ * source, but the story isn't covered by its license (see LICENSE and
+ * CONTENT-LICENSE.md).
+ */
+export function SiteFooter() {
+  return (
+    <footer className="site-footer">
+      <p>
+        © {COPYRIGHT_YEAR} Alan Johnson. The story is all rights reserved.{' '}
+        <a href="https://github.com/acjay/fakestory">The site’s code</a> is open source, under the MIT License.
+      </p>
+    </footer>
   );
 }
 

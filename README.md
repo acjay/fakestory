@@ -65,3 +65,7 @@ To publish what you imported, commit it on a branch and open a pull request: its
 - The fixture demonstrates glossary definitions using explicit links and local records. This is a test convention, not a chosen authoring format. There is no glossary index or backreference system yet.
 - Notion content is never published automatically: the import (by hand, or by the Create PR to update content workflow) opens a pull request, and only merging it publishes. Preview builds are public, so don't import anything you wouldn't want seen.
 - See [the content-model notes](docs/content-model.md) for the API findings and remaining decisions.
+
+## License
+
+The site's code is open source, under the [MIT License](LICENSE). The story is not: its text, footnotes, glossary and images, in `content/` and as shown on the site, are © 2026 Alan Johnson, all rights reserved (see [CONTENT-LICENSE.md](CONTENT-LICENSE.md)).
