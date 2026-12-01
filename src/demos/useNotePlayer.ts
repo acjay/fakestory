@@ -8,7 +8,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 
-import { audioEngine, AudioUnavailableError, type Sound } from '../audio/engine';
+import { audioEngine, AudioUnavailableError, type PlayOptions, type Sound } from '../audio/engine';
 import { isSoundOn, toneVoice } from '../audio/toneSettings';
 import { useToneSettings } from './useToneSettings';
 
@@ -42,9 +42,20 @@ export function useNotePlayer() {
 
   /**
    * Play a note or chord, struck like a string, replacing whatever this demo
-   * was playing in the same part (by default, its only one).
+   * was playing in the same part (by default, its only one). A part can also
+   * sound for a given time, steady rather than struck, or quieter, e.g. a
+   * drone under a melody.
    */
-  async function play(frequencies: number | number[], now: Playing, { part = MAIN }: { part?: string } = {}) {
+  async function play(
+    frequencies: number | number[],
+    now: Playing,
+    {
+      part = MAIN,
+      duration,
+      articulation = 'struck',
+      level,
+    }: { part?: string } & Pick<PlayOptions, 'duration' | 'articulation' | 'level'> = {},
+  ) {
     sounds.current.get(part)?.stop();
     setError(null);
 
@@ -57,7 +68,9 @@ export function useNotePlayer() {
       const started = await audioEngine().play([frequencies].flat(), {
         owner,
         voice: toneVoice(tone),
-        articulation: 'struck',
+        articulation,
+        ...(duration !== undefined ? { duration } : {}),
+        ...(level !== undefined ? { level } : {}),
       });
       sounds.current.set(part, started);
       setPart(part, now);

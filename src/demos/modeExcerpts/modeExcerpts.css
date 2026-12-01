@@ -1,0 +1,15 @@
+/* The mode excerpts demo (see ModeExcerptsDemo.tsx). Loaded after the shared base, demo.css. */
+
+.mode-excerpts-choices {
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.mode-excerpts-play {
+  min-width: 56px;
+}
+
+.mode-excerpts-circle {
+  max-width: 420px;
+  margin: 0 auto;
+}
