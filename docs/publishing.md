@@ -4,9 +4,9 @@
 
 The story is written in Notion. The site shows the version committed to this repository, in `content/story.json`, so a content change works like a code change: import, preview in a pull request, merge to publish.
 
-## Republishing from GitHub
+## Updating content from GitHub
 
-The quickest way: in the repository's **Actions** tab, pick **Republish from Notion** and press **Run workflow**. It imports the story and, if anything changed, opens a pull request from the `content/notion` branch, with its preview URL at the top. Review the preview and merge to publish.
+The quickest way: in the repository's **Actions** tab, pick **Create PR to update content** and press **Run workflow**. It imports the story and, if anything changed, opens a pull request from the `content/notion` branch, with its preview URL at the top. Review the preview and merge to publish.
 
 - **It also runs nightly,** so changes in Notion that haven't been published show up as a pull request on their own.
 - **One pull request at a time.** Later runs update the open pull request instead of opening another, and leave it alone if Notion hasn't changed since. The branch is replaced on each update, so don't push your own commits to `content/notion`; use a branch of your own for those.

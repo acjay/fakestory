@@ -19,7 +19,7 @@ git config user.name 'github-actions[bot]'
 git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 git switch --quiet -C "$BRANCH"
 git add content
-git commit --quiet -m "Republish from Notion ($(date -u +%Y-%m-%d))"
+git commit --quiet -m "Update content from Notion ($(date -u +%Y-%m-%d))"
 
 # 3. Already up for review: the branch has exactly this snapshot.
 if git fetch --quiet origin "$BRANCH" 2>/dev/null &&
@@ -41,14 +41,14 @@ The story in Notion has changes that aren't published yet. Merging this pull req
 
 Changes: $changes
 
-Opened by the [Republish from Notion]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/workflows/republish.yml) workflow, which updates this pull request when Notion changes again. See the [run's summary]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) for the import's report.
+Opened by the [Create PR to update content]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/workflows/republish.yml) workflow, which updates this pull request when Notion changes again. See the [run's summary]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) for the import's report.
 BODY
 )"
 
 # 5. Open a pull request, or update the open one.
 open_pr="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
 if [ -z "$open_pr" ]; then
-  gh pr create --base main --head "$BRANCH" --title 'Republish from Notion' --body "$body"
+  gh pr create --base main --head "$BRANCH" --title 'Update content from Notion' --body "$body"
   summary "Opened a pull request for the changes in Notion."
 else
   gh pr edit "$open_pr" --body "$body"
