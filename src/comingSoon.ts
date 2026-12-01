@@ -4,6 +4,9 @@
  * sets `coming_soon` on it. Such a part keeps its heading and introduction,
  * followed by a "Coming soon" callout that lists its sections' titles.
  *
+ * A section can be marked the same way, in a part that's released: it keeps
+ * its page, with its heading and a callout, and its content is hidden.
+ *
  * Its sections are hidden: only their headings stay, for the table of
  * contents, and links to them land on the part's page. The sections are
  * still in the site, though, and `?unreleased` on any address shows them, for
@@ -19,7 +22,10 @@ import type { Block, RichText, Story } from './model';
 export const COMING_SOON_BLOCK = 'coming_soon_callout';
 
 export type ComingSoonData = {
-  /** The part's sections' titles, in order. */
+  /** What's coming soon: a whole part, or one section. */
+  kind: 'part' | 'section';
+
+  /** A part's sections' titles, in order; none for a section. */
   sections: string[];
 
   /** Whether its sections are showing anyway, through `?unreleased`. */
@@ -28,13 +34,14 @@ export type ComingSoonData = {
 
 export function withComingSoon(story: Story, { hide }: { hide: boolean }): Story {
   // Nothing coming soon, or already applied (its callouts are in).
-  if (!story.blocks.some(isComingSoonPart) || story.blocks.some((block) => block.type === COMING_SOON_BLOCK)) {
+  if (!story.blocks.some(isComingSoon) || story.blocks.some((block) => block.type === COMING_SOON_BLOCK)) {
     return story;
   }
 
   const blocks: Block[] = [];
   let part: Block | null = null; // the coming-soon part being passed through, if any
   let inSection = false;
+  let inComingSoonSection = false; // a section coming soon on its own, in a released part
 
   const sectionsOf = (heading: Block) => {
     const start = story.blocks.indexOf(heading) + 1;
@@ -48,7 +55,11 @@ export function withComingSoon(story: Story, { hide }: { hide: boolean }): Story
   const callout = (heading: Block): Block => ({
     id: `${heading.id}-coming-soon`,
     type: COMING_SOON_BLOCK,
-    [COMING_SOON_BLOCK]: { sections: sectionsOf(heading), revealed: !hide } satisfies ComingSoonData,
+    [COMING_SOON_BLOCK]: {
+      kind: heading.type === 'heading_1' ? 'part' : 'section',
+      sections: heading.type === 'heading_1' ? sectionsOf(heading) : [],
+      revealed: !hide,
+    } satisfies ComingSoonData,
   });
 
   for (const block of story.blocks) {
@@ -59,7 +70,21 @@ export function withComingSoon(story: Story, { hide }: { hide: boolean }): Story
       }
       part = isComingSoonPart(block) ? block : null;
       inSection = false;
+      inComingSoonSection = false;
       blocks.push(block);
+      continue;
+    }
+
+    // A section coming soon on its own: it keeps its page, with its heading and a callout.
+    if (!part && block.type === 'heading_2') {
+      inComingSoonSection = block.coming_soon === true;
+      blocks.push(block);
+      if (inComingSoonSection) {
+        blocks.push(callout(block));
+      }
+      continue;
+    }
+    if (inComingSoonSection && hide) {
       continue;
     }
 
@@ -89,6 +114,11 @@ export function withComingSoon(story: Story, { hide }: { hide: boolean }): Story
 
 export function isComingSoonPart(block: Block): boolean {
   return block.type === 'heading_1' && block.coming_soon === true;
+}
+
+/** A part or a section marked "Coming soon". */
+function isComingSoon(block: Block): boolean {
+  return (block.type === 'heading_1' || block.type === 'heading_2') && block.coming_soon === true;
 }
 
 /** A heading that stays only for the table of contents: its section is hidden. */

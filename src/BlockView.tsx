@@ -290,7 +290,7 @@ function ComingSoon({ data }: { data: ComingSoonData }) {
       </span>
       <div className="callout-body">
         <p className="coming-soon-title">Coming soon</p>
-        <p>This part is under revision and will be released when it’s ready. Thank you for your patience.</p>
+        <p>This {data.kind} is under revision and will be released when it’s ready. Thank you for your patience.</p>
         {data.sections.length > 0 && (
           <p className="coming-soon-sections">
             <span className="visually-hidden">Its sections: </span>
@@ -299,8 +299,11 @@ function ComingSoon({ data }: { data: ComingSoonData }) {
         )}
         {data.revealed && (
           <p className="coming-soon-preview">
-            Its sections are showing, from a link with <code>?unreleased</code>, on the pages that follow. Other readers
-            only see this page. <a href={`?${REVEAL_PARAMETER}=0`}>Hide them</a>
+            {data.kind === 'part'
+              ? 'Its sections are showing, on the pages that follow,'
+              : 'Its content is showing, below,'}{' '}
+            from a link with <code>?unreleased</code>. Other readers only see this much.{' '}
+            <a href={`?${REVEAL_PARAMETER}=0`}>Hide it</a>
           </p>
         )}
       </div>

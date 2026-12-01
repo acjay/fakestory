@@ -54,6 +54,7 @@ describe('parts coming soon', () => {
       'p5',
     ]);
     expect(result.blocks.find((b) => b.id === 'p4-coming-soon')?.coming_soon_callout).toEqual({
+      kind: 'part',
       sections: ['Snap back to reality', 'Staves'],
       revealed: false,
     });
@@ -130,5 +131,35 @@ describe('parts coming soon', () => {
 
     expect(html).toContain('Snap back to reality • Staves');
     expect(html).not.toContain('Unreleased words');
+  });
+
+  it('can be single sections, in a released part: their page keeps its heading and a callout', () => {
+    const withSection: Story = {
+      ...story,
+      blocks: [
+        block('p1', 'heading_1', 'Part 1: Tones'),
+        block('s1', 'heading_2', 'Pitch', { coming_soon: true }),
+        block('s1p', 'paragraph', 'Pitch is unreleased.'),
+        block('s2', 'heading_2', 'Timbre'),
+        block('s2p', 'paragraph', 'Timbre is released.'),
+      ],
+    };
+    const hidden = withComingSoon(withSection, { hide: true });
+
+    expect(hidden.blocks.map((b) => b.id)).toEqual(['p1', 's1', 's1-coming-soon', 's2', 's2p']);
+    expect(hidden.blocks[2].coming_soon_callout).toEqual({ kind: 'section', sections: [], revealed: false });
+    expect(withComingSoon(withSection, { hide: false }).blocks.map((b) => b.id)).toEqual([
+      'p1',
+      's1',
+      's1-coming-soon',
+      's1p',
+      's2',
+      's2p',
+    ]);
+
+    const html = renderToStaticMarkup(<SectionReader story={withSection} pageId="pitch" />);
+    expect(html).toContain('This section is under revision');
+    expect(html).toContain('<h3 id="pitch">');
+    expect(html).not.toContain('Pitch is unreleased.');
   });
 });

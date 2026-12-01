@@ -1,7 +1,7 @@
 /**
  * Parts that are coming soon: the author comments "Coming soon" on a part's
- * heading in Notion (on words in it), and the import sets `coming_soon` on
- * that heading. The site then shows the part's introduction and a "Coming
+ * or a section's heading in Notion (on words in it), and the import sets
+ * `coming_soon` on that heading. The site then shows the part's introduction and a "Coming
  * soon" callout, leaving its sections out of production (src/comingSoon.ts).
  *
  * Like footnotes, only the first comment of an open discussion counts, so
@@ -55,9 +55,9 @@ export function markComingSoon(blocks: Block[], anchors: MarkdownAnchor[], ids: 
       found.add(id);
       const block = blocksById.get(anchor.blockId);
 
-      // Only a part (a top-level heading) can be coming soon.
-      if (!block || block.type !== 'heading_1' || !tree.includes(block)) {
-        problems.push(`"Coming soon" ${id} in block ${anchor.blockId}: not on a part's heading.`);
+      // Only a part or a section (a top-level heading) can be coming soon.
+      if (!block || (block.type !== 'heading_1' && block.type !== 'heading_2') || !tree.includes(block)) {
+        problems.push(`"Coming soon" ${id} in block ${anchor.blockId}: not on a part's or a section's heading.`);
       } else if (!block.coming_soon) {
         block.coming_soon = true;
         count++;

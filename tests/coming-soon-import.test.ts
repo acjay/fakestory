@@ -18,6 +18,7 @@ const anchor = (discussion: string, blockId: string): MarkdownAnchor => ({
 const blocks: Block[] = [
   { id: 'part4', type: 'heading_1', heading_1: { rich_text: [] } },
   { id: 'section', type: 'heading_2', heading_2: { rich_text: [] } },
+  { id: 'paragraph', type: 'paragraph', paragraph: { rich_text: [] } },
 ];
 
 describe('the "Coming soon" import', () => {
@@ -31,15 +32,17 @@ describe('the "Coming soon" import', () => {
     expect([...ids]).toEqual(['a', 'b']);
   });
 
-  it('marks parts’ headings, and reports comments anywhere else', () => {
-    const result = markComingSoon(blocks, [anchor('a', 'part4'), anchor('b', 'section')], new Set(['a', 'b', 'c']));
+  it('marks parts’ and sections’ headings, and reports comments anywhere else', () => {
+    const anchors = [anchor('a', 'part4'), anchor('b', 'section'), anchor('c', 'paragraph')];
+    const result = markComingSoon(blocks, anchors, new Set(['a', 'b', 'c', 'd']));
 
     expect(result.blocks[0].coming_soon).toBe(true);
+    expect(result.blocks[1].coming_soon).toBe(true);
     expect(blocks[0].coming_soon).toBeUndefined(); // a copy
-    expect(result.count).toBe(1);
+    expect(result.count).toBe(2);
     expect(result.problems).toEqual([
-      '"Coming soon" b in block section: not on a part\'s heading.',
-      '"Coming soon" c: no anchored text found in the page Markdown.',
+      '"Coming soon" c in block paragraph: not on a part\'s or a section\'s heading.',
+      '"Coming soon" d: no anchored text found in the page Markdown.',
     ]);
   });
 });
