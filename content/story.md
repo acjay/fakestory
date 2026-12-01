@@ -30,7 +30,7 @@ The part of this that’s “fake” is the linearity of it. But the underlying 
 
 ### What kind of music are we talking
 
-Music is a lot of things and it’s different around the world. What I’m talking about here is mainstream Western-style music, with its 12-tone pitch system and major / minor tonality. 
+Music is a lot of things and it’s different around the world, so we should be clear on what type of music we’re discussing. The Fake Story of Music is explores the underpinnings of mainstream Western-style music, with its 12-tone pitch system and major / minor tonality. 
 
 Please don’t read too much into the word “Western” here. It is just a placeholder. Our music didn’t fully originate in the West and it’s certainly not owned by the West. And by “mainstream”, I mean the conventions of the music popular today from the Baroque era through contemporary genres.
 
@@ -40,15 +40,15 @@ The key distinguishing feature of Western music is its focus on harmony, which i
 
 ### Where we’re going
 
-I believe that our system emerged due to the objective realities of acoustics and perception of sound, combined with the pull towards systems that balance *creative potential* with *manageable complexity*—for composers, listeners, and instrument designers. These factors acted as an “invisible hand”, guiding the evolution of our musical system. The result is a beautiful and adaptable system.
+The goal of this series is to build a mental model for our musical system, brick-by-brick, untangling the web of definitions we’re usually asked to take as a given. For this reason, I try not to name each concept by its familiar name until I think we’ve fully justified it. That might be annoying if you already know what something is supposed to be called, but please bear with me, because we will eventually get to the actual terminology.
 
-The goal of this series is to build a mental model for our musical system, brick-by-brick, untangling the web of definitions we’re ususally asked to take as a given. For this reason, I try not to name each concept by its familiar name until I think we’ve fully justified it. That might be annoying if you already know what something is supposed to be called, but please bear with me, because we will eventually get to the actual terminology.
+I believe that our system emerged due to the objective realities of acoustics and perception of sound, combined with the pull towards systems that balance *creative potential* with *manageable complexity*—for composers, listeners, and instrument designers. These factors acted as an “invisible hand”, guiding the evolution of our musical system. The result is a beautiful and adaptable system.
 
 There’s so much more that could be written about every topic I’ll touch on, but I have tried introduce a new concept only when I think it adds substantially to the understandability of the story. In the footnotes and Further Reading, I have left breadcrumbs for further exploration. This hopefully keeps us on track through a narrative that is already very complicated.
 
 ### Assumptions and scope
 
-There are a few assumptions[^2f698be2] that drive this story. We’re not going to unpack them, but it’s useful to call them out:
+We are going to go pretty deep in this exploration, but there are a few assumptions[^2f698be2] that we will have to take for granted. We’re not going to unpack them, but it’s useful to call them out:
 
 [^2f698be2]: I credit these assumptions to Dmitri Tymoczko.
 
@@ -94,7 +94,7 @@ The most basic tone is a pure tone, which can be modeled by a sine function with
 
 ### Anatomy of a tone
 
-Most tones we hear in the real world and music are not pure tones. They have more complex waves, which can be seen as being composed of multiple pure tones at a collection of frequencies. These components are called partial tones, or more commonly, *partials*. What sounds to us like a single tone is actually a collection of partials occurring together. Our ears and brains merge these into a single sound, much in the same way our eyes and brains perceive a mix of wavelengths of light as single colors.
+Real world tones have complex waveforms, which can be seen as being composed of multiple pure tones at a collection of frequencies. These components are called partial tones, or more commonly, *partials*. What sounds to us like a single tone is actually a collection of partials occurring together. Our ears and brains merge these into a single sound, much in the same way our eyes and brains perceive a mix of wavelengths of light as single colors.
 
 Physically speaking, tones are created by objects that resonate, which means that they hold energy at specific frequencies, vibrate, and push the air around them. Our ears pick up those vibrations from the air, turn them into signals on our auditory nerve, and our brain integrates them into our conscious experience of the world. Musical instruments are designed to resonate in ways that produce desired mixes of partials.
 
@@ -104,7 +104,7 @@ For instance, a harmonic tone with a fundamental frequency of 100Hz will have ov
 
 ### Harmonic tone demo
 
-The particular mix of partials is one of main things that differentiates the sound qualities of instruments playing the same note, which is known as *timbre*. Use the interactive demo to experiment with using various numbers of partials. Try keeping the fundamental frequency fixed while adding more partials. In the context of this demo, you may be able to hear the partials separately as you add and subtract them, but generally, our brains tend to fuse all of the partials into one tone.
+The particular mix of partials is one of main things that differentiates the sound qualities of instruments playing the same note, which is known as *timbre*. Use the demo to experiment with using various numbers of partials. Try keeping the fundamental frequency fixed while adding more partials. In the context of this demo, you may be able to hear the partials separately as you add and subtract them, but generally, our brains tend to fuse all of the partials into one tone.
 
 **Demo:** [harmonic-tone](https://fakestory.alanjay1.workers.dev/demos/harmonic-tone/) (harmonic-tone)
 
@@ -120,9 +120,7 @@ Woodwind, brass, and string instruments naturally produce harmonic tones, as doe
 
 ### Sonic compatibility
 
-Much could be said about tones on their own. This is what differentiates instruments and vocalists!
-
-But this series focuses on how tones work together. Tones that sound good together are called *consonant*, and those that don’t are *dissonant*. Generally, consonant combinations of tones tend to have strong overlap of their partials. For harmonic tones, the overlap is greatest when the fundamental frequencies of the tones are close to ratios with small, whole numbers. This is because the partials of each tone are related to their fundamental frequencies by whole numbers.
+The basis of harmony is that some combinations of tones sound better than other combinations, and there are principles that determine compabibility. Tones that sound good together are called *consonant*, and those that don’t are *dissonant*. Generally, consonant combinations of tones tend to have strong overlap of their partials. For harmonic tones, the overlap is greatest when the fundamental frequencies of the tones are close to ratios with small, whole numbers. This is because the partials of each tone are related to their fundamental frequencies by whole numbers.
 
 **Demo:** [harmonic-compatibility](https://fakestory.alanjay1.workers.dev/demos/harmonic-compatibility) (harmonic-compatibility)
 
@@ -145,11 +143,7 @@ Western music is based on the idea of scales, which are collections of possible 
 
 ### The familiar system
 
-![One octave of a keyboard, with 7 white keys and 5 black keys](images/1075fa8ff6f580a19767f4aa2029b73c.png)
-
-*One octave of a keyboard, with 7 white keys and 5 black keys*
-
-If you only count the white keys, you get a 7-note scale, called the diatonic scale.  These notes are unequally spaced. Some have a black key between them and some don't.
+The keyboard design that we’re all familiar with illustrates the two most important scales of our musical system. If you only count the white keys, you get a 7-note scale, called the diatonic scale.  These notes are unequally spaced. Some have a black key between them and some don't.
 
 **Demo:** [The diatonic scale](https://fakestory.alanjay1.workers.dev/demos/keyboard/?scale=diatonic&title=The%20diatonic%20scale) (keyboard: `scale=diatonic`)
 
@@ -172,6 +166,8 @@ Keep this in the back of your mind.
 Instead of using our traditional note naming system, for this section, I'm going to invent a naming system for building scales. Every time we add a note, we'll use the next Greek letter. When the time comes, we'll see how to get from this system to the familiar note names.
 
 ### The octave
+
+For the purpose of this project, all of the scales we will consider fit within the space between two notes related a 2:1 ratio.
 
 Every note has a fundamental frequency. We’re going to start our journey with a single note at <dynamic-content expr="base tone">200Hz</dynamic-content>, which I’m going to call $\alpha_1$.
 
@@ -415,7 +411,7 @@ Note again that the final gap is smaller than the others[^b5c69ad9].
 
 [^b5c69ad9]: This was historically called the *wolf fifth*, because it sounds like an out-of-tune perfect fifth. The difference between the wolf fifth and a perfectly tuned perfect fifth is called the *Pythagorean comma*.
 
-**Demo:** [The chromatic fifths](https://chromatic-fifth-dyads-fakestory.alanjay1.workers.dev/demos/note-buttons/?label=cents&buttons=%CE%B11,%CE%B21%7C%CE%B81,%CE%B91%7C%CE%B31,%CE%B41%7C%CE%BA1,%CE%BB1%7C%CE%B51,%CE%B61%7C%CE%BC1,%CE%B12%7C%CE%B71,%CE%B82%7C%CE%B21,%CE%B32%7C%CE%B91,%CE%BA2%7C%CE%B41,%CE%B52%7C%CE%BB1,%CE%BC2%7C%CE%B61,%CE%B72&title=The%20chromatic%20fifths) (note-buttons: `label=cents`, `buttons=α1,β1|θ1,ι1|γ1,δ1|κ1,λ1|ε1,ζ1|μ1,α2|η1,θ2|β1,γ2|ι1,κ2|δ1,ε2|λ1,μ2|ζ1,η2`)
+**Demo:** [The chromatic fifths](https://fakestory.music/demos/note-buttons/?label=cents&buttons=%CE%B11,%CE%B21|%CE%B81,%CE%B91|%CE%B31,%CE%B41|%CE%BA1,%CE%BB1|%CE%B51,%CE%B61|%CE%BC1,%CE%B12|%CE%B71,%CE%B82|%CE%B21,%CE%B32|%CE%B91,%CE%BA2|%CE%B41,%CE%B52|%CE%BB1,%CE%BC2|%CE%B61,%CE%B72&title=The%20chromatic%20fifths) (note-buttons: `label=cents`, `buttons=α1,β1|θ1,ι1|γ1,δ1|κ1,λ1|ε1,ζ1|μ1,α2|η1,θ2|β1,γ2|ι1,κ2|δ1,ε2|λ1,μ2|ζ1,η2`)
 
 People do compose music using the chromatic scale[^685d73fd], but not that often. It is complex and cumbersome to deal write music that treats all 12 tones as equals, at all times. In practice, it is much more common to use more manageable scales[^efe28878], like the diatonic or pentatonic scales, at any one time. The idea of *key* in music is effectively the selection of a smaller scale out of the chromatic scale for a song or section of a song. I would argue that for most music, the chromatic scale is better thought of as a gamut than a proper scale.
 
@@ -458,7 +454,7 @@ But to my ear, the difference is still pretty subtle. To me, this is because our
 
 ### Beyond the chromatic scale
 
-Now that we’ve covered this process in exhaustive detail, here’s a demo that will let you play with generating Pythagorean scales using of any size. Notice at what points it feels like the circle is evenly divided. Play around with different scale sizes:
+Now that we’ve covered this process in exhaustive detail, here’s a demo that will let you play with generating Pythagorean scales using of any size, which will help us see why 12 tones is special. Notice at what points it feels like the circle is evenly divided. Play around with different scale sizes:
 
 **Demo:** [The ever-tightening circle](https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=12&title=The%20ever-tightening%20circle) (scale-generator: `size=12`)
 
@@ -479,13 +475,15 @@ But what if I told you that the perfect fifth isn’t the only interesting inter
 
 ## Part 4: Notation
 
+> 🚧 Coming soon
+
 *The story of our music nomenclature.*
 
 One of the major features of our musical system is its peculiar terminology. We now have enough background to explain where this terminology comes from and connect it with our story.
 
 ### Snap back to reality
 
-We have spent a lot of time operating in our own musical language with Greek letters, because I haven’t wanted to confuse things with the more familiar note system. But now would be a good time to check in on how this all connects up.
+We are ready to connect up the concepts we have been discussing with standard notation. We have spent a lot of time operating in our own musical language with Greek letters, because I haven’t wanted to confuse things with the more familiar note system. But now would be a good time to check in on how this all connects up.
 
 Whether working with the pentatonic scale or the diatonic scale, we make music thinking about the notes in order of frequency, not the order in which we have added them. Our system of note names was created to describe the diatonic scale, specifically.
 
@@ -535,13 +533,17 @@ A: ε2 at 1200 cents (204 cent gap)
 
 Notice how the 204 cent gaps correspond with white keys that are separated by a black key, and the two 90 cent gaps correspond to white keys that don’t have a black key separating them.
 
-Also, from here on out, we’re going to shift our base frequency of $\alpha_1$ to 174.6Hz so that $\epsilon_1$ corresponds to 220Hz, which makes our note names consistent with the typical tuning standard[^80a57a4a] for live music.
-
-[^80a57a4a]: The A440 standard is the most common mapping from note names to specific frequencies, so that instruments will be in tune with each other. This means that the A above middle-C on the piano is tuned to 440Hz, and every other pitch is tuned relative to that.
-
 Our most common system for notating music uses spaces and lines to represent the notes from the diatonic scale. (I have picked the bass clef because it happens to put our notes nicely in order, but that’s not really significant.)
 
 ![](images/16a5fa8ff6f58077a7e0ce262d59d5e0.png)
+
+### Standard tuning
+
+Now that we have aligned our system with the standard note names, we should adopt the standard tuning that most music uses, which is the A440 standard[^f26842a6]. In this standard, the A above middle-C is tuned to 440Hz. This is above our home octave, so to match this, we can equate ε1 to the A below middle-C and set its base frequency to 220Hz. If you select this setting, all demos will retune relative to this.
+
+[^f26842a6]: Tuning A4 to 440Hz is an arbitrary convention adopted by most orchestras and tuners. There are claims that we should use other standards, like A432, but I reject this as pseudoscience.
+
+*(Embedded file)*
 
 ### The sharps
 
@@ -696,6 +698,8 @@ In general, I hope you are noticing a theme that there are often different persp
 ---
 
 ## Part 5: Tonality
+
+> 🚧 Coming soon
 
 *The story of the origin of the major and minor system of tonality that characterizes Western music.*
 
@@ -860,6 +864,8 @@ It is unsatisfying, but I think we have to chalk this one up to historical conve
 ---
 
 ## Part 6: Tuning
+
+> 🚧 Coming soon
 
 *The story of how we converged on an equal division of the octave into 12 notes.*
 
@@ -1118,54 +1124,6 @@ The short answer is that there’s no modern reason the major scale with an all-
 Why that isn’t the case is a matter of pure history, going back to conventions established by the Greeks. [This video](https://www.youtube.com/watch?v=5B_5N2M7SXQ) is the best explanation of the history I have come across.
 
 Note also that in other languages, [other naming systems are used](https://en.wikipedia.org/wiki/Solf%C3%A8ge#Fixed_do_solf%C3%A8ge). 
-
-## Bonus questions
-
-These questions are outside the scope of concepts I’m building up to from first principles
-
-### How do just intonation, pythagorean tuning, and equal temperament relate?
-
-These are 3 completely different approaches to tuning a chromatic scale, optimizing for different things. It happens that 12 tones gives you something close to an alignment of a circle of 3:2 perfect fifths, equal division of the octave, and triads with simple ratios. Mathematically, these 3 approaches are incompatible, but they are close enough that we can fudge them into seeming equivalent.
-
-### Is it a just a coindence that the white keys in the piano spell out a diatonic scale an the black keys spell out a pentatonic scale?
-
-It is not a coincidence! The pentatonic and the diatonic collections are places where the circle of fifths comes progressively closer to closing. The same process generates both collections, just two steps further for the diatonic scale. If you start at the Gb key and ran the stacked fifths process, you will generate each of the black keys in the first 5 steps, then you will land on F and generate each of the white keys, ending with B on step 12, stacking a diatonic scale on top of the pentatonic scale. 
-
-Alternatively, you could start with F and build the diatonic scale, which would put all the white keys in their correct spot, ending with B. One more perfect fifth gives you F#, the first black key. Proceeding 4 more steps generates the remaining black keys: C#, G#, D#, and A#.
-
-Put another way, the chromatic collection can be seen either as a pentatonic collection stacked on top of a diatonic collection, or vice versa.
-
-### Why is the major 2nd not called a perfect 2nd?
-
-In the major and minor scale, the intervals from the tonic to every other note are perfect when they are the same between both scales, otherwise they match the type of the scale. The exception is the major 2nd, which is shared between both scales. Why isn’t it called a perfect 2nd?
-
-Music theory is filled with near misses of perfect symmetry. The major and minor scales are not perfect opposites. It’s actually the Phrygian mode that is the complete mirror of the major scale.
-
-Also, calling the 2nd interval of a 2 semitones a perfect 2nd would mean that the 7th interval of 10 semitones would be a perfect 7th, while also belonging to only the minor scale. Perhaps that could be justified, but it seems less satisfactory than letting both scales have a major 2nd.
-
-### Why is the piano keyboard so peculiar?
-
-The white keys are the diatonic scale and the black keys are the pentatonic scale that follows it, completing a 12-tone chromatic scale. This arrangement prioritizes being able to playing in the key of C-major, even though there is nothing musically special about this key.
-
-The piano could also have been designed to have 12 undifferentiated keys. This is how stringed instruments work. 
-
-I think the answer is simply that putting the 5 final notes on their own keys helps keep an octave compact, with all 12 notes reachable for many people without having to shift their wrist, and still having keys not narrower than the width of the average finger. It also makes it comfortable to play music with tertian harmony, by making it easy to skip one or two diatonic steps.
-
-Many keyboardists actually find it easier to play in keys outside of C, because it’s easier to locate the right keys by touch. Guitarists, by contrast, have to figure out where to play by muscle memory, with no tactile feedback.
-
-A final point is that a lot of people learn music for the first time on piano, and it’s nice to be able to teach people songs in C-major, simplifying things to 7 keys per octave while they learn the basics.
-
-### Why isn’t music written with dynamic tuning?
-
-With electronic instruments, we don’t have to restrict ourselves to 12 tones. We can perform music that moves the pitches around to get whatever effect we want in very small sections.
-
-- String ensembles and a capella choirs kind of do.
-- It can only really be done with electronic instruments — once you throw in piano and guitar, our most common instruments in pop music, you can’t really 
-- Most music is too busy for it
-
-### What about A432?
-
-By convention, most music is performed and recorded with the A above middle-C set to 440Hz. I strongly believe this is a completely arbitrary choice and it’s no better or worse than any other choice. Everything discussed in this series works exactly the same with any other base frequency. Claims of superiority of other reference standards, such as A432, are a major red flag for quackery.
 
 ---
 

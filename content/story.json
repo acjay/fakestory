@@ -404,7 +404,9 @@
             },
             "plain_text": "“the map is not the territory”.",
             "href": null,
-            "footnote": "10d5fa8ff6f580ef9783001c25a664f4"
+            "annotation_ids": [
+              "10d5fa8ff6f580ef9783001c25a664f4"
+            ]
           },
           {
             "type": "text",
@@ -615,7 +617,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Music is a lot of things and it’s different around the world. What I’m talking about here is mainstream Western-style music, with its 12-tone pitch system and major / minor tonality. ",
+              "content": "Music is a lot of things and it’s different around the world, so we should be clear on what type of music we’re discussing. The Fake Story of Music is explores the underpinnings of mainstream Western-style music, with its 12-tone pitch system and major / minor tonality. ",
               "link": null
             },
             "annotations": {
@@ -626,7 +628,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Music is a lot of things and it’s different around the world. What I’m talking about here is mainstream Western-style music, with its 12-tone pitch system and major / minor tonality. ",
+            "plain_text": "Music is a lot of things and it’s different around the world, so we should be clear on what type of music we’re discussing. The Fake Story of Music is explores the underpinnings of mainstream Western-style music, with its 12-tone pitch system and major / minor tonality. ",
             "href": null
           }
         ],
@@ -781,6 +783,34 @@
       }
     },
     {
+      "id": "1185fa8f-f6f5-8091-ac9c-c7bfec21be0d",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "The goal of this series is to build a mental model for our musical system, brick-by-brick, untangling the web of definitions we’re usually asked to take as a given. For this reason, I try not to name each concept by its familiar name until I think we’ve fully justified it. That might be annoying if you already know what something is supposed to be called, but please bear with me, because we will eventually get to the actual terminology.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "The goal of this series is to build a mental model for our musical system, brick-by-brick, untangling the web of definitions we’re usually asked to take as a given. For this reason, I try not to name each concept by its familiar name until I think we’ve fully justified it. That might be annoying if you already know what something is supposed to be called, but please bear with me, because we will eventually get to the actual terminology.",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
       "id": "357e79a3-d72d-41a3-92e0-e00a35bc6078",
       "type": "paragraph",
       "has_children": false,
@@ -877,34 +907,6 @@
       }
     },
     {
-      "id": "1185fa8f-f6f5-8091-ac9c-c7bfec21be0d",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "The goal of this series is to build a mental model for our musical system, brick-by-brick, untangling the web of definitions we’re ususally asked to take as a given. For this reason, I try not to name each concept by its familiar name until I think we’ve fully justified it. That might be annoying if you already know what something is supposed to be called, but please bear with me, because we will eventually get to the actual terminology.",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "The goal of this series is to build a mental model for our musical system, brick-by-brick, untangling the web of definitions we’re ususally asked to take as a given. For this reason, I try not to name each concept by its familiar name until I think we’ve fully justified it. That might be annoying if you already know what something is supposed to be called, but please bear with me, because we will eventually get to the actual terminology.",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
       "id": "1715fa8f-f6f5-8077-8c9a-c6e27b38fd10",
       "type": "paragraph",
       "has_children": false,
@@ -969,7 +971,7 @@
           {
             "type": "text",
             "text": {
-              "content": "There are ",
+              "content": "We are going to go pretty deep in this exploration, but there are ",
               "link": null
             },
             "annotations": {
@@ -980,7 +982,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "There are ",
+            "plain_text": "We are going to go pretty deep in this exploration, but there are ",
             "href": null
           },
           {
@@ -999,12 +1001,14 @@
             },
             "plain_text": "a few assumptions",
             "href": null,
-            "footnote": "1185fa8ff6f5809aa194001c2f698be2"
+            "annotation_ids": [
+              "1185fa8ff6f5809aa194001c2f698be2"
+            ]
           },
           {
             "type": "text",
             "text": {
-              "content": " that drive this story. We’re not going to unpack them, but it’s useful to call them out:",
+              "content": " that we will have to take for granted. We’re not going to unpack them, but it’s useful to call them out:",
               "link": null
             },
             "annotations": {
@@ -1015,7 +1019,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": " that drive this story. We’re not going to unpack them, but it’s useful to call them out:",
+            "plain_text": " that we will have to take for granted. We’re not going to unpack them, but it’s useful to call them out:",
             "href": null
           }
         ],
@@ -1208,7 +1212,9 @@
             },
             "plain_text": "People like melodies that mostly move in small steps, but like harmonies where there are bigger gaps between tones",
             "href": null,
-            "footnote": "1185fa8ff6f5804c8587001ca2de46a9"
+            "annotation_ids": [
+              "1185fa8ff6f5804c8587001ca2de46a9"
+            ]
           },
           {
             "type": "text",
@@ -1226,7 +1232,9 @@
             },
             "plain_text": ".",
             "href": null,
-            "footnote": "1185fa8ff6f5804c8587001ca2de46a9"
+            "annotation_ids": [
+              "1185fa8ff6f5804c8587001ca2de46a9"
+            ]
           }
         ],
         "icon": null,
@@ -1684,7 +1692,10 @@
               "color": "default"
             },
             "plain_text": "pitch",
-            "href": null
+            "href": null,
+            "annotation_ids": [
+              "4285fa8ff6f5803b8c19001c160ffbe8"
+            ]
           },
           {
             "type": "text",
@@ -1850,7 +1861,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Most tones we hear in the real world and music are not pure tones. They have more complex waves, which can be seen as being composed of multiple pure tones at a collection of frequencies. These components are called partial tones, or more commonly, ",
+              "content": "Real world tones have complex waveforms, which can be seen as being composed of multiple pure tones at a collection of frequencies. These components are called partial tones, or more commonly, ",
               "link": null
             },
             "annotations": {
@@ -1861,7 +1872,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Most tones we hear in the real world and music are not pure tones. They have more complex waves, which can be seen as being composed of multiple pure tones at a collection of frequencies. These components are called partial tones, or more commonly, ",
+            "plain_text": "Real world tones have complex waveforms, which can be seen as being composed of multiple pure tones at a collection of frequencies. These components are called partial tones, or more commonly, ",
             "href": null
           },
           {
@@ -2160,7 +2171,7 @@
           {
             "type": "text",
             "text": {
-              "content": ". Use the interactive demo to experiment with using various numbers of partials. Try keeping the fundamental frequency fixed while adding more partials. In the context of this demo, you may be able to hear the partials separately as you add and subtract them, but generally, our brains tend to fuse all of the partials into one tone.",
+              "content": ". Use the demo to experiment with using various numbers of partials. Try keeping the fundamental frequency fixed while adding more partials. In the context of this demo, you may be able to hear the partials separately as you add and subtract them, but generally, our brains tend to fuse all of the partials into one tone.",
               "link": null
             },
             "annotations": {
@@ -2171,7 +2182,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": ". Use the interactive demo to experiment with using various numbers of partials. Try keeping the fundamental frequency fixed while adding more partials. In the context of this demo, you may be able to hear the partials separately as you add and subtract them, but generally, our brains tend to fuse all of the partials into one tone.",
+            "plain_text": ". Use the demo to experiment with using various numbers of partials. Try keeping the fundamental frequency fixed while adding more partials. In the context of this demo, you may be able to hear the partials separately as you add and subtract them, but generally, our brains tend to fuse all of the partials into one tone.",
             "href": null
           }
         ],
@@ -2227,7 +2238,9 @@
             },
             "plain_text": "simulate something that sounds enough like a natural tone",
             "href": null,
-            "footnote": "1855fa8ff6f580ac85de001cd335bbac"
+            "annotation_ids": [
+              "1855fa8ff6f580ac85de001cd335bbac"
+            ]
           },
           {
             "type": "text",
@@ -2290,7 +2303,9 @@
             },
             "plain_text": "sound like metallic rings and clangs",
             "href": null,
-            "footnote": "1855fa8ff6f580759b73001c77972d32"
+            "annotation_ids": [
+              "1855fa8ff6f580759b73001c77972d32"
+            ]
           },
           {
             "type": "text",
@@ -2360,7 +2375,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Much could be said about tones on their own. This is what differentiates instruments and vocalists!",
+              "content": "The basis of harmony is that some combinations of tones sound better than other combinations, and there are principles that determine compabibility. Tones that sound good together are called ",
               "link": null
             },
             "annotations": {
@@ -2371,35 +2386,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Much could be said about tones on their own. This is what differentiates instruments and vocalists!",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "1d65fa8f-f6f5-8019-8a17-e26735e9e244",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "But this series focuses on how tones work together. Tones that sound good together are called ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "But this series focuses on how tones work together. Tones that sound good together are called ",
+            "plain_text": "The basis of harmony is that some combinations of tones sound better than other combinations, and there are principles that determine compabibility. Tones that sound good together are called ",
             "href": null
           },
           {
@@ -2756,7 +2743,10 @@
               "color": "default"
             },
             "plain_text": "scales",
-            "href": null
+            "href": null,
+            "annotation_ids": [
+              "4285fa8ff6f580f7a183001c97d37c05"
+            ]
           },
           {
             "type": "text",
@@ -2809,34 +2799,6 @@
       }
     },
     {
-      "id": "1075fa8f-f6f5-80a1-9767-f4aa2029b73c",
-      "type": "image",
-      "has_children": false,
-      "image": {
-        "type": "local",
-        "path": "images/1075fa8ff6f580a19767f4aa2029b73c.png",
-        "caption": [
-          {
-            "type": "text",
-            "text": {
-              "content": "One octave of a keyboard, with 7 white keys and 5 black keys",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "One octave of a keyboard, with 7 white keys and 5 black keys",
-            "href": null
-          }
-        ]
-      }
-    },
-    {
       "id": "e5a15e0e-abed-4b13-bf72-596854618143",
       "type": "paragraph",
       "has_children": false,
@@ -2845,7 +2807,7 @@
           {
             "type": "text",
             "text": {
-              "content": "If you only count the white keys, you get a 7-note scale, called the diatonic scale.  These notes are unequally spaced. Some have a black key between them and some don't.",
+              "content": "The keyboard design that we’re all familiar with illustrates the two most important scales of our musical system. If you only count the white keys, you get a 7-note scale, called the diatonic scale.  These notes are unequally spaced. Some have a black key between them and some don't.",
               "link": null
             },
             "annotations": {
@@ -2856,7 +2818,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "If you only count the white keys, you get a 7-note scale, called the diatonic scale.  These notes are unequally spaced. Some have a black key between them and some don't.",
+            "plain_text": "The keyboard design that we’re all familiar with illustrates the two most important scales of our musical system. If you only count the white keys, you get a 7-note scale, called the diatonic scale.  These notes are unequally spaced. Some have a black key between them and some don't.",
             "href": null
           }
         ],
@@ -3201,7 +3163,10 @@
               "color": "default"
             },
             "plain_text": "Greek letter",
-            "href": null
+            "href": null,
+            "annotation_ids": [
+              "10f5fa8ff6f5807a96e3001cff2e666c"
+            ]
           },
           {
             "type": "text",
@@ -3254,6 +3219,34 @@
       }
     },
     {
+      "id": "4295fa8f-f6f5-8075-be5c-dcb8c1313d3e",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "For the purpose of this project, all of the scales we will consider fit within the space between two notes related a 2:1 ratio.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "For the purpose of this project, all of the scales we will consider fit within the space between two notes related a 2:1 ratio.",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
       "id": "10a5fa8f-f6f5-80b0-b305-f5a81b379d71",
       "type": "paragraph",
       "has_children": false,
@@ -3292,7 +3285,9 @@
             },
             "plain_text": "200Hz",
             "href": null,
-            "dynamic": "base tone"
+            "annotation_ids": [
+              "4265fa8ff6f58044a35a001c5280d189"
+            ]
           },
           {
             "type": "text",
@@ -3397,7 +3392,9 @@
             },
             "plain_text": "400Hz",
             "href": null,
-            "dynamic": "base tone + octave"
+            "annotation_ids": [
+              "4265fa8ff6f580508ed2001c59d036c4"
+            ]
           },
           {
             "type": "text",
@@ -3433,7 +3430,10 @@
               "color": "default"
             },
             "plain_text": "octave",
-            "href": "https://fakestory.music/terminology/octave"
+            "href": "https://fakestory.music/terminology/octave",
+            "annotation_ids": [
+              "10f5fa8ff6f58077a673001c0d83e202"
+            ]
           },
           {
             "type": "text",
@@ -3538,7 +3538,9 @@
             },
             "plain_text": "100Hz",
             "href": null,
-            "dynamic": "base tone - octave"
+            "annotation_ids": [
+              "4265fa8ff6f58026a812001c25597816"
+            ]
           },
           {
             "type": "text",
@@ -3642,7 +3644,10 @@
               "color": "default"
             },
             "plain_text": "octave equivalence",
-            "href": null
+            "href": null,
+            "annotation_ids": [
+              "4285fa8ff6f58043b8f2001c3c52153a"
+            ]
           },
           {
             "type": "text",
@@ -3688,7 +3693,9 @@
             },
             "plain_text": "200Hz",
             "href": null,
-            "dynamic": "base tone"
+            "annotation_ids": [
+              "4265fa8ff6f5807ebf34001c7fe12233"
+            ]
           },
           {
             "type": "text",
@@ -3723,7 +3730,9 @@
             },
             "plain_text": "200Hz",
             "href": null,
-            "dynamic": "base tone"
+            "annotation_ids": [
+              "4265fa8ff6f580419f89001c769d5cfe"
+            ]
           },
           {
             "type": "text",
@@ -3881,7 +3890,9 @@
             },
             "plain_text": "overtones",
             "href": null,
-            "footnote": "10f5fa8ff6f580109e9d001cc9d383e2"
+            "annotation_ids": [
+              "10f5fa8ff6f580109e9d001cc9d383e2"
+            ]
           },
           {
             "type": "text",
@@ -3916,7 +3927,9 @@
             },
             "plain_text": "our “happy interval",
             "href": null,
-            "footnote": "10e5fa8ff6f5802994ee001c29194d82"
+            "annotation_ids": [
+              "10e5fa8ff6f5802994ee001c29194d82"
+            ]
           },
           {
             "type": "text",
@@ -3979,7 +3992,9 @@
             },
             "plain_text": "200Hz",
             "href": null,
-            "dynamic": "base tone"
+            "annotation_ids": [
+              "4265fa8ff6f5804abbaf001cc668c6d8"
+            ]
           },
           {
             "type": "text",
@@ -4014,7 +4029,9 @@
             },
             "plain_text": "200Hz",
             "href": null,
-            "dynamic": "base tone"
+            "annotation_ids": [
+              "4265fa8ff6f580b384c2001cd36cec27"
+            ]
           },
           {
             "type": "text",
@@ -4049,7 +4066,9 @@
             },
             "plain_text": "300Hz",
             "href": null,
-            "dynamic": "base tone + perfect fifth"
+            "annotation_ids": [
+              "4265fa8ff6f5804fbed1001c8848eac5"
+            ]
           },
           {
             "type": "text",
@@ -4161,7 +4180,9 @@
             },
             "plain_text": "400Hz",
             "href": null,
-            "dynamic": "base tone + octave"
+            "annotation_ids": [
+              "4265fa8ff6f5804d9d82001c407f0a12"
+            ]
           },
           {
             "type": "text",
@@ -4229,7 +4250,9 @@
             },
             "plain_text": "400Hz",
             "href": null,
-            "dynamic": "base tone + octave"
+            "annotation_ids": [
+              "4265fa8ff6f58054b2c2001c9c142ff2"
+            ]
           },
           {
             "type": "text",
@@ -4264,7 +4287,9 @@
             },
             "plain_text": "600Hz",
             "href": null,
-            "dynamic": "base tone + octave + perfect fifth"
+            "annotation_ids": [
+              "4265fa8ff6f580ae8c6e001c4a9b71fb"
+            ]
           },
           {
             "type": "text",
@@ -4740,7 +4765,9 @@
             },
             "plain_text": "create some more notes to play with",
             "href": null,
-            "footnote": "15b5fa8ff6f5808ab6b4001c03a40baa"
+            "annotation_ids": [
+              "15b5fa8ff6f5808ab6b4001c03a40baa"
+            ]
           },
           {
             "type": "text",
@@ -5683,7 +5710,10 @@
             },
             "plain_text": "Pythagorean tuning",
             "href": null,
-            "footnote": "1625fa8ff6f5808db419001c7c255779"
+            "annotation_ids": [
+              "1625fa8ff6f5808db419001c7c255779",
+              "4285fa8ff6f5802e91e8001c159b8cd0"
+            ]
           },
           {
             "type": "text",
@@ -5718,7 +5748,9 @@
             },
             "plain_text": "3-limit tuning",
             "href": null,
-            "footnote": "4275fa8ff6f5808cae1e001cecbc1b67"
+            "annotation_ids": [
+              "4275fa8ff6f5808cae1e001cecbc1b67"
+            ]
           },
           {
             "type": "text",
@@ -6230,7 +6262,9 @@
             },
             "plain_text": "begin and end on any note",
             "href": null,
-            "footnote": "25b5fa8ff6f5800db9fc001c34524cf5"
+            "annotation_ids": [
+              "25b5fa8ff6f5800db9fc001c34524cf5"
+            ]
           },
           {
             "type": "text",
@@ -6293,7 +6327,9 @@
             },
             "plain_text": "musically speaking, it’s that not important",
             "href": null,
-            "footnote": "15c5fa8ff6f580d8b9f8001cf023d11d"
+            "annotation_ids": [
+              "15c5fa8ff6f580d8b9f8001cf023d11d"
+            ]
           },
           {
             "type": "text",
@@ -6356,7 +6392,9 @@
             },
             "plain_text": "200Hz",
             "href": null,
-            "dynamic": "base tone"
+            "annotation_ids": [
+              "4265fa8ff6f580f99c88001c4a346035"
+            ]
           },
           {
             "type": "text",
@@ -6657,7 +6695,9 @@
             },
             "plain_text": "We have a long way to go before we get to the major scale",
             "href": null,
-            "footnote": "24e5fa8ff6f580089081001c1f82b33b"
+            "annotation_ids": [
+              "24e5fa8ff6f580089081001c1f82b33b"
+            ]
           },
           {
             "type": "text",
@@ -6939,7 +6979,10 @@
               "color": "default"
             },
             "plain_text": "perfect fifth",
-            "href": null
+            "href": null,
+            "annotation_ids": [
+              "4285fa8ff6f580e78f6d001c4ca30ee2"
+            ]
           },
           {
             "type": "text",
@@ -7990,7 +8033,9 @@
             },
             "plain_text": "the final gap is smaller than the others",
             "href": null,
-            "footnote": "4285fa8ff6f5809691a7001cb5c69ad9"
+            "annotation_ids": [
+              "4285fa8ff6f5809691a7001cb5c69ad9"
+            ]
           },
           {
             "type": "text",
@@ -8020,7 +8065,7 @@
       "has_children": false,
       "embed": {
         "caption": [],
-        "url": "https://chromatic-fifth-dyads-fakestory.alanjay1.workers.dev/demos/note-buttons/?label=cents&buttons=%CE%B11,%CE%B21%7C%CE%B81,%CE%B91%7C%CE%B31,%CE%B41%7C%CE%BA1,%CE%BB1%7C%CE%B51,%CE%B61%7C%CE%BC1,%CE%B12%7C%CE%B71,%CE%B82%7C%CE%B21,%CE%B32%7C%CE%B91,%CE%BA2%7C%CE%B41,%CE%B52%7C%CE%BB1,%CE%BC2%7C%CE%B61,%CE%B72&title=The%20chromatic%20fifths"
+        "url": "https://fakestory.music/demos/note-buttons/?label=cents&buttons=%CE%B11,%CE%B21|%CE%B81,%CE%B91|%CE%B31,%CE%B41|%CE%BA1,%CE%BB1|%CE%B51,%CE%B61|%CE%BC1,%CE%B12|%CE%B71,%CE%B82|%CE%B21,%CE%B32|%CE%B91,%CE%BA2|%CE%B41,%CE%B52|%CE%BB1,%CE%BC2|%CE%B61,%CE%B72&title=The%20chromatic%20fifths"
       }
     },
     {
@@ -8045,7 +8090,9 @@
             },
             "plain_text": "People do compose music using the chromatic scale",
             "href": null,
-            "footnote": "1605fa8ff6f58029a76a001c685d73fd"
+            "annotation_ids": [
+              "1605fa8ff6f58029a76a001c685d73fd"
+            ]
           },
           {
             "type": "text",
@@ -8080,7 +8127,9 @@
             },
             "plain_text": "it is much more common to use more manageable scales",
             "href": null,
-            "footnote": "17c5fa8ff6f580d3a1b3001cefe28878"
+            "annotation_ids": [
+              "17c5fa8ff6f580d3a1b3001cefe28878"
+            ]
           },
           {
             "type": "text",
@@ -8298,7 +8347,9 @@
             },
             "plain_text": "200Hz",
             "href": null,
-            "dynamic": "base tone"
+            "annotation_ids": [
+              "4285fa8ff6f580b4906c001c168d236c"
+            ]
           },
           {
             "type": "text",
@@ -8697,7 +8748,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Now that we’ve covered this process in exhaustive detail, here’s a demo that will let you play with generating Pythagorean scales using of any size. Notice at what points it feels like the circle is evenly divided. Play around with different scale sizes:",
+              "content": "Now that we’ve covered this process in exhaustive detail, here’s a demo that will let you play with generating Pythagorean scales using of any size, which will help us see why 12 tones is special. Notice at what points it feels like the circle is evenly divided. Play around with different scale sizes:",
               "link": null
             },
             "annotations": {
@@ -8708,7 +8759,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Now that we’ve covered this process in exhaustive detail, here’s a demo that will let you play with generating Pythagorean scales using of any size. Notice at what points it feels like the circle is evenly divided. Play around with different scale sizes:",
+            "plain_text": "Now that we’ve covered this process in exhaustive detail, here’s a demo that will let you play with generating Pythagorean scales using of any size, which will help us see why 12 tones is special. Notice at what points it feels like the circle is evenly divided. Play around with different scale sizes:",
             "href": null
           }
         ],
@@ -9016,7 +9067,10 @@
               "color": "default"
             },
             "plain_text": "Part 4: Notation",
-            "href": null
+            "href": null,
+            "annotation_ids": [
+              "4295fa8ff6f580bb9105001c1e5892b9"
+            ]
           }
         ],
         "is_toggleable": false,
@@ -9116,7 +9170,7 @@
           {
             "type": "text",
             "text": {
-              "content": "We have spent a lot of time operating in our own musical language with Greek letters, because I haven’t wanted to confuse things with the more familiar note system. But now would be a good time to check in on how this all connects up.",
+              "content": "We are ready to connect up the concepts we have been discussing with standard notation. We have spent a lot of time operating in our own musical language with Greek letters, because I haven’t wanted to confuse things with the more familiar note system. But now would be a good time to check in on how this all connects up.",
               "link": null
             },
             "annotations": {
@@ -9127,7 +9181,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "We have spent a lot of time operating in our own musical language with Greek letters, because I haven’t wanted to confuse things with the more familiar note system. But now would be a good time to check in on how this all connects up.",
+            "plain_text": "We are ready to connect up the concepts we have been discussing with standard notation. We have spent a lot of time operating in our own musical language with Greek letters, because I haven’t wanted to confuse things with the more familiar note system. But now would be a good time to check in on how this all connects up.",
             "href": null
           }
         ],
@@ -9202,7 +9256,9 @@
             },
             "plain_text": "it was decided",
             "href": null,
-            "footnote": "1605fa8ff6f580198e46001c8451828f"
+            "annotation_ids": [
+              "1605fa8ff6f580198e46001c8451828f"
+            ]
           },
           {
             "type": "text",
@@ -9820,135 +9876,6 @@
       }
     },
     {
-      "id": "1625fa8f-f6f5-808e-8997-f8798af64041",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "Also, from here on out, we’re going to shift our base frequency of ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "Also, from here on out, we’re going to shift our base frequency of ",
-            "href": null
-          },
-          {
-            "type": "equation",
-            "equation": {
-              "expression": "\\alpha_1"
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "\\alpha_1",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " to 174.6Hz so that ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " to 174.6Hz so that ",
-            "href": null
-          },
-          {
-            "type": "equation",
-            "equation": {
-              "expression": "\\epsilon_1"
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "\\epsilon_1",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " corresponds to 220Hz, which makes our note names consistent with ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " corresponds to 220Hz, which makes our note names consistent with ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": "the typical tuning standard",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "the typical tuning standard",
-            "href": null,
-            "footnote": "1655fa8ff6f5808fad89001c80a57a4a"
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " for live music.",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " for live music.",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
       "id": "ba089d40-648d-4604-8149-95949647d702",
       "type": "paragraph",
       "has_children": false,
@@ -9984,6 +9911,108 @@
         "type": "local",
         "path": "images/16a5fa8ff6f58077a7e0ce262d59d5e0.png",
         "caption": []
+      }
+    },
+    {
+      "id": "4295fa8f-f6f5-8068-ac98-da2254df4035",
+      "type": "heading_2",
+      "has_children": false,
+      "heading_2": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Standard tuning",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Standard tuning",
+            "href": null
+          }
+        ],
+        "is_toggleable": false,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4295fa8f-f6f5-80b5-8cbe-e369d636cd90",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Now that we have aligned our system with the standard note names, we should adopt the standard tuning that most music uses, which is the ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Now that we have aligned our system with the standard note names, we should adopt the standard tuning that most music uses, which is the ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "A440 standard",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "A440 standard",
+            "href": null,
+            "annotation_ids": [
+              "4295fa8ff6f580378448001cf26842a6"
+            ]
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ". In this standard, the A above middle-C is tuned to 440Hz. This is above our home octave, so to match this, we can equate ε1 to the A below middle-C and set its base frequency to 220Hz. If you select this setting, all demos will retune relative to this.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ". In this standard, the A above middle-C is tuned to 440Hz. This is above our home octave, so to match this, we can equate ε1 to the A below middle-C and set its base frequency to 220Hz. If you select this setting, all demos will retune relative to this.",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4295fa8f-f6f5-8073-ae77-cdff941ca3e4",
+      "type": "embed",
+      "has_children": false,
+      "embed": {
+        "caption": [],
+        "url": ""
       }
     },
     {
@@ -11855,7 +11884,9 @@
             },
             "plain_text": "each mode",
             "href": null,
-            "footnote": "1625fa8ff6f580dc8b09001c20a6c7c8"
+            "annotation_ids": [
+              "1625fa8ff6f580dc8b09001c20a6c7c8"
+            ]
           },
           {
             "type": "text",
@@ -15976,7 +16007,9 @@
             },
             "plain_text": "what step in the scale we are on",
             "href": null,
-            "footnote": "1625fa8ff6f5801490d1001cbb9662e5"
+            "annotation_ids": [
+              "1625fa8ff6f5801490d1001cbb9662e5"
+            ]
           },
           {
             "type": "text",
@@ -16064,7 +16097,10 @@
               "color": "default"
             },
             "plain_text": "Part 5: Tonality",
-            "href": null
+            "href": null,
+            "annotation_ids": [
+              "4295fa8ff6f58038a934001c58bda36d"
+            ]
           }
         ],
         "is_toggleable": false,
@@ -16278,7 +16314,9 @@
             },
             "plain_text": "These also sound very nice!",
             "href": null,
-            "footnote": "17a5fa8ff6f5801a9350001c5c013087"
+            "annotation_ids": [
+              "17a5fa8ff6f5801a9350001c5c013087"
+            ]
           },
           {
             "type": "text",
@@ -16468,7 +16506,9 @@
             },
             "plain_text": "most other ratios are not going to match notes from our old scheme",
             "href": null,
-            "footnote": "1625fa8ff6f580fab6dd001c9d792746"
+            "annotation_ids": [
+              "1625fa8ff6f580fab6dd001c9d792746"
+            ]
           },
           {
             "type": "text",
@@ -18911,7 +18951,9 @@
             },
             "plain_text": "just ",
             "href": null,
-            "footnote": "1625fa8ff6f580f9bcd5001c82b543d6"
+            "annotation_ids": [
+              "1625fa8ff6f580f9bcd5001c82b543d6"
+            ]
           },
           {
             "type": "text",
@@ -18929,7 +18971,9 @@
             },
             "plain_text": "or",
             "href": null,
-            "footnote": "1625fa8ff6f580f9bcd5001c82b543d6"
+            "annotation_ids": [
+              "1625fa8ff6f580f9bcd5001c82b543d6"
+            ]
           },
           {
             "type": "text",
@@ -18947,7 +18991,9 @@
             },
             "plain_text": " pure major third",
             "href": null,
-            "footnote": "1625fa8ff6f580f9bcd5001c82b543d6"
+            "annotation_ids": [
+              "1625fa8ff6f580f9bcd5001c82b543d6"
+            ]
           },
           {
             "type": "text",
@@ -19309,7 +19355,9 @@
             },
             "plain_text": "tertian chords",
             "href": null,
-            "footnote": "1625fa8ff6f58092bbfd001c54204d53"
+            "annotation_ids": [
+              "1625fa8ff6f58092bbfd001c54204d53"
+            ]
           },
           {
             "type": "text",
@@ -21048,7 +21096,9 @@
             },
             "plain_text": "their standard names",
             "href": null,
-            "footnote": "2655fa8ff6f5809b8595001c6502cd1d"
+            "annotation_ids": [
+              "2655fa8ff6f5809b8595001c6502cd1d"
+            ]
           },
           {
             "type": "text",
@@ -23357,7 +23407,10 @@
               "color": "default"
             },
             "plain_text": "Part 6: Tuning",
-            "href": null
+            "href": null,
+            "annotation_ids": [
+              "4295fa8ff6f580a9bec7001c7c97280e"
+            ]
           }
         ],
         "is_toggleable": false,
@@ -27766,7 +27819,9 @@
             },
             "plain_text": "2, 3, and 5",
             "href": null,
-            "footnote": "1185fa8ff6f580f79b88001cd94193b6"
+            "annotation_ids": [
+              "1185fa8ff6f580f79b88001cd94193b6"
+            ]
           },
           {
             "type": "text",
@@ -30945,7 +31000,9 @@
             },
             "plain_text": "it is uncommon",
             "href": null,
-            "footnote": "1695fa8ff6f5803282c4001c0a90cf9e"
+            "annotation_ids": [
+              "1695fa8ff6f5803282c4001c0a90cf9e"
+            ]
           },
           {
             "type": "text",
@@ -33398,703 +33455,6 @@
       }
     },
     {
-      "id": "10c5fa8f-f6f5-80f3-bc3e-f72f895bf9e9",
-      "type": "heading_1",
-      "has_children": false,
-      "heading_1": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "Bonus questions",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "Bonus questions",
-            "href": null
-          }
-        ],
-        "is_toggleable": false,
-        "color": "default"
-      }
-    },
-    {
-      "id": "10c5fa8f-f6f5-80dd-82a7-d088f8430031",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "These questions are outside the scope of concepts I’m building up to from first principles",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "These questions are outside the scope of concepts I’m building up to from first principles",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "10d5fa8f-f6f5-80f4-88ba-f986c2133b14",
-      "type": "heading_2",
-      "has_children": false,
-      "heading_2": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "How do just intonation, pythagorean tuning, and equal temperament relate?",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "How do just intonation, pythagorean tuning, and equal temperament relate?",
-            "href": null
-          }
-        ],
-        "is_toggleable": false,
-        "color": "default"
-      }
-    },
-    {
-      "id": "10d5fa8f-f6f5-8022-bc0a-cfe762767f63",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "These are 3 completely different approaches to tuning a chromatic scale, optimizing for different things. It happens that 12 tones gives you something close to an alignment of a circle of 3:2 perfect fifths, equal division of the octave, and triads with simple ratios. Mathematically, these 3 approaches are incompatible, but they are close enough that we can fudge them into seeming equivalent.",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "These are 3 completely different approaches to tuning a chromatic scale, optimizing for different things. It happens that 12 tones gives you something close to an alignment of a circle of 3:2 perfect fifths, equal division of the octave, and triads with simple ratios. Mathematically, these 3 approaches are incompatible, but they are close enough that we can fudge them into seeming equivalent.",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "10c5fa8f-f6f5-8022-9668-e53db08a3312",
-      "type": "heading_2",
-      "has_children": false,
-      "heading_2": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "Is it a just a coindence that the white keys in the piano spell out a diatonic scale an the black keys spell out a pentatonic scale?",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "Is it a just a coindence that the white keys in the piano spell out a diatonic scale an the black keys spell out a pentatonic scale?",
-            "href": null
-          }
-        ],
-        "is_toggleable": false,
-        "color": "default"
-      }
-    },
-    {
-      "id": "10c5fa8f-f6f5-80b7-8386-e1ae98f4fc73",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "It is not a coincidence! The pentatonic and the diatonic collections are places where the circle of fifths comes progressively closer to closing. The same process generates both collections, just two steps further for the diatonic scale. If you start at the Gb key and ran the stacked fifths process, you will generate each of the black keys in the first 5 steps, then you will land on F and generate each of the white keys, ending with B on step 12, stacking a diatonic scale on top of the pentatonic scale. ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "It is not a coincidence! The pentatonic and the diatonic collections are places where the circle of fifths comes progressively closer to closing. The same process generates both collections, just two steps further for the diatonic scale. If you start at the Gb key and ran the stacked fifths process, you will generate each of the black keys in the first 5 steps, then you will land on F and generate each of the white keys, ending with B on step 12, stacking a diatonic scale on top of the pentatonic scale. ",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "10d5fa8f-f6f5-80f8-9223-e21a6b5aece4",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "Alternatively, you could start with F and build the diatonic scale, which would put all the white keys in their correct spot, ending with B. One more perfect fifth gives you F#, the first black key. Proceeding 4 more steps generates the remaining black keys: C#, G#, D#, and A#.",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "Alternatively, you could start with F and build the diatonic scale, which would put all the white keys in their correct spot, ending with B. One more perfect fifth gives you F#, the first black key. Proceeding 4 more steps generates the remaining black keys: C#, G#, D#, and A#.",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "1ad5fa8f-f6f5-80f3-b7b3-da47ea2d27f5",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "Put another way, the chromatic collection can be seen either as a pentatonic collection stacked on top of a diatonic collection, or vice versa.",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "Put another way, the chromatic collection can be seen either as a pentatonic collection stacked on top of a diatonic collection, or vice versa.",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "10c5fa8f-f6f5-8097-af4c-c9037ef5a20e",
-      "type": "heading_2",
-      "has_children": false,
-      "heading_2": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "Why is the major 2nd not called a perfect 2nd?",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "Why is the major 2nd not called a perfect 2nd?",
-            "href": null
-          }
-        ],
-        "is_toggleable": false,
-        "color": "default"
-      }
-    },
-    {
-      "id": "10c5fa8f-f6f5-80d3-8f22-efd6b6765ac8",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "In the major and minor scale, the intervals from the tonic to every other note are perfect when they are the same between both scales, otherwise they match the type of the scale. The exception is the major 2nd, which is shared between both scales. Why isn’t it called a perfect 2nd?",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "In the major and minor scale, the intervals from the tonic to every other note are perfect when they are the same between both scales, otherwise they match the type of the scale. The exception is the major 2nd, which is shared between both scales. Why isn’t it called a perfect 2nd?",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "10c5fa8f-f6f5-8080-9445-d7e6679a60b7",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "Music theory is filled with near misses of perfect symmetry. The major and minor scales are not perfect opposites. It’s actually the Phrygian mode that is the complete mirror of the major scale.",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "Music theory is filled with near misses of perfect symmetry. The major and minor scales are not perfect opposites. It’s actually the Phrygian mode that is the complete mirror of the major scale.",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "1085fa8f-f6f5-80b2-82f3-c51c72b9678e",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "Also, calling the 2nd interval of a 2 semitones a perfect 2nd would mean that the 7th interval of 10 semitones would be a perfect 7th, while also belonging to only the minor scale. Perhaps that could be justified, but it seems less satisfactory than letting both scales have a major 2nd.",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "Also, calling the 2nd interval of a 2 semitones a perfect 2nd would mean that the 7th interval of 10 semitones would be a perfect 7th, while also belonging to only the minor scale. Perhaps that could be justified, but it seems less satisfactory than letting both scales have a major 2nd.",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "1075fa8f-f6f5-8043-9bca-ffd5cc97bc45",
-      "type": "heading_2",
-      "has_children": false,
-      "heading_2": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "Why is the piano keyboard so peculiar?",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "Why is the piano keyboard so peculiar?",
-            "href": null
-          }
-        ],
-        "is_toggleable": false,
-        "color": "default"
-      }
-    },
-    {
-      "id": "10d5fa8f-f6f5-8042-86f3-d0dea62b6c59",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "The white keys are the diatonic scale and the black keys are the pentatonic scale that follows it, completing a 12-tone chromatic scale. This arrangement prioritizes being able to playing in the key of C-major, even though there is nothing musically special about this key.",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "The white keys are the diatonic scale and the black keys are the pentatonic scale that follows it, completing a 12-tone chromatic scale. This arrangement prioritizes being able to playing in the key of C-major, even though there is nothing musically special about this key.",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "10d5fa8f-f6f5-8007-823e-c577c2638bfc",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "The piano could also have been designed to have 12 undifferentiated keys. This is how stringed instruments work. ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "The piano could also have been designed to have 12 undifferentiated keys. This is how stringed instruments work. ",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "10d5fa8f-f6f5-80bb-92cd-f3e5b6605081",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "I think the answer is simply that putting the 5 final notes on their own keys helps keep an octave compact, with all 12 notes reachable for many people without having to shift their wrist, and still having keys not narrower than the width of the average finger. It also makes it comfortable to play music with tertian harmony, by making it easy to skip one or two diatonic steps.",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "I think the answer is simply that putting the 5 final notes on their own keys helps keep an octave compact, with all 12 notes reachable for many people without having to shift their wrist, and still having keys not narrower than the width of the average finger. It also makes it comfortable to play music with tertian harmony, by making it easy to skip one or two diatonic steps.",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "10d5fa8f-f6f5-8085-a1b7-db13d6928de4",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "Many keyboardists actually find it easier to play in keys outside of C, because it’s easier to locate the right keys by touch. Guitarists, by contrast, have to figure out where to play by muscle memory, with no tactile feedback.",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "Many keyboardists actually find it easier to play in keys outside of C, because it’s easier to locate the right keys by touch. Guitarists, by contrast, have to figure out where to play by muscle memory, with no tactile feedback.",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "10d5fa8f-f6f5-80ec-bbe6-fe25e5456884",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "A final point is that a lot of people learn music for the first time on piano, and it’s nice to be able to teach people songs in C-major, simplifying things to 7 keys per octave while they learn the basics.",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "A final point is that a lot of people learn music for the first time on piano, and it’s nice to be able to teach people songs in C-major, simplifying things to 7 keys per octave while they learn the basics.",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "10d5fa8f-f6f5-80f9-a0e0-d804b2a9bcdd",
-      "type": "heading_2",
-      "has_children": false,
-      "heading_2": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "Why isn’t music written with dynamic tuning?",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "Why isn’t music written with dynamic tuning?",
-            "href": null
-          }
-        ],
-        "is_toggleable": false,
-        "color": "default"
-      }
-    },
-    {
-      "id": "1115fa8f-f6f5-8044-8911-ceffef9f12ec",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "With electronic instruments, we don’t have to restrict ourselves to 12 tones. We can perform music that moves the pitches around to get whatever effect we want in very small sections.",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "With electronic instruments, we don’t have to restrict ourselves to 12 tones. We can perform music that moves the pitches around to get whatever effect we want in very small sections.",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "10d5fa8f-f6f5-8019-b361-fce6718921bf",
-      "type": "bulleted_list_item",
-      "has_children": false,
-      "bulleted_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "String ensembles and a capella choirs kind of do.",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "String ensembles and a capella choirs kind of do.",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "10d5fa8f-f6f5-808c-817f-c3972144af95",
-      "type": "bulleted_list_item",
-      "has_children": false,
-      "bulleted_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "It can only really be done with electronic instruments — once you throw in piano and guitar, our most common instruments in pop music, you can’t really ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "It can only really be done with electronic instruments — once you throw in piano and guitar, our most common instruments in pop music, you can’t really ",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "10d5fa8f-f6f5-80b3-b7c0-e37985e2f19f",
-      "type": "bulleted_list_item",
-      "has_children": false,
-      "bulleted_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "Most music is too busy for it",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "Most music is too busy for it",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "15e5fa8f-f6f5-8024-97eb-d29896e677db",
-      "type": "heading_2",
-      "has_children": false,
-      "heading_2": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "What about A432?",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "What about A432?",
-            "href": null
-          }
-        ],
-        "is_toggleable": false,
-        "color": "default"
-      }
-    },
-    {
-      "id": "15e5fa8f-f6f5-805a-9774-c0a7c3086064",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "By convention, most music is performed and recorded with the A above middle-C set to 440Hz. I strongly believe this is a completely arbitrary choice and it’s no better or worse than any other choice. Everything discussed in this series works exactly the same with any other base frequency. Claims of superiority of other reference standards, such as A432, are a major red flag for quackery.",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "By convention, most music is performed and recorded with the A above middle-C set to 440Hz. I strongly believe this is a completely arbitrary choice and it’s no better or worse than any other choice. Everything discussed in this series works exactly the same with any other base frequency. Claims of superiority of other reference standards, such as A432, are a major red flag for quackery.",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
       "id": "10a5fa8f-f6f5-80e1-af14-f63f7d4faec3",
       "type": "divider",
       "has_children": false,
@@ -34717,10 +34077,113 @@
       }
     }
   ],
-  "glossary": {
-    "pitch": {
-      "name": "pitch",
-      "definition": [
+  "annotations": {
+    "10d5fa8ff6f580ef9783001c25a664f4": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "Maps omit and simplify the infinite complexity of the real world into the details that are important for specific situations. They can be very useful, even if they’re wildly inaccurate.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "Maps omit and simplify the infinite complexity of the real world into the details that are important for specific situations. They can be very useful, even if they’re wildly inaccurate.",
+          "href": null
+        }
+      ],
+      "block": "10d5fa8ff6f5800d929cd36ac94ac15f"
+    },
+    "1185fa8ff6f5809aa194001c2f698be2": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "I credit these assumptions to Dmitri Tymoczko.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "I credit these assumptions to Dmitri Tymoczko.",
+          "href": null
+        }
+      ],
+      "block": "10a5fa8ff6f5800ba949f8e49eadf7bd"
+    },
+    "1185fa8ff6f5804c8587001ca2de46a9": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "There is ",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "There is ",
+          "href": null
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": "a lot",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": true,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "a lot",
+          "href": null
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": " to be said for why this is, from the perspectives of neuroscience and anatomy, but it’s out of scope of what I want to cover here. I am going to take this as a given.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": " to be said for why this is, from the perspectives of neuroscience and anatomy, but it’s out of scope of what I want to cover here. I am going to take this as a given.",
+          "href": null
+        }
+      ],
+      "block": "10d5fa8ff6f5805eaabefac5d4135b39"
+    },
+    "4285fa8ff6f5803b8c19001c160ffbe8": {
+      "name": "glossary",
+      "body": [
         {
           "type": "text",
           "text": {
@@ -34738,11 +34201,58 @@
           "plain_text": "The sense of relative “highness” or “lowness” of a tone. This is determined by the tone’s fundamental frequency.",
           "href": null
         }
-      ]
+      ],
+      "block": "1855fa8ff6f58023a06ed9aba320bd6f"
     },
-    "scale": {
-      "name": "scale",
-      "definition": [
+    "1855fa8ff6f580ac85de001cd335bbac": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "This is called additive synthesis, and it’s the most basic of many approaches to sound synthesis. Along with sampling, which is the playback of prerecorded sound, sound synthesis is a core building block of electronic music.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "This is called additive synthesis, and it’s the most basic of many approaches to sound synthesis. Along with sampling, which is the playback of prerecorded sound, sound synthesis is a core building block of electronic music.",
+          "href": null
+        }
+      ],
+      "block": "1855fa8ff6f5806880c7fc5ba2bb4f03"
+    },
+    "1855fa8ff6f580759b73001c77972d32": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "Saying “sounds metallic” actually gets the causality backwards. As it turns out, most objects in the world are not very resonant. Things like metal plates and solid blocks are some of the few things we normally encounter that are resonant and nonharmonic, so in our minds we think nonharmonic sounds are metallic, rather than metallic things sounding nonharmonic.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "Saying “sounds metallic” actually gets the causality backwards. As it turns out, most objects in the world are not very resonant. Things like metal plates and solid blocks are some of the few things we normally encounter that are resonant and nonharmonic, so in our minds we think nonharmonic sounds are metallic, rather than metallic things sounding nonharmonic.",
+          "href": null
+        }
+      ],
+      "block": "1855fa8ff6f58039a01cfeb93127b45e"
+    },
+    "4285fa8ff6f580f7a183001c97d37c05": {
+      "name": "glossary",
+      "body": [
         {
           "type": "text",
           "text": {
@@ -34794,11 +34304,58 @@
           "plain_text": " is used for the first definition, and scale for the repeating sequence with no fixed starting note. We adopt this definition for The Fake Story of Music.",
           "href": null
         }
-      ]
+      ],
+      "block": "93ce725af78d4ca39a9c572383be78d7"
     },
-    "octave": {
-      "name": "octave",
-      "definition": [
+    "10f5fa8ff6f5807a96e3001cff2e666c": {
+      "name": "idea",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "(insert the Greek letters and names) ",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "(insert the Greek letters and names) ",
+          "href": null
+        }
+      ],
+      "block": "1085fa8ff6f5801b8603ec8fc8cbf257"
+    },
+    "4265fa8ff6f58044a35a001c5280d189": {
+      "name": "dynamic",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "base tone",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "base tone",
+          "href": null
+        }
+      ],
+      "block": "10a5fa8ff6f580b0b305f5a81b379d71"
+    },
+    "10f5fa8ff6f58077a673001c0d83e202": {
+      "name": "glossary",
+      "body": [
         {
           "type": "text",
           "text": {
@@ -34816,11 +34373,58 @@
           "plain_text": "An interval defined by a 2:1 frequency ratio between two tones. Octave is also used to describe the entire space of notes between two notes that are an octave apart.",
           "href": null
         }
-      ]
+      ],
+      "block": "10e5fa8ff6f580d3b685c11bb927910e"
     },
-    "octave-equivalence": {
-      "name": "octave equivalence",
-      "definition": [
+    "4265fa8ff6f580508ed2001c59d036c4": {
+      "name": "dynamic",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "base tone + octave",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "base tone + octave",
+          "href": null
+        }
+      ],
+      "block": "10e5fa8ff6f580d3b685c11bb927910e"
+    },
+    "4265fa8ff6f58026a812001c25597816": {
+      "name": "dynamic",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "base tone - octave",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "base tone - octave",
+          "href": null
+        }
+      ],
+      "block": "10e5fa8ff6f58031901fe428fc27a2b0"
+    },
+    "4285fa8ff6f58043b8f2001c3c52153a": {
+      "name": "glossary",
+      "body": [
         {
           "type": "text",
           "text": {
@@ -34838,11 +34442,314 @@
           "plain_text": "The idea that notes that are an octave apart are interchangeable.",
           "href": null
         }
-      ]
+      ],
+      "block": "10d5fa8ff6f580e78397d585f5622920"
     },
-    "pythagorean-tuning": {
-      "name": "Pythagorean tuning",
-      "definition": [
+    "4265fa8ff6f580419f89001c769d5cfe": {
+      "name": "dynamic",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "base tone",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "base tone",
+          "href": null
+        }
+      ],
+      "block": "11c5fa8ff6f580e682cbe8fea5d6d856"
+    },
+    "4265fa8ff6f5807ebf34001c7fe12233": {
+      "name": "dynamic",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "base tone",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "base tone",
+          "href": null
+        }
+      ],
+      "block": "11c5fa8ff6f580e682cbe8fea5d6d856"
+    },
+    "10e5fa8ff6f5802994ee001c29194d82": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "You might recognize this as a perfect fifth. But I’m avoiding using terminology until it makes sense. I don’t want to talk about a “fifth” pitch until we have 4 that come before it. So let’s not get ahead of ourselves.\n\n(I made an exception for “octave”, which refers to 8 pitches. It was too difficult to work around.)\n\nLastly, don’t take “happy” literally, from an emotional perspective. It is just a shorthand word for the fact that this interval sounds correct and stable.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "You might recognize this as a perfect fifth. But I’m avoiding using terminology until it makes sense. I don’t want to talk about a “fifth” pitch until we have 4 that come before it. So let’s not get ahead of ourselves.\n\n(I made an exception for “octave”, which refers to 8 pitches. It was too difficult to work around.)\n\nLastly, don’t take “happy” literally, from an emotional perspective. It is just a shorthand word for the fact that this interval sounds correct and stable.",
+          "href": null
+        }
+      ],
+      "block": "1055fa8ff6f5804ba634ca222944c093"
+    },
+    "10f5fa8ff6f580109e9d001cc9d383e2": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "I'm not going to cover the concepts of overtones and harmonics. I've seen lots of good explainers on this, Ave I don't think I have a unique take on it. Hopefully, you can trust me that simple ratios make notes sound good together. Todo: include links to good explainers, ideally, with demos. ",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "I'm not going to cover the concepts of overtones and harmonics. I've seen lots of good explainers on this, Ave I don't think I have a unique take on it. Hopefully, you can trust me that simple ratios make notes sound good together. Todo: include links to good explainers, ideally, with demos. ",
+          "href": null
+        }
+      ],
+      "block": "1055fa8ff6f5804ba634ca222944c093"
+    },
+    "4265fa8ff6f5804abbaf001cc668c6d8": {
+      "name": "dynamic",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "base tone",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "base tone",
+          "href": null
+        }
+      ],
+      "block": "1085fa8ff6f5802a8b4af91fdd61a0a9"
+    },
+    "4265fa8ff6f580b384c2001cd36cec27": {
+      "name": "dynamic",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "base tone",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "base tone",
+          "href": null
+        }
+      ],
+      "block": "1085fa8ff6f5802a8b4af91fdd61a0a9"
+    },
+    "4265fa8ff6f5804fbed1001c8848eac5": {
+      "name": "dynamic",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "base tone + perfect fifth",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "base tone + perfect fifth",
+          "href": null
+        }
+      ],
+      "block": "1085fa8ff6f5802a8b4af91fdd61a0a9"
+    },
+    "4265fa8ff6f5804d9d82001c407f0a12": {
+      "name": "dynamic",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "base tone + octave",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "base tone + octave",
+          "href": null
+        }
+      ],
+      "block": "1085fa8ff6f580b19407dae2b9b9a19a"
+    },
+    "4265fa8ff6f58054b2c2001c9c142ff2": {
+      "name": "dynamic",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "base tone + octave",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "base tone + octave",
+          "href": null
+        }
+      ],
+      "block": "1085fa8ff6f580b19407dae2b9b9a19a"
+    },
+    "4265fa8ff6f580ae8c6e001c4a9b71fb": {
+      "name": "dynamic",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "base tone + octave + perfect fifth",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "base tone + octave + perfect fifth",
+          "href": null
+        }
+      ],
+      "block": "1085fa8ff6f580b19407dae2b9b9a19a"
+    },
+    "15b5fa8ff6f5808ab6b4001c03a40baa": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "In actual music history, there is a lot of convergence on the “happy interval” as the way to get the 2nd pitch in a scale. From there, many different decisions have been made from where to go to get the 3rd pitch, and so on. In the fake story, we’re going to follow a process that was one of many ideas, before it became the standard.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "In actual music history, there is a lot of convergence on the “happy interval” as the way to get the 2nd pitch in a scale. From there, many different decisions have been made from where to go to get the 3rd pitch, and so on. In the fake story, we’re going to follow a process that was one of many ideas, before it became the standard.",
+          "href": null
+        }
+      ],
+      "block": "cbcafbd2f9094367aae381477c4baf3d"
+    },
+    "1625fa8ff6f5808db419001c7c255779": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "Pythagoras didn’t invent this and he also talked about other ways to build scales. But whatever! For the purposes of this piece, when you think “Pythagorean” think of stacks of our happy 3:2 interval.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "Pythagoras didn’t invent this and he also talked about other ways to build scales. But whatever! For the purposes of this piece, when you think “Pythagorean” think of stacks of our happy 3:2 interval.",
+          "href": null
+        }
+      ],
+      "block": "1625fa8ff6f5809db64acc53402720e9"
+    },
+    "4275fa8ff6f5808cae1e001cecbc1b67": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "“3-limit” refers to the fact that all of the ratios that relate the notes produced by Pythagorean tuning have numerators and denominators that only have 2 and 3 as factors. For example, the frequency ratio between β and α is 3:2, γ and α is 9:8, and δ and α is 27:16. \n\nWe will eventually look into tuning systems that allow other prime factors, or irrational ratios.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "“3-limit” refers to the fact that all of the ratios that relate the notes produced by Pythagorean tuning have numerators and denominators that only have 2 and 3 as factors. For example, the frequency ratio between β and α is 3:2, γ and α is 9:8, and δ and α is 27:16. \n\nWe will eventually look into tuning systems that allow other prime factors, or irrational ratios.",
+          "href": null
+        }
+      ],
+      "block": "1625fa8ff6f5809db64acc53402720e9"
+    },
+    "4285fa8ff6f5802e91e8001c159b8cd0": {
+      "name": "glossary",
+      "attributes": {
+        "also": "3-limit tuning"
+      },
+      "body": [
         {
           "type": "text",
           "text": {
@@ -34861,13 +34768,137 @@
           "href": null
         }
       ],
-      "synonyms": [
-        "3-limit tuning"
-      ]
+      "block": "1625fa8ff6f5809db64acc53402720e9"
     },
-    "perfect-fifth": {
-      "name": "perfect fifth",
-      "definition": [
+    "25b5fa8ff6f5800db9fc001c34524cf5": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "In tonal music, we’re accustomed to having a tonic note, which serves as the starting point of the scale. In my understanding of the older Western style of modal music, there was one extended scale (or multiple overlapping scales) and individual pieces were written in modes, which had a reciting tone and a final tone.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "In tonal music, we’re accustomed to having a tonic note, which serves as the starting point of the scale. In my understanding of the older Western style of modal music, there was one extended scale (or multiple overlapping scales) and individual pieces were written in modes, which had a reciting tone and a final tone.",
+          "href": null
+        }
+      ],
+      "block": "1115fa8ff6f580a38c58e7d8bb36e8cc"
+    },
+    "15c5fa8ff6f580d8b9f8001cf023d11d": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "Imagine you have a harp designed with strings that are tuned to the pentatonic scale across a few octaves. You might choose to start and end a piece you’re composing on any of the strings. The person who designed the instrument started with a base note, but that’s not necessarily something that the composers and performers care about.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "Imagine you have a harp designed with strings that are tuned to the pentatonic scale across a few octaves. You might choose to start and end a piece you’re composing on any of the strings. The person who designed the instrument started with a base note, but that’s not necessarily something that the composers and performers care about.",
+          "href": null
+        }
+      ],
+      "block": "11c5fa8ff6f58017b556ced3b3ce637f"
+    },
+    "4265fa8ff6f580f99c88001c4a346035": {
+      "name": "dynamic",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "base tone",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "base tone",
+          "href": null
+        }
+      ],
+      "block": "11c5fa8ff6f5804b9c9de9ef09e85ccf"
+    },
+    "24e5fa8ff6f580089081001c1f82b33b": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "This scale is known as the ",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "This scale is known as the ",
+          "href": null
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": "Lydian mode",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": true,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "Lydian mode",
+          "href": null
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": " of the diatonic scale. Most musicians learn about this much later than the major scale (Ionian mode) and minor scale (Aeolian mode). But in this Fake Story, as well as actual history, Lydian comes first. We’ll discuss later how the major scale came to supercede it.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": " of the diatonic scale. Most musicians learn about this much later than the major scale (Ionian mode) and minor scale (Aeolian mode). But in this Fake Story, as well as actual history, Lydian comes first. We’ll discuss later how the major scale came to supercede it.",
+          "href": null
+        }
+      ],
+      "block": "1065fa8ff6f580889c22fa3c1dae11b7"
+    },
+    "4285fa8ff6f580e78f6d001c4ca30ee2": {
+      "name": "glossary",
+      "body": [
         {
           "type": "text",
           "text": {
@@ -34918,906 +34949,684 @@
           "plain_text": " frequency ratio, or 700 cents.",
           "href": null
         }
-      ]
+      ],
+      "block": "1105fa8ff6f580a6936cfd07ceee277b"
+    },
+    "4285fa8ff6f5809691a7001cb5c69ad9": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "This was historically called the ",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "This was historically called the ",
+          "href": null
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": "wolf fifth",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": true,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "wolf fifth",
+          "href": null
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": ", because it sounds like an out-of-tune perfect fifth. The difference between the wolf fifth and a perfectly tuned perfect fifth is called the ",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": ", because it sounds like an out-of-tune perfect fifth. The difference between the wolf fifth and a perfectly tuned perfect fifth is called the ",
+          "href": null
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": "Pythagorean comma",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": true,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "Pythagorean comma",
+          "href": null
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": ".",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": ".",
+          "href": null
+        }
+      ],
+      "block": "1625fa8ff6f58093b89dffcc00878313"
+    },
+    "1605fa8ff6f58029a76a001c685d73fd": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "There’s an interesting point to be made that composers have always been interested in the full 12-tone scale, before and after the advent of tonality.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "There’s an interesting point to be made that composers have always been interested in the full 12-tone scale, before and after the advent of tonality.",
+          "href": null
+        }
+      ],
+      "block": "1605fa8ff6f58047afd8cfb0cdbed227"
+    },
+    "17c5fa8ff6f580d3a1b3001cefe28878": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "Many different cultures independently developed the pentatonic and diatonic scales. It’s extremely likely that ",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "Many different cultures independently developed the pentatonic and diatonic scales. It’s extremely likely that ",
+          "href": null
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": "the chromatic scale was independently discovered many times",
+            "link": {
+              "url": "https://en.wikipedia.org/wiki/Chromatic_scale#Non-Western_cultures"
+            }
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "the chromatic scale was independently discovered many times",
+          "href": "https://en.wikipedia.org/wiki/Chromatic_scale#Non-Western_cultures"
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": ", too. But the Western musical world is unique in incorporating the chromatic scale into the core of its musical theory, as the “parent” scale of many pentatonic and diatonic scales. Some non-expert research on my part indicates that there was a brief period where the chromatic scale had caught on (e.g. ",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": ", too. But the Western musical world is unique in incorporating the chromatic scale into the core of its musical theory, as the “parent” scale of many pentatonic and diatonic scales. Some non-expert research on my part indicates that there was a brief period where the chromatic scale had caught on (e.g. ",
+          "href": null
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": "the works of Carlo Gesualdo",
+            "link": {
+              "url": "https://en.wikipedia.org/wiki/Carlo_Gesualdo"
+            }
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "the works of Carlo Gesualdo",
+          "href": "https://en.wikipedia.org/wiki/Carlo_Gesualdo"
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": "), but major/minor tonality had not yet emerged. I believe major/minor tonality is what really made the chromatic scale stick.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "), but major/minor tonality had not yet emerged. I believe major/minor tonality is what really made the chromatic scale stick.",
+          "href": null
+        }
+      ],
+      "block": "1605fa8ff6f58047afd8cfb0cdbed227"
+    },
+    "4285fa8ff6f580b4906c001c168d236c": {
+      "name": "dynamic",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "base tone",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "base tone",
+          "href": null
+        }
+      ],
+      "block": "4285fa8ff6f58093ba2cfccd3d93d904"
+    },
+    "4295fa8ff6f580bb9105001c1e5892b9": {
+      "name": "unreleased",
+      "body": [],
+      "block": "1605fa8ff6f580da9a8fd03a9733408f"
+    },
+    "1605fa8ff6f580198e46001c8451828f": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "The reasons for this are very obscure, but if you really want to know, check out ",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "The reasons for this are very obscure, but if you really want to know, check out ",
+          "href": null
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": "this video",
+            "link": {
+              "url": "https://www.youtube.com/watch?v=5B_5N2M7SXQ"
+            }
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "this video",
+          "href": "https://www.youtube.com/watch?v=5B_5N2M7SXQ"
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": ".",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": ".",
+          "href": null
+        }
+      ],
+      "block": "1075fa8ff6f580f184a7d8ecc5cd14ad"
+    },
+    "4295fa8ff6f580378448001cf26842a6": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "Tuning A4 to 440Hz is an arbitrary convention adopted by most orchestras and tuners. There are claims that we should use other standards, like A432, but I reject this as pseudoscience.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "Tuning A4 to 440Hz is an arbitrary convention adopted by most orchestras and tuners. There are claims that we should use other standards, like A432, but I reject this as pseudoscience.",
+          "href": null
+        }
+      ],
+      "block": "4295fa8ff6f580b58cbee369d636cd90"
+    },
+    "1625fa8ff6f580dc8b09001c20a6c7c8": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "for complicated historical reasons, the modes have Greek names:\n\nA: Aeolian mode\nB: Locrian mode\nC: Ionian mode\nD: Dorian mode\nE: Phrgian mode\nF: Lydian mode\nG: Mixolydian mode\n\nI’m going to avoid using these names, but you may be familiar with them.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "for complicated historical reasons, the modes have Greek names:\n\nA: Aeolian mode\nB: Locrian mode\nC: Ionian mode\nD: Dorian mode\nE: Phrgian mode\nF: Lydian mode\nG: Mixolydian mode\n\nI’m going to avoid using these names, but you may be familiar with them.",
+          "href": null
+        }
+      ],
+      "block": "1625fa8ff6f58055a989fb6106c135b5"
+    },
+    "1625fa8ff6f5801490d1001cbb9662e5": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "It’s worth calling out here that we’re indexing our steps starting with 1 for the first note, rather than talking about the difference between steps. So an interval of a fifth describes two pitches that are ",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "It’s worth calling out here that we’re indexing our steps starting with 1 for the first note, rather than talking about the difference between steps. So an interval of a fifth describes two pitches that are ",
+          "href": null
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": "four",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": true,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "four",
+          "href": null
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": " steps apart",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": " steps apart",
+          "href": null
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": ". ",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": true,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": ". ",
+          "href": null
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": "But when we talk about chromatic step distance, usually we start with 0 for the first note, and we number based on the number of steps apart two notes are.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "But when we talk about chromatic step distance, usually we start with 0 for the first note, and we number based on the number of steps apart two notes are.",
+          "href": null
+        }
+      ],
+      "block": "1625fa8ff6f58073b41fe6a7f569f9d0"
+    },
+    "4295fa8ff6f58038a934001c58bda36d": {
+      "name": "unreleased",
+      "body": [],
+      "block": "a4e2c6635bba40a893ca689cd1adcc6f"
+    },
+    "17a5fa8ff6f5801a9350001c5c013087": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "These ratios of (n+1) : n are the ratios between adjacent harmonics in the ",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "These ratios of (n+1) : n are the ratios between adjacent harmonics in the ",
+          "href": null
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": "harmonic overtone series",
+            "link": {
+              "url": "https://en.wikipedia.org/wiki/Overtone"
+            }
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "harmonic overtone series",
+          "href": "https://en.wikipedia.org/wiki/Overtone"
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": ".",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": ".",
+          "href": null
+        }
+      ],
+      "block": "1185fa8ff6f580c78c8dda007f81ac70"
+    },
+    "1625fa8ff6f580fab6dd001c9d792746": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "To be specific, Pythagorean scales only have ratios that have factors of 2 or 3 in the numerator or denominator. 2 represents octave relationships and 3 represents perfect fifth relationships (technically, an octave plus a perfect fifth).",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "To be specific, Pythagorean scales only have ratios that have factors of 2 or 3 in the numerator or denominator. 2 represents octave relationships and 3 represents perfect fifth relationships (technically, an octave plus a perfect fifth).",
+          "href": null
+        }
+      ],
+      "block": "1615fa8ff6f5800b9decd097e80e96bf"
+    },
+    "1625fa8ff6f580f9bcd5001c82b543d6": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "There’s a bit of a contradiction here that took me years to put my finger on. The idea of calling an interval a “third” only makes sense in the context of the diatonic scale, which is created by stacking perfect fifths. So when we say “pure” major third, it is noting that the interval is a harmonically ideal 5:4 ratio, but it actually deviates from the original definition of the major third.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "There’s a bit of a contradiction here that took me years to put my finger on. The idea of calling an interval a “third” only makes sense in the context of the diatonic scale, which is created by stacking perfect fifths. So when we say “pure” major third, it is noting that the interval is a harmonically ideal 5:4 ratio, but it actually deviates from the original definition of the major third.",
+          "href": null
+        }
+      ],
+      "block": "1625fa8ff6f58002bf59e323308905e7"
+    },
+    "1625fa8ff6f58092bbfd001c54204d53": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "Meaning related to “3”, as in intervals of thirds. \n\nThere are other approaches, such as ",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "Meaning related to “3”, as in intervals of thirds. \n\nThere are other approaches, such as ",
+          "href": null
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": "quartal harmony",
+            "link": {
+              "url": "https://en.wikipedia.org/wiki/Quartal_and_quintal_harmony"
+            }
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "quartal harmony",
+          "href": "https://en.wikipedia.org/wiki/Quartal_and_quintal_harmony"
+        },
+        {
+          "type": "text",
+          "text": {
+            "content": ", which is the approach of stacking perfect fourths or perfect fifths to make chords, and composing predominantly with those chords.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": ", which is the approach of stacking perfect fourths or perfect fifths to make chords, and composing predominantly with those chords.",
+          "href": null
+        }
+      ],
+      "block": "0027203e60eb4287a307dbc89b406e0f"
+    },
+    "2655fa8ff6f5809b8595001c6502cd1d": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "There is a lot to be said about these Greek names for the modes. To keep it short, these names don’t actually refer to anything in Greek music.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "There is a lot to be said about these Greek names for the modes. To keep it short, these names don’t actually refer to anything in Greek music.",
+          "href": null
+        }
+      ],
+      "block": "10c5fa8ff6f5805c921ddec91a863a91"
+    },
+    "4295fa8ff6f580a9bec7001c7c97280e": {
+      "name": "unreleased",
+      "body": [],
+      "block": "10d5fa8ff6f5800a9a49fe2b914c6295"
+    },
+    "1185fa8ff6f580f79b88001cd94193b6": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "Arguably, we could throw 7 in here, too. Maybe even 11. But 3 and 5 gives us more than enough options.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "Arguably, we could throw 7 in here, too. Maybe even 11. But 3 and 5 gives us more than enough options.",
+          "href": null
+        }
+      ],
+      "block": "1185fa8ff6f5805aa943d9fa5530e000"
+    },
+    "1695fa8ff6f5803282c4001c0a90cf9e": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "This is true of situations where there are 12 fixed pitches. In contexts with instruments that don’t have fixed pitches, like string ensembles or a cappella choirs, pitches don’t have to be fixed. They can hit harmonies that are justly tuned, and no one will notice that the D in a D-major chord and the D in a G-major chord are slightly different, each tuned justly for chord of the moment.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "This is true of situations where there are 12 fixed pitches. In contexts with instruments that don’t have fixed pitches, like string ensembles or a cappella choirs, pitches don’t have to be fixed. They can hit harmonies that are justly tuned, and no one will notice that the D in a D-major chord and the D in a G-major chord are slightly different, each tuned justly for chord of the moment.",
+          "href": null
+        }
+      ],
+      "block": "1695fa8ff6f580fe9da0fe745bf12a27"
     }
-  },
-  "footnotes": {
-    "10d5fa8ff6f580ef9783001c25a664f4": [
-      {
-        "type": "text",
-        "text": {
-          "content": "Maps omit and simplify the infinite complexity of the real world into the details that are important for specific situations. They can be very useful, even if they’re wildly inaccurate.",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "Maps omit and simplify the infinite complexity of the real world into the details that are important for specific situations. They can be very useful, even if they’re wildly inaccurate.",
-        "href": null
-      }
-    ],
-    "1185fa8ff6f5809aa194001c2f698be2": [
-      {
-        "type": "text",
-        "text": {
-          "content": "I credit these assumptions to Dmitri Tymoczko.",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "I credit these assumptions to Dmitri Tymoczko.",
-        "href": null
-      }
-    ],
-    "1185fa8ff6f5804c8587001ca2de46a9": [
-      {
-        "type": "text",
-        "text": {
-          "content": "There is ",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "There is ",
-        "href": null
-      },
-      {
-        "type": "text",
-        "text": {
-          "content": "a lot",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": true,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "a lot",
-        "href": null
-      },
-      {
-        "type": "text",
-        "text": {
-          "content": " to be said for why this is, from the perspectives of neuroscience and anatomy, but it’s out of scope of what I want to cover here. I am going to take this as a given.",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": " to be said for why this is, from the perspectives of neuroscience and anatomy, but it’s out of scope of what I want to cover here. I am going to take this as a given.",
-        "href": null
-      }
-    ],
-    "1855fa8ff6f580ac85de001cd335bbac": [
-      {
-        "type": "text",
-        "text": {
-          "content": "This is called additive synthesis, and it’s the most basic of many approaches to sound synthesis. Along with sampling, which is the playback of prerecorded sound, sound synthesis is a core building block of electronic music.",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "This is called additive synthesis, and it’s the most basic of many approaches to sound synthesis. Along with sampling, which is the playback of prerecorded sound, sound synthesis is a core building block of electronic music.",
-        "href": null
-      }
-    ],
-    "1855fa8ff6f580759b73001c77972d32": [
-      {
-        "type": "text",
-        "text": {
-          "content": "Saying “sounds metallic” actually gets the causality backwards. As it turns out, most objects in the world are not very resonant. Things like metal plates and solid blocks are some of the few things we normally encounter that are resonant and nonharmonic, so in our minds we think nonharmonic sounds are metallic, rather than metallic things sounding nonharmonic.",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "Saying “sounds metallic” actually gets the causality backwards. As it turns out, most objects in the world are not very resonant. Things like metal plates and solid blocks are some of the few things we normally encounter that are resonant and nonharmonic, so in our minds we think nonharmonic sounds are metallic, rather than metallic things sounding nonharmonic.",
-        "href": null
-      }
-    ],
-    "10f5fa8ff6f580109e9d001cc9d383e2": [
-      {
-        "type": "text",
-        "text": {
-          "content": "I'm not going to cover the concepts of overtones and harmonics. I've seen lots of good explainers on this, Ave I don't think I have a unique take on it. Hopefully, you can trust me that simple ratios make notes sound good together. Todo: include links to good explainers, ideally, with demos. ",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "I'm not going to cover the concepts of overtones and harmonics. I've seen lots of good explainers on this, Ave I don't think I have a unique take on it. Hopefully, you can trust me that simple ratios make notes sound good together. Todo: include links to good explainers, ideally, with demos. ",
-        "href": null
-      }
-    ],
-    "10e5fa8ff6f5802994ee001c29194d82": [
-      {
-        "type": "text",
-        "text": {
-          "content": "You might recognize this as a perfect fifth. But I’m avoiding using terminology until it makes sense. I don’t want to talk about a “fifth” pitch until we have 4 that come before it. So let’s not get ahead of ourselves.\n\n(I made an exception for “octave”, which refers to 8 pitches. It was too difficult to work around.)\n\nLastly, don’t take “happy” literally, from an emotional perspective. It is just a shorthand word for the fact that this interval sounds correct and stable.",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "You might recognize this as a perfect fifth. But I’m avoiding using terminology until it makes sense. I don’t want to talk about a “fifth” pitch until we have 4 that come before it. So let’s not get ahead of ourselves.\n\n(I made an exception for “octave”, which refers to 8 pitches. It was too difficult to work around.)\n\nLastly, don’t take “happy” literally, from an emotional perspective. It is just a shorthand word for the fact that this interval sounds correct and stable.",
-        "href": null
-      }
-    ],
-    "15b5fa8ff6f5808ab6b4001c03a40baa": [
-      {
-        "type": "text",
-        "text": {
-          "content": "In actual music history, there is a lot of convergence on the “happy interval” as the way to get the 2nd pitch in a scale. From there, many different decisions have been made from where to go to get the 3rd pitch, and so on. In the fake story, we’re going to follow a process that was one of many ideas, before it became the standard.",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "In actual music history, there is a lot of convergence on the “happy interval” as the way to get the 2nd pitch in a scale. From there, many different decisions have been made from where to go to get the 3rd pitch, and so on. In the fake story, we’re going to follow a process that was one of many ideas, before it became the standard.",
-        "href": null
-      }
-    ],
-    "1625fa8ff6f5808db419001c7c255779": [
-      {
-        "type": "text",
-        "text": {
-          "content": "Pythagoras didn’t invent this and he also talked about other ways to build scales. But whatever! For the purposes of this piece, when you think “Pythagorean” think of stacks of our happy 3:2 interval.",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "Pythagoras didn’t invent this and he also talked about other ways to build scales. But whatever! For the purposes of this piece, when you think “Pythagorean” think of stacks of our happy 3:2 interval.",
-        "href": null
-      }
-    ],
-    "4275fa8ff6f5808cae1e001cecbc1b67": [
-      {
-        "type": "text",
-        "text": {
-          "content": "“3-limit” refers to the fact that all of the ratios that relate the notes produced by Pythagorean tuning have numerators and denominators that only have 2 and 3 as factors. For example, the frequency ratio between β and α is 3:2, γ and α is 9:8, and δ and α is 27:16. \n\nWe will eventually look into tuning systems that allow other prime factors, or irrational ratios.",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "“3-limit” refers to the fact that all of the ratios that relate the notes produced by Pythagorean tuning have numerators and denominators that only have 2 and 3 as factors. For example, the frequency ratio between β and α is 3:2, γ and α is 9:8, and δ and α is 27:16. \n\nWe will eventually look into tuning systems that allow other prime factors, or irrational ratios.",
-        "href": null
-      }
-    ],
-    "25b5fa8ff6f5800db9fc001c34524cf5": [
-      {
-        "type": "text",
-        "text": {
-          "content": "In tonal music, we’re accustomed to having a tonic note, which serves as the starting point of the scale. In my understanding of the older Western style of modal music, there was one extended scale (or multiple overlapping scales) and individual pieces were written in modes, which had a reciting tone and a final tone.",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "In tonal music, we’re accustomed to having a tonic note, which serves as the starting point of the scale. In my understanding of the older Western style of modal music, there was one extended scale (or multiple overlapping scales) and individual pieces were written in modes, which had a reciting tone and a final tone.",
-        "href": null
-      }
-    ],
-    "15c5fa8ff6f580d8b9f8001cf023d11d": [
-      {
-        "type": "text",
-        "text": {
-          "content": "Imagine you have a harp designed with strings that are tuned to the pentatonic scale across a few octaves. You might choose to start and end a piece you’re composing on any of the strings. The person who designed the instrument started with a base note, but that’s not necessarily something that the composers and performers care about.",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "Imagine you have a harp designed with strings that are tuned to the pentatonic scale across a few octaves. You might choose to start and end a piece you’re composing on any of the strings. The person who designed the instrument started with a base note, but that’s not necessarily something that the composers and performers care about.",
-        "href": null
-      }
-    ],
-    "24e5fa8ff6f580089081001c1f82b33b": [
-      {
-        "type": "text",
-        "text": {
-          "content": "This scale is known as the ",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "This scale is known as the ",
-        "href": null
-      },
-      {
-        "type": "text",
-        "text": {
-          "content": "Lydian mode",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": true,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "Lydian mode",
-        "href": null
-      },
-      {
-        "type": "text",
-        "text": {
-          "content": " of the diatonic scale. Most musicians learn about this much later than the major scale (Ionian mode) and minor scale (Aeolian mode). But in this Fake Story, as well as actual history, Lydian comes first. We’ll discuss later how the major scale came to supercede it.",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": " of the diatonic scale. Most musicians learn about this much later than the major scale (Ionian mode) and minor scale (Aeolian mode). But in this Fake Story, as well as actual history, Lydian comes first. We’ll discuss later how the major scale came to supercede it.",
-        "href": null
-      }
-    ],
-    "4285fa8ff6f5809691a7001cb5c69ad9": [
-      {
-        "type": "text",
-        "text": {
-          "content": "This was historically called the ",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "This was historically called the ",
-        "href": null
-      },
-      {
-        "type": "text",
-        "text": {
-          "content": "wolf fifth",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": true,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "wolf fifth",
-        "href": null
-      },
-      {
-        "type": "text",
-        "text": {
-          "content": ", because it sounds like an out-of-tune perfect fifth. The difference between the wolf fifth and a perfectly tuned perfect fifth is called the ",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": ", because it sounds like an out-of-tune perfect fifth. The difference between the wolf fifth and a perfectly tuned perfect fifth is called the ",
-        "href": null
-      },
-      {
-        "type": "text",
-        "text": {
-          "content": "Pythagorean comma",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": true,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "Pythagorean comma",
-        "href": null
-      },
-      {
-        "type": "text",
-        "text": {
-          "content": ".",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": ".",
-        "href": null
-      }
-    ],
-    "1605fa8ff6f58029a76a001c685d73fd": [
-      {
-        "type": "text",
-        "text": {
-          "content": "There’s an interesting point to be made that composers have always been interested in the full 12-tone scale, before and after the advent of tonality.",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "There’s an interesting point to be made that composers have always been interested in the full 12-tone scale, before and after the advent of tonality.",
-        "href": null
-      }
-    ],
-    "17c5fa8ff6f580d3a1b3001cefe28878": [
-      {
-        "type": "text",
-        "text": {
-          "content": "Many different cultures independently developed the pentatonic and diatonic scales. It’s extremely likely that ",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "Many different cultures independently developed the pentatonic and diatonic scales. It’s extremely likely that ",
-        "href": null
-      },
-      {
-        "type": "text",
-        "text": {
-          "content": "the chromatic scale was independently discovered many times",
-          "link": {
-            "url": "https://en.wikipedia.org/wiki/Chromatic_scale#Non-Western_cultures"
-          }
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "the chromatic scale was independently discovered many times",
-        "href": "https://en.wikipedia.org/wiki/Chromatic_scale#Non-Western_cultures"
-      },
-      {
-        "type": "text",
-        "text": {
-          "content": ", too. But the Western musical world is unique in incorporating the chromatic scale into the core of its musical theory, as the “parent” scale of many pentatonic and diatonic scales. Some non-expert research on my part indicates that there was a brief period where the chromatic scale had caught on (e.g. ",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": ", too. But the Western musical world is unique in incorporating the chromatic scale into the core of its musical theory, as the “parent” scale of many pentatonic and diatonic scales. Some non-expert research on my part indicates that there was a brief period where the chromatic scale had caught on (e.g. ",
-        "href": null
-      },
-      {
-        "type": "text",
-        "text": {
-          "content": "the works of Carlo Gesualdo",
-          "link": {
-            "url": "https://en.wikipedia.org/wiki/Carlo_Gesualdo"
-          }
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "the works of Carlo Gesualdo",
-        "href": "https://en.wikipedia.org/wiki/Carlo_Gesualdo"
-      },
-      {
-        "type": "text",
-        "text": {
-          "content": "), but major/minor tonality had not yet emerged. I believe major/minor tonality is what really made the chromatic scale stick.",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "), but major/minor tonality had not yet emerged. I believe major/minor tonality is what really made the chromatic scale stick.",
-        "href": null
-      }
-    ],
-    "1605fa8ff6f580198e46001c8451828f": [
-      {
-        "type": "text",
-        "text": {
-          "content": "The reasons for this are very obscure, but if you really want to know, check out ",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "The reasons for this are very obscure, but if you really want to know, check out ",
-        "href": null
-      },
-      {
-        "type": "text",
-        "text": {
-          "content": "this video",
-          "link": {
-            "url": "https://www.youtube.com/watch?v=5B_5N2M7SXQ"
-          }
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "this video",
-        "href": "https://www.youtube.com/watch?v=5B_5N2M7SXQ"
-      },
-      {
-        "type": "text",
-        "text": {
-          "content": ".",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": ".",
-        "href": null
-      }
-    ],
-    "1655fa8ff6f5808fad89001c80a57a4a": [
-      {
-        "type": "text",
-        "text": {
-          "content": "The A440 standard is the most common mapping from note names to specific frequencies, so that instruments will be in tune with each other. This means that the A above middle-C on the piano is tuned to 440Hz, and every other pitch is tuned relative to that.",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "The A440 standard is the most common mapping from note names to specific frequencies, so that instruments will be in tune with each other. This means that the A above middle-C on the piano is tuned to 440Hz, and every other pitch is tuned relative to that.",
-        "href": null
-      }
-    ],
-    "1625fa8ff6f580dc8b09001c20a6c7c8": [
-      {
-        "type": "text",
-        "text": {
-          "content": "for complicated historical reasons, the modes have Greek names:\n\nA: Aeolian mode\nB: Locrian mode\nC: Ionian mode\nD: Dorian mode\nE: Phrgian mode\nF: Lydian mode\nG: Mixolydian mode\n\nI’m going to avoid using these names, but you may be familiar with them.",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "for complicated historical reasons, the modes have Greek names:\n\nA: Aeolian mode\nB: Locrian mode\nC: Ionian mode\nD: Dorian mode\nE: Phrgian mode\nF: Lydian mode\nG: Mixolydian mode\n\nI’m going to avoid using these names, but you may be familiar with them.",
-        "href": null
-      }
-    ],
-    "1625fa8ff6f5801490d1001cbb9662e5": [
-      {
-        "type": "text",
-        "text": {
-          "content": "It’s worth calling out here that we’re indexing our steps starting with 1 for the first note, rather than talking about the difference between steps. So an interval of a fifth describes two pitches that are ",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "It’s worth calling out here that we’re indexing our steps starting with 1 for the first note, rather than talking about the difference between steps. So an interval of a fifth describes two pitches that are ",
-        "href": null
-      },
-      {
-        "type": "text",
-        "text": {
-          "content": "four",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": true,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "four",
-        "href": null
-      },
-      {
-        "type": "text",
-        "text": {
-          "content": " steps apart",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": " steps apart",
-        "href": null
-      },
-      {
-        "type": "text",
-        "text": {
-          "content": ". ",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": true,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": ". ",
-        "href": null
-      },
-      {
-        "type": "text",
-        "text": {
-          "content": "But when we talk about chromatic step distance, usually we start with 0 for the first note, and we number based on the number of steps apart two notes are.",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "But when we talk about chromatic step distance, usually we start with 0 for the first note, and we number based on the number of steps apart two notes are.",
-        "href": null
-      }
-    ],
-    "17a5fa8ff6f5801a9350001c5c013087": [
-      {
-        "type": "text",
-        "text": {
-          "content": "These ratios of (n+1) : n are the ratios between adjacent harmonics in the ",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "These ratios of (n+1) : n are the ratios between adjacent harmonics in the ",
-        "href": null
-      },
-      {
-        "type": "text",
-        "text": {
-          "content": "harmonic overtone series",
-          "link": {
-            "url": "https://en.wikipedia.org/wiki/Overtone"
-          }
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "harmonic overtone series",
-        "href": "https://en.wikipedia.org/wiki/Overtone"
-      },
-      {
-        "type": "text",
-        "text": {
-          "content": ".",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": ".",
-        "href": null
-      }
-    ],
-    "1625fa8ff6f580fab6dd001c9d792746": [
-      {
-        "type": "text",
-        "text": {
-          "content": "To be specific, Pythagorean scales only have ratios that have factors of 2 or 3 in the numerator or denominator. 2 represents octave relationships and 3 represents perfect fifth relationships (technically, an octave plus a perfect fifth).",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "To be specific, Pythagorean scales only have ratios that have factors of 2 or 3 in the numerator or denominator. 2 represents octave relationships and 3 represents perfect fifth relationships (technically, an octave plus a perfect fifth).",
-        "href": null
-      }
-    ],
-    "1625fa8ff6f580f9bcd5001c82b543d6": [
-      {
-        "type": "text",
-        "text": {
-          "content": "There’s a bit of a contradiction here that took me years to put my finger on. The idea of calling an interval a “third” only makes sense in the context of the diatonic scale, which is created by stacking perfect fifths. So when we say “pure” major third, it is noting that the interval is a harmonically ideal 5:4 ratio, but it actually deviates from the original definition of the major third.",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "There’s a bit of a contradiction here that took me years to put my finger on. The idea of calling an interval a “third” only makes sense in the context of the diatonic scale, which is created by stacking perfect fifths. So when we say “pure” major third, it is noting that the interval is a harmonically ideal 5:4 ratio, but it actually deviates from the original definition of the major third.",
-        "href": null
-      }
-    ],
-    "1625fa8ff6f58092bbfd001c54204d53": [
-      {
-        "type": "text",
-        "text": {
-          "content": "Meaning related to “3”, as in intervals of thirds. \n\nThere are other approaches, such as ",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "Meaning related to “3”, as in intervals of thirds. \n\nThere are other approaches, such as ",
-        "href": null
-      },
-      {
-        "type": "text",
-        "text": {
-          "content": "quartal harmony",
-          "link": {
-            "url": "https://en.wikipedia.org/wiki/Quartal_and_quintal_harmony"
-          }
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "quartal harmony",
-        "href": "https://en.wikipedia.org/wiki/Quartal_and_quintal_harmony"
-      },
-      {
-        "type": "text",
-        "text": {
-          "content": ", which is the approach of stacking perfect fourths or perfect fifths to make chords, and composing predominantly with those chords.",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": ", which is the approach of stacking perfect fourths or perfect fifths to make chords, and composing predominantly with those chords.",
-        "href": null
-      }
-    ],
-    "2655fa8ff6f5809b8595001c6502cd1d": [
-      {
-        "type": "text",
-        "text": {
-          "content": "There is a lot to be said about these Greek names for the modes. To keep it short, these names don’t actually refer to anything in Greek music.",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "There is a lot to be said about these Greek names for the modes. To keep it short, these names don’t actually refer to anything in Greek music.",
-        "href": null
-      }
-    ],
-    "1185fa8ff6f580f79b88001cd94193b6": [
-      {
-        "type": "text",
-        "text": {
-          "content": "Arguably, we could throw 7 in here, too. Maybe even 11. But 3 and 5 gives us more than enough options.",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "Arguably, we could throw 7 in here, too. Maybe even 11. But 3 and 5 gives us more than enough options.",
-        "href": null
-      }
-    ],
-    "1695fa8ff6f5803282c4001c0a90cf9e": [
-      {
-        "type": "text",
-        "text": {
-          "content": "This is true of situations where there are 12 fixed pitches. In contexts with instruments that don’t have fixed pitches, like string ensembles or a cappella choirs, pitches don’t have to be fixed. They can hit harmonies that are justly tuned, and no one will notice that the D in a D-major chord and the D in a G-major chord are slightly different, each tuned justly for chord of the moment.",
-          "link": null
-        },
-        "annotations": {
-          "bold": false,
-          "italic": false,
-          "strikethrough": false,
-          "underline": false,
-          "code": false,
-          "color": "default"
-        },
-        "plain_text": "This is true of situations where there are 12 fixed pitches. In contexts with instruments that don’t have fixed pitches, like string ensembles or a cappella choirs, pitches don’t have to be fixed. They can hit harmonies that are justly tuned, and no one will notice that the D in a D-major chord and the D in a G-major chord are slightly different, each tuned justly for chord of the moment.",
-        "href": null
-      }
-    ]
   }
 }
