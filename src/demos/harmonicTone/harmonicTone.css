@@ -1,0 +1,75 @@
+/* Harmonic tone demo. Loaded after the shared base, demo.css. */
+
+.harmonic-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.harmonic-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 190px) 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  border-top: 1px solid var(--demo-zero);
+}
+
+.harmonic-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.harmonic-toggle input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--demo-accent);
+}
+
+.harmonic-toggle > span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.harmonic-title {
+  font-weight: 600;
+}
+
+.harmonic-detail {
+  color: var(--demo-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.harmonic-row-off .harmonic-title {
+  color: var(--demo-muted);
+  font-weight: 400;
+}
+
+.harmonic-solo {
+  min-width: 64px;
+}
+
+@media (max-width: 560px) {
+  /* Label and Solo share the first line; the graph gets the full width below. */
+  .harmonic-row {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'toggle solo'
+      'plot plot';
+    gap: 4px 12px;
+  }
+  .harmonic-toggle {
+    grid-area: toggle;
+  }
+  .harmonic-row .waveform {
+    grid-area: plot;
+  }
+  .harmonic-solo {
+    grid-area: solo;
+  }
+}

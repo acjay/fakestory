@@ -1,0 +1,66 @@
+/* The site header’s controls menu (see ControlsMenu.tsx). Loaded after the shared base, demo.css. */
+
+/* The overview is compact; the tone view widens the panel to fit its settings. */
+.demo.controls-panel {
+  margin: 0;
+  padding: 4px 2px;
+  min-width: 240px;
+}
+
+.demo.controls-panel.is-tone {
+  width: min(430px, calc(100vw - 50px));
+}
+
+/* On a phone, the menu spans the header, and the tone view with it. */
+@media (max-width: 640px) {
+  .demo.controls-panel.is-tone {
+    width: auto;
+  }
+}
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 10px;
+}
+
+.controls-summary,
+.demo .controls-back {
+  color: var(--demo-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The tone row and the back button are menu items, not the demos' boxed buttons. */
+.demo .controls-open-tone,
+.demo .controls-back {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  font-weight: inherit;
+}
+
+.demo .controls-open-tone {
+  width: 100%;
+  padding: 6px 10px;
+}
+
+.demo .controls-back {
+  padding: 0 10px;
+}
+
+.controls-heading {
+  margin: 4px 10px 12px;
+  font-weight: 600;
+}
+
+/* The tone settings, in place rather than in their own floating panel. */
+.tone-settings-panel.controls-tone {
+  position: static;
+  width: auto;
+  padding: 0 10px 8px !important;
+  border: 0;
+  box-shadow: none;
+  background: none !important;
+}

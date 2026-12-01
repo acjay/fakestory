@@ -17,6 +17,7 @@ import { useNotePlayer } from '../useNotePlayer';
 import { BLACK_KEYS, blackKeyCenter, frequencyOf, scaleFromParams, SCALES, WHITE_KEYS, type Key } from './model';
 
 import '../demo.css';
+import './keyboard.css';
 
 export function KeyboardDemo({ params, title }: { params: URLSearchParams; title: string }) {
   const scale = SCALES[scaleFromParams(params)];

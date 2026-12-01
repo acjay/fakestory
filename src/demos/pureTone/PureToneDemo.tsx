@@ -29,6 +29,7 @@ import {
 } from './model';
 
 import '../demo.css';
+import './pureTone.css';
 
 /** A pure tone: the fundamental alone. */
 const SINE: Voice = { kind: 'partials', amplitudes: [1] };

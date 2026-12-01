@@ -10,6 +10,7 @@ import { useState } from 'react';
 import { DEMOS, TITLE_PARAMETER } from './registry';
 
 import './demo.css';
+import './DemoIndex.css';
 
 export function DemoIndex({ origin }: { origin: string }) {
   return (

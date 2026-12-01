@@ -40,6 +40,7 @@ import {
 } from './model';
 
 import '../demo.css';
+import './harmonicTone.css';
 
 type Playback = { mode: 'idle' } | { mode: 'tone' } | { mode: 'continuous' } | { mode: 'solo'; harmonic: number };
 

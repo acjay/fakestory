@@ -18,6 +18,10 @@ import type { PitchColor } from '../../music/colors';
 import { NoteLabel, NoteLetterTitle } from './NoteLabel';
 import { CENTS_PER_OCTAVE } from '../../music/pitch';
 
+// The shared demo styles first, so this view's own come after them.
+import '../demo.css';
+import './OctaveCircle.css';
+
 export type CircleNote = {
   id: string;
   label: string;

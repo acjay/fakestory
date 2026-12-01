@@ -13,6 +13,10 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent
 import type { PitchColor } from '../../music/colors';
 import { NoteLabel, NoteLetterTitle } from './NoteLabel';
 
+// The shared demo styles first, so this view's own come after them.
+import '../demo.css';
+import './NumberLine.css';
+
 export type LineMark = {
   id: string;
   label: string;

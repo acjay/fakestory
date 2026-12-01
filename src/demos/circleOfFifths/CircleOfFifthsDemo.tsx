@@ -19,6 +19,8 @@ import { NoteLabel, NoteLetterTitle } from '../views/NoteLabel';
 import { FIFTH_CENTS, fifthsNotes, fifthsSteps, sizeFromParams, type FifthsNote } from './model';
 
 import '../demo.css';
+import '../views/OctaveCircle.css';
+import './circleOfFifths.css';
 
 const SIZE = 360;
 

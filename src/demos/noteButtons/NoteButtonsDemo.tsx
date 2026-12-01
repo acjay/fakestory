@@ -29,6 +29,7 @@ import {
 } from './model';
 
 import '../demo.css';
+import './noteButtons.css';
 
 export function NoteButtonsDemo({ params, title }: { params: URLSearchParams; title: string }) {
   const [buttons] = useState(() => buttonsFromParams(params));

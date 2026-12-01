@@ -1,0 +1,29 @@
+/* Clang demo. Loaded after the shared base, demo.css. */
+
+.clang-length {
+  margin: 0;
+}
+
+.clang-partials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 16px 0;
+  color: var(--demo-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.clang-partials-label {
+  width: 100%;
+  color: var(--demo-text);
+  font-weight: 600;
+}
+
+.clang-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  color: var(--demo-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}

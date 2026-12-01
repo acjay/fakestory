@@ -18,6 +18,7 @@ import { HeaderMenu } from './HeaderMenu';
 import { setTheme, THEMES, useTheme } from './theme';
 
 import './demos/demo.css';
+import './ControlsMenu.css';
 
 export function ControlsMenu() {
   return (
