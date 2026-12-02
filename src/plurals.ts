@@ -5,12 +5,24 @@
  * the rules get wrong can opt out with "(sic)" (see src/annotations.ts).
  */
 
+import { withExamples } from './regex.ts';
+
 /** Words that look plural but aren't, or are the same in both. */
 const UNCHANGED = new Set(['series', 'species']);
 
+/** A phrase's last word, and everything before it. */
+const LAST_WORD = withExamples(/^(?<start>.*?)(?<word>\p{L}+)$/u, {
+  matches: {
+    'perfect fifths': { start: 'perfect ', word: 'fifths' },
+    frequencies: { start: '', word: 'frequencies' },
+    'Ré-mi': { start: 'Ré-', word: 'mi' },
+  },
+  rejects: ['P5', 'fifths!', ''],
+});
+
 /** A phrase with its last word in the singular, e.g. "perfect fifths" → "perfect fifth". */
 export function singular(phrase: string): string {
-  const match = phrase.match(/^(?<start>.*?)(?<word>\p{L}+)$/u)?.groups;
+  const match = phrase.match(LAST_WORD)?.groups;
   if (!match) {
     return phrase;
   }

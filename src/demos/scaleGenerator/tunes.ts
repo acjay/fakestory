@@ -11,6 +11,8 @@
  * circle lights up the melody's notes, and rings the bass's.
  */
 
+import { withExamples } from '../../regex';
+
 export type TuneEvent = {
   /** When the notes are struck, in beats from the start of the excerpt. */
   beat: number;
@@ -225,8 +227,11 @@ export function tunesFromParams(params: URLSearchParams): Tune[] {
 /** Our diatonic scale's letters, in order of pitch from α: its degrees, 0 to 6. */
 const DIATONIC_DEGREES = ['α', 'γ', 'ε', 'η', 'β', 'δ', 'ζ'];
 
-/** A note's name: its Greek letter, then its octave, e.g. "ε2". */
-const NOTE_NAME = /^(?<letter>\p{Script=Greek})(?<octave>-?\d+)$/u;
+/** A note's name: its Greek letter, then its octave. */
+const NOTE_NAME = withExamples(/^(?<letter>\p{Script=Greek})(?<octave>-?\d+)$/u, {
+  matches: { ε2: { letter: 'ε', octave: '2' }, 'α-1': { letter: 'α', octave: '-1' } },
+  rejects: ['ε', 'E2', 'ε2,'],
+});
 
 /**
  * A note of a tune, moved into another version of the diatonic scale: the

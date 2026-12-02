@@ -15,6 +15,7 @@ import { noteFrequency, parseNote } from '../../music/notes';
 import { pythagoreanPitchClasses } from '../../music/pitchClasses';
 import type { CircleNote } from '../views/OctaveCircle';
 import excerptData from './excerpts.json';
+import { withExamples } from '../../regex';
 
 /** The diatonic scale's seven notes, as the story generates them: α, then a fifth at a time. */
 export const DIATONIC = pythagoreanPitchClasses(7);
@@ -88,6 +89,12 @@ type StoredExcerpt = {
   pickup: number;
   notes: [number, number, number, string][];
 };
+
+/** A degree's number, after any accidental. */
+const DEGREE = withExamples(/(?<number>[1-7])$/, {
+  matches: { '1': { number: '1' }, b3: { number: '3' }, '#4': { number: '4' } },
+  rejects: ['chromatic:', '8'],
+});
 
 /** Where the melodies sit: their middle note near this many cents above α1, about α2 to α3. */
 const MELODY_CENTER = 1800;
@@ -163,7 +170,7 @@ export function excerptsFromParams(params: URLSearchParams): Excerpt[] {
 
 /** "b3", "#4" or "1" → 3, 4 or 1: which degree of the scale, whatever the accidental. */
 function degreeNumber(degree: string): number {
-  return Number(degree.match(/(?<number>[1-7])$/)?.groups?.number);
+  return Number(degree.match(DEGREE)?.groups?.number);
 }
 
 /** A letter's place in the alphabet, α first. */

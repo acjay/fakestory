@@ -23,4 +23,4 @@ When you take screenshots of a change, put them in the pull request's descriptio
 
 ## Code style
 
-Format with Prettier (`npm run format`). Favor readable code: blank lines between steps, descriptive names, and brief comments on intent. In regular expressions, name capture groups (`(?<letter>[A-G])`) and read them by name; use `(?:…)` for groups that only group. `replaceMatches` in `src/regex.ts` gives a `.replace` callback the groups by name.
+Format with Prettier (`npm run format`). Favor readable code: blank lines between steps, descriptive names, and brief comments on intent. In regular expressions, name capture groups (`(?<letter>[A-G])`) and read them by name; use `(?:…)` for groups that only group. `replaceMatches` in `src/regex.ts` gives a `.replace` callback the groups by name. Give a pattern that does real work examples of what it matches and doesn't with `withExamples` (also in `src/regex.ts`), right where it's defined; `tests/regex-examples.test.ts` checks them all. Tiny, obvious patterns (`/\s+/`, `/-/g`) don't need them.
