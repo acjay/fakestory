@@ -12,6 +12,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent
 
 import type { PitchColor } from '../../music/colors';
 import { NoteLabel, NoteLetterTitle } from './NoteLabel';
+import { ScrollBox } from '../ScrollBox';
 
 // The shared demo styles first, so this view's own come after them.
 import '../demo.css';
@@ -145,7 +146,7 @@ export function NumberLine({
 
   return (
     // Scrolls sideways on narrow screens rather than shrinking the labels past reading.
-    <div className="number-line-scroll" ref={containerRef}>
+    <ScrollBox className="number-line-scroll" ref={containerRef}>
       <svg
         className="number-line"
         width={width}
@@ -288,7 +289,7 @@ export function NumberLine({
           );
         })}
       </svg>
-    </div>
+    </ScrollBox>
   );
 }
 

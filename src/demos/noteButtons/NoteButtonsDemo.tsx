@@ -13,6 +13,7 @@ import { useState } from 'react';
 
 import { colorForCents } from '../../music/colors';
 import { DemoError } from '../DemoError';
+import { ScrollBox } from '../ScrollBox';
 import { DemoHeader } from '../DemoHeader';
 import { MathText } from '../MathText';
 import { useNotePlayer } from '../useNotePlayer';
@@ -50,7 +51,7 @@ export function NoteButtonsDemo({ params, title }: { params: URLSearchParams; ti
       <DemoHeader title={title} />
 
       {grid && (
-        <div className="interval-grid-scroll">
+        <ScrollBox className="interval-grid-scroll">
           <table className="interval-grid">
             <thead>
               <tr>
@@ -95,7 +96,7 @@ export function NoteButtonsDemo({ params, title }: { params: URLSearchParams; ti
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollBox>
       )}
 
       {!grid && (
