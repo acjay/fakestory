@@ -458,12 +458,12 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
               which note the diatonic scale starts on. */}
           {hasAnchor && (
             <NoteStepper
-              label="At the base tone"
+              label="Chromatic base note"
               previous={noteAt(-1, anchorIndex)}
               current={aroundOctave[anchorIndex]}
               next={noteAt(1, anchorIndex)}
               onStep={shiftAnchor}
-              describe={(note) => `Put ${note.label} at the base tone`}
+              describe={(note) => `Make ${note.label} the chromatic base note`}
             />
           )}
           {hasAnchor && (
