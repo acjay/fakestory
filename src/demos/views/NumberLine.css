@@ -148,3 +148,37 @@
     transition: none;
   }
 }
+
+/* Notes in gray, e.g. those outside the scale in view: the color set on the
+   circle gives way to this. */
+.number-line {
+  --number-line-faded: #cfd5d0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .number-line {
+    --number-line-faded: #8d9890;
+  }
+}
+
+.number-line-note-faded .number-line-dot {
+  fill: var(--number-line-faded);
+}
+
+/* New notes and arcs fade in, after any delay set on them, so a step's new
+   notes can arrive one after another. */
+.number-line-entering {
+  animation: number-line-enter 350ms ease-out backwards;
+}
+
+@keyframes number-line-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .number-line-entering {
+    animation: none;
+  }
+}
