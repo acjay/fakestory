@@ -13,7 +13,8 @@
  * gaps, and the play button plays it. With `anchor=1` as well, the two shift
  * apart: one stepper turns the circle to put another chromatic note at the
  * top, at the base tone, and another moves the diatonic scale's first note
- * around it.
+ * around it. With `anchor=fixed`, only the second: the circle stays, and
+ * the table also gives each note's distance from the scale's first note.
  *
  * With `tune=linus-and-lucy` (or several, comma-separated), a button for
  * each plays an excerpt of a real piece in the scale, lighting up its notes on the circle as they sound.
@@ -112,7 +113,11 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   // With anchor=1, the chromatic note at the top (sounding at the base tone) shifts on its own,
   // turning the circle, apart from the diatonic scale's first note, `startIndex`. Where that
   // first note is, in cents counting on round the circle, so its rings slide the short way.
-  const [hasAnchor] = useState(() => hasDiatonic && anchorFromParams(params));
+  const [anchor] = useState(() => (hasDiatonic ? anchorFromParams(params) : null));
+  const hasAnchor = anchor !== null;
+
+  // With anchor=fixed, the circle stays put: only the diatonic scale moves.
+  const isAnchorFixed = anchor === 'fixed';
   const [anchorIndex, setAnchorIndex] = useState(startIndex);
   const [diatonicPlace, setDiatonicPlace] = useState(() => aroundOctave[startIndex]?.cents ?? 0);
 
@@ -456,7 +461,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
         <div className="demo-toolbar scale-generator-modes">
           {/* With anchor=1: which chromatic note sounds at the base tone, at the top, apart from
               which note the diatonic scale starts on. */}
-          {hasAnchor && (
+          {hasAnchor && !isAnchorFixed && (
             <NoteStepper
               label="Chromatic base note"
               previous={noteAt(-1, anchorIndex)}
@@ -468,7 +473,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
           )}
           {hasAnchor && (
             <NoteStepper
-              label="Diatonic scale from"
+              label={isAnchorFixed ? 'Diatonic scale starting note' : 'Diatonic scale from'}
               previous={noteAt(-1)}
               current={aroundOctave[startIndex]}
               next={noteAt(1)}
@@ -577,6 +582,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
                   <tr>
                     <th scope="col">Note</th>
                     <th scope="col">Gap</th>
+                    {isAnchorFixed && <th scope="col">From start</th>}
                     <th scope="col">Difference</th>
                   </tr>
                 </thead>
@@ -595,6 +601,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
                           <MathText text={note.label} />
                         </th>
                         <td>{gap === null ? '–' : Math.round(gap)}</td>
+                        {isAnchorFixed && <td>{Math.round(cents)}</td>}
                         <td className={difference === 0 ? 'is-zero' : 'is-off'}>
                           {difference > 0 ? `+${difference}` : difference < 0 ? `−${-difference}` : '0'}
                         </td>
@@ -604,7 +611,11 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
                 </tbody>
               </table>
             </ScrollBox>
-            <p className="scale-generator-note">Difference: from our original diatonic scale.</p>
+            <p className="scale-generator-note">
+              {isAnchorFixed
+                ? 'Gap: from the note before. From start: from the scale’s starting note. Difference: from start, compared with Pythagorean tuning, our original diatonic scale.'
+                : 'Difference: from our original diatonic scale.'}
+            </p>
           </div>
         )}
 

@@ -67,13 +67,19 @@ export function turnsFromParams(params: URLSearchParams): boolean {
 }
 
 /**
- * Whether, with the diatonic scale picked out, the two can shift apart
- * (`?anchor=1`): one stepper turns the circle to put another chromatic note
- * at the top, at the base tone; another moves the diatonic scale's first note
- * around the circle, which stays where it is.
+ * How, with the diatonic scale picked out, it shifts apart from the circle:
+ *
+ * - `?anchor=1`: two steppers. One turns the circle to put another chromatic
+ *   note at the top, at the base tone; the other moves the diatonic scale's
+ *   first note around the circle, which stays where it is.
+ * - `?anchor=fixed`: only the second. The circle keeps its first note at the
+ *   top, at the base tone, and the diatonic scale moves around it.
+ *
+ * Otherwise null: the diatonic scale starts at the top, and the circle turns.
  */
-export function anchorFromParams(params: URLSearchParams): boolean {
-  return params.get('anchor') === '1';
+export function anchorFromParams(params: URLSearchParams): 'both' | 'fixed' | null {
+  const value = params.get('anchor');
+  return value === '1' ? 'both' : value === 'fixed' ? 'fixed' : null;
 }
 
 /**

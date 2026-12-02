@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { colorForCents } from '../../music/colors';
 import {
+  anchorFromParams,
   circleNotes,
   frequencyFor,
   maxSizeFromParams,
@@ -359,5 +360,25 @@ describe('the diatonic scale from any chromatic note', () => {
 
     expect(html).toContain('<strong>The scale</strong>');
     expect(html.match(/<td class="is-zero">0<\/td>/g)).toHaveLength(8); // from α, nothing differs
+  });
+
+  it('with anchor=fixed, has only the diatonic scale’s stepper, and each note’s distance from its start', () => {
+    const html = renderToStaticMarkup(
+      <ScaleGeneratorDemo
+        params={new URLSearchParams('size=12&modes=1&diatonic=lydian&anchor=fixed')}
+        title="Diatonic"
+      />,
+    );
+
+    expect(html).toContain('Diatonic scale starting note');
+    expect(html).not.toContain('Chromatic base note');
+    expect(html).toContain('<th scope="col">From start</th>');
+    expect(html).toContain('<td>1200</td>'); // the octave above the start
+  });
+
+  it('reads anchor=1 as both steppers and anchor=fixed as the diatonic one only', () => {
+    expect(anchorFromParams(new URLSearchParams('anchor=1'))).toBe('both');
+    expect(anchorFromParams(new URLSearchParams('anchor=fixed'))).toBe('fixed');
+    expect(anchorFromParams(new URLSearchParams(''))).toBeNull();
   });
 });
