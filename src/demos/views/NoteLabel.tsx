@@ -20,10 +20,13 @@ const NOTE_NAME = withExamples(/^(?<letter>\p{Script=Greek})(?<octave>\d*)$/u, {
 });
 
 export function NoteLabel({ name, ...text }: { name: string } & SVGProps<SVGTextElement>) {
-  const { letter, octave } = name.match(NOTE_NAME)?.groups ?? {
-    letter: name,
-    octave: '',
-  };
+  const groups = name.match(NOTE_NAME)?.groups;
+
+  // Anything else, e.g. a scale degree's number, in the label's own font.
+  if (!groups) {
+    return <text {...text}>{name}</text>;
+  }
+  const { letter, octave } = groups;
 
   return (
     <text {...text}>

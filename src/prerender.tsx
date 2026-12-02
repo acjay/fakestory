@@ -8,7 +8,7 @@
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 
-import { isLeftOut, withUnreleased } from './unreleased';
+import { withUnreleased } from './unreleased';
 import { currentStory } from './loadStory';
 import { SectionReader } from './SectionReader';
 import { contentsTitle, notFoundTitle } from './SectionReader';
@@ -63,13 +63,16 @@ export function renderPages(): RenderedPage[] {
     const head = shareTags({ title: previewTitle(page), path, description });
     const html = render(page.id === START_PAGE ? null : page.id);
 
-    // A section left out (its part unreleased) keeps its address: it shows
-    // its part's page, whose address the page then takes (see SectionReader).
-    const leftOut = page.blocks.filter(isLeftOut).flatMap((block) => links.anchorFor(block.id) ?? []);
+    // A section without a page of its own (its part unreleased, or one page)
+    // keeps its address: it shows its part's page, whose address the page
+    // then takes, at the section's place if it's there (see SectionReader).
+    const sectionsHere = page.blocks
+      .filter((block) => block.type === 'heading_2' && block !== page.blocks[0])
+      .flatMap((block) => links.anchorFor(block.id) ?? []);
 
     return [
       { path, title, html, head },
-      ...leftOut.map((anchor) => ({ path: pageHref(anchor), title, html, head, unlisted: true as const })),
+      ...sectionsHere.map((anchor) => ({ path: pageHref(anchor), title, html, head, unlisted: true as const })),
     ];
   });
 

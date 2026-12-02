@@ -6,6 +6,7 @@ import type { Block, Story } from '../src/model.ts';
 import { pageHref, pageIdFromPath, pagesByAnchor, sectionPages, START_PAGE } from '../src/sectionPages.ts';
 import { SectionReader } from '../src/SectionReader.tsx';
 import { buildStoryLinks } from '../src/storyLinks.tsx';
+import { storyContents } from '../src/contents.ts';
 
 const heading = (id: string, type: string, text: string): Block => ({
   id,
@@ -80,5 +81,45 @@ describe('section pages', () => {
     expect(html).toContain('<a href="/">Start reading from the beginning</a>');
     expect(html).not.toContain('Opening words');
     expect(html).not.toContain('rel="next"');
+  });
+});
+
+describe('a part read as one page', () => {
+  const flattened = [
+    heading('r', 'heading_1', 'Review'),
+    paragraph('rp', 'Some questions.'),
+    heading('q1', 'heading_2', 'Why seven?'),
+    paragraph('q1p', 'Because.'),
+    heading('q2', 'heading_2', 'Why twelve?'),
+    paragraph('q2p', 'Also because.'),
+    heading('f', 'heading_1', 'Further Reading'),
+  ].map((block) => (block.id === 'r' ? { ...block, flatten: true } : block));
+  const flatLinks = buildStoryLinks(flattened);
+
+  it('keeps its sections on its own page, as headings', () => {
+    const pages = sectionPages(flattened, flatLinks, 'The Story');
+
+    expect(pages.map((page) => [page.id, page.blocks.length])).toEqual([
+      ['review', 6],
+      ['further-reading', 1],
+    ]);
+    expect(pagesByAnchor(pages, flatLinks).get('why-twelve')).toBe('review');
+  });
+
+  it('lists it in the contents on its own, without its sections', () => {
+    expect(storyContents(flattened, flatLinks).map((part) => [part.title, part.sections.length])).toEqual([
+      ['Review', 0],
+      ['Further Reading', 0],
+    ]);
+  });
+
+  it('links its sections to their places on its page', () => {
+    const html = renderToStaticMarkup(
+      createElement(SectionReader, { story: { ...story, blocks: flattened }, pageId: 'review' }),
+    );
+
+    expect(html).toContain('<h3 id="why-seven">Why seven?</h3>');
+    expect(html).toContain('<h3 id="why-twelve">Why twelve?</h3>');
+    expect(html).toContain('href="/further-reading/" rel="next"');
   });
 });

@@ -17,6 +17,9 @@
  *   where the story introduces it (src/glossary.tsx).
  * - `Unreleased:` on a part's or a section's heading: left out until it's
  *   ready (src/unreleased.ts).
+ * - `Flatten:` on a part's heading: the part reads as one page, its sections
+ *   not pages of their own, nor listed in the table of contents
+ *   (src/sectionPages.ts).
  *
  * Anything else is kept, and ignored.
  */
@@ -90,6 +93,16 @@ export function interpretAnnotations(stored: StoredStory): Interpreted {
           problems.push(`${label}: not on a part's or a section's heading.`);
         } else {
           heading.unreleased = true;
+        }
+        break;
+      }
+
+      case 'flatten': {
+        const heading = blocks.find((block) => sameId(block.id, annotation.block));
+        if (!heading || heading.type !== 'heading_1') {
+          problems.push(`${label}: not on a part's heading.`);
+        } else {
+          heading.flatten = true;
         }
         break;
       }

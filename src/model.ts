@@ -84,6 +84,9 @@ export type Block = {
   /** Our extension: a section heading kept only for the table of contents, its section left out. */
   left_out?: boolean;
 
+  /** Our extension: a part (heading_1) marked "Flatten:" in Notion, read as one page (see sectionPages.ts). */
+  flatten?: boolean;
+
   [typeKey: string]: unknown;
 };
 
