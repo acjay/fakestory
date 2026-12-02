@@ -199,11 +199,11 @@ export const DEMOS: Record<string, DemoEntry> = {
     title: 'A change in perspective',
     released: '2026-12-02',
     description:
-      'The diatonic scale two ways: first its notes by name on the number line, each gap in cents; then numbered 1 to 8, each gap a whole step or a half step, the number line gone.',
+      'From one note to a scale of whole and half steps: α1, then the diatonic scale, each gap in cents, then the chromatic scale’s other notes in gray; then the diatonic notes numbered 1 to 8, each gap a whole step or a half step, the gray notes nameless placeholders, and the number line gone.',
     parameters: [
       {
         name: 'captions',
-        values: 'two captions, separated by |',
+        values: 'four captions, separated by |',
         description: 'What each step says, instead of the default captions.',
       },
     ],

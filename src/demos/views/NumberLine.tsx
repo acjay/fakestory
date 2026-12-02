@@ -32,6 +32,15 @@ export type LineMark = {
 
   /** Sliding into place: drawn on top of the notes it passes. */
   isMoving?: boolean;
+
+  /** Drawn in gray, e.g. notes outside the scale in view. */
+  isFaded?: boolean;
+
+  /**
+   * When it first appears, it fades in after this many milliseconds, so a
+   * step's new notes can arrive one after another.
+   */
+  enterDelay?: number;
 };
 
 type Props = {
@@ -47,6 +56,15 @@ type Props = {
    * "Whole\nstep". Omit for no arcs.
    */
   gaps?: string[];
+
+  /**
+   * The marks the gap arcs run between, by ID, in order: e.g. a scale's
+   * notes, skipping others drawn between them. By default, every mark.
+   */
+  gapIds?: string[];
+
+  /** When the arcs first appear, they fade in after this many milliseconds, e.g. once new notes are in. */
+  gapsEnterDelay?: number;
 
   /**
    * The notes on their own, without the line: its axis, ticks and values
@@ -119,6 +137,8 @@ export function NumberLine({
   marks,
   domain,
   gaps,
+  gapIds,
+  gapsEnterDelay,
   bare = false,
   moves = [],
   reserveMoveSpace = false,
@@ -142,9 +162,15 @@ export function NumberLine({
 
   // Value labels that would run into the previous one drop to a second row.
   const valueRows = staggered(marks.map((mark) => ({ x: x(mark.position), width: labelWidth(mark.value) })));
+
+  // The marks the arcs run between: all of them, or the ones named.
+  const gapMarks = gapIds ? gapIds.map((id) => marks.find((mark) => mark.id === id)!) : marks;
   const gapRows = gaps
     ? staggered(
-        gaps.map((gap, i) => ({ x: (x(marks[i].position) + x(marks[i + 1].position)) / 2, width: labelWidth(gap) })),
+        gaps.map((gap, i) => ({
+          x: (x(gapMarks[i].position) + x(gapMarks[i + 1].position)) / 2,
+          width: labelWidth(gap),
+        })),
       )
     : [];
 
@@ -222,13 +248,19 @@ export function NumberLine({
         {/* Gap arcs, from each note to the next, under the line (or rising into its place). */}
         <g className="number-line-gaps" style={{ transform: `translateY(${-bareRise}px)` }}>
           {gaps &&
-            marks.slice(0, -1).map((mark, i) => {
+            gapMarks.slice(0, -1).map((mark, i) => {
+              const next = gapMarks[i + 1];
               const from = x(mark.position) + 4;
-              const to = x(marks[i + 1].position) - 4;
+              const to = x(next.position) - 4;
               const middle = (from + to) / 2;
 
               return (
-                <g key={`gap-${mark.id}`} aria-hidden="true">
+                <g
+                  key={`gap-${mark.id}-${next.id}`}
+                  aria-hidden="true"
+                  className={gapsEnterDelay !== undefined ? 'number-line-entering' : undefined}
+                  style={gapsEnterDelay !== undefined ? { animationDelay: `${gapsEnterDelay}ms` } : undefined}
+                >
                   <path
                     className="number-line-arc"
                     d={`M ${from},${arcTop} Q ${middle},${arcTop + 26} ${to},${arcTop}`}
@@ -277,14 +309,21 @@ export function NumberLine({
           const markX = x(mark.position);
           const markY = LINE_Y - 30;
           const isPlaying = mark.id === playingId;
+          const classes = [
+            'number-line-note',
+            isPlaying && 'number-line-note-playing',
+            mark.isFaded && 'number-line-note-faded',
+            mark.enterDelay !== undefined && 'number-line-entering',
+          ];
 
           return (
             <g
               key={mark.id}
-              className={`number-line-note${isPlaying ? ' number-line-note-playing' : ''}`}
+              className={classes.filter(Boolean).join(' ')}
+              style={mark.enterDelay !== undefined ? { animationDelay: `${mark.enterDelay}ms` } : undefined}
               role="button"
               tabIndex={0}
-              aria-label={`${mark.label}, ${mark.value.replace('¢', ' cents')}`}
+              aria-label={[mark.label || 'A note', mark.value.replace('¢', ' cents')].filter(Boolean).join(', ')}
               aria-pressed={isPlaying}
               onClick={(event) => activate(mark, event)}
               onKeyDown={(event) => {
@@ -310,7 +349,7 @@ export function NumberLine({
                 />
               )}
               <circle className="number-line-focus" cx={markX} cy={markY} r={MARK_RADIUS + 4} />
-              <circle cx={markX} cy={markY} r={MARK_RADIUS} fill={mark.color.css} />
+              <circle className="number-line-dot" cx={markX} cy={markY} r={MARK_RADIUS} fill={mark.color.css} />
               <NoteLabel name={mark.label} x={markX} y={markY} fill={mark.color.text} className="number-line-label" />
               <text x={markX} y={LINE_Y + 20 + valueRows[i] * STAGGER} className="number-line-value">
                 {mark.value}
