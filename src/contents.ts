@@ -2,7 +2,8 @@
  * The story's table of contents: its parts (Notion's top-level headings),
  * each with its sections (the next level down), where each one is, and the
  * first line of what it's about. Lower headings, and anything before the
- * first part, are left out.
+ * first part, are left out, as are the sections of a part that's one page
+ * ("Flatten:" in Notion).
  */
 
 import type { Block } from './model';
@@ -35,6 +36,7 @@ export function storyContents(blocks: Block[], links: Pick<StoryLinks, 'anchorFo
   };
 
   const parts: ContentsPart[] = [];
+  let isFlattened = false; // in a part that's one page: its sections aren't listed
 
   const visit = (list: Block[]) => {
     for (const block of list) {
@@ -43,7 +45,8 @@ export function storyContents(blocks: Block[], links: Pick<StoryLinks, 'anchorFo
 
       if (block.type === 'heading_1' && anchor && title) {
         parts.push({ ...entry(title, anchor), sections: [] });
-      } else if (block.type === 'heading_2' && anchor && title) {
+        isFlattened = block.flatten === true;
+      } else if (block.type === 'heading_2' && anchor && title && !isFlattened) {
         const part = parts[parts.length - 1];
         part?.sections.push(entry(title, anchor));
 

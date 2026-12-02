@@ -120,13 +120,16 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
     scrollToHash();
   }, [initialPageId, pageOf]);
 
-  // Opened at a place's address: show the page's own instead. (Not when
+  // Opened at a place's address, e.g. a section of a part that's one page:
+  // show the page's own, at that place, if it's on the page. (Not when
   // unreleased sections are about to show: one of them may be the place.)
   useEffect(() => {
     if (!isGlossary && pageId !== null && resolvedId && resolvedId !== pageId && !revealsUnreleased()) {
-      history.replaceState(null, '', pageHref(resolvedId) + location.hash);
+      const place = leftOut.has(pageId) ? location.hash : `#${pageId}`;
+      history.replaceState(null, '', pageHref(resolvedId) + place);
+      scrollToHash();
     }
-  }, [isGlossary, pageId, resolvedId]);
+  }, [isGlossary, pageId, resolvedId, leftOut]);
 
   // The page's title in the browser.
   useEffect(() => {

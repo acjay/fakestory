@@ -224,4 +224,20 @@ describe('interpreting annotations', () => {
       expect(problems).toEqual(["Unreleased u3 in block paragraph: not on a part's or a section's heading."]);
     });
   });
+
+  describe('parts read as one page', () => {
+    it('mark a part’s heading, and report anywhere else', () => {
+      const blocks: Block[] = [
+        { id: 'review', type: 'heading_1', heading_1: { rich_text: [anchored('Review', 'f1')] } },
+        { id: 'question', type: 'heading_2', heading_2: { rich_text: [anchored('A question', 'f2')] } },
+      ];
+      const { story, problems } = interpret(blocks, {
+        f1: annotation('Flatten:', 'review'),
+        f2: annotation('Flatten:', 'question'),
+      });
+
+      expect(story.blocks.map((block) => block.flatten)).toEqual([true, undefined]);
+      expect(problems).toEqual(["Flatten f2 in block question: not on a part's heading."]);
+    });
+  });
 });
