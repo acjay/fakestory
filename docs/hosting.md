@@ -2,7 +2,7 @@
 
 > 🤖 **Agent-written.** This document was written by an AI agent.
 
-The site is a static Cloudflare Worker: no server code, just the files `npm run build` produces in `dist/`, served by Cloudflare. [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) connects it to GitHub:
+The site is a Cloudflare Worker: the files `npm run build` produces in `dist/`, served by Cloudflare, and a small Worker (`worker/`) for the comments API under `/api/`, with its own database (see [comments.md](comments.md)). Every other request goes straight to the files. [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) connects it to GitHub:
 
 - **`main` deploys to production**, at `https://fakestory.music`, and also at `https://fakestory.alanjay1.workers.dev`. It's public, open to search engines, and holds only what's in the repository: the reader with the story committed in `content/`, and the demos. Pages name `https://fakestory.music` as their canonical address, so searches list that one.
 - **Every other branch gets a preview build** with its own URL, and pull requests get a comment linking to it. Previews are open to anyone with the link; they're kept out of search engines but aren't secret.
@@ -73,7 +73,9 @@ Cloudflare can only attach a domain to a Worker once the domain's DNS is on Clou
 
 Everything here fits the free plans (as of November 2026; check Cloudflare's current pricing pages):
 
-- **Workers:** requests for static files are free and unlimited.
+- **Workers:** requests for static files are free and unlimited. The comments API's requests run the Worker, well within the free allowance.
+- **Email** (comments' sign-in links): Cloudflare's Email Service, which needs the Workers Paid plan (see [comments.md](comments.md)).
+- **D1** (the comments database): within the free allowance at this size.
 - **Builds:** 500 a month across the account, one at a time. Every push to a pull request branch is one build.
 - **Access** (optional sign-in for previews): free for up to 50 users.
 
