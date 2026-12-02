@@ -326,6 +326,7 @@ export const DEMOS: Record<string, DemoEntry> = {
       },
       {
         name: 'Shifting the scales: the chromatic notes under the base tone, or the diatonic scale around them',
+        released: '2026-12-02',
         title: 'Shifting the scales',
         query: 'size=12&modes=1&diatonic=lydian&anchor=1',
       },
