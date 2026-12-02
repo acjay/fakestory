@@ -288,8 +288,8 @@ export const DEMOS: Record<string, DemoEntry> = {
         query: 'size=12&modes=1&pinned=1&diatonic=lydian',
       },
       {
-        name: 'The diatonic scale on any note, shifting the chromatic notes or the diatonic scale',
-        title: 'The diatonic scale on any note',
+        name: 'Shifting the scales: the chromatic notes under the base tone, or the diatonic scale around them',
+        title: 'Shifting the scales',
         query: 'size=12&modes=1&diatonic=lydian&anchor=1',
       },
       {
