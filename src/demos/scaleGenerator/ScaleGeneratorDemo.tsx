@@ -476,7 +476,19 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
               describe={(note) => `Start on ${note.label}`}
             />
           )}
-          {!hasAnchor && (
+          {/* The diatonic scale picked from the note at the top, the circle turning: that note
+              is the chromatic base note, sounding at the base tone. */}
+          {!hasAnchor && hasDiatonic && turns && (
+            <NoteStepper
+              label="Chromatic base note"
+              previous={noteAt(-1)}
+              current={aroundOctave[startIndex]}
+              next={noteAt(1)}
+              onStep={shiftStart}
+              describe={(note) => `Make ${note.label} the chromatic base note`}
+            />
+          )}
+          {!hasAnchor && !(hasDiatonic && turns) && (
             <div className="demo-stepper" role="group" aria-labelledby={`${modesId}-label`}>
               <span id={`${modesId}-label`} className="scale-generator-modes-label">
                 {turns ? 'Shift start note' : 'Shift root note'}
