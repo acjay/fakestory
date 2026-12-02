@@ -4,6 +4,9 @@
  * (Notion's top-level headings) and sections (the next level down), so a
  * part's page holds its introduction, before its first section. Anything
  * before the first heading is the opening page.
+ *
+ * A part marked "Flatten:" in Notion is one page: its sections stay on it,
+ * as headings, rather than starting pages of their own.
  */
 
 import { isLeftOut } from './unreleased';
@@ -38,17 +41,19 @@ export const NOT_FOUND_PAGE = '404';
 export function sectionPages(blocks: Block[], links: Pick<StoryLinks, 'anchorFor'>, storyTitle: string): SectionPage[] {
   const pages: SectionPage[] = [{ id: START_PAGE, title: storyTitle, partTitle: null, blocks: [] }];
   let partTitle: string | null = null;
+  let isFlattened = false; // in a part that's one page
 
   for (const block of blocks) {
     const anchor = links.anchorFor(block.id);
     const isPart = block.type === 'heading_1';
-    // A section left out (unreleased) stays on its part's page, for its anchor.
-    const isSection = block.type === 'heading_2' && !isLeftOut(block);
+    // A section left out (unreleased), or in a flattened part, stays on its part's page.
+    const isSection = block.type === 'heading_2' && !isLeftOut(block) && !isFlattened;
 
     if ((isPart || isSection) && anchor) {
       const title = textOf(block).trim();
       if (isPart) {
         partTitle = title;
+        isFlattened = block.flatten === true;
       }
       pages.push({ id: anchor, title, partTitle: isPart ? null : partTitle, blocks: [] });
     }
