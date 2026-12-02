@@ -582,6 +582,73 @@
   font-weight: 600;
 }
 
+/* --- Note steppers ------------------------------------------------------- */
+
+/* A stepper through notes (see NoteStepper.tsx): the note chosen now,
+   larger and ringed, between the notes either side, as one unit. */
+.note-stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.note-stepper-label {
+  font-weight: 600;
+}
+
+.note-stepper-track {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--demo-border);
+  border-radius: 999px;
+}
+
+.demo button.note-stepper-shift {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 18px;
+  line-height: 1;
+}
+
+@media (hover: hover) {
+  .demo button.note-stepper-shift:hover {
+    background: var(--demo-panel);
+  }
+}
+
+.note-stepper-current {
+  display: inline-flex;
+  padding: 0 4px;
+}
+
+/* A note's colored circle. The current one, larger, with a ring in its color. */
+.note-dot {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.note-dot.is-current {
+  width: 40px;
+  height: 40px;
+  font-size: 19px;
+  box-shadow:
+    0 0 0 2px var(--demo-surface),
+    0 0 0 4px var(--note-color);
+}
+
 /* --- Scrolling boxes ----------------------------------------------------- */
 
 /* A box that scrolls (see ScrollBox.tsx): each edge with content past it

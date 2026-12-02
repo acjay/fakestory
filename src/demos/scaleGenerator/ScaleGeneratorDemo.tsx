@@ -10,7 +10,10 @@
  *
  * With `diatonic=lydian` too, on the 12 chromatic notes, it picks out our
  * diatonic scale from the note at the top: its notes ringed, a table of their
- * gaps, and the play button plays it.
+ * gaps, and the play button plays it. With `anchor=1` as well, the two shift
+ * apart: one stepper turns the circle to put another chromatic note at the
+ * top, at the base tone, and another moves the diatonic scale's first note
+ * around it.
  *
  * With `tune=linus-and-lucy` (or several, comma-separated), a button for
  * each plays an excerpt of a real piece in the scale, lighting up its notes on the circle as they sound.
@@ -24,6 +27,7 @@ import { DemoError } from '../DemoError';
 import { ScrollBox } from '../ScrollBox';
 import { DemoHeader } from '../DemoHeader';
 import { MathText } from '../MathText';
+import { NoteStepper } from '../NoteStepper';
 import { StepControls } from '../StepControls';
 import { useModifierKeys } from '../useModifierKeys';
 import { useNotePlayer } from '../useNotePlayer';
@@ -39,6 +43,7 @@ import {
   tableFromParams,
   maxSizeFromParams,
   modesFromParams,
+  anchorFromParams,
   LYDIAN_STEPS,
   chromaticScaleFrom,
   diatonicFromParams,
@@ -103,6 +108,13 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   // from the note at the top.
   const [hasDiatonic] = useState(() => hasModes && diatonicFromParams(params));
   const diatonicScale = hasDiatonic ? chromaticScaleFrom(aroundOctave, startIndex, LYDIAN_STEPS) : null;
+
+  // With anchor=1, the chromatic note at the top (sounding at the base tone) shifts on its own,
+  // turning the circle, apart from the diatonic scale's first note, `startIndex`. Where that
+  // first note is, in cents counting on round the circle, so its rings slide the short way.
+  const [hasAnchor] = useState(() => hasDiatonic && anchorFromParams(params));
+  const [anchorIndex, setAnchorIndex] = useState(startIndex);
+  const [diatonicPlace, setDiatonicPlace] = useState(() => aroundOctave[startIndex]?.cents ?? 0);
 
   // Its rings, around its notes (the first solid, the rest dashed). Shifting
   // slides each ring from its note in the old scale to its note in the new
@@ -195,8 +207,45 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
     }
   }, [size]);
 
-  const noteAt = (direction: 1 | -1) =>
-    aroundOctave[(startIndex + direction + aroundOctave.length) % aroundOctave.length];
+  const noteAt = (direction: 1 | -1, from = startIndex) =>
+    aroundOctave[(from + direction + aroundOctave.length) % aroundOctave.length];
+
+  /** How far round the circle the next note is from one, going one way (in cents, 1 to 1200). */
+  const gapTo = (from: number, direction: 1 | -1) => {
+    const next = (from + direction + aroundOctave.length) % aroundOctave.length;
+    return (direction * (aroundOctave[next].cents - aroundOctave[from].cents) + 1200) % 1200 || 1200;
+  };
+
+  /**
+   * With anchor=1: turn the circle to put the next chromatic note at the top,
+   * at the base tone. The diatonic scale keeps its notes, its rings turning
+   * with them.
+   */
+  function shiftAnchor(direction: 1 | -1) {
+    stopScale();
+    const next = (anchorIndex + direction + aroundOctave.length) % aroundOctave.length;
+    setAnchorIndex(next);
+    setTurn({ count: turn.count + 1, from: rotation, to: turn.to + direction * gapTo(anchorIndex, direction) });
+    setRingMove({ from: ringPlaces, to: ringMove.to });
+  }
+
+  /**
+   * With anchor=1: move the diatonic scale's first note round the circle,
+   * which stays still. Its rings slide to their new notes.
+   */
+  function shiftDiatonic(direction: 1 | -1) {
+    stopScale();
+    const next = (startIndex + direction + aroundOctave.length) % aroundOctave.length;
+    const place = diatonicPlace + direction * gapTo(startIndex, direction);
+
+    setStartIndex(next);
+    setDiatonicPlace(place);
+    setTurn({ count: turn.count + 1, from: rotation, to: turn.to });
+    setRingMove({ from: ringPlaces, to: ringTargets(place, chromaticScaleFrom(aroundOctave, next, LYDIAN_STEPS)) });
+  }
+
+  /** With anchor=1, cents above the note at the top: where a note sounds, the top at the base tone. */
+  const aboveTop = (cents: number) => (((cents - aroundOctave[anchorIndex].cents) % 1200) + 1200) % 1200;
 
   /**
    * Turn the circle one note on (+1, clockwise, up) or back (-1), and sound
@@ -294,9 +343,12 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
       ? diatonicScale.map(({ note, cents }) => ({ ...note, cents: cents + aroundOctave[startIndex].cents }))
       : scaleFrom(aroundOctave, startIndex);
 
+    // With anchor=1, from wherever the scale's first note is above the note at the base tone.
+    const startShift = hasAnchor ? aboveTop(aroundOctave[startIndex].cents) - aroundOctave[startIndex].cents : -shift;
+
     notes.forEach((note, index) => {
       const sound = () =>
-        void play(frequencyFor(note.cents - shift, playOctave, tone.baseFrequency), {
+        void play(frequencyFor(note.cents + startShift, playOctave, tone.baseFrequency), {
           id: note.id,
           text: `Playing the scale from ${aroundOctave[startIndex].label}: ${note.label}`,
         });
@@ -314,9 +366,11 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   function playNote(note: CircleNote, modifiers: Modifiers) {
     const playOctave = octaveFor(octave, modifiers);
 
-    void play(frequencyFor(note.cents, playOctave, tone.baseFrequency), {
+    // With anchor=1, the note at the top sounds at the base tone, and the rest above it.
+    const cents = hasAnchor ? aboveTop(note.cents) : note.cents;
+    void play(frequencyFor(cents, playOctave, tone.baseFrequency), {
       id: note.id,
-      text: `Playing ${note.label} (${Math.round(note.cents)}¢), ${OCTAVE_NAMES[playOctave].toLowerCase()} octave`,
+      text: `Playing ${note.label} (${Math.round(cents)}¢), ${OCTAVE_NAMES[playOctave].toLowerCase()} octave`,
     });
   }
 
@@ -400,18 +454,54 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
       {/* Modes: which note the scale starts on, and a button to hear it from there. */}
       {hasModes && (
         <div className="demo-toolbar scale-generator-modes">
-          <div className="demo-stepper" role="group" aria-labelledby={`${modesId}-label`}>
-            <span id={`${modesId}-label`} className="scale-generator-modes-label">
-              {turns ? 'Shift start note' : 'Shift root note'}
-            </span>
-            {/* Each names the note it would put at the top. */}
-            <button type="button" aria-label={`Start on ${noteAt(-1).label}`} onClick={() => shiftStart(-1)}>
-              ← <MathText text={noteAt(-1).label} />
-            </button>
-            <button type="button" aria-label={`Start on ${noteAt(1).label}`} onClick={() => shiftStart(1)}>
-              <MathText text={noteAt(1).label} /> →
-            </button>
-          </div>
+          {/* With anchor=1: which chromatic note sounds at the base tone, at the top, apart from
+              which note the diatonic scale starts on. */}
+          {hasAnchor && (
+            <NoteStepper
+              label="Chromatic base note"
+              previous={noteAt(-1, anchorIndex)}
+              current={aroundOctave[anchorIndex]}
+              next={noteAt(1, anchorIndex)}
+              onStep={shiftAnchor}
+              describe={(note) => `Make ${note.label} the chromatic base note`}
+            />
+          )}
+          {hasAnchor && (
+            <NoteStepper
+              label="Diatonic scale from"
+              previous={noteAt(-1)}
+              current={aroundOctave[startIndex]}
+              next={noteAt(1)}
+              onStep={shiftDiatonic}
+              describe={(note) => `Start on ${note.label}`}
+            />
+          )}
+          {/* The diatonic scale picked from the note at the top, the circle turning: that note
+              is the chromatic base note, sounding at the base tone. */}
+          {!hasAnchor && hasDiatonic && turns && (
+            <NoteStepper
+              label="Chromatic base note"
+              previous={noteAt(-1)}
+              current={aroundOctave[startIndex]}
+              next={noteAt(1)}
+              onStep={shiftStart}
+              describe={(note) => `Make ${note.label} the chromatic base note`}
+            />
+          )}
+          {!hasAnchor && !(hasDiatonic && turns) && (
+            <div className="demo-stepper" role="group" aria-labelledby={`${modesId}-label`}>
+              <span id={`${modesId}-label`} className="scale-generator-modes-label">
+                {turns ? 'Shift start note' : 'Shift root note'}
+              </span>
+              {/* Each names the note it would put at the top. */}
+              <button type="button" aria-label={`Start on ${noteAt(-1).label}`} onClick={() => shiftStart(-1)}>
+                ← <MathText text={noteAt(-1).label} />
+              </button>
+              <button type="button" aria-label={`Start on ${noteAt(1).label}`} onClick={() => shiftStart(1)}>
+                <MathText text={noteAt(1).label} /> →
+              </button>
+            </div>
+          )}
           {hasScaleButton && (
             <button type="button" className="scale-generator-play" onClick={playScale}>
               {/* Says which note it starts on, and announces it when that changes. */}▶ Play the scale from{' '}
@@ -464,9 +554,11 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
             }
             onActivate={playNote}
             label={
-              hasModes
-                ? `Octave circle with ${size} notes, turned to start on ${aroundOctave[startIndex].label}.`
-                : `Octave circle with ${size} notes, each a fifth above the last, folded into one octave.`
+              hasAnchor
+                ? `Octave circle with ${size} notes, turned to put ${aroundOctave[anchorIndex].label} at the top, at the base tone, with the diatonic scale ringed from ${aroundOctave[startIndex].label}.`
+                : hasModes
+                  ? `Octave circle with ${size} notes, turned to start on ${aroundOctave[startIndex].label}.`
+                  : `Octave circle with ${size} notes, each a fifth above the last, folded into one octave.`
             }
           />
         </div>
