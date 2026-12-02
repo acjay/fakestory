@@ -2,6 +2,8 @@
 
 # The Fake Story of Music
 
+Uh, my new idea is I want to make some demos for the notation section. Um, so the first one will be I want to make a demo that shows how the circle of fifths, the circle of perfect fifths, counts both diatonic notes and chromatic notes. And I think, unlike what we've done before, instead of thinking in, uh, fixed terms of sense, we want.
+
 If, like me, you love music and you need to know the *why’s* behind everything, maybe you have wondered:
 
 - Where does our system of major and minor system come from?
@@ -339,7 +341,9 @@ This 7-note scale has many of the same advantages of the pentatonic scale. It’
 
 ### The fifth, perfect or not
 
-Also, we can finally justify some familiar terminology for our happy interval. If α1 is the first note in our diatonic scale, then β1 is the fifth note. The gap is called a fifth because of their positions in the scale, and it’s called a *perfect fifth* because the notes sound right together. Here are our perfect fifths:
+Also, we can finally justify some familiar terminology for our happy interval. If α1 is the first note in our diatonic scale, then β1 is the fifth note. The gap is called a fifth[^84fd38d0] because of their positions in the scale, and it’s called a *perfect fifth* because the notes sound right together. Here are our perfect fifths:
+
+[^84fd38d0]: It’s a bit unfortunate that the intervals are named by the number of steps they span, rather than the number of steps it takes to get from the bottom note of the interval to the top note. But what can ya do?
 
 **Demo:** [Diatonic fifths](https://fakestory.alanjay1.workers.dev/demos/interval-lines/?title=Diatonic%20fifths) (interval-lines)
 
@@ -355,17 +359,13 @@ Instead of ordering the notes as they appear in the octave, we can arrange them 
 
 I dropped the circle so that we don’t confuse this with the octave circle. In this representation, there are no spaces between the notes where more notes could fit, just these 7 notes.
 
-### Keys and modes
+### Uneveness: a feature, not a bug
 
-We briefly discussed musical *key*. On a basic level, it’s the idea that if you’re writing music using a scale, you usually have one note that is the “home” note of the piece. It’s called the *tonic* and it defines the key of a piece. The key *also* specifies a particular scale. 
+When I was younger, the diatonic scale’s lack of symmetry irked me, but I have come to realize that this is what gives the diatonic scale its creative potential. Each note in the diatonic scale has a unique set of relationships to the other six, so a songwriter can select a focal note as one element of building the listening experience. 
 
-The uneveness of the diatonic scale is one of its most interesting features. Because the diatonic scale has different gap sizes, it sounds different which of these notes is picked to be the tonic.
+In this example, you can hear melodies based around each of the 7 diatonic notes. To help anchor you to the focal note, there are a couple options for hearing the home note under the melody.
 
-To put a finer point on it, although we built our diatonic scale starting from α1,  *musically,* there’s no reason α1 has to be the focal point of a piece. As we saw with the pentatonic scale, picking any of the other 6 notes as the tonic results in different vibes. 
-
-**Demo:** [Diatonic modes](https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=7&modes=1&pinned=1&title=Diatonic%20modes) (scale-generator: `size=7`, `modes=1`, `pinned=1`)
-
-Note that when you shift the scale to have β as our base note, it plays the major scale we’re all familiar with.
+**Demo:** [diatonic-excerpts](https://fakestory.music/demos/diatonic-excerpts/) (diatonic-excerpts)
 
 ---
 
@@ -545,9 +545,21 @@ Now that we have aligned our system with the standard note names, we should adop
 
 *(Embedded file)*
 
+### Thinking in steps
+
+It will be useful to adopt a new perspective on distance between notes in a given scale, which is to measure how many scale steps the notes span. Up to this point, the cents scale has been our usual our perspective on distance between pitches. This is most useful for thinking about how we build increasingly large collections of pitches. But now that we have reached a stopping point at 12, we will see that the steps perspective is what underlies music notation. 
+
+For example, let's take notes A to E from our scale above, a perfect fifth part. The note names foreground the diatonic perspective and as does the “perfect fifth” terminology. 
+
+We can also see that this interval spans 8 chromatic steps.
+
+Counting diatonic and chromatic steps at the same time will be important for understanding the following sections.
+
 ### The sharps
 
-Now we’ve seen the potential in having a 12-note “super scale”, and we’ve seen the simple alphabetic naming system for the diatonic scale. But that leaves five more notes to name. It’s useful to have names for those extra notes, while still respecting the importance of the diatonic scale. The solution is to create additional notation for the notes in the middle in those bigger gaps of the diatonic scale. That way, the main diatonic notes are still foregrounded, so to speak.
+We have a 12-note “super scale” and we’ve adopted a simple alphabetic naming system for the diatonic scale—now we need names for the five remaining notes. It’s useful to have names for those extra notes, while still respecting the importance of the diatonic scale. The solution is to create additional notation for the notes that sit in the middle of those bigger gaps of the diatonic scale. That way, the main diatonic notes are still foregrounded, so to speak.
+
+The solution is to add a symbol to represent the note above one of our original 7 notes.
 
 We generate these notes using Pythagorean tuning to create notes by perfect fifth, so when we name the notes beyond our diatonic scale, we have to follow the the rules for intervals. The name of the next note must be 4 letters ahead of the previous note. B, what we originally called $\eta_1$, was the final note in our diatonic scale. The next note must be called “F”, but it is 114 cents above F. So we modify that F to F-sharp (F#). When we need to be specific, our original F is F-natural.
 
@@ -577,43 +589,51 @@ G#: $\kappa_1$ at 1110 cents (114 cent gap)
 
 A: $\epsilon_2$ at 1200 cents (90 cent gap)
 
+This system has an interesting property: as we proceed through the chromatic circle of fifths, we are always moving four diatonic note names forward, even when we get into the sharps. In other words, a perfect fifth can be said to span 5 diatonic note names and 7 chromatic steps. Having the sharp symbol as a modifier gives us the ability to keep these scales in sync. Let’s look at this starting from our original base note, α, which is better known as F:
+
+You can see that everything is pretty straightforward until you move the final diatonic note, B. From here, the diatonic count takes us to the letter F, but the chromatic count takes us one half step above F. Calling this note F# reconciles these two facts.
+
 ### The flats
 
-You might be wondering why I called those notes sharp, rather than flat. They’re just two names for the same note, right? Nope!
+The other modifier is the flat, but if you’re under the impression that it is just another name for the sharp, that is not quite correct! Up to this point, we have been using the Pythagorean method to generate new notes by adding perfect fifths, but we can subtract, too.
 
-Up to this point, we have been using the Pythagorean method to generate new notes by adding perfect fifths, but we can go backward, too.
+We have established that C is the perfect fifth of F. But what is F the perfect fifth of?
 
-We know that C is the perfect fifth of F. But what is F the perfect fifth of?
+Keeping with our renumbering, If we *subtract* 702 cents from F we get a note that falls between A and B, 90 cents above A and 114 cents below B. For the sake of giving it a name in our Greek naming scheme, let’s call it $\beta^-$, since we’ll be moving in the opposite direction from α. 
 
-Keeping with our renumbering, If we *subtract* 702 cents from F, we get a note at 90 cents, which falls between A and B. Taking 4 letters away from F, we no that its name must be some kind of B. We call it B-flat (Bb), because it’s below B-natural. Note that using this tuning method, Bb is a distinct note from Ab, 24 cents apart. That distance shouldn’t be surprising, because it’s the same distance by which the circle of fifths fails to close when you add a 13th step. So here’s our alternative chromatic scale, using flats instead of sharps (I won’t bother to come up with Greek names):
+Let’s define this note in standard notation. Taking 4 letters away from F, we can that its diatonic name must be some kind of B. The flat sign tells us we’re looking at a note below a natural note. So we’ll call our new note B-flat (Bb). 
+
+Note that using this tuning method, Bb is a distinct note from A#, 24 cents apart. That distance shouldn’t be surprising, because it’s the same distance by which the circle of fifths fails to close when you add a 13th step. 
+
+Starting from our diatonic notes, we can drop our original chromatic sharp notes and generate an alternative set, working backwards from F, giving us five new flats in their place:
 
 A: $\epsilon_1$ at 0 cents 
 
-Bb at 90 cents (90 cent gap)
+Bb: $\beta^-_1$ at 90 cents (90 cent gap)
 
 B: $\eta_1$ at 204 cents (114 cent gap)
 
 C: $\beta_1$ at 294 cents (90 cent gap)
 
-Db at 384 cents (114 cent gap)
+Db: $\epsilon^-_1$ at 384 cents (114 cent gap)
 
 D: $\delta_1$ at 498 cents (90 cent gap)
 
-Eb at 588 cents (114 cent gap)
+Eb: $\gamma^-_1$ at 588 cents (114 cent gap)
 
 E: $\zeta_1$ at 702 cents (90 cent gap)
 
 F: $\alpha_2$ at 792 cents (90 cent gap).
 
-Gb at 882 cents (90 cent gap)
+Gb: $\zeta^-_1$ at 882 cents (90 cent gap)
 
 G: $\gamma_2$ at 996 cents (90 cent gap)
 
-Ab at 1086 cents (90 cent gap)
+Ab: $\delta^-_1$ at 1086 cents (90 cent gap)
 
 A: $\epsilon_2$ at 1200 cents (114 cent gap)
 
-When we make a chromatic scale using Pythagorean tuning, we merge the nearly equal flat and sharp pitches into one.
+Toggle between the two versions of the chromatic scale to see that there’s a small difference.
 
 ### Putting it all together
 
@@ -813,6 +833,18 @@ Notice is that 6 out of our 7 chords have a perfect fifth, between their first a
 - Being limited to 7 notes keeps complexity under control.
 
 There are many other scales that can be built besides the diatonic scale, but no other scale is quite so optimal for these things, which turn out to be really useful for writing music.
+
+### Keys and modes
+
+When a particular note of the diatonic scale is chosen as the focal point, music in that scale gains a certain “vibe”. On a basic level, it’s the idea that if you’re writing music using a scale, you usually have one note that is the “home” note of the piece. It’s called the *tonic* and it defines the key of a piece. The key *also* specifies a particular scale. 
+
+The uneveness of the diatonic scale is one of its most interesting features. Because the diatonic scale has different gap sizes, it sounds different which of these notes is picked to be the tonic.
+
+To put a finer point on it, although we built our diatonic scale starting from α1,  *musically,* there’s no reason α1 has to be the focal point of a piece. As we saw with the pentatonic scale, picking any of the other 6 notes as the tonic results in different vibes. 
+
+**Demo:** [Diatonic modes](https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=7&modes=1&pinned=1&title=Diatonic%20modes) (scale-generator: `size=7`, `modes=1`, `pinned=1`)
+
+Note that when you shift the scale to have β as our base note, it plays the major scale we’re all familiar with.
 
 ### Tournament of the Modes
 

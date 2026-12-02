@@ -2,6 +2,34 @@
   "title": "The Fake Story of Music",
   "blocks": [
     {
+      "id": "4295fa8f-f6f5-809a-897c-d14a5bb1528a",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Uh, my new idea is I want to make some demos for the notation section. Um, so the first one will be I want to make a demo that shows how the circle of fifths, the circle of perfect fifths, counts both diatonic notes and chromatic notes. And I think, unlike what we've done before, instead of thinking in, uh, fixed terms of sense, we want.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Uh, my new idea is I want to make some demos for the notation section. Um, so the first one will be I want to make a demo that shows how the circle of fifths, the circle of perfect fifths, counts both diatonic notes and chromatic notes. And I think, unlike what we've done before, instead of thinking in, uh, fixed terms of sense, we want.",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
       "id": "14a5fa8f-f6f5-8026-bd41-e7e8ce804112",
       "type": "paragraph",
       "has_children": false,
@@ -6950,7 +6978,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Also, we can finally justify some familiar terminology for our happy interval. If α1 is the first note in our diatonic scale, then β1 is the fifth note. The gap is called a fifth because of their positions in the scale, and it’s called a ",
+              "content": "Also, we can finally justify some familiar terminology for our happy interval. If α1 is the first note in our diatonic scale, then β1 is the fifth note. The gap is called a ",
               "link": null
             },
             "annotations": {
@@ -6961,7 +6989,44 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Also, we can finally justify some familiar terminology for our happy interval. If α1 is the first note in our diatonic scale, then β1 is the fifth note. The gap is called a fifth because of their positions in the scale, and it’s called a ",
+            "plain_text": "Also, we can finally justify some familiar terminology for our happy interval. If α1 is the first note in our diatonic scale, then β1 is the fifth note. The gap is called a ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "fifth",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "fifth",
+            "href": null,
+            "annotation_ids": [
+              "4295fa8ff6f5807c9b15001c84fd38d0"
+            ]
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " because of their positions in the scale, and it’s called a ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " because of their positions in the scale, and it’s called a ",
             "href": null
           },
           {
@@ -7199,7 +7264,7 @@
       }
     },
     {
-      "id": "1075fa8f-f6f5-8033-be15-c7b4d9875d2b",
+      "id": "4295fa8f-f6f5-8067-836a-d7b09fcfd58d",
       "type": "heading_2",
       "has_children": false,
       "heading_2": {
@@ -7207,7 +7272,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Keys and modes",
+              "content": "Uneveness: a feature, not a bug",
               "link": null
             },
             "annotations": {
@@ -7218,7 +7283,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Keys and modes",
+            "plain_text": "Uneveness: a feature, not a bug",
             "href": null
           }
         ],
@@ -7227,7 +7292,7 @@
       }
     },
     {
-      "id": "1605fa8f-f6f5-8067-a8ea-df0e435d2cd6",
+      "id": "4295fa8f-f6f5-80a4-be3b-eb0416001caa",
       "type": "paragraph",
       "has_children": false,
       "paragraph": {
@@ -7235,7 +7300,7 @@
           {
             "type": "text",
             "text": {
-              "content": "We briefly discussed musical ",
+              "content": "When I was younger, the diatonic scale’s lack of symmetry irked me, but I have come to realize that this is what gives the diatonic scale its creative potential. Each note in the diatonic scale has a unique set of relationships to the other six, so a songwriter can select a focal note as one element of building the listening experience. ",
               "link": null
             },
             "annotations": {
@@ -7246,109 +7311,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "We briefly discussed musical ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": "key",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": true,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "key",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": ". On a basic level, it’s the idea that if you’re writing music using a scale, you usually have one note that is the “home” note of the piece. It’s called the ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": ". On a basic level, it’s the idea that if you’re writing music using a scale, you usually have one note that is the “home” note of the piece. It’s called the ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": "tonic",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": true,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "tonic",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " and it defines the key of a piece. The key ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " and it defines the key of a piece. The key ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": "also",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": true,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "also",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " specifies a particular scale. ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " specifies a particular scale. ",
+            "plain_text": "When I was younger, the diatonic scale’s lack of symmetry irked me, but I have come to realize that this is what gives the diatonic scale its creative potential. Each note in the diatonic scale has a unique set of relationships to the other six, so a songwriter can select a focal note as one element of building the listening experience. ",
             "href": null
           }
         ],
@@ -7357,7 +7320,7 @@
       }
     },
     {
-      "id": "1605fa8f-f6f5-80bf-b313-dfd7ffca8d25",
+      "id": "42a5fa8f-f6f5-801d-b6c7-c350c76386f5",
       "type": "paragraph",
       "has_children": false,
       "paragraph": {
@@ -7365,7 +7328,7 @@
           {
             "type": "text",
             "text": {
-              "content": "The uneveness of the diatonic scale is one of its most interesting features. Because the diatonic scale has different gap sizes, it sounds different which of these notes is picked to be the tonic.",
+              "content": "In this example, you can hear melodies based around each of the 7 diatonic notes. To help anchor you to the focal note, there are a couple options for hearing the home note under the melody.",
               "link": null
             },
             "annotations": {
@@ -7376,7 +7339,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "The uneveness of the diatonic scale is one of its most interesting features. Because the diatonic scale has different gap sizes, it sounds different which of these notes is picked to be the tonic.",
+            "plain_text": "In this example, you can hear melodies based around each of the 7 diatonic notes. To help anchor you to the focal note, there are a couple options for hearing the home note under the melody.",
             "href": null
           }
         ],
@@ -7385,102 +7348,12 @@
       }
     },
     {
-      "id": "10a5fa8f-f6f5-80f7-8ce6-fb9106ab9a5d",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "To put a finer point on it, although we built our diatonic scale starting from α1,  ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "To put a finer point on it, although we built our diatonic scale starting from α1,  ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": "musically, ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": true,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "musically, ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": "there’s no reason α1 has to be the focal point of a piece. As we saw with the pentatonic scale, picking any of the other 6 notes as the tonic results in different vibes. ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "there’s no reason α1 has to be the focal point of a piece. As we saw with the pentatonic scale, picking any of the other 6 notes as the tonic results in different vibes. ",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "4285fa8f-f6f5-80c6-8233-edbf9308aec6",
+      "id": "42a5fa8f-f6f5-8085-9afb-f95ab5621d25",
       "type": "embed",
       "has_children": false,
       "embed": {
         "caption": [],
-        "url": "https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=7&modes=1&pinned=1&title=Diatonic%20modes"
-      }
-    },
-    {
-      "id": "4285fa8f-f6f5-8058-b3de-f614c9497c60",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "Note that when you shift the scale to have β as our base note, it plays the major scale we’re all familiar with.",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "Note that when you shift the scale to have β as our base note, it plays the major scale we’re all familiar with.",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
+        "url": "https://fakestory.music/demos/diatonic-excerpts/"
       }
     },
     {
@@ -10016,6 +9889,146 @@
       }
     },
     {
+      "id": "4295fa8f-f6f5-80de-99d7-c816b3cfe5cd",
+      "type": "heading_2",
+      "has_children": false,
+      "heading_2": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Thinking in steps",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Thinking in steps",
+            "href": null
+          }
+        ],
+        "is_toggleable": false,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4295fa8f-f6f5-8084-9c55-ffc81d746186",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "It will be useful to adopt a new perspective on distance between notes in a given scale, which is to measure how many scale steps the notes span. Up to this point, the cents scale has been our usual our perspective on distance between pitches. This is most useful for thinking about how we build increasingly large collections of pitches. But now that we have reached a stopping point at 12, we will see that the steps perspective is what underlies music notation. ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "It will be useful to adopt a new perspective on distance between notes in a given scale, which is to measure how many scale steps the notes span. Up to this point, the cents scale has been our usual our perspective on distance between pitches. This is most useful for thinking about how we build increasingly large collections of pitches. But now that we have reached a stopping point at 12, we will see that the steps perspective is what underlies music notation. ",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4295fa8f-f6f5-80b7-b145-f7eb38854e59",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "For example, let's take notes A to E from our scale above, a perfect fifth part. The note names foreground the diatonic perspective and as does the “perfect fifth” terminology. ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "For example, let's take notes A to E from our scale above, a perfect fifth part. The note names foreground the diatonic perspective and as does the “perfect fifth” terminology. ",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4295fa8f-f6f5-804a-be72-e7f72637e596",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "We can also see that this interval spans 8 chromatic steps.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "We can also see that this interval spans 8 chromatic steps.",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4295fa8f-f6f5-8042-9301-e22949e090ef",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Counting diatonic and chromatic steps at the same time will be important for understanding the following sections.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Counting diatonic and chromatic steps at the same time will be important for understanding the following sections.",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
       "id": "10a5fa8f-f6f5-800f-a848-e0f53e23359e",
       "type": "heading_2",
       "has_children": false,
@@ -10052,7 +10065,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Now we’ve seen the potential in having a 12-note “super scale”, and we’ve seen the simple alphabetic naming system for the diatonic scale. But that leaves five more notes to name. It’s useful to have names for those extra notes, while still respecting the importance of the diatonic scale. The solution is to create additional notation for the notes in the middle in those bigger gaps of the diatonic scale. That way, the main diatonic notes are still foregrounded, so to speak.",
+              "content": "We have a 12-note “super scale” and we’ve adopted a simple alphabetic naming system for the diatonic scale—now we need names for the five remaining notes. It’s useful to have names for those extra notes, while still respecting the importance of the diatonic scale. The solution is to create additional notation for the notes that sit in the middle of those bigger gaps of the diatonic scale. That way, the main diatonic notes are still foregrounded, so to speak.",
               "link": null
             },
             "annotations": {
@@ -10063,7 +10076,35 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Now we’ve seen the potential in having a 12-note “super scale”, and we’ve seen the simple alphabetic naming system for the diatonic scale. But that leaves five more notes to name. It’s useful to have names for those extra notes, while still respecting the importance of the diatonic scale. The solution is to create additional notation for the notes in the middle in those bigger gaps of the diatonic scale. That way, the main diatonic notes are still foregrounded, so to speak.",
+            "plain_text": "We have a 12-note “super scale” and we’ve adopted a simple alphabetic naming system for the diatonic scale—now we need names for the five remaining notes. It’s useful to have names for those extra notes, while still respecting the importance of the diatonic scale. The solution is to create additional notation for the notes that sit in the middle of those bigger gaps of the diatonic scale. That way, the main diatonic notes are still foregrounded, so to speak.",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4295fa8f-f6f5-8028-b49f-f0e07f0fd74e",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "The solution is to add a symbol to represent the note above one of our original 7 notes.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "The solution is to add a symbol to represent the note above one of our original 7 notes.",
             "href": null
           }
         ],
@@ -10926,6 +10967,82 @@
       }
     },
     {
+      "id": "4295fa8f-f6f5-80c3-9c57-fb0b1bff59fd",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "This system has an interesting property: as we proceed through the chromatic circle of fifths, we are always moving four diatonic note names forward, even when we get into the sharps. In other words, a perfect fifth can be said to span 5 diatonic note names and 7 chromatic steps. Having the sharp symbol as a modifier gives us the ability to keep these scales in sync. Let’s look at this starting from our original base note, α, which is better known as F:",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "This system has an interesting property: as we proceed through the chromatic circle of fifths, we are always moving four diatonic note names forward, even when we get into the sharps. In other words, a perfect fifth can be said to span 5 diatonic note names and 7 chromatic steps. Having the sharp symbol as a modifier gives us the ability to keep these scales in sync. Let’s look at this starting from our original base note, α, which is better known as F:",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4295fa8f-f6f5-80be-910e-ef55093567a8",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4295fa8f-f6f5-80e2-89ab-e806b2951a9f",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "You can see that everything is pretty straightforward until you move the final diatonic note, B. From here, the diatonic count takes us to the letter F, but the chromatic count takes us one half step above F. Calling this note F# reconciles these two facts.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "You can see that everything is pretty straightforward until you move the final diatonic note, B. From here, the diatonic count takes us to the letter F, but the chromatic count takes us one half step above F. Calling this note F# reconciles these two facts.",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4295fa8f-f6f5-8043-9024-dbc96bc2bb38",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
       "id": "1685fa8f-f6f5-8069-a89f-d22d5f34471e",
       "type": "heading_2",
       "has_children": false,
@@ -10962,7 +11079,7 @@
           {
             "type": "text",
             "text": {
-              "content": "You might be wondering why I called those notes sharp, rather than flat. They’re just two names for the same note, right? Nope!",
+              "content": "The other modifier is the flat, but if you’re under the impression that it is just another name for the sharp, that is not quite correct! Up to this point, we have been using the Pythagorean method to generate new notes by adding perfect fifths, but we can subtract, too.",
               "link": null
             },
             "annotations": {
@@ -10973,35 +11090,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "You might be wondering why I called those notes sharp, rather than flat. They’re just two names for the same note, right? Nope!",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "1695fa8f-f6f5-8082-9280-ceb0ac872f78",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "Up to this point, we have been using the Pythagorean method to generate new notes by adding perfect fifths, but we can go backward, too.",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "Up to this point, we have been using the Pythagorean method to generate new notes by adding perfect fifths, but we can go backward, too.",
+            "plain_text": "The other modifier is the flat, but if you’re under the impression that it is just another name for the sharp, that is not quite correct! Up to this point, we have been using the Pythagorean method to generate new notes by adding perfect fifths, but we can subtract, too.",
             "href": null
           }
         ],
@@ -11018,7 +11107,7 @@
           {
             "type": "text",
             "text": {
-              "content": "We know that C is the perfect fifth of F. But what is F the perfect fifth of?",
+              "content": "We have established that C is the perfect fifth of F. But what is F the perfect fifth of?",
               "link": null
             },
             "annotations": {
@@ -11029,7 +11118,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "We know that C is the perfect fifth of F. But what is F the perfect fifth of?",
+            "plain_text": "We have established that C is the perfect fifth of F. But what is F the perfect fifth of?",
             "href": null
           }
         ],
@@ -11080,7 +11169,7 @@
           {
             "type": "text",
             "text": {
-              "content": " 702 cents from F, we get a note at 90 cents, which falls between A and B. Taking 4 letters away from F, we no that its name must be some kind of B. We call it B-flat (Bb), because it’s below B-natural. Note that using this tuning method, Bb is a distinct note from Ab, 24 cents apart. That distance shouldn’t be surprising, because it’s the same distance by which the circle of fifths fails to close when you add a 13th step. So here’s our alternative chromatic scale, using flats instead of sharps (I won’t bother to come up with Greek names):",
+              "content": " 702 cents from F we get a note that falls between A and B, 90 cents above A and 114 cents below B. For the sake of giving it a name in our Greek naming scheme, let’s call it ",
               "link": null
             },
             "annotations": {
@@ -11091,7 +11180,124 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": " 702 cents from F, we get a note at 90 cents, which falls between A and B. Taking 4 letters away from F, we no that its name must be some kind of B. We call it B-flat (Bb), because it’s below B-natural. Note that using this tuning method, Bb is a distinct note from Ab, 24 cents apart. That distance shouldn’t be surprising, because it’s the same distance by which the circle of fifths fails to close when you add a 13th step. So here’s our alternative chromatic scale, using flats instead of sharps (I won’t bother to come up with Greek names):",
+            "plain_text": " 702 cents from F we get a note that falls between A and B, 90 cents above A and 114 cents below B. For the sake of giving it a name in our Greek naming scheme, let’s call it ",
+            "href": null
+          },
+          {
+            "type": "equation",
+            "equation": {
+              "expression": "\\beta^-"
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "\\beta^-",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ", since we’ll be moving in the opposite direction from α. ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ", since we’ll be moving in the opposite direction from α. ",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4295fa8f-f6f5-803e-a2bb-c3b7e7e4a0a3",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Let’s define this note in standard notation. Taking 4 letters away from F, we can that its diatonic name must be some kind of B. The flat sign tells us we’re looking at a note below a natural note. So we’ll call our new note B-flat (Bb). ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Let’s define this note in standard notation. Taking 4 letters away from F, we can that its diatonic name must be some kind of B. The flat sign tells us we’re looking at a note below a natural note. So we’ll call our new note B-flat (Bb). ",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4295fa8f-f6f5-809b-a8a2-c73253a19b85",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Note that using this tuning method, Bb is a distinct note from A#, 24 cents apart. That distance shouldn’t be surprising, because it’s the same distance by which the circle of fifths fails to close when you add a 13th step. ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Note that using this tuning method, Bb is a distinct note from A#, 24 cents apart. That distance shouldn’t be surprising, because it’s the same distance by which the circle of fifths fails to close when you add a 13th step. ",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4295fa8f-f6f5-804d-88ed-d8336d7dd662",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Starting from our diatonic notes, we can drop our original chromatic sharp notes and generate an alternative set, working backwards from F, giving us five new flats in their place:",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Starting from our diatonic notes, we can drop our original chromatic sharp notes and generate an alternative set, working backwards from F, giving us five new flats in their place:",
             "href": null
           }
         ],
@@ -11169,7 +11375,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Bb at 90 cents (90 cent gap)",
+              "content": "Bb: ",
               "link": null
             },
             "annotations": {
@@ -11180,7 +11386,40 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Bb at 90 cents (90 cent gap)",
+            "plain_text": "Bb: ",
+            "href": null
+          },
+          {
+            "type": "equation",
+            "equation": {
+              "expression": "\\beta^-_1"
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "\\beta^-_1",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " at 90 cents (90 cent gap)",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " at 90 cents (90 cent gap)",
             "href": null
           }
         ],
@@ -11319,7 +11558,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Db at 384 cents (114 cent gap)",
+              "content": "Db: ",
               "link": null
             },
             "annotations": {
@@ -11330,7 +11569,40 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Db at 384 cents (114 cent gap)",
+            "plain_text": "Db: ",
+            "href": null
+          },
+          {
+            "type": "equation",
+            "equation": {
+              "expression": "\\epsilon^-_1"
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "\\epsilon^-_1",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " at 384 cents (114 cent gap)",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " at 384 cents (114 cent gap)",
             "href": null
           }
         ],
@@ -11408,7 +11680,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Eb at 588 cents (114 cent gap)",
+              "content": "Eb: ",
               "link": null
             },
             "annotations": {
@@ -11419,7 +11691,40 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Eb at 588 cents (114 cent gap)",
+            "plain_text": "Eb: ",
+            "href": null
+          },
+          {
+            "type": "equation",
+            "equation": {
+              "expression": "\\gamma^-_1"
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "\\gamma^-_1",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " at 588 cents (114 cent gap)",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " at 588 cents (114 cent gap)",
             "href": null
           }
         ],
@@ -11558,7 +11863,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Gb at 882 cents (90 cent gap)",
+              "content": "Gb: ",
               "link": null
             },
             "annotations": {
@@ -11569,7 +11874,40 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Gb at 882 cents (90 cent gap)",
+            "plain_text": "Gb: ",
+            "href": null
+          },
+          {
+            "type": "equation",
+            "equation": {
+              "expression": "\\zeta^-_1"
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "\\zeta^-_1",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " at 882 cents (90 cent gap)",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " at 882 cents (90 cent gap)",
             "href": null
           }
         ],
@@ -11647,7 +11985,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Ab at 1086 cents (90 cent gap)",
+              "content": "Ab: ",
               "link": null
             },
             "annotations": {
@@ -11658,7 +11996,40 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Ab at 1086 cents (90 cent gap)",
+            "plain_text": "Ab: ",
+            "href": null
+          },
+          {
+            "type": "equation",
+            "equation": {
+              "expression": "\\delta^-_1"
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "\\delta^-_1",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " at 1086 cents (90 cent gap)",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " at 1086 cents (90 cent gap)",
             "href": null
           }
         ],
@@ -11736,7 +12107,7 @@
           {
             "type": "text",
             "text": {
-              "content": "When we make a chromatic scale using Pythagorean tuning, we merge the nearly equal flat and sharp pitches into one.",
+              "content": "Toggle between the two versions of the chromatic scale to see that there’s a small difference.",
               "link": null
             },
             "annotations": {
@@ -11747,7 +12118,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "When we make a chromatic scale using Pythagorean tuning, we merge the nearly equal flat and sharp pitches into one.",
+            "plain_text": "Toggle between the two versions of the chromatic scale to see that there’s a small difference.",
             "href": null
           }
         ],
@@ -21022,6 +21393,257 @@
               "color": "default"
             },
             "plain_text": "There are many other scales that can be built besides the diatonic scale, but no other scale is quite so optimal for these things, which turn out to be really useful for writing music.",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "1075fa8f-f6f5-8033-be15-c7b4d9875d2b",
+      "type": "heading_2",
+      "has_children": false,
+      "heading_2": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Keys and modes",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Keys and modes",
+            "href": null
+          }
+        ],
+        "is_toggleable": false,
+        "color": "default"
+      }
+    },
+    {
+      "id": "1605fa8f-f6f5-8067-a8ea-df0e435d2cd6",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "When a particular note of the diatonic scale is chosen as the focal point, music in that scale gains a certain “vibe”. On a basic level, it’s the idea that if you’re writing music using a scale, you usually have one note that is the “home” note of the piece. It’s called the ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "When a particular note of the diatonic scale is chosen as the focal point, music in that scale gains a certain “vibe”. On a basic level, it’s the idea that if you’re writing music using a scale, you usually have one note that is the “home” note of the piece. It’s called the ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "tonic",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": true,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "tonic",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " and it defines the key of a piece. The key ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " and it defines the key of a piece. The key ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "also",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": true,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "also",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " specifies a particular scale. ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " specifies a particular scale. ",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "1605fa8f-f6f5-80bf-b313-dfd7ffca8d25",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "The uneveness of the diatonic scale is one of its most interesting features. Because the diatonic scale has different gap sizes, it sounds different which of these notes is picked to be the tonic.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "The uneveness of the diatonic scale is one of its most interesting features. Because the diatonic scale has different gap sizes, it sounds different which of these notes is picked to be the tonic.",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "10a5fa8f-f6f5-80f7-8ce6-fb9106ab9a5d",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "To put a finer point on it, although we built our diatonic scale starting from α1,  ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "To put a finer point on it, although we built our diatonic scale starting from α1,  ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "musically, ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": true,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "musically, ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "there’s no reason α1 has to be the focal point of a piece. As we saw with the pentatonic scale, picking any of the other 6 notes as the tonic results in different vibes. ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "there’s no reason α1 has to be the focal point of a piece. As we saw with the pentatonic scale, picking any of the other 6 notes as the tonic results in different vibes. ",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4285fa8f-f6f5-80c6-8233-edbf9308aec6",
+      "type": "embed",
+      "has_children": false,
+      "embed": {
+        "caption": [],
+        "url": "https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=7&modes=1&pinned=1&title=Diatonic%20modes"
+      }
+    },
+    {
+      "id": "4285fa8f-f6f5-8058-b3de-f614c9497c60",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Note that when you shift the scale to have β as our base note, it plays the major scale we’re all familiar with.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Note that when you shift the scale to have β as our base note, it plays the major scale we’re all familiar with.",
             "href": null
           }
         ],
@@ -35233,6 +35855,29 @@
             "color": "default"
           },
           "plain_text": " frequency ratio, or 700 cents.",
+          "href": null
+        }
+      ],
+      "block": "1105fa8ff6f580a6936cfd07ceee277b"
+    },
+    "4295fa8ff6f5807c9b15001c84fd38d0": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "It’s a bit unfortunate that the intervals are named by the number of steps they span, rather than the number of steps it takes to get from the bottom note of the interval to the top note. But what can ya do?",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "It’s a bit unfortunate that the intervals are named by the number of steps they span, rather than the number of steps it takes to get from the bottom note of the interval to the top note. But what can ya do?",
           "href": null
         }
       ],
