@@ -115,7 +115,15 @@
   pointer-events: none;
 }
 
-/* Bare: the notes on their own, the line, its ticks and its values fading away. */
+/* Bare: the notes on their own, the line, its ticks and its values fading
+   away, as the arcs rise into its place and the view shrinks to match. */
+.number-line,
+.number-line-gaps {
+  transition:
+    height 400ms ease,
+    transform 400ms ease;
+}
+
 .number-line-axis,
 .number-line-axis-arrow,
 .number-line-tick,
@@ -131,6 +139,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .number-line,
+  .number-line-gaps,
   .number-line-axis,
   .number-line-axis-arrow,
   .number-line-tick,

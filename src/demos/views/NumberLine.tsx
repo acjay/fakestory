@@ -149,6 +149,10 @@ export function NumberLine({
 
   const valuesBottom = LINE_Y + 20 + (valueRows.includes(1) ? STAGGER : 0);
   const arcTop = valuesBottom + 12;
+
+  // Bare, the arcs rise into the line's space, just under the notes, and the
+  // view shrinks by as much, so no gap is left where the line was.
+  const bareRise = bare ? arcTop - LINE_Y : 0;
   const hasArcs = Boolean(gaps) || moves.length > 0 || reserveMoveSpace;
   const twoLineGaps = gaps?.some((gap) => gap.includes('\n')) ?? false;
   const height = hasArcs
@@ -168,6 +172,9 @@ export function NumberLine({
         width={width}
         height={height}
         viewBox={`0 0 ${width} ${height}`}
+        // Shrinking crops the bottom, rather than scaling the drawing down.
+        style={{ height: height - bareRise }}
+        preserveAspectRatio="xMinYMin slice"
         role="group"
         aria-label={label}
       >
@@ -211,30 +218,32 @@ export function NumberLine({
           points={`${width - AXIS_END},${LINE_Y} ${width - AXIS_END - ARROW_LENGTH},${LINE_Y - ARROW_HALF_WIDTH} ${width - AXIS_END - ARROW_LENGTH},${LINE_Y + ARROW_HALF_WIDTH}`}
         />
 
-        {/* Gap arcs, from each note to the next, under the line. */}
-        {gaps &&
-          marks.slice(0, -1).map((mark, i) => {
-            const from = x(mark.position) + 4;
-            const to = x(marks[i + 1].position) - 4;
-            const middle = (from + to) / 2;
+        {/* Gap arcs, from each note to the next, under the line (or rising into its place). */}
+        <g className="number-line-gaps" style={{ transform: `translateY(${-bareRise}px)` }}>
+          {gaps &&
+            marks.slice(0, -1).map((mark, i) => {
+              const from = x(mark.position) + 4;
+              const to = x(marks[i + 1].position) - 4;
+              const middle = (from + to) / 2;
 
-            return (
-              <g key={`gap-${mark.id}`} aria-hidden="true">
-                <path
-                  className="number-line-arc"
-                  d={`M ${from},${arcTop} Q ${middle},${arcTop + 26} ${to},${arcTop}`}
-                  markerEnd={`url(#${arrowId})`}
-                />
-                <text className="number-line-gap" x={middle} y={arcTop + 30 + gapRows[i] * STAGGER}>
-                  {gaps[i].split('\n').map((line, row) => (
-                    <tspan key={row} x={middle} dy={row === 0 ? 0 : GAP_LINE_HEIGHT}>
-                      {line}
-                    </tspan>
-                  ))}
-                </text>
-              </g>
-            );
-          })}
+              return (
+                <g key={`gap-${mark.id}`} aria-hidden="true">
+                  <path
+                    className="number-line-arc"
+                    d={`M ${from},${arcTop} Q ${middle},${arcTop + 26} ${to},${arcTop}`}
+                    markerEnd={`url(#${arrowId})`}
+                  />
+                  <text className="number-line-gap" x={middle} y={arcTop + 30 + gapRows[i] * STAGGER}>
+                    {gaps[i].split('\n').map((line, row) => (
+                      <tspan key={row} x={middle} dy={row === 0 ? 0 : GAP_LINE_HEIGHT}>
+                        {line}
+                      </tspan>
+                    ))}
+                  </text>
+                </g>
+              );
+            })}
+        </g>
 
         {/* Move arcs: from the note a new note came from, to where it is now. */}
         {moves.map((move) => {
