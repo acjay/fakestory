@@ -136,7 +136,13 @@
   color: var(--demo-muted);
 }
 
-.scale-generator-table td.is-off {
+.scale-generator-table td.is-off,
+.scale-offset {
   color: var(--demo-error);
   font-weight: 600;
+}
+
+/* Its tooltip says what the difference means. */
+.scale-offset {
+  cursor: help;
 }

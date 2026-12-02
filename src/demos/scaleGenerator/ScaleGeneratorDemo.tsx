@@ -579,32 +579,62 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
             <ScrollBox className="scale-generator-table-scroll">
               <table className="scale-generator-table scale-generator-notes">
                 <thead>
-                  <tr>
-                    <th scope="col">Note</th>
-                    <th scope="col">Gap</th>
-                    {isAnchorFixed && <th scope="col">From start</th>}
-                    <th scope="col">Difference</th>
-                  </tr>
+                  {isAnchorFixed ? (
+                    <tr>
+                      <th scope="col">Note</th>
+                      <th scope="col">Gap from start</th>
+                      <th scope="col">Gap from previous</th>
+                    </tr>
+                  ) : (
+                    <tr>
+                      <th scope="col">Note</th>
+                      <th scope="col">Gap</th>
+                      <th scope="col">Difference</th>
+                    </tr>
+                  )}
                 </thead>
                 <tbody>
                   {diatonicScale.map(({ note, cents }, index) => {
                     const gap = index === 0 ? null : cents - diatonicScale[index - 1].cents;
                     const difference = Math.round(cents - NORMAL_DIATONIC[index]);
+                    const noteName = (
+                      <th scope="row">
+                        <span className="scale-note-swatch" style={{ background: note.color.css }} aria-hidden="true" />
+                        <MathText text={note.label} />
+                      </th>
+                    );
+
+                    // With anchor=fixed: each gap, from the start and from the note before, with how far
+                    // it is from Pythagorean tuning beside it, where it differs.
+                    if (isAnchorFixed) {
+                      const pythagoreanGap = index === 0 ? 0 : NORMAL_DIATONIC[index] - NORMAL_DIATONIC[index - 1];
+                      const gapDifference = gap === null ? 0 : Math.round(gap - pythagoreanGap);
+                      return (
+                        <tr key={index}>
+                          {noteName}
+                          <td>
+                            {Math.round(cents)}
+                            <Offset
+                              cents={difference}
+                              title={`The ${ordinal(index + 1)} note is now ${Math.abs(difference)} cents ${difference < 0 ? 'lower' : 'higher'} than in Pythagorean tuning`}
+                            />
+                          </td>
+                          <td>
+                            {gap === null ? '–' : Math.round(gap)}
+                            <Offset
+                              cents={gapDifference}
+                              title={`The gap between the ${ordinal(index)} and ${ordinal(index + 1)} note is now ${Math.abs(gapDifference)} cents ${gapDifference < 0 ? 'narrower' : 'wider'} than in Pythagorean tuning`}
+                            />
+                          </td>
+                        </tr>
+                      );
+                    }
+
                     return (
                       <tr key={index}>
-                        <th scope="row">
-                          <span
-                            className="scale-note-swatch"
-                            style={{ background: note.color.css }}
-                            aria-hidden="true"
-                          />
-                          <MathText text={note.label} />
-                        </th>
+                        {noteName}
                         <td>{gap === null ? '–' : Math.round(gap)}</td>
-                        {isAnchorFixed && <td>{Math.round(cents)}</td>}
-                        <td className={difference === 0 ? 'is-zero' : 'is-off'}>
-                          {difference > 0 ? `+${difference}` : difference < 0 ? `−${-difference}` : '0'}
-                        </td>
+                        <td className={difference === 0 ? 'is-zero' : 'is-off'}>{signed(difference)}</td>
                       </tr>
                     );
                   })}
@@ -613,7 +643,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
             </ScrollBox>
             <p className="scale-generator-note">
               {isAnchorFixed
-                ? 'Gap: from the note before. From start: from the scale’s starting note. Difference: from start, compared with Pythagorean tuning, our original diatonic scale.'
+                ? 'In parentheses: how far each differs from Pythagorean tuning, our original diatonic scale.'
                 : 'Difference: from our original diatonic scale.'}
             </p>
           </div>
@@ -760,6 +790,29 @@ function notesColumns<T>(rows: T[], slots: number): { rows: T[]; toCome: number 
     const columnRows = rows.slice(index * perColumn, (index + 1) * perColumn);
     return { rows: columnRows, toCome: perColumn - columnRows.length };
   });
+}
+
+/** A difference in cents with its sign, e.g. "+23", "−23" or "0". */
+function signed(cents: number): string {
+  return cents > 0 ? `+${cents}` : cents < 0 ? `−${-cents}` : '0';
+}
+
+/** How far a number in the table is from Pythagorean tuning, e.g. "(−23)", or nothing if it isn't. */
+function Offset({ cents, title }: { cents: number; title: string }) {
+  if (cents === 0) {
+    return null;
+  }
+  return (
+    <span className="scale-offset" title={title}>
+      {' '}
+      ({signed(cents)})
+    </span>
+  );
+}
+
+/** 1 → "1st", 2 → "2nd", 3 → "3rd", 4 → "4th": the scale's notes, up to the 8th. */
+function ordinal(n: number): string {
+  return `${n}${{ 1: 'st', 2: 'nd', 3: 'rd' }[n] ?? 'th'}`;
 }
 
 /** The usual diatonic scale, in cents above its first note, to compare with. */
