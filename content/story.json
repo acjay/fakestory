@@ -2,34 +2,6 @@
   "title": "The Fake Story of Music",
   "blocks": [
     {
-      "id": "4295fa8f-f6f5-809a-897c-d14a5bb1528a",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "Uh, my new idea is I want to make some demos for the notation section. Um, so the first one will be I want to make a demo that shows how the circle of fifths, the circle of perfect fifths, counts both diatonic notes and chromatic notes. And I think, unlike what we've done before, instead of thinking in, uh, fixed terms of sense, we want.",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "Uh, my new idea is I want to make some demos for the notation section. Um, so the first one will be I want to make a demo that shows how the circle of fifths, the circle of perfect fifths, counts both diatonic notes and chromatic notes. And I think, unlike what we've done before, instead of thinking in, uh, fixed terms of sense, we want.",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
       "id": "14a5fa8f-f6f5-8026-bd41-e7e8ce804112",
       "type": "paragraph",
       "has_children": false,
