@@ -372,9 +372,10 @@ describe('the diatonic scale from any chromatic note', () => {
 
     expect(html).toContain('Diatonic scale starting note');
     expect(html).not.toContain('Chromatic base note');
-    expect(html).toContain('<th scope="col">Gap from start</th><th scope="col">Gap from previous</th>');
-    expect(html).toContain('<td>1200</td>'); // the octave above the start, as in Pythagorean tuning
-    expect(html).not.toContain('scale-offset'); // from α, nothing differs
+    expect(html).toContain('<th scope="col">Gap from start</th>');
+    expect(html).toContain('<td class="scale-gap">1200</td>'); // the octave above the start, as in Pythagorean tuning
+    expect(html).toContain('<th scope="col">Gap from previous</th>');
+    expect(html).not.toContain('scale-offset is-off'); // from α, nothing differs
   });
 
   it('with anchor=fixed, marks where a note and its gap differ from Pythagorean tuning', () => {

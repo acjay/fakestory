@@ -136,13 +136,25 @@
   color: var(--demo-muted);
 }
 
-.scale-generator-table td.is-off,
-.scale-offset {
+.scale-generator-table td.is-off {
   color: var(--demo-error);
   font-weight: 600;
 }
 
-/* Its tooltip says what the difference means. */
-.scale-offset {
+/* A gap and its difference from Pythagorean tuning, side by side: the
+   numbers right-aligned in their own columns, close together. */
+.scale-generator-table td.scale-gap {
+  padding-right: 4px;
+}
+
+.scale-generator-table .scale-offset,
+.scale-generator-table .scale-offset-head {
+  padding-left: 4px;
+  min-width: 3.2em;
+}
+
+/* Their tooltips say what the difference means. */
+.scale-generator-table td.scale-offset.is-off,
+.scale-generator-table .scale-offset-head {
   cursor: help;
 }
