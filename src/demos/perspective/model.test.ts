@@ -8,6 +8,11 @@ describe('a change in perspective', () => {
     expect(CHROMATIC_EXTRAS.map((note) => note.name)).toEqual(['θ1', 'κ1', 'μ1', 'ι1', 'λ1'].sort(byCents));
   });
 
+  it('adds α2 first, then the other notes a fifth at a time', () => {
+    expect(STAGES[1].added.map((note) => note.name)).toEqual(['α2', 'β1', 'γ1', 'δ1', 'ε1', 'ζ1', 'η1']);
+    expect(STAGES[2].added.map((note) => note.name)).toEqual(['θ1', 'ι1', 'κ1', 'λ1', 'μ1']);
+  });
+
   it('puts one chromatic note inside each whole step, and none inside a half step', () => {
     const steps = stepGaps();
 

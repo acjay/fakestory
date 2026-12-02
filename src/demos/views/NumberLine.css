@@ -165,6 +165,12 @@
   fill: var(--number-line-faded);
 }
 
+/* Their names faded too, so the notes in color stand out. */
+.number-line-note-faded .number-line-label {
+  fill: var(--demo-muted);
+  opacity: 0.6;
+}
+
 /* New notes and arcs fade in, after any delay set on them, so a step's new
    notes can arrive one after another. */
 .number-line-entering {

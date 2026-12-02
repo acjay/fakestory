@@ -1,8 +1,10 @@
 /**
  * A change in perspective: from one note to a diatonic scale of whole and
  * half steps, in four steps on the number line. Step 1 shows α1. Step 2 adds
- * the diatonic scale's other notes and α2, one after another, each gap
- * measured in cents. Step 3 adds the chromatic scale's five more, in gray.
+ * α2, then the diatonic scale's other notes a fifth at a time (β, γ, δ…),
+ * one after another, each gap measured in cents. Step 3 adds the chromatic
+ * scale's five more, likewise, in gray and without their cents. Every step
+ * after the first plays the diatonic scale.
  * Step 4 numbers the diatonic notes 1 to 8, labels each gap a whole step or
  * a half step, and lets the number line fade away; the gray notes stay, but
  * nameless, as placeholders.
@@ -24,9 +26,6 @@ const NOTE_MS = 450;
 
 /** The time between new notes appearing, one after another. */
 const ENTER_STAGGER_MS = 180;
-
-/** What the play button plays, at each step. */
-const PLAY_LABELS = ['▶ Play α1', '▶ Play the diatonic scale', '▶ Play the chromatic scale', '▶ Play the scale'];
 
 export function PerspectiveDemo({ params, title }: { params: URLSearchParams; title: string }) {
   const [captions] = useState(() => captionsFromParams(params));
@@ -52,7 +51,8 @@ export function PerspectiveDemo({ params, title }: { params: URLSearchParams; ti
     id: note.name,
     label: labelOf(note),
     position: note.cents,
-    value: `${Math.round(note.cents)}¢`,
+    // The chromatic notes without their cents: the diatonic scale's are what matter here.
+    value: isChromatic(note) ? '' : `${Math.round(note.cents)}¢`,
     color: note.color,
     isFaded: isChromatic(note),
     enterDelay: enterDelay(note),
@@ -67,8 +67,8 @@ export function PerspectiveDemo({ params, title }: { params: URLSearchParams; ti
   }
 
   function playNotes() {
-    // As steps, the diatonic scale; otherwise, every note shown.
-    const notes = asSteps ? SCALE : stage.notes;
+    // α1 alone at first, then the diatonic scale, even once the chromatic notes are in.
+    const notes = step === 0 ? stage.notes : SCALE;
 
     timers.current.splice(0).forEach(clearTimeout);
     notes.forEach((note, index) => {
@@ -103,7 +103,7 @@ export function PerspectiveDemo({ params, title }: { params: URLSearchParams; ti
 
       <div className="demo-toolbar">
         <button type="button" className="demo-primary" onClick={playNotes}>
-          {PLAY_LABELS[step]}
+          {step === 0 ? '▶ Play α1' : '▶ Play the diatonic scale'}
         </button>
         <p className="demo-status" role="status">
           {playing?.text ?? ''}

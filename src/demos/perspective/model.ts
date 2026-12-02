@@ -18,17 +18,24 @@ export type ScaleNote = {
   /** Cents above α1. */
   cents: number;
   color: PitchColor;
+
+  /** How many fifths above α it is, folded into an octave: β is 1, γ 2, and so on; α2 is 0. */
+  fifths: number;
 };
 
 /** A note in octave 1, from its pitch class. */
-const inOctaveOne = ({ name, cents }: { name: string; cents: number }) => ({ name: `${name}1`, cents });
+const inOctaveOne = ({ name, cents, index }: { name: string; cents: number; index: number }) => ({
+  name: `${name}1`,
+  cents,
+  fifths: index,
+});
 
 /** The diatonic scale from α1 up to α2, in order of pitch. */
 export const SCALE: ScaleNote[] = [
   ...pythagoreanPitchClasses(7)
     .sort((a, b) => a.cents - b.cents)
     .map(inOctaveOne),
-  { name: 'α2', cents: 1200 },
+  { name: 'α2', cents: 1200, fifths: 0 },
 ].map((note, index) => ({ ...note, number: String(index + 1), color: colorForCents(note.cents % 1200) }));
 
 /** The chromatic scale's five other notes, the next five fifths (θ to μ), in order of pitch. */
@@ -46,7 +53,7 @@ export type Stage = {
   /** The notes on the line, in order of pitch. */
   notes: ScaleNote[];
 
-  /** The notes new in this step, which appear one after another. */
+  /** The notes new in this step, which appear one after another, in this order. */
   added: ScaleNote[];
 
   /** The chromatic notes are drawn in gray. */
@@ -58,10 +65,15 @@ export type Stage = {
 
 export const STAGES: Stage[] = [
   { notes: [SCALE[0]], added: [], showsChromatic: false, asSteps: false },
-  { notes: SCALE, added: SCALE.slice(1), showsChromatic: false, asSteps: false },
-  { notes: ALL_NOTES, added: CHROMATIC_EXTRAS, showsChromatic: true, asSteps: false },
+  { notes: SCALE, added: [SCALE.at(-1)!, ...byFifths(SCALE.slice(1, -1))], showsChromatic: false, asSteps: false },
+  { notes: ALL_NOTES, added: byFifths(CHROMATIC_EXTRAS), showsChromatic: true, asSteps: false },
   { notes: ALL_NOTES, added: [], showsChromatic: true, asSteps: true },
 ];
+
+/** Notes in the order the story generates them: a fifth at a time, β, γ, δ and on. */
+function byFifths(notes: ScaleNote[]): ScaleNote[] {
+  return [...notes].sort((a, b) => a.fifths - b.fifths);
+}
 
 /** Gaps bigger than this are whole steps; the rest, half steps. Ours are 204 and 90 cents. */
 const HALF_STEP_LIMIT = 150;

@@ -323,7 +323,7 @@ export function NumberLine({
               style={mark.enterDelay !== undefined ? { animationDelay: `${mark.enterDelay}ms` } : undefined}
               role="button"
               tabIndex={0}
-              aria-label={`${mark.label || 'A note'}, ${mark.value.replace('¢', ' cents')}`}
+              aria-label={[mark.label || 'A note', mark.value.replace('¢', ' cents')].filter(Boolean).join(', ')}
               aria-pressed={isPlaying}
               onClick={(event) => activate(mark, event)}
               onKeyDown={(event) => {
