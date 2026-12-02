@@ -2,8 +2,6 @@
 
 # The Fake Story of Music
 
-Uh, my new idea is I want to make some demos for the notation section. Um, so the first one will be I want to make a demo that shows how the circle of fifths, the circle of perfect fifths, counts both diatonic notes and chromatic notes. And I think, unlike what we've done before, instead of thinking in, uh, fixed terms of sense, we want.
-
 If, like me, you love music and you need to know the *why’s* behind everything, maybe you have wondered:
 
 - Where does our system of major and minor system come from?
