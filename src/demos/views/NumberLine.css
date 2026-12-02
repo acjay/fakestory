@@ -114,3 +114,27 @@
   stroke-width: 3;
   pointer-events: none;
 }
+
+/* Bare: the notes on their own, the line, its ticks and its values fading away. */
+.number-line-axis,
+.number-line-axis-arrow,
+.number-line-tick,
+.number-line-value {
+  transition: opacity 400ms ease;
+}
+
+.number-line.is-bare .number-line-axis,
+.number-line.is-bare .number-line-axis-arrow,
+.number-line.is-bare .number-line-tick,
+.number-line.is-bare .number-line-value {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .number-line-axis,
+  .number-line-axis-arrow,
+  .number-line-tick,
+  .number-line-value {
+    transition: none;
+  }
+}

@@ -22,6 +22,7 @@ import { KeyboardDemo } from './keyboard/KeyboardDemo';
 import { ModeExcerptsDemo } from './modeExcerpts/ModeExcerptsDemo';
 import { NoteButtonsDemo } from './noteButtons/NoteButtonsDemo';
 import { NumberLineDemo } from './numberLine/NumberLineDemo';
+import { PerspectiveDemo } from './perspective/PerspectiveDemo';
 import { PureToneDemo } from './pureTone/PureToneDemo';
 import { ScaleGeneratorDemo } from './scaleGenerator/ScaleGeneratorDemo';
 import { withExamples } from '../regex';
@@ -179,6 +180,21 @@ export const DEMOS: Record<string, DemoEntry> = {
       { name: 'Home note as a drone', query: 'home=drone' },
     ],
     Component: ModeExcerptsDemo,
+  },
+
+  'change-in-perspective': {
+    title: 'A change in perspective',
+    description:
+      'The diatonic scale two ways: first its notes by name on the number line, each gap in cents; then numbered 1 to 8, each gap a whole step or a half step, the number line gone.',
+    parameters: [
+      {
+        name: 'captions',
+        values: 'two captions, separated by |',
+        description: 'What each step says, instead of the default captions.',
+      },
+    ],
+    variants: [],
+    Component: PerspectiveDemo,
   },
 
   'base-tone': {

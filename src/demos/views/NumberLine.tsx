@@ -40,8 +40,18 @@ type Props = {
   /** The positions of the line's two ends. */
   domain: [number, number];
 
-  /** Labels for the gap from each mark to the next, e.g. "+204¢"; one fewer than the marks. Omit for no arcs. */
+  /**
+   * Labels for the gap from each mark to the next, e.g. "+204¢"; one fewer
+   * than the marks. A label can take two lines, split with "\n", e.g.
+   * "Whole\nstep". Omit for no arcs.
+   */
   gaps?: string[];
+
+  /**
+   * The notes on their own, without the line: its axis, ticks and values
+   * fade away, and the notes and arcs stay where they are.
+   */
+  bare?: boolean;
 
   /**
    * Arcs from one position to another, labeled with the interval: how a
@@ -95,8 +105,11 @@ const MIN_SPACING = 36;
 /** Width of the line before it's measured (e.g. when rendered on the server). */
 const DEFAULT_WIDTH = 600;
 
-/** Roughly how wide a label is, in pixels, at the line's 12px text. */
-const labelWidth = (text: string) => text.length * 6.5 + 2;
+/** Roughly how wide a label is, in pixels, at the line's 12px text: its longest line. */
+const labelWidth = (text: string) => Math.max(...text.split('\n').map((line) => line.length)) * 6.5 + 2;
+
+/** The space between a gap label's lines, in pixels. */
+const GAP_LINE_HEIGHT = 14;
 
 /** Lower rows for labels that would overlap their neighbor's, in pixels. */
 const STAGGER = 14;
@@ -105,6 +118,7 @@ export function NumberLine({
   marks,
   domain,
   gaps,
+  bare = false,
   moves = [],
   reserveMoveSpace = false,
   band,
@@ -136,7 +150,10 @@ export function NumberLine({
   const valuesBottom = LINE_Y + 20 + (valueRows.includes(1) ? STAGGER : 0);
   const arcTop = valuesBottom + 12;
   const hasArcs = Boolean(gaps) || moves.length > 0 || reserveMoveSpace;
-  const height = hasArcs ? arcTop + 46 + (gapRows.includes(1) ? STAGGER : 0) : valuesBottom + 16;
+  const twoLineGaps = gaps?.some((gap) => gap.includes('\n')) ?? false;
+  const height = hasArcs
+    ? arcTop + 46 + (gapRows.includes(1) ? STAGGER : 0) + (twoLineGaps ? GAP_LINE_HEIGHT : 0)
+    : valuesBottom + 16;
 
   const activate = (mark: LineMark, event: MouseEvent | KeyboardEvent) => {
     event.preventDefault();
@@ -147,7 +164,7 @@ export function NumberLine({
     // Scrolls sideways on narrow screens rather than shrinking the labels past reading.
     <div className="number-line-scroll" ref={containerRef}>
       <svg
-        className="number-line"
+        className={`number-line${bare ? ' is-bare' : ''}`}
         width={width}
         height={height}
         viewBox={`0 0 ${width} ${height}`}
@@ -209,7 +226,11 @@ export function NumberLine({
                   markerEnd={`url(#${arrowId})`}
                 />
                 <text className="number-line-gap" x={middle} y={arcTop + 30 + gapRows[i] * STAGGER}>
-                  {gaps[i]}
+                  {gaps[i].split('\n').map((line, row) => (
+                    <tspan key={row} x={middle} dy={row === 0 ? 0 : GAP_LINE_HEIGHT}>
+                      {line}
+                    </tspan>
+                  ))}
                 </text>
               </g>
             );
