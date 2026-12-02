@@ -41,6 +41,6 @@ describe('link preview tags', () => {
   it('cut a first sentence that runs on, at a word', () => {
     const long = 'word '.repeat(80).trim() + '.';
 
-    expect(firstSentence(long)).toMatch(/^(word ){59}word…$/);
+    expect(firstSentence(long)).toMatch(/^(?:word ){59}word…$/);
   });
 });

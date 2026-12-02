@@ -7,7 +7,7 @@
  */
 
 import { DEFAULT_BASE_FREQUENCY, ratioToCents } from './pitch';
-import { DOWN, GREEK_NAMES, pythagoreanPitchClass, type PitchClass } from './pitchClasses';
+import { GREEK_NAMES, pythagoreanPitchClass, type PitchClass } from './pitchClasses';
 
 /** The home octave, which contains the base frequency. */
 export const HOME_OCTAVE = 1;
@@ -47,11 +47,12 @@ export function noteFrequency(n: Note, baseFrequency = DEFAULT_BASE_FREQUENCY): 
  * Used by the story's notes and demo URLs. Returns null for anything else.
  */
 export function parseNote(name: string): Note | null {
-  const match = name.match(new RegExp(`^(\\p{Script=Greek})(${DOWN}?)(-?\\d+)$`, 'u'));
-  const index = match ? GREEK_NAMES.indexOf(match[1]) : -1;
+  // A superscript minus (DOWN in pitchClasses.ts) marks a pitch class counted down from α: "β⁻1".
+  const match = name.match(/^(?<letter>\p{Script=Greek})(?<down>⁻?)(?<octave>-?\d+)$/u)?.groups;
+  const index = match ? GREEK_NAMES.indexOf(match.letter) : -1;
   if (!match || index === -1) {
     return null;
   }
 
-  return note(pythagoreanPitchClass(match[2] ? -index : index), Number(match[3]));
+  return note(pythagoreanPitchClass(match.down ? -index : index), Number(match.octave));
 }

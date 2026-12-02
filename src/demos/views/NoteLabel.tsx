@@ -13,7 +13,10 @@ import { greekLetterTitle } from '../../greekLetters';
 import 'katex/dist/katex.min.css';
 
 export function NoteLabel({ name, ...text }: { name: string } & SVGProps<SVGTextElement>) {
-  const [, letter, octave] = name.match(/^(\p{Script=Greek})(\d*)$/u) ?? [null, name, ''];
+  const { letter, octave } = name.match(/^(?<letter>\p{Script=Greek})(?<octave>\d*)$/u)?.groups ?? {
+    letter: name,
+    octave: '',
+  };
 
   return (
     <text {...text}>

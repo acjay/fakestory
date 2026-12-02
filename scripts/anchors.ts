@@ -42,8 +42,8 @@ export type MarkdownAnchor = {
   occurrence: number;
 };
 
-const SPAN_TAG = /<(\/?)span\b([^>]*)>/g;
-const DISCUSSION_URLS_ATTRIBUTE = /\bdiscussion-urls="([^"]*)"/;
+const SPAN_TAG = /<(?<slash>\/?)span\b(?<attributes>[^>]*)>/g;
+const DISCUSSION_URLS_ATTRIBUTE = /\bdiscussion-urls="(?<urls>[^"]*)"/;
 
 export function findAnchors(markdown: string): MarkdownAnchor[] {
   const anchors: MarkdownAnchor[] = [];
@@ -53,7 +53,8 @@ export function findAnchors(markdown: string): MarkdownAnchor[] {
   const open: { attributes: string; tagStart: number; contentStart: number }[] = [];
 
   for (const match of markdown.matchAll(SPAN_TAG)) {
-    const [tag, slash, attributes] = match;
+    const [tag] = match;
+    const { slash, attributes } = match.groups!;
 
     if (!slash) {
       open.push({ attributes, tagStart: match.index, contentStart: match.index + tag.length });
@@ -61,7 +62,7 @@ export function findAnchors(markdown: string): MarkdownAnchor[] {
     }
 
     const opener = open.pop();
-    const urls = opener?.attributes.match(DISCUSSION_URLS_ATTRIBUTE)?.[1];
+    const urls = opener?.attributes.match(DISCUSSION_URLS_ATTRIBUTE)?.groups?.urls;
     if (!opener || !urls) {
       continue;
     }
@@ -88,12 +89,12 @@ export function findAnchors(markdown: string): MarkdownAnchor[] {
 
 /** Parse `discussion://PAGE/BLOCK/DISCUSSION`. */
 function parseDiscussionUrl(url: string): { blockId: string; discussionId: string } | null {
-  const match = url.trim().match(/^discussion:\/\/([^/]+)\/([^/]+)\/([^/]+)$/);
-  if (!match) {
+  const match = url.trim().match(/^discussion:\/\/(?<page>[^/]+)\/(?<block>[^/]+)\/(?<discussion>[^/]+)$/);
+  if (!match?.groups) {
     return null;
   }
 
-  return { blockId: normalizeId(match[2]), discussionId: normalizeId(match[3]) };
+  return { blockId: normalizeId(match.groups.block), discussionId: normalizeId(match.groups.discussion) };
 }
 
 /**
@@ -119,7 +120,7 @@ function paragraphStart(markdown: string, index: number): number {
 export function markdownToPlainText(markdown: string): string {
   const withoutMarkup = markdown
     // Links keep their text: [text](url) → text
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\[(?<text>[^\]]*)\]\([^)]*\)/g, '$<text>')
     // Tags (<span>, <b>, <mention>, …) are dropped; their contents stay.
     .replace(/<[^>]+>/g, '');
 

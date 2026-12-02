@@ -6,6 +6,7 @@
  */
 
 import type { ReactNode } from 'react';
+import { replaceMatches } from './regex';
 
 /** The Greek alphabet, in order. */
 const LETTER_NAMES = [
@@ -107,9 +108,12 @@ export function katexWithGreekLetterTitles(html: string): string {
     return html;
   }
 
-  const visible = html
-    .slice(visibleStart)
-    .replace(/>([^<]+)</g, (_, text: string) => `>${text.replace(GREEK_LETTER, titledLetterHtml)}<`);
+  // Text between tags: ">α1<".
+  const visible = replaceMatches(
+    html.slice(visibleStart),
+    />(?<text>[^<]+)</g,
+    ({ text = '' }) => `>${text.replace(GREEK_LETTER, titledLetterHtml)}<`,
+  );
 
   return html.slice(0, visibleStart) + visible;
 }

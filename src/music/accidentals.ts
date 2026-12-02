@@ -5,8 +5,10 @@
  * counts: "Ab" becomes A♭, but "Abe", "Bbb" and "C##" are left alone.
  */
 
-const ACCIDENTAL = /(?<![\p{L}\p{N}_])([A-G])([b#])(?![\p{L}\p{N}_#])/gu;
+import { replaceMatches } from '../regex.ts';
+
+const ACCIDENTAL = /(?<![\p{L}\p{N}_])(?<letter>[A-G])(?<sign>[b#])(?![\p{L}\p{N}_#])/gu;
 
 export function withAccidentals(text: string): string {
-  return text.replace(ACCIDENTAL, (_, letter: string, sign: string) => `${letter}${sign === '#' ? '♯' : '♭'}`);
+  return replaceMatches(text, ACCIDENTAL, ({ letter, sign }) => `${letter}${sign === '#' ? '♯' : '♭'}`);
 }

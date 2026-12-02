@@ -269,7 +269,7 @@ function renderEmbed(data: Record<string, unknown>): string {
     return `Embed: <${url}>`;
   }
 
-  const demo = parsed.pathname.match(/^\/demos\/([^/]+)\/?$/)?.[1];
+  const demo = parsed.pathname.match(/^\/demos\/(?<slug>[^/]+)\/?$/)?.groups?.slug;
   if (!demo) {
     return `Embed: <${url}>`;
   }
@@ -348,7 +348,11 @@ function renderSameFormat(runs: RichText[]): string {
 
   // Markers must touch the text: "** bold**" isn't bold. So surrounding
   // spaces go outside them.
-  const [, leading, core, trailing] = raw.match(/^(\s*)([\s\S]*?)(\s*)$/) ?? ['', '', raw, ''];
+  const { leading, core, trailing } = raw.match(/^(?<leading>\s*)(?<core>[\s\S]*?)(?<trailing>\s*)$/)?.groups ?? {
+    leading: '',
+    core: raw,
+    trailing: '',
+  };
   if (core === '') {
     return raw;
   }
@@ -390,7 +394,11 @@ function escapeText(text: string): string {
 function escapeLineStart(text: string): string {
   return text
     .split('<br>')
-    .map((line) => line.replace(/^(\s*)([#+-]|=+$)/, '$1\\$2').replace(/^(\s*\d+)([.)])(\s)/, '$1\\$2$3'))
+    .map((line) =>
+      line
+        .replace(/^(?<indent>\s*)(?<marker>[#+-]|=+$)/, '$<indent>\\$<marker>')
+        .replace(/^(?<number>\s*\d+)(?<marker>[.)])(?<space>\s)/, '$<number>\\$<marker>$<space>'),
+    )
     .join('<br>');
 }
 

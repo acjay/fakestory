@@ -225,6 +225,9 @@ export function tunesFromParams(params: URLSearchParams): Tune[] {
 /** Our diatonic scale's letters, in order of pitch from α: its degrees, 0 to 6. */
 const DIATONIC_DEGREES = ['α', 'γ', 'ε', 'η', 'β', 'δ', 'ζ'];
 
+/** A note's name: its Greek letter, then its octave, e.g. "ε2". */
+const NOTE_NAME = /^(?<letter>\p{Script=Greek})(?<octave>-?\d+)$/u;
+
 /**
  * A note of a tune, moved into another version of the diatonic scale: the
  * same scale degree and octave (counting from α1, as the tune is written),
@@ -245,7 +248,7 @@ export function tuneNoteInScale<T>(
   keyDegree: number,
   { transposedFrom = null }: { transposedFrom?: number | null } = {},
 ): { note: T; cents: number } | null {
-  const [, letter, octave] = name.match(/^(\p{Script=Greek})(-?\d+)$/u) ?? [];
+  const { letter, octave } = name.match(NOTE_NAME)?.groups ?? {};
   const degree = DIATONIC_DEGREES.indexOf(letter);
   if (degree === -1) {
     return null;
@@ -268,7 +271,7 @@ export function tuneNote<T extends { label: string; cents: number }>(
   name: string,
   scale: T[],
 ): { note: T; cents: number } | null {
-  const [, letter, octave] = name.match(/^(\p{Script=Greek})(-?\d+)$/u) ?? [];
+  const { letter, octave } = name.match(NOTE_NAME)?.groups ?? {};
   const note = scale.find((candidate) => candidate.label === letter);
   return note ? { note, cents: note.cents + (Number(octave) - 1) * 1200 } : null;
 }

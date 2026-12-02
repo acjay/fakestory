@@ -10,12 +10,11 @@ const UNCHANGED = new Set(['series', 'species']);
 
 /** A phrase with its last word in the singular, e.g. "perfect fifths" → "perfect fifth". */
 export function singular(phrase: string): string {
-  const match = phrase.match(/^(.*?)(\p{L}+)$/u);
+  const match = phrase.match(/^(?<start>.*?)(?<word>\p{L}+)$/u)?.groups;
   if (!match) {
     return phrase;
   }
-  const [, start, word] = match;
-  return start + singularWord(word);
+  return match.start + singularWord(match.word);
 }
 
 function singularWord(word: string): string {
@@ -29,11 +28,11 @@ function singularWord(word: string): string {
     return `${word.slice(0, -3)}${word.at(-3) === 'I' ? 'Y' : 'y'}`;
   }
   // pitches, boxes, passes → pitch, box, pass
-  if (/(ch|sh|x|z|ss)es$/.test(lower)) {
+  if (/(?:ch|sh|x|z|ss)es$/.test(lower)) {
     return word.slice(0, -2);
   }
   // fifths → fifth, but not bass, chorus or thesis
-  if (/s$/.test(lower) && !/(ss|us|is)$/.test(lower)) {
+  if (/s$/.test(lower) && !/(?:ss|us|is)$/.test(lower)) {
     return word.slice(0, -1);
   }
   return word;
@@ -52,7 +51,7 @@ export function pluralPattern(name: string, escape: (text: string) => string): s
   if (/[^aeiou]y$/i.test(last)) {
     return `${start}${escape(last.slice(0, -1))}(?:y|ies)`;
   }
-  if (/(s|x|z|ch|sh)$/i.test(last)) {
+  if (/(?:s|x|z|ch|sh)$/i.test(last)) {
     return `${start}${escape(last)}(?:es)?`;
   }
   return `${start}${escape(last)}s?`;

@@ -47,12 +47,14 @@ export function termFinder(glossary: Record<string, GlossaryEntry>): TermFinder 
     )
     .filter(({ name }) => name)
     .sort((a, b) => b.name.length - a.name.length);
-  const ids = names.map(({ termId }) => termId);
-
-  // Each name, and its plural unless the entry says "(sic)".
-  const alternatives = names.map(({ name, verbatim }) =>
-    verbatim ? `(${name.split(/\s+/).map(escapeRegExp).join('\\s+')})` : `(${pluralPattern(name, escapeRegExp)})`,
-  );
+  // Each name, and its plural unless the entry says "(sic)", in a group named
+  // after its place in the list ("name0", "name1"…), to tell which matched.
+  const groupName = (index: number) => `name${index}`;
+  const termIds = new Map(names.map(({ termId }, index) => [groupName(index), termId]));
+  const alternatives = names.map(({ name, verbatim }, index) => {
+    const source = verbatim ? name.split(/\s+/).map(escapeRegExp).join('\\s+') : pluralPattern(name, escapeRegExp);
+    return `(?<${groupName(index)}>${source})`;
+  });
   const pattern =
     names.length > 0 ? new RegExp(`(?<![\\p{L}\\p{N}])(?:${alternatives.join('|')})(?![\\p{L}\\p{N}])`, 'giu') : null;
 
@@ -65,7 +67,8 @@ export function termFinder(glossary: Record<string, GlossaryEntry>): TermFinder 
     let end = 0;
     for (const match of text.matchAll(pattern)) {
       // Which term matched: the one whose group took part.
-      const termId = ids[match.slice(1).findIndex((group) => group !== undefined)];
+      const group = Object.entries(match.groups ?? {}).find(([, value]) => value !== undefined)?.[0];
+      const termId = termIds.get(group ?? '')!;
       if (match.index > end) {
         parts.push(text.slice(end, match.index));
       }

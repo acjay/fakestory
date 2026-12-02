@@ -37,19 +37,20 @@ import {
 } from './anchors.ts';
 
 /** "Name:" or "Name (attributes):", at the start of a comment. */
-const HEAD_PATTERN = /^\s*(\p{L}[\p{L}\p{N}]*(?:[ -][\p{L}\p{N}]+){0,2})\s*(?:\(([^)]*)\))?\s*:\s*/u;
+const HEAD_PATTERN =
+  /^\s*(?<name>\p{L}[\p{L}\p{N}]*(?:[ -][\p{L}\p{N}]+){0,2})\s*(?:\((?<attributes>[^)]*)\))?\s*:\s*/u;
 
 /** Read a comment's text as an annotation, or null if it's an ordinary comment. */
 export function parseAnnotation(runs: RichText[], block: string): Annotation | null {
   const text = runs.map((run) => run.plain_text).join('');
   const head = text.match(HEAD_PATTERN);
-  if (!head) {
+  if (!head?.groups) {
     return null;
   }
 
-  const attributes = parseAttributes(head[2] ?? '');
+  const attributes = parseAttributes(head.groups.attributes ?? '');
   return {
-    name: slug(head[1]),
+    name: slug(head.groups.name),
     ...(Object.keys(attributes).length > 0 ? { attributes } : {}),
     body: removeLeadingCharacters(runs, head[0].length),
     block,

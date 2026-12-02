@@ -119,7 +119,7 @@ describe('the glossary page', () => {
       <SectionReader story={{ title: 'T', blocks: [], glossary, footnotes: {} }} pageId="glossary" />,
     );
 
-    const order = [...html.matchAll(/<dt>([^<]+)<\/dt>/g)].map((match) => match[1]);
+    const order = [...html.matchAll(/<dt>(?<term>[^<]+)<\/dt>/g)].map((match) => match.groups!.term);
     expect(order).toEqual(['Fifth', 'Perfect fifth', 'Pythagorean tuning']);
     expect(html).toContain('<div id="perfect-fifth" class="glossary-entry">');
     expect(html).toContain('A <a href="#fifth">fifth</a> in <a href="#pythagorean-tuning">Pythagorean tuning</a>.');
