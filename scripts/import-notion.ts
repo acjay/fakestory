@@ -34,6 +34,7 @@ import { renderStoryMarkdown } from './markdown.ts';
 import { isSubpageBlock } from '../src/subpageBlocks.ts';
 import { localizeImages, writeImages } from './images.ts';
 import { publishedStory, serializeStory } from './snapshot.ts';
+import { withExamples } from '../src/regex.ts';
 
 /** The published story, committed to the repository and built into the site. */
 const STORY_FILE = join(import.meta.dirname, '..', 'content', 'story.json');
@@ -43,7 +44,20 @@ const MARKDOWN_FILE = join(import.meta.dirname, '..', 'content', 'story.md');
 const ALLOW_INCOMPLETE = process.argv.includes('--allow-incomplete');
 
 // A page ID, with or without dashes.
-const PAGE_ID_PATTERN = /^(?:[0-9a-f]{32}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
+const PAGE_ID_PATTERN = withExamples(
+  /^(?:[0-9a-f]{32}|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i,
+  {
+    matches: {
+      '965fc5b8e2dc4c979ee582f68d17c408': '965fc5b8e2dc4c979ee582f68d17c408',
+      '965fc5b8-e2dc-4c97-9ee5-82f68d17c408': '965fc5b8-e2dc-4c97-9ee5-82f68d17c408',
+    },
+    rejects: [
+      '965fc5b8',
+      'https://www.notion.so/965fc5b8e2dc4c979ee582f68d17c408',
+      '965fc5b8-e2dc4c979ee582f68d17c408',
+    ],
+  },
+);
 
 async function importNotion() {
   const pageId = process.env.NOTION_PAGE_ID;

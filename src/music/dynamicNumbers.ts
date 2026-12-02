@@ -10,6 +10,7 @@
  */
 
 import { DEFAULT_BASE_FREQUENCY } from './pitch.ts';
+import { withExamples } from '../regex.ts';
 
 /** The intervals an expression can use, by name, as frequency ratios. Add more here. */
 export const INTERVALS: Record<string, number> = {
@@ -20,17 +21,30 @@ export const INTERVALS: Record<string, number> = {
 
 const BASE = 'base tone';
 
+/** A sign between an expression's terms, and the spaces around it. */
+const SIGN = withExamples(/\s*(?<sign>[+−-])\s*/, {
+  matches: { 'base tone + octave': { sign: '+' }, 'base tone − 2 fifths': { sign: '−' }, 'a-b': { sign: '-' } },
+  rejects: ['base tone', 'octave'],
+});
+
+/** A term after a sign: a count, if any, then the interval, in the singular. */
+const TERM = withExamples(/^(?:(?<count>\d+)\s+)?(?<interval>.+?)s?$/, {
+  matches: {
+    octave: { interval: 'octave' },
+    '2 octaves': { count: '2', interval: 'octave' },
+    'perfect fifths': { interval: 'perfect fifth' },
+  },
+  rejects: [''],
+});
+
 /**
  * The frequency ratio to the base tone an expression describes, or null if
  * it isn't one we understand. E.g. "base tone - octave" is 1/2. An interval
  * can be counted, e.g. "base tone + 2 octaves".
  */
 export function expressionRatio(expression: string): number | null {
-  const terms = expression
-    .trim()
-    .toLowerCase()
-    // Split at each sign, keeping the signs: ["base tone", "+", "octave"].
-    .split(/\s*(?<sign>[+−-])\s*/);
+  // Split at each sign, keeping the signs: ["base tone", "+", "octave"].
+  const terms = expression.trim().toLowerCase().split(SIGN);
   if (terms[0] !== BASE) {
     return null;
   }
@@ -38,8 +52,7 @@ export function expressionRatio(expression: string): number | null {
   let ratio = 1;
   for (let i = 1; i < terms.length; i += 2) {
     const sign = terms[i] === '+' ? 1 : -1;
-    // E.g. "2 octaves": a count, if any, then the interval, in the singular.
-    const term = terms[i + 1]?.match(/^(?:(?<count>\d+)\s+)?(?<interval>.+?)s?$/)?.groups;
+    const term = terms[i + 1]?.match(TERM)?.groups;
     const interval = term ? INTERVALS[term.interval] : undefined;
     if (!term || interval === undefined) {
       return null;
@@ -51,7 +64,10 @@ export function expressionRatio(expression: string): number | null {
 }
 
 /** The first number in some text, e.g. "200" in "200Hz", with where it is. */
-const NUMBER = /\d+(?:\.\d+)?/;
+const NUMBER = withExamples(/\d+(?:\.\d+)?/, {
+  matches: { '200Hz': '200', 'at 206.3 Hz': '206.3', 'α2 is 400': '2' },
+  rejects: ['Hz', 'octave'],
+});
 
 /**
  * The text with its number replaced by the frequency for this base tone,

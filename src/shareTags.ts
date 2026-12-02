@@ -7,6 +7,7 @@
 
 import type { Block } from './model';
 import { textOf } from './storyLinks';
+import { withExamples } from './regex';
 
 /** Production's address: previews' links point here, from any build. */
 export const SITE_URL = 'https://fakestory.music';
@@ -78,6 +79,18 @@ export function summaryOf(blocks: Block[]): string | undefined {
   return text ? firstSentence(text) : undefined;
 }
 
+/** Where a sentence may end: its punctuation, any closing quote or bracket, then a space or the end. */
+const SENTENCE_END = withExamples(/[.!?…]+[”’"')\]]*(?=\s|$)/g, {
+  matches: {
+    'A tone. Then': '.',
+    'Did it? Yes': '?',
+    'As they say, “the map.” This': '.”',
+    'Wait… then': '…',
+    'The end.': '.',
+  },
+  rejects: ['3.5 cents', 'e.g.x', 'no end'],
+});
+
 /**
  * The first sentence of some text: up to the first ".", "?", "!" or "…"
  * followed by a space (or the end), with any closing quote or bracket, but
@@ -85,7 +98,7 @@ export function summaryOf(blocks: Block[]): string | undefined {
  * MAX_DESCRIPTION is cut at a word.
  */
 export function firstSentence(text: string): string {
-  for (const match of text.matchAll(/[.!?…]+[”’"')\]]*(?=\s|$)/g)) {
+  for (const match of text.matchAll(SENTENCE_END)) {
     const before =
       text
         .slice(0, match.index)

@@ -13,8 +13,16 @@
  */
 
 import type { AtRule, Plugin, Rule } from 'postcss';
+import { withExamples } from '../src/regex.ts';
 
-const DARK_QUERY = /^\(\s*prefers-color-scheme:\s*dark\s*\)$/;
+/** A media query for dark mode alone: the only kind this plugin rewrites. */
+const DARK_QUERY = withExamples(/^\(\s*prefers-color-scheme:\s*dark\s*\)$/, {
+  matches: {
+    '(prefers-color-scheme: dark)': '(prefers-color-scheme: dark)',
+    '( prefers-color-scheme:dark )': '( prefers-color-scheme:dark )',
+  },
+  rejects: ['(prefers-color-scheme: light)', 'screen and (prefers-color-scheme: dark)', '(max-width: 640px)'],
+});
 
 export function themeChoice(): Plugin {
   return {

@@ -8,12 +8,19 @@
 import type { SVGProps } from 'react';
 
 import { greekLetterTitle } from '../../greekLetters';
+import { withExamples } from '../../regex';
 
 // KaTeX's fonts, for pages that show no other math.
 import 'katex/dist/katex.min.css';
 
+/** A note's name, split into its letter and its octave, if it has one. */
+const NOTE_NAME = withExamples(/^(?<letter>\p{Script=Greek})(?<octave>\d*)$/u, {
+  matches: { β2: { letter: 'β', octave: '2' }, γ: { letter: 'γ', octave: '' } },
+  rejects: ['7', 'β-1'],
+});
+
 export function NoteLabel({ name, ...text }: { name: string } & SVGProps<SVGTextElement>) {
-  const { letter, octave } = name.match(/^(?<letter>\p{Script=Greek})(?<octave>\d*)$/u)?.groups ?? {
+  const { letter, octave } = name.match(NOTE_NAME)?.groups ?? {
     letter: name,
     octave: '',
   };

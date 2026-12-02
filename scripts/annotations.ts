@@ -35,10 +35,21 @@ import {
   type MarkdownAnchor,
   type NotionComment,
 } from './anchors.ts';
+import { withExamples } from '../src/regex.ts';
 
-/** "Name:" or "Name (attributes):", at the start of a comment. */
-const HEAD_PATTERN =
-  /^\s*(?<name>\p{L}[\p{L}\p{N}]*(?:[ -][\p{L}\p{N}]+){0,2})\s*(?:\((?<attributes>[^)]*)\))?\s*:\s*/u;
+/** "Name:" or "Name (attributes):", at the start of a comment: a name of one to three words. */
+const HEAD_PATTERN = withExamples(
+  /^\s*(?<name>\p{L}[\p{L}\p{N}]*(?:[ -][\p{L}\p{N}]+){0,2})\s*(?:\((?<attributes>[^)]*)\))?\s*:\s*/u,
+  {
+    matches: {
+      'Footnote: A note.': { name: 'Footnote' },
+      'Unreleased:': { name: 'Unreleased' },
+      'Glossary (use: scale; also: mode): A set of notes.': { name: 'Glossary', attributes: 'use: scale; also: mode' },
+      'Demo link (wide):https://…': { name: 'Demo link', attributes: 'wide' },
+    },
+    rejects: ['Nice!', 'Coming soon', 'Is this right? Not sure: ask.', 'A long name of words: no', '3 things: a, b'],
+  },
+);
 
 /** Read a comment's text as an annotation, or null if it's an ordinary comment. */
 export function parseAnnotation(runs: RichText[], block: string): Annotation | null {

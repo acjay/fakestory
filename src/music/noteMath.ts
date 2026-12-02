@@ -4,6 +4,7 @@
  * them playable.
  */
 
+import { withExamples } from '../regex.ts';
 import { DOWN, GREEK_NAMES } from './pitchClasses.ts';
 
 /**
@@ -49,19 +50,41 @@ const LETTERS_BY_COMMAND: Record<string, string> = {
   varsigma: 'σ',
 };
 
+/** A note's name, its octave optional: a letter, a superscript minus if counted down from α, an octave. */
+const NOTE_NAME = withExamples(/^(?<letter>\p{Script=Greek})(?<down>⁻?)(?<octave>\d*)$/u, {
+  matches: {
+    α1: { letter: 'α', down: '', octave: '1' },
+    'β⁻1': { letter: 'β', down: '⁻', octave: '1' },
+    γ: { letter: 'γ', down: '', octave: '' },
+  },
+  rejects: ['a1', 'α-1', 'α1 '],
+});
+
 /** A note as KaTeX: "α1" → "\alpha_{1}", "β⁻1" → "\beta^{-}_{1}", or a bare pitch class "α" → "\alpha". */
 export function noteToLatex(name: string): string {
-  const {
-    letter = '',
-    down,
-    octave,
-  } = name.match(/^(?<letter>\p{Script=Greek})(?<down>⁻?)(?<octave>\d*)$/u)?.groups ?? {};
+  const { letter = '', down, octave } = name.match(NOTE_NAME)?.groups ?? {};
   const command = `${LATEX_NAMES[letter] ?? letter}${down ? '^{-}' : ''}`;
   return octave ? `${command}_{${octave}}` : command;
 }
 
 /** A superscript minus, as KaTeX writes it: "^-", "^{-}", or with a Unicode minus. */
-const LATEX_DOWN = /\^\s*(?:\{\s*[-−]\s*\}|[-−])/;
+const LATEX_DOWN = withExamples(/\^\s*(?:\{\s*[-−]\s*\}|[-−])/, {
+  matches: { '\\beta^-_1': '^-', '\\beta_1^{-}': '^{-}', '\\beta^{ − }_1': '^{ − }' },
+  rejects: ['\\beta_1', 'α_1^{3:2}', '\\beta_1 - 1'],
+});
+
+/** A single note in KaTeX, any minus taken out: a letter, as a command or itself, then its octave, braced or not. */
+const LATEX_NOTE = withExamples(
+  /^(?:\\(?<command>[a-z]+)|(?<letter>\p{Script=Greek}))\s*_\s*(?:\{\s*(?<bracedOctave>\d+)\s*\}|(?<octave>\d))$/u,
+  {
+    matches: {
+      '\\beta_1': { command: 'beta', octave: '1' },
+      '\\alpha_{12}': { command: 'alpha', bracedOctave: '12' },
+      'β _ 2': { letter: 'β', octave: '2' },
+    },
+    rejects: ['\\beta', 'α_12', 'α_1^{3:2}', 'x\\beta_1'],
+  },
+);
 
 /**
  * The note a KaTeX expression is, if it's exactly one, e.g. "\beta_1",
@@ -70,15 +93,9 @@ const LATEX_DOWN = /\^\s*(?:\{\s*[-−]\s*\}|[-−])/;
  * Anything more ("α_1^{3:2}") is null.
  */
 export function noteFromLatex(expression: string): string | null {
-  // A letter as a command ("\beta") or itself ("β"), then the octave, braced ("_{1}") or not ("_1"),
-  // once any superscript minus is taken out.
+  // The note, once any superscript minus is taken out.
   const down = LATEX_DOWN.test(expression);
-  const match = expression
-    .replace(LATEX_DOWN, '')
-    .trim()
-    .match(
-      /^(?:\\(?<command>[a-z]+)|(?<letter>\p{Script=Greek}))\s*_\s*(?:\{\s*(?<bracedOctave>\d+)\s*\}|(?<octave>\d))$/u,
-    )?.groups;
+  const match = expression.replace(LATEX_DOWN, '').trim().match(LATEX_NOTE)?.groups;
   if (!match) {
     return null;
   }
@@ -92,6 +109,35 @@ export function noteFromLatex(expression: string): string | null {
 /** A ratio step, e.g. [4, 3] for "4:3": the note that much above the one before. */
 export type RatioStep = [number, number];
 
+/** A note in our ratio notation: its letter, as a command or itself; its octave, if any; then the ratios, as a superscript. */
+const RATIO_NOTE = withExamples(
+  /^(?<letterPart>\\[a-z]+|\p{Script=Greek})\s*(?:_\s*(?:\{\s*(?<bracedOctave>\d+)\s*\}|(?<octave>\d)))?\s*\^\s*\{(?<superscript>[^{}]*)\}$/u,
+  {
+    matches: {
+      'α_1^{4:3}': { letterPart: 'α', octave: '1', superscript: '4:3' },
+      '\\alpha_{2}^{4:3 \\rightarrow 3:2}': {
+        letterPart: '\\alpha',
+        bracedOctave: '2',
+        superscript: '4:3 \\rightarrow 3:2',
+      },
+      'α^{3:2}': { letterPart: 'α', superscript: '3:2' },
+    },
+    rejects: ['α_1', 'α_1^2', 'α_1^{4:3} + 1'],
+  },
+);
+
+/** An arrow between the ratios in a superscript, however KaTeX writes it. */
+const ARROW = withExamples(/\\rightarrow|\\to|→/, {
+  matches: { '4:3 \\rightarrow 3:2': '\\rightarrow', '4:3 \\to 3:2': '\\to', '4:3 → 3:2': '→' },
+  rejects: ['4:3, 3:2'],
+});
+
+/** One ratio, e.g. "4:3": the note that much above the one before. */
+const RATIO_STEP = withExamples(/^(?<above>\d+)\s*:\s*(?<below>\d+)$/, {
+  matches: { '4:3': { above: '4', below: '3' }, '3 : 2': { above: '3', below: '2' } },
+  rejects: ['4/3', '4:3:2', 'four:three'],
+});
+
 /**
  * A note reached by frequency ratios, written as the story does in its
  * notation: the starting note with the ratios as a superscript, chained with
@@ -101,12 +147,7 @@ export type RatioStep = [number, number];
  * else.
  */
 export function ratioNoteFromLatex(expression: string): { note: string; steps: RatioStep[] } | null {
-  // The letter, as a command or itself; the octave, if any, braced or not; then the superscript.
-  const match = expression
-    .trim()
-    .match(
-      /^(?<letterPart>\\[a-z]+|\p{Script=Greek})\s*(?:_\s*(?:\{\s*(?<bracedOctave>\d+)\s*\}|(?<octave>\d)))?\s*\^\s*\{(?<superscript>[^{}]*)\}$/u,
-    )?.groups;
+  const match = expression.trim().match(RATIO_NOTE)?.groups;
   if (!match) {
     return null;
   }
@@ -117,9 +158,7 @@ export function ratioNoteFromLatex(expression: string): { note: string; steps: R
     return null;
   }
 
-  const steps = superscript
-    .split(/\\rightarrow|\\to|→/)
-    .map((step) => step.trim().match(/^(?<above>\d+)\s*:\s*(?<below>\d+)$/)?.groups);
+  const steps = superscript.split(ARROW).map((step) => step.trim().match(RATIO_STEP)?.groups);
   if (steps.some((step) => !step)) {
     return null;
   }
@@ -130,8 +169,15 @@ export function ratioNoteFromLatex(expression: string): { note: string; steps: R
   };
 }
 
-/** A Greek note letter, with or without an octave, standing alone: "α1", "β⁻1" or "α", but not "xα12y". */
-const NOTE_TOKEN = /(?<![\p{L}\p{N}])(?<letter>\p{Script=Greek})⁻?(?<octave>\d{1,2})?(?![\p{L}\p{N}])/gu;
+/** A Greek note letter, with or without an octave, standing alone in text. */
+const NOTE_TOKEN = withExamples(/(?<![\p{L}\p{N}])(?<letter>\p{Script=Greek})⁻?(?<octave>\d{1,2})?(?![\p{L}\p{N}])/gu, {
+  matches: {
+    'at α1 and': { letter: 'α', octave: '1' },
+    'from β⁻1': { letter: 'β', octave: '1' },
+    'just α.': { letter: 'α' },
+  },
+  rejects: ['xα12y', 'α123', 'alpha 1'],
+});
 
 /**
  * Split plain text into prose and notes, e.g. "at α1 and β1" → ["at ", {α1},

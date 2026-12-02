@@ -9,6 +9,7 @@
 import { createContext, useContext } from 'react';
 
 import type { Block, RichText } from './model';
+import { withExamples } from './regex';
 
 export type StoryLinks = {
   /** The in-page link for a Notion link, or undefined if it points outside the story. */
@@ -28,7 +29,15 @@ export function useStoryLinks(): StoryLinks {
   return useContext(StoryLinksContext);
 }
 
-const BLOCK_ID = /[0-9a-f]{32}/g;
+/** A Notion block's ID, without dashes, anywhere in a link. */
+const BLOCK_ID = withExamples(/[0-9a-f]{32}/g, {
+  matches: {
+    '/p/10d5fa8ff6f5800d929cd36ac94ac15f': '10d5fa8ff6f5800d929cd36ac94ac15f',
+    'https://www.notion.so/Story-965fc5b8e2dc4c979ee582f68d17c408#10d5fa8ff6f5800d929cd36ac94ac15f':
+      '965fc5b8e2dc4c979ee582f68d17c408',
+  },
+  rejects: ['Part%201:%20Tones', '10d5fa8f-f6f5-800d-929c-d36ac94ac15f'],
+});
 
 const normalize = (id: string) => id.replaceAll('-', '').toLowerCase();
 

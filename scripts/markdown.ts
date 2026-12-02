@@ -21,6 +21,22 @@
 
 import type { Block, RichText, Story } from '../src/model.ts';
 import { subpageTitle } from '../src/subpageBlocks.ts';
+import { withExamples } from '../src/regex.ts';
+
+/** A demo's page on the site, by its slug. */
+const DEMO_PATH = withExamples(/^\/demos\/(?<slug>[^/]+)\/?$/, {
+  matches: { '/demos/harmonic-tone/': { slug: 'harmonic-tone' }, '/demos/clang': { slug: 'clang' } },
+  rejects: ['/demos/', '/intro/', '/demos/clang/more/'],
+});
+
+/** Text with the spaces at either end apart, so formatting markers can touch the text. */
+const EDGE_SPACES = withExamples(/^(?<leading>\s*)(?<core>[\s\S]*?)(?<trailing>\s*)$/, {
+  matches: {
+    ' bold ': { leading: ' ', core: 'bold', trailing: ' ' },
+    'two\nlines ': { leading: '', core: 'two\nlines', trailing: ' ' },
+    '   ': { leading: '   ', core: '', trailing: '' },
+  },
+});
 
 const HEADER =
   '<!-- Generated from Notion by `npm run import:notion`, from content/story.json. ' +
@@ -269,7 +285,7 @@ function renderEmbed(data: Record<string, unknown>): string {
     return `Embed: <${url}>`;
   }
 
-  const demo = parsed.pathname.match(/^\/demos\/(?<slug>[^/]+)\/?$/)?.groups?.slug;
+  const demo = parsed.pathname.match(DEMO_PATH)?.groups?.slug;
   if (!demo) {
     return `Embed: <${url}>`;
   }
@@ -348,7 +364,7 @@ function renderSameFormat(runs: RichText[]): string {
 
   // Markers must touch the text: "** bold**" isn't bold. So surrounding
   // spaces go outside them.
-  const { leading, core, trailing } = raw.match(/^(?<leading>\s*)(?<core>[\s\S]*?)(?<trailing>\s*)$/)?.groups ?? {
+  const { leading, core, trailing } = raw.match(EDGE_SPACES)?.groups ?? {
     leading: '',
     core: raw,
     trailing: '',
@@ -387,6 +403,25 @@ function escapeText(text: string): string {
   return text.replace(/[\\`*_[\]<>|$~]/g, '\\$&').replace(/&(?=#?\w+;)/g, '&amp;');
 }
 
+/** A line start that Markdown would read as a heading, a list item or an underline. */
+const LINE_START_MARKER = withExamples(/^(?<indent>\s*)(?<marker>[#+-]|=+$)/, {
+  matches: {
+    '# not a heading': { indent: '', marker: '#' },
+    '  - not a list': { indent: '  ', marker: '-' },
+    '===': { indent: '', marker: '===' },
+  },
+  rejects: ['A sentence # here', '== and more', 'α1'],
+});
+
+/** A line start that Markdown would read as a numbered list item: "1. " or "1) ". */
+const NUMBERED_LINE_START = withExamples(/^(?<number>\s*\d+)(?<marker>[.)])(?<space>\s)/, {
+  matches: {
+    '1. Not a list': { number: '1', marker: '.', space: ' ' },
+    ' 12) Nor this': { number: ' 12', marker: ')', space: ' ' },
+  },
+  rejects: ['1.5 cents', 'Part 1. Tones', '1.'],
+});
+
 /**
  * Escape a line start that would turn a paragraph into something else: a
  * heading, list item or quote.
@@ -396,8 +431,8 @@ function escapeLineStart(text: string): string {
     .split('<br>')
     .map((line) =>
       line
-        .replace(/^(?<indent>\s*)(?<marker>[#+-]|=+$)/, '$<indent>\\$<marker>')
-        .replace(/^(?<number>\s*\d+)(?<marker>[.)])(?<space>\s)/, '$<number>\\$<marker>$<space>'),
+        .replace(LINE_START_MARKER, '$<indent>\\$<marker>')
+        .replace(NUMBERED_LINE_START, '$<number>\\$<marker>$<space>'),
     )
     .join('<br>');
 }

@@ -24,6 +24,7 @@ import { NoteButtonsDemo } from './noteButtons/NoteButtonsDemo';
 import { NumberLineDemo } from './numberLine/NumberLineDemo';
 import { PureToneDemo } from './pureTone/PureToneDemo';
 import { ScaleGeneratorDemo } from './scaleGenerator/ScaleGeneratorDemo';
+import { withExamples } from '../regex';
 
 export type DemoComponent = ComponentType<{
   params: URLSearchParams;
@@ -510,7 +511,11 @@ export const DEMOS: Record<string, DemoEntry> = {
  */
 export const DEMO_HOSTS = ['fakestory.music', 'fakestory.alanjay1.workers.dev'];
 
-const DEMO_PATH = /^\/demos\/(?<slug>[a-z0-9-]+)\/?$/;
+/** A demo's page, by its slug, with or without the closing slash. */
+const DEMO_PATH = withExamples(/^\/demos\/(?<slug>[a-z0-9-]+)\/?$/, {
+  matches: { '/demos/harmonic-tone/': { slug: 'harmonic-tone' }, '/demos/clang': { slug: 'clang' } },
+  rejects: ['/demos/', '/demos/clang/extra/', '/intro/', '/demos/Clang/'],
+});
 
 /** Every demo accepts this, for the title in its header bar. */
 export const TITLE_PARAMETER = 'title';

@@ -19,6 +19,7 @@
  */
 
 import type { Block, RichText } from '../src/model.ts';
+import { withExamples } from '../src/regex.ts';
 
 // ---------------------------------------------------------------------------
 // 1. Find anchors in the page Markdown
@@ -42,8 +43,41 @@ export type MarkdownAnchor = {
   occurrence: number;
 };
 
-const SPAN_TAG = /<(?<slash>\/?)span\b(?<attributes>[^>]*)>/g;
-const DISCUSSION_URLS_ATTRIBUTE = /\bdiscussion-urls="(?<urls>[^"]*)"/;
+/** A span's opening or closing tag, with its attributes. */
+const SPAN_TAG = withExamples(/<(?<slash>\/?)span\b(?<attributes>[^>]*)>/g, {
+  matches: {
+    'As they say, <span discussion-urls="discussion://p/b/d">': {
+      slash: '',
+      attributes: ' discussion-urls="discussion://p/b/d"',
+    },
+    '“the map”</span>': { slash: '/', attributes: '' },
+  },
+  rejects: ['<spanner>', '<b>bold</b>'],
+});
+
+/** The discussions a span's comments are in, comma-separated. */
+const DISCUSSION_URLS_ATTRIBUTE = withExamples(/\bdiscussion-urls="(?<urls>[^"]*)"/, {
+  matches: {
+    ' color="blue" discussion-urls="discussion://p/b/d1,discussion://p/b/d2"': {
+      urls: 'discussion://p/b/d1,discussion://p/b/d2',
+    },
+  },
+  rejects: [' color="blue"', ' data-discussion-urls-x="y"'],
+});
+
+/** One discussion's address: its page, its block and its own ID. */
+const DISCUSSION_URL = withExamples(/^discussion:\/\/(?<page>[^/]+)\/(?<block>[^/]+)\/(?<discussion>[^/]+)$/, {
+  matches: {
+    'discussion://965fc5b8/10d5fa8f/20d5fa8f': { page: '965fc5b8', block: '10d5fa8f', discussion: '20d5fa8f' },
+  },
+  rejects: ['discussion://page/block', 'https://notion.so/page/block/discussion', 'discussion://p/b/d/extra'],
+});
+
+/** A Markdown link, keeping its text: [text](url). */
+const MARKDOWN_LINK = withExamples(/\[(?<text>[^\]]*)\]\([^)]*\)/g, {
+  matches: { 'see [the map](https://example.com) here': { text: 'the map' }, '[](x)': { text: '' } },
+  rejects: ['[not a link]', '(just brackets)'],
+});
 
 export function findAnchors(markdown: string): MarkdownAnchor[] {
   const anchors: MarkdownAnchor[] = [];
@@ -89,7 +123,7 @@ export function findAnchors(markdown: string): MarkdownAnchor[] {
 
 /** Parse `discussion://PAGE/BLOCK/DISCUSSION`. */
 function parseDiscussionUrl(url: string): { blockId: string; discussionId: string } | null {
-  const match = url.trim().match(/^discussion:\/\/(?<page>[^/]+)\/(?<block>[^/]+)\/(?<discussion>[^/]+)$/);
+  const match = url.trim().match(DISCUSSION_URL);
   if (!match?.groups) {
     return null;
   }
@@ -120,7 +154,7 @@ function paragraphStart(markdown: string, index: number): number {
 export function markdownToPlainText(markdown: string): string {
   const withoutMarkup = markdown
     // Links keep their text: [text](url) → text
-    .replace(/\[(?<text>[^\]]*)\]\([^)]*\)/g, '$<text>')
+    .replace(MARKDOWN_LINK, '$<text>')
     // Tags (<span>, <b>, <mention>, …) are dropped; their contents stay.
     .replace(/<[^>]+>/g, '');
 
