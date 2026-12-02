@@ -33399,7 +33399,10 @@
               "color": "default"
             },
             "plain_text": "Review",
-            "href": null
+            "href": null,
+            "annotation_ids": [
+              "42a5fa8ff6f5802fb4ee001c17fa980d"
+            ]
           }
         ],
         "is_toggleable": false,
@@ -36530,6 +36533,11 @@
         }
       ],
       "block": "1695fa8ff6f580fe9da0fe745bf12a27"
+    },
+    "42a5fa8ff6f5802fb4ee001c17fa980d": {
+      "name": "flatten",
+      "body": [],
+      "block": "1085fa8ff6f5802eb2b7c77c32e3e012"
     }
   }
 }
