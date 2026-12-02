@@ -140,9 +140,3 @@
   color: var(--demo-error);
   font-weight: 600;
 }
-
-/* With anchor=1, the note each stepper has chosen, between its arrows. */
-.scale-generator-modes-current {
-  min-width: 2em;
-  text-align: center;
-}

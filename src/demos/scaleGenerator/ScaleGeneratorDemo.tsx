@@ -26,6 +26,7 @@ import { PERFECT_FIFTH } from '../../music/pitchClasses';
 import { DemoError } from '../DemoError';
 import { DemoHeader } from '../DemoHeader';
 import { MathText } from '../MathText';
+import { NoteStepper } from '../NoteStepper';
 import { StepControls } from '../StepControls';
 import { useModifierKeys } from '../useModifierKeys';
 import { useNotePlayer } from '../useNotePlayer';
@@ -455,44 +456,24 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
           {/* With anchor=1: which chromatic note sounds at the base tone, at the top, apart from
               which note the diatonic scale starts on. */}
           {hasAnchor && (
-            <div className="demo-stepper" role="group" aria-labelledby={`${modesId}-anchor-label`}>
-              <span id={`${modesId}-anchor-label`} className="scale-generator-modes-label">
-                At the base tone
-              </span>
-              <button
-                type="button"
-                aria-label={`Put ${noteAt(-1, anchorIndex).label} at the base tone`}
-                onClick={() => shiftAnchor(-1)}
-              >
-                ← <MathText text={noteAt(-1, anchorIndex).label} />
-              </button>
-              <output aria-live="polite" className="scale-generator-modes-current">
-                <MathText text={aroundOctave[anchorIndex].label} />
-              </output>
-              <button
-                type="button"
-                aria-label={`Put ${noteAt(1, anchorIndex).label} at the base tone`}
-                onClick={() => shiftAnchor(1)}
-              >
-                <MathText text={noteAt(1, anchorIndex).label} /> →
-              </button>
-            </div>
+            <NoteStepper
+              label="At the base tone"
+              previous={noteAt(-1, anchorIndex)}
+              current={aroundOctave[anchorIndex]}
+              next={noteAt(1, anchorIndex)}
+              onStep={shiftAnchor}
+              describe={(note) => `Put ${note.label} at the base tone`}
+            />
           )}
           {hasAnchor && (
-            <div className="demo-stepper" role="group" aria-labelledby={`${modesId}-label`}>
-              <span id={`${modesId}-label`} className="scale-generator-modes-label">
-                Diatonic scale from
-              </span>
-              <button type="button" aria-label={`Start on ${noteAt(-1).label}`} onClick={() => shiftDiatonic(-1)}>
-                ← <MathText text={noteAt(-1).label} />
-              </button>
-              <output aria-live="polite" className="scale-generator-modes-current">
-                <MathText text={aroundOctave[startIndex].label} />
-              </output>
-              <button type="button" aria-label={`Start on ${noteAt(1).label}`} onClick={() => shiftDiatonic(1)}>
-                <MathText text={noteAt(1).label} /> →
-              </button>
-            </div>
+            <NoteStepper
+              label="Diatonic scale from"
+              previous={noteAt(-1)}
+              current={aroundOctave[startIndex]}
+              next={noteAt(1)}
+              onStep={shiftDiatonic}
+              describe={(note) => `Start on ${note.label}`}
+            />
           )}
           {!hasAnchor && (
             <div className="demo-stepper" role="group" aria-labelledby={`${modesId}-label`}>
