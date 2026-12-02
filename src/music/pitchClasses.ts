@@ -86,6 +86,27 @@ export function pythagoreanPitchClasses(count: number): PitchClass[] {
   });
 }
 
+/** The mark for a pitch class reached by fifths down from α, e.g. "β⁻": a superscript minus. */
+export const DOWN = '⁻';
+
+/**
+ * One Pythagorean pitch class by its place in the stack of fifths, folded
+ * into one octave: β (1) is a fifth up from α, β⁻ (-1) a fifth down, γ⁻ (-2)
+ * two fifths down, and so on.
+ */
+export function pythagoreanPitchClass(index: number): PitchClass {
+  const { ratio } = foldIntoOctave(PERFECT_FIFTH ** index);
+  const letter = GREEK_NAMES[Math.abs(index)];
+
+  return {
+    id: `pythagorean:${index}`,
+    name: letter ? `${letter}${index < 0 ? DOWN : ''}` : String(index + 1),
+    index,
+    ratio,
+    cents: ratioToCents(ratio),
+  };
+}
+
 /**
  * Equal temperament: the octave divided into `divisions` equal steps. Step
  * indexes wrap, so step `divisions` is the same pitch class as step 0.

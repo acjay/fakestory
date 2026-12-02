@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { fixture } from '../src/fixture.ts';
 import type { RichText } from '../src/model.ts';
 import { noteFromLatex, noteToLatex, ratioNoteFromLatex, splitNotes } from '../src/music/noteMath.ts';
+import { noteCents, noteRatio, parseNote } from '../src/music/notes.ts';
 import { Reader } from '../src/Reader.tsx';
 
 const render = (...runs: RichText[]) =>
@@ -124,5 +125,37 @@ describe('notes in demo text', () => {
       { note: 'γ' },
     ]);
     expect(noteToLatex('γ')).toBe('\\gamma');
+  });
+});
+
+describe('notes counted down from the base tone', () => {
+  it('are read from KaTeX, with a minus before or after the octave', () => {
+    for (const written of ['\\beta^-_1', '\\beta_1^-', '\\beta^{-}_{1}', 'β^-_1', '\\beta^{−}_1']) {
+      expect(noteFromLatex(written)).toBe('β⁻1');
+    }
+    expect(noteFromLatex('\\gamma^-_2')).toBe('γ⁻2');
+    expect(noteFromLatex('x^-_1')).toBeNull();
+    expect(noteFromLatex('\\beta^-')).toBeNull(); // no octave
+  });
+
+  it('go down the stack of fifths from α, folded into the octave', () => {
+    const cents = (name: string) => Math.round(noteCents(parseNote(name)!));
+
+    expect(noteRatio(parseNote('β⁻1')!)).toBeCloseTo(4 / 3); // a fifth down, an octave up
+    expect(noteRatio(parseNote('γ⁻1')!)).toBeCloseTo(16 / 9);
+    expect(cents('β⁻1')).toBe(498);
+    expect(cents('β⁻2')).toBe(1698);
+    expect(cents('α⁻1')).toBe(0);
+  });
+
+  it('are written back as the story writes them, and found in plain text', () => {
+    expect(noteToLatex('β⁻1')).toBe('\\beta^{-}_{1}');
+    expect(splitNotes('from β⁻1 to γ1')).toEqual(['from ', { note: 'β⁻1' }, ' to ', { note: 'γ1' }]);
+  });
+
+  it('are playable, at their own pitch', () => {
+    const html = render(text('A fifth below: '), equation('\\beta^-_1'));
+
+    expect(html).toContain('aria-label="Play β⁻1, 266.7 hertz"');
   });
 });
