@@ -1,15 +1,21 @@
-// Cloudflare Workers configuration: the site is a static-assets-only Worker.
+// Cloudflare Workers configuration: the site's built files, and a small Worker
+// for the comments API under /api/ (worker/index.ts).
 // Workers Builds (connected to GitHub) runs `npm run build` and deploys:
 // `main` to production, and every other branch to its own preview URL.
-// See docs/hosting.md.
+// See docs/hosting.md, and docs/comments.md for the comments.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "fakestory",
   "compatibility_date": "2026-11-01",
 
-  // No server code: Cloudflare serves the built files from dist/.
+  // The Worker: the comments API. Everything else is the built files, from dist/.
+  "main": "worker/index.ts",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+
+    // Only the API runs the Worker; every other request goes straight to the files.
+    "run_worker_first": ["/api/*"],
 
     // /demos/harmonic-tone and /demos/harmonic-tone/ both serve its index.html.
     "html_handling": "auto-trailing-slash",
@@ -29,7 +35,22 @@
   "workers_dev": true,
   "preview_urls": true,
 
-  // Required by `wrangler preview` (Worker Previews, the preview builds for
-  // branches). Empty: previews use the same settings as production.
-  "previews": {},
+  // The comments database (D1, Cloudflare's SQLite). Its tables are created on
+  // first use (worker/schema.ts). Created by the first deploy if it doesn't exist.
+  "d1_databases": [{ "binding": "DB", "database_name": "fakestory-comments" }],
+
+  // Cloudflare's Email Service, for sign-in links, from one address only.
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["comments@fakestory.music"] }],
+
+  "vars": { "EMAIL_FROM": "comments@fakestory.music" },
+
+  // TURNSTILE_SECRET, Turnstile's secret key, is a secret, set in the dashboard.
+
+  // Preview builds (Worker Previews, `wrangler preview`): their own database, so
+  // trying comments on a preview never touches real ones. Bindings aren't inherited.
+  "previews": {
+    "d1_databases": [{ "binding": "DB", "database_name": "fakestory-comments-preview" }],
+    "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["comments@fakestory.music"] }],
+    "vars": { "EMAIL_FROM": "comments@fakestory.music" },
+  },
 }
