@@ -12,6 +12,7 @@ import { useState, type MouseEvent } from 'react';
 
 import { noteFrequency } from '../../music/notes';
 import { DemoError } from '../DemoError';
+import { ScrollBox } from '../ScrollBox';
 import { DemoHeader } from '../DemoHeader';
 import { MathText } from '../MathText';
 import { OCTAVE_SHORTCUTS, octaveFor } from '../scaleGenerator/model';
@@ -42,7 +43,7 @@ export function IntervalLinesDemo({ params, title }: { params: URLSearchParams; 
       <DemoHeader title={title} />
 
       {/* Wider than a phone: the lines scroll sideways together, buttons and all. */}
-      <div className="interval-lines-scroll">
+      <ScrollBox className="interval-lines-scroll">
         <ul className="interval-lines">
           {pairs.map((pair) => {
             const isSounding = playing?.id === pair.label;
@@ -76,7 +77,7 @@ export function IntervalLinesDemo({ params, title }: { params: URLSearchParams; 
             );
           })}
         </ul>
-      </div>
+      </ScrollBox>
 
       <DemoError error={error} />
     </div>

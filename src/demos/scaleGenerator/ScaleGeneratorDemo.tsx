@@ -21,6 +21,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { ratioToCents } from '../../music/pitch';
 import { PERFECT_FIFTH } from '../../music/pitchClasses';
 import { DemoError } from '../DemoError';
+import { ScrollBox } from '../ScrollBox';
 import { DemoHeader } from '../DemoHeader';
 import { MathText } from '../MathText';
 import { StepControls } from '../StepControls';
@@ -478,7 +479,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
               <strong>The scale</strong>
               <span>in cents</span>
             </div>
-            <div className="scale-generator-table-scroll">
+            <ScrollBox className="scale-generator-table-scroll">
               <table className="scale-generator-table scale-generator-notes">
                 <thead>
                   <tr>
@@ -510,7 +511,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
                   })}
                 </tbody>
               </table>
-            </div>
+            </ScrollBox>
             <p className="scale-generator-note">Difference: from our original diatonic scale.</p>
           </div>
         )}
@@ -527,7 +528,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
             <div className="scale-notes-columns">
               {notesColumns(noteRows(size), noteSlots).map((column, index) => (
                 <div key={index} className="scale-notes-column">
-                  <div className="scale-generator-table-scroll">
+                  <ScrollBox className="scale-generator-table-scroll">
                     <table className="scale-generator-table scale-generator-notes">
                       <thead>
                         <tr>
@@ -558,7 +559,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
                         })}
                       </tbody>
                     </table>
-                  </div>
+                  </ScrollBox>
 
                   {/* In a step-through, room below for the notes still to come, so the demo (and
                       the page under it) doesn't grow as they're added. Invisible rows the same size. */}
@@ -594,7 +595,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
             </div>
 
             {/* Scrolls on its own once there are more sizes than fit beside the circle. */}
-            <div className="scale-generator-table-scroll" ref={tableScroll}>
+            <ScrollBox className="scale-generator-table-scroll" ref={tableScroll}>
               <table className="scale-generator-table">
                 <thead>
                   <tr>
@@ -621,7 +622,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
                   ))}
                 </tbody>
               </table>
-            </div>
+            </ScrollBox>
           </div>
         )}
       </div>

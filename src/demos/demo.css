@@ -581,3 +581,29 @@
   color: var(--demo-error);
   font-weight: 600;
 }
+
+/* --- Scrolling boxes ----------------------------------------------------- */
+
+/* A box that scrolls (see ScrollBox.tsx): each edge with content past it
+   fades out, by as much as ScrollBox sets; the others stay crisp. */
+.scroll-fade {
+  --fade-left: 0px;
+  --fade-right: 0px;
+  --fade-top: 0px;
+  --fade-bottom: 0px;
+
+  /* Where the top fade starts: below a sticky table head, which stays crisp. */
+  --fade-top-offset: 0px;
+
+  mask-image:
+    linear-gradient(to right, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent),
+    linear-gradient(
+      to bottom,
+      #000 var(--fade-top-offset),
+      transparent var(--fade-top-offset),
+      #000 calc(var(--fade-top-offset) + var(--fade-top)),
+      #000 calc(100% - var(--fade-bottom)),
+      transparent
+    );
+  mask-composite: intersect;
+}
