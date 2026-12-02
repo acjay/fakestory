@@ -67,6 +67,16 @@ export function turnsFromParams(params: URLSearchParams): boolean {
 }
 
 /**
+ * Whether, with the diatonic scale picked out, the two can shift apart
+ * (`?anchor=1`): one stepper turns the circle to put another chromatic note
+ * at the top, at the base tone; another moves the diatonic scale's first note
+ * around the circle, which stays where it is.
+ */
+export function anchorFromParams(params: URLSearchParams): boolean {
+  return params.get('anchor') === '1';
+}
+
+/**
  * Whether, with modes on the 12 chromatic notes, the circle picks out our
  * diatonic scale from whichever note is at the top (`?diatonic=lydian`):
  * its notes ringed, and a table of their gaps.

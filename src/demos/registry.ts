@@ -249,6 +249,12 @@ export const DEMOS: Record<string, DemoEntry> = {
           'With modes on the 12 chromatic notes: picks out our diatonic scale from the note at the top, its notes ringed, with a table of its gaps and how far each note is from the usual diatonic scale. Play the scale plays it.',
       },
       {
+        name: 'anchor',
+        values: '1',
+        description:
+          'With diatonic: two steppers instead of one. One turns the circle to put another chromatic note at the top, sounding at the base tone; the other moves the diatonic scale’s first note around the circle, which stays where it is.',
+      },
+      {
         name: 'pinned',
         values: '1',
         description:
@@ -264,6 +270,11 @@ export const DEMOS: Record<string, DemoEntry> = {
         name: 'The diatonic scale from any chromatic note, at the same pitch',
         title: 'The diatonic scale on any note',
         query: 'size=12&modes=1&pinned=1&diatonic=lydian',
+      },
+      {
+        name: 'The diatonic scale on any note, shifting the chromatic notes or the diatonic scale',
+        title: 'The diatonic scale on any note',
+        query: 'size=12&modes=1&diatonic=lydian&anchor=1',
       },
       {
         name: 'Joy to the World over each version of the diatonic scale, at the same pitch',
