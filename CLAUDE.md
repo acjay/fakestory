@@ -24,3 +24,7 @@ When you take screenshots of a change, put them in the pull request's descriptio
 ## Code style
 
 Format with Prettier (`npm run format`). Favor readable code: blank lines between steps, descriptive names, and brief comments on intent. In regular expressions, name capture groups (`(?<letter>[A-G])`) and read them by name; use `(?:…)` for groups that only group. `replaceMatches` in `src/regex.ts` gives a `.replace` callback the groups by name. Give a pattern that does real work examples of what it matches and doesn't with `withExamples` (also in `src/regex.ts`), right where it's defined; `tests/regex-examples.test.ts` checks them all. Tiny, obvious patterns (`/\s+/`, `/-/g`) don't need them.
+
+## Demos
+
+Every demo in `src/demos/registry.ts`, and every variant, has a `released` date (YYYY-MM-DD) for the demo index's newest-first view (`/demos/?view=newest`), where the author picks up new URLs to embed. Give a new demo or variant today's date, and when you change a variant's query or title (its URL), bump its date to today too, so it comes back to the top.

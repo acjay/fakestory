@@ -83,3 +83,35 @@
   color: var(--demo-muted);
   font-weight: 600;
 }
+
+/* The two views, by demo and newest first, as links to their own addresses. */
+.demo-index-views {
+  display: flex;
+  gap: 6px;
+  margin: 16px 0 0;
+}
+
+.demo-index-views a {
+  padding: 6px 14px;
+  border: 1px solid var(--demo-border);
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.demo-index-views a[aria-current='page'] {
+  background: var(--demo-accent);
+  border-color: var(--demo-accent);
+  color: var(--demo-accent-text);
+  font-weight: 600;
+}
+
+/* Newest first: each day's URLs under its date. */
+.demo-index-day {
+  margin: 28px 0 8px;
+  font-size: 18px;
+}
+
+.demo-index-demo-name {
+  color: var(--demo-muted);
+}

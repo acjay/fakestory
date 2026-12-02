@@ -38,6 +38,13 @@ export type DemoEntry = {
   /** The demo's name, and its header title unless the URL gives another. */
   title: string;
 
+  /**
+   * When its page went live, as YYYY-MM-DD: for the demo index's newest-first
+   * view (/demos/?view=newest). A variant has its own, for when its URL last
+   * changed: bump it when you change a variant's query or title.
+   */
+  released: string;
+
   /** One line on what the reader can do with it, for the demo index. */
   description: string;
 
@@ -50,7 +57,7 @@ export type DemoEntry = {
    * (so no `&`, `#` or `+` inside values); the index encodes them. A
    * variant's `title`, if any, goes in its URL as the header title.
    */
-  variants: { name: string; query: string; title?: string }[];
+  variants: { name: string; released: string; query: string; title?: string }[];
 
   Component: DemoComponent;
 };
@@ -58,6 +65,7 @@ export type DemoEntry = {
 export const DEMOS: Record<string, DemoEntry> = {
   'pure-tone': {
     title: 'Pure tone',
+    released: '2026-11-30',
     description:
       'Hear a sine wave and watch it 100 times slower: set its frequency and amplitude, and change them as it plays.',
     parameters: [
@@ -69,14 +77,15 @@ export const DEMOS: Record<string, DemoEntry> = {
       { name: 'amplitude', values: '0–100', description: 'Starting amplitude, in percent. Default 50.' },
     ],
     variants: [
-      { name: 'Higher', query: 'frequency=400' },
-      { name: 'Louder', query: 'amplitude=100' },
+      { name: 'Higher', released: '2026-11-30', query: 'frequency=400' },
+      { name: 'Louder', released: '2026-11-30', query: 'amplitude=100' },
     ],
     Component: PureToneDemo,
   },
 
   'harmonic-tone': {
     title: 'Harmonic tone',
+    released: '2026-11-21',
     description:
       'Build a tone from up to 16 harmonics of a fundamental: hear it, see its waveform, and switch harmonics on, off or solo.',
     parameters: [
@@ -94,15 +103,16 @@ export const DEMOS: Record<string, DemoEntry> = {
       { name: 'through', values: '1, 2, 4, 8, 16', description: 'Include harmonics up to this one. Default 4.' },
     ],
     variants: [
-      { name: 'The fundamental alone', query: 'through=1' },
-      { name: 'With the octave', query: 'through=2' },
-      { name: 'All 16 harmonics', query: 'through=16' },
+      { name: 'The fundamental alone', released: '2026-11-21', query: 'through=1' },
+      { name: 'With the octave', released: '2026-11-27', query: 'through=2' },
+      { name: 'All 16 harmonics', released: '2026-11-27', query: 'through=16' },
     ],
     Component: HarmonicToneDemo,
   },
 
   'harmonic-compatibility': {
     title: 'Harmonic compatibility',
+    released: '2026-11-30',
     description:
       'Two harmonic tones, a root and a multiple of it: hear them together, and see which of their harmonics share a frequency.',
     parameters: [
@@ -124,15 +134,16 @@ export const DEMOS: Record<string, DemoEntry> = {
       },
     ],
     variants: [
-      { name: 'An octave', query: 'ratio=2:1' },
-      { name: 'A major third', query: 'ratio=5:4' },
-      { name: 'Slightly out of tune', query: 'ratio=1.51' },
+      { name: 'An octave', released: '2026-11-30', query: 'ratio=2:1' },
+      { name: 'A major third', released: '2026-11-30', query: 'ratio=5:4' },
+      { name: 'Slightly out of tune', released: '2026-11-30', query: 'ratio=1.51' },
     ],
     Component: HarmonicCompatibilityDemo,
   },
 
   clang: {
     title: 'Clang',
+    released: '2026-11-30',
     description:
       'A struck, inharmonic sound, like a metal bar: four partials that aren’t whole multiples of the lowest, each dying away at its own rate.',
     parameters: [],
@@ -142,6 +153,7 @@ export const DEMOS: Record<string, DemoEntry> = {
 
   keyboard: {
     title: 'Keyboard',
+    released: '2026-11-30',
     description:
       'One octave of a piano keyboard that plays a scale, lighting each key in turn: the diatonic scale on the white keys, or the chromatic scale on every key. Any key plays when pressed.',
     parameters: [
@@ -152,14 +164,15 @@ export const DEMOS: Record<string, DemoEntry> = {
       },
     ],
     variants: [
-      { name: 'The diatonic scale', query: 'scale=diatonic', title: 'The diatonic scale' },
-      { name: 'The chromatic scale', query: 'scale=chromatic', title: 'The chromatic scale' },
+      { name: 'The diatonic scale', released: '2026-11-30', query: 'scale=diatonic', title: 'The diatonic scale' },
+      { name: 'The chromatic scale', released: '2026-11-30', query: 'scale=chromatic', title: 'The chromatic scale' },
     ],
     Component: KeyboardDemo,
   },
 
   'diatonic-excerpts': {
     title: 'Diatonic excerpts',
+    released: '2026-12-01',
     description:
       'Short pieces of real music, each centered on a different note of the diatonic scale, all played on that one scale: the circle lights up each note as it sounds, and circles the note the piece centers on, sounded underneath on each downbeat, as a soft drone, or not at all.',
     parameters: [
@@ -176,14 +189,15 @@ export const DEMOS: Record<string, DemoEntry> = {
       },
     ],
     variants: [
-      { name: 'From β and ε', query: 'start=β,ε' },
-      { name: 'Home note as a drone', query: 'home=drone' },
+      { name: 'From β and ε', released: '2026-12-01', query: 'start=β,ε' },
+      { name: 'Home note as a drone', released: '2026-12-01', query: 'home=drone' },
     ],
     Component: ModeExcerptsDemo,
   },
 
   'change-in-perspective': {
     title: 'A change in perspective',
+    released: '2026-12-02',
     description:
       'The diatonic scale two ways: first its notes by name on the number line, each gap in cents; then numbered 1 to 8, each gap a whole step or a half step, the number line gone.',
     parameters: [
@@ -199,6 +213,7 @@ export const DEMOS: Record<string, DemoEntry> = {
 
   'base-tone': {
     title: 'Base tone',
+    released: '2026-12-01',
     description:
       'Choose the base tone every demo and note plays from: your own, or concert pitch, which tunes ε1 to 220 Hz (A3 in the A440 standard).',
     parameters: [],
@@ -208,6 +223,7 @@ export const DEMOS: Record<string, DemoEntry> = {
 
   'scale-generator': {
     title: 'Scale generator',
+    released: '2026-11-21',
     description:
       'Grow a scale one fifth at a time on the octave circle, hear its notes, and see how evenly they divide the octave at each size.',
     parameters: [
@@ -278,12 +294,33 @@ export const DEMOS: Record<string, DemoEntry> = {
       },
     ],
     variants: [
-      { name: 'The ever-tightening circle', title: 'The ever-tightening circle', query: 'size=12' },
-      { name: 'α, β and γ on the octave circle', title: 'α, β and γ on the octave circle', query: 'size=3&fixed=1' },
-      { name: 'The pentatonic circle', title: 'Five notes on the octave circle', query: 'size=5&fixed=1' },
-      { name: 'The pentatonic scale from any note', title: 'Starting from any note', query: 'size=5&modes=1' },
+      {
+        name: 'The ever-tightening circle',
+        released: '2026-11-28',
+        title: 'The ever-tightening circle',
+        query: 'size=12',
+      },
+      {
+        name: 'α, β and γ on the octave circle',
+        released: '2026-11-28',
+        title: 'α, β and γ on the octave circle',
+        query: 'size=3&fixed=1',
+      },
+      {
+        name: 'The pentatonic circle',
+        released: '2026-11-28',
+        title: 'Five notes on the octave circle',
+        query: 'size=5&fixed=1',
+      },
+      {
+        name: 'The pentatonic scale from any note',
+        released: '2026-11-29',
+        title: 'Starting from any note',
+        query: 'size=5&modes=1',
+      },
       {
         name: 'The diatonic scale from any chromatic note, at the same pitch',
+        released: '2026-11-30',
         title: 'The diatonic scale on any note',
         query: 'size=12&modes=1&pinned=1&diatonic=lydian',
       },
@@ -294,43 +331,51 @@ export const DEMOS: Record<string, DemoEntry> = {
       },
       {
         name: 'Joy to the World over each version of the diatonic scale, at the same pitch',
+        released: '2026-11-30',
         title: 'Joy to the World, at the same pitch',
         query: 'size=12&modes=1&pinned=1&diatonic=lydian&scale=0&tune=joy-to-the-world',
       },
       {
         name: 'Transposing Joy to the World around the chromatic notes',
+        released: '2026-11-30',
         title: 'Joy to the World, in every key',
         query: 'size=12&modes=1&turn=0&diatonic=lydian&scale=0&tune=joy-to-the-world',
       },
       {
         name: 'Pentatonic songs',
+        released: '2026-11-30',
         title: 'Pentatonic songs',
         query: 'size=5&fixed=1&tune=linus-and-lucy,amazing-grace,taps',
       },
       {
         name: 'The pentatonic scale from any note, at the same pitch',
+        released: '2026-11-29',
         title: 'Same starting pitch, different scale',
         query: 'size=5&modes=1&pinned=1',
       },
       {
         name: 'The diatonic modes: each note’s scale, at the same pitch',
+        released: '2026-11-30',
         title: 'Diatonic modes',
         query: 'size=7&modes=1&pinned=1',
       },
       {
         name: 'Adding our 4th note (step-through)',
+        released: '2026-11-29',
         title: 'Adding our 4th note',
         query:
           'size=3&max=4&table=notes&captions=' + ['Start with α, β and γ', 'Add 702 cents to γ to get δ'].join('|'),
       },
       {
         name: 'Adding our 5th note (step-through)',
+        released: '2026-11-29',
         title: 'Adding our 5th note',
         query:
           'size=4&max=5&table=notes&captions=' + ['Start with α, β, γ and δ', 'Add 702 cents to δ to get ε'].join('|'),
       },
       {
         name: 'Adding our 6th and 7th notes (step-through)',
+        released: '2026-11-29',
         title: 'Adding our 6th and 7th notes',
         query:
           'size=5&max=7&table=notes&captions=' +
@@ -338,6 +383,7 @@ export const DEMOS: Record<string, DemoEntry> = {
       },
       {
         name: 'From diatonic to chromatic (step-through)',
+        released: '2026-11-30',
         title: 'From 7 notes to 12',
         query:
           'size=7&max=12&table=notes&captions=' +
@@ -352,6 +398,7 @@ export const DEMOS: Record<string, DemoEntry> = {
       },
       {
         name: 'Adding a 13th note (step-through)',
+        released: '2026-11-30',
         title: 'Adding a 13th note',
         query:
           'size=12&max=13&table=notes&captions=' +
@@ -359,20 +406,22 @@ export const DEMOS: Record<string, DemoEntry> = {
       },
       {
         name: 'From α to β to γ (step-through)',
+        released: '2026-11-29',
         title: 'From α to β to γ',
         query:
           'size=1&max=3&table=0&captions=' +
           ['Start with α', 'Add 702 cents to α to get β', 'Add 702 cents to β to get γ'].join('|'),
       },
-      { name: 'Starting at 5 notes', query: 'size=5' },
-      { name: 'Starting at 7 notes', query: 'size=7' },
-      { name: 'Starting at 53 notes', query: 'size=53' },
+      { name: 'Starting at 5 notes', released: '2026-11-27', query: 'size=5' },
+      { name: 'Starting at 7 notes', released: '2026-11-27', query: 'size=7' },
+      { name: 'Starting at 53 notes', released: '2026-11-27', query: 'size=53' },
     ],
     Component: ScaleGeneratorDemo,
   },
 
   'number-line': {
     title: 'Number line',
+    released: '2026-11-27',
     description:
       'Notes along a line, spaced by cents or by hertz: hear them, step through them, and see the gaps between neighbors.',
     parameters: [
@@ -404,25 +453,34 @@ export const DEMOS: Record<string, DemoEntry> = {
     ],
     // The six CodePen number lines this demo replaces (see legacy-demos/README.md).
     variants: [
-      { name: 'An octave up', title: 'An octave up', query: 'notes=α1,α2&scale=hertz&ring=α2' },
-      { name: 'An octave down', title: 'An octave down', query: 'notes=α0,α1,α2&scale=hertz&ring=α0' },
+      { name: 'An octave up', released: '2026-11-30', title: 'An octave up', query: 'notes=α1,α2&scale=hertz&ring=α2' },
+      {
+        name: 'An octave down',
+        released: '2026-11-30',
+        title: 'An octave down',
+        query: 'notes=α0,α1,α2&scale=hertz&ring=α0',
+      },
       {
         name: 'Our happy interval, by hertz',
+        released: '2026-11-28',
         title: 'Our happy interval, by hertz',
         query: 'notes=α0,β0,α1,β1,α2,β2,α3,home&scale=hertz',
       },
       {
         name: 'Our happy interval, by cents',
+        released: '2026-11-28',
         title: 'Our happy interval, by cents',
         query: 'notes=α0,β0,α1,β1,α2,β2,α3,home',
       },
       {
         name: 'α, β and γ over three octaves',
+        released: '2026-11-28',
         title: 'α, β and γ over three octaves',
         query: 'notes=α0,β0,γ0,α1,β1,γ1,α2,β2,γ2,α3,home',
       },
       {
         name: '3’s a crowd (step-through)',
+        released: '2026-11-27',
         title: '3’s a crowd',
         query:
           'notes=α1|α2,home|β1|γ2|γ1&captions=' +
@@ -434,28 +492,40 @@ export const DEMOS: Record<string, DemoEntry> = {
             'Add γ1 an octave (1200 cents) below γ2.',
           ].join('|'),
       },
-      { name: 'The quest for even spacing: 5 notes', title: 'The quest for even spacing', query: 'fifths=5&gaps=1' },
-      { name: 'More evenness: 12 notes', title: 'More evenness', query: 'fifths=12&gaps=1' },
+      {
+        name: 'The quest for even spacing: 5 notes',
+        released: '2026-11-27',
+        title: 'The quest for even spacing',
+        query: 'fifths=5&gaps=1',
+      },
+      { name: 'More evenness: 12 notes', released: '2026-11-27', title: 'More evenness', query: 'fifths=12&gaps=1' },
     ],
     Component: NumberLineDemo,
   },
 
   'circle-of-fifths': {
     title: 'Circle of fifths',
+    released: '2026-11-30',
     description:
       'The scale’s notes in the order the fifths stack them, around a circle, with the cents from each to the next. Click a note to hear it.',
     parameters: [
       { name: 'size', values: '2–24', description: 'How many notes, from α. Default 7, the diatonic scale.' },
     ],
     variants: [
-      { name: 'The diatonic circle of fifths', title: 'The diatonic circle of fifths', query: '' },
-      { name: 'The 12-tone circle of fifths', title: 'The circle of fifths', query: 'size=12' },
+      {
+        name: 'The diatonic circle of fifths',
+        released: '2026-11-30',
+        title: 'The diatonic circle of fifths',
+        query: '',
+      },
+      { name: 'The 12-tone circle of fifths', released: '2026-11-28', title: 'The circle of fifths', query: 'size=12' },
     ],
     Component: CircleOfFifthsDemo,
   },
 
   'interval-lines': {
     title: 'Interval lines',
+    released: '2026-11-30',
     description:
       'A stack of number lines over the same notes, each lighting up one pair and the interval between them, with a button to play it.',
     parameters: [
@@ -471,12 +541,20 @@ export const DEMOS: Record<string, DemoEntry> = {
           'One line per pair, in this order, e.g. α1,β1|β1,γ2. Default: the ascending fifth from each note of the home octave. A pair whose interval differs from most is shown in red.',
       },
     ],
-    variants: [{ name: 'The fifth, perfect or not', title: 'One of these things is not like the other', query: '' }],
+    variants: [
+      {
+        name: 'The fifth, perfect or not',
+        released: '2026-11-30',
+        title: 'One of these things is not like the other',
+        query: '',
+      },
+    ],
     Component: IntervalLinesDemo,
   },
 
   'note-buttons': {
     title: 'Note buttons',
+    released: '2026-11-28',
     description: 'Buttons that play a note, or a few notes together, in the reader’s tone.',
     parameters: [
       {
@@ -500,10 +578,11 @@ export const DEMOS: Record<string, DemoEntry> = {
     ],
     // The four CodePen pens this demo replaces (see legacy-demos/README.md).
     variants: [
-      { name: 'Our base tone', title: 'Our base tone', query: 'buttons=α1' },
-      { name: 'Two-note harmonies', title: 'Two-note harmonies', query: 'buttons=α1,γ1|α1,β1' },
+      { name: 'Our base tone', released: '2026-11-28', title: 'Our base tone', query: 'buttons=α1' },
+      { name: 'Two-note harmonies', released: '2026-11-28', title: 'Two-note harmonies', query: 'buttons=α1,γ1|α1,β1' },
       {
         name: 'The 12 chromatic fifths',
+        released: '2026-11-30',
         title: 'The chromatic fifths',
         query:
           'label=cents&buttons=' +
@@ -522,8 +601,18 @@ export const DEMOS: Record<string, DemoEntry> = {
             'ζ1,η2',
           ].join('|'),
       },
-      { name: 'α1 and ν1, a comma apart', title: 'Almost the same note', query: 'buttons=α1|ν1' },
-      { name: 'Every pair in the pentatonic scale', title: 'Pentatonic harmonies', query: 'grid=α,γ,ε,β,δ' },
+      {
+        name: 'α1 and ν1, a comma apart',
+        released: '2026-11-30',
+        title: 'Almost the same note',
+        query: 'buttons=α1|ν1',
+      },
+      {
+        name: 'Every pair in the pentatonic scale',
+        released: '2026-11-30',
+        title: 'Pentatonic harmonies',
+        query: 'grid=α,γ,ε,β,δ',
+      },
     ],
     Component: NoteButtonsDemo,
   },

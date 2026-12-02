@@ -3,12 +3,12 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
-import { DemoIndex } from './DemoIndex';
+import { DemoIndex, viewFromParams } from './DemoIndex';
 
 import './standalone.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <DemoIndex origin={location.origin} />
+    <DemoIndex origin={location.origin} view={viewFromParams(new URLSearchParams(location.search))} />
   </StrictMode>,
 );
