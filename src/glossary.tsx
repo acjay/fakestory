@@ -12,6 +12,8 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 
+import { usageHref, type TermUsage } from './glossaryUsages';
+import { MathExpression } from './MathExpression';
 import { RichTextView } from './RichTextView';
 import type { GlossaryEntry } from './model';
 import { pluralPattern } from './plurals';
@@ -256,39 +258,155 @@ export function GlossaryLinks({ termIds }: { termIds: string[] }) {
 
 /**
  * The glossary page: every entry, alphabetically, with its other names. Terms
- * in a definition link to their own entries on the page.
+ * in a definition link to their own entries on the page. A term used in the
+ * story is a button that opens the list of where (`usages`): each sentence
+ * it's used in, linked to its place, where it's introduced first. Pointing at
+ * the term shows how many there are. While a term's usages are open, it's the
+ * only entry showing, until it's closed or another entry is linked to.
  */
-export function GlossaryPage() {
+export function GlossaryPage({ usages }: { usages?: Map<string, TermUsage[]> }) {
   const { glossary } = useReferences();
   const entries = Object.entries(glossary).sort(([, a], [, b]) =>
     a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }),
   );
 
+  // The entry whose usages are showing, alone: at first, the one the address names, if any.
+  const [soloed, setSoloed] = useState<string | null>(null);
+  useEffect(() => {
+    const target = decodeURIComponent(location.hash.slice(1));
+    if (usages?.has(target)) {
+      setSoloed(target);
+    }
+  }, [usages]);
+
+  // After the entries change, the place to show: the top, opening one; the entry closed, closing it.
+  const scrollTo = useRef<string | null>(null);
+  useEffect(() => {
+    const target = scrollTo.current;
+    scrollTo.current = null;
+    if (target === 'top') {
+      window.scrollTo(0, 0);
+    } else if (target) {
+      document.getElementById(target)?.scrollIntoView();
+    }
+  }, [soloed]);
+
+  // A link to another entry (from a definition) shows them all again, at that one.
+  useEffect(() => {
+    const onHashChange = () => {
+      const target = decodeURIComponent(location.hash.slice(1));
+      if (glossary[target]) {
+        scrollTo.current = target;
+        setSoloed(null);
+      }
+    };
+    addEventListener('hashchange', onHashChange);
+    return () => removeEventListener('hashchange', onHashChange);
+  }, [glossary]);
+
+  const toggle = (termId: string) => {
+    scrollTo.current = soloed === termId ? termId : 'top';
+    setSoloed(soloed === termId ? null : termId);
+  };
+  const shown = soloed ? entries.filter(([termId]) => termId === soloed) : entries;
+
   return (
     <div className="reading glossary-page">
       <h1 className="glossary-page-title">Glossary</h1>
+
+      {soloed && (
+        <p className="glossary-all-terms">
+          <button type="button" onClick={() => toggle(soloed)}>
+            <span aria-hidden="true">‹</span> All terms
+          </button>
+        </p>
+      )}
 
       {entries.length === 0 ? (
         <p>No terms yet.</p>
       ) : (
         <dl className="glossary-list">
-          {entries.map(([termId, entry]) => (
-            <div key={termId} id={termId} className="glossary-entry">
-              <dt>{titleCase(entry.name)}</dt>
-              {entry.synonyms && entry.synonyms.length > 0 && (
-                <dd className="glossary-entry-also">Also: {entry.synonyms.join(', ')}</dd>
-              )}
-              <dd>
-                <TermScopeContext.Provider value={{ enabled: true, skip: termId, href: (id) => `#${id}` }}>
-                  <RichTextView values={entry.definition} />
-                </TermScopeContext.Provider>
-              </dd>
-            </div>
-          ))}
+          {shown.map(([termId, entry]) => {
+            const termUsages = usages?.get(termId) ?? [];
+            const isExpanded = soloed === termId;
+            return (
+              <div key={termId} id={termId} className={`glossary-entry${isExpanded ? ' is-expanded' : ''}`}>
+                <dt>
+                  {termUsages.length > 0 ? (
+                    <button
+                      type="button"
+                      className="glossary-entry-toggle"
+                      aria-expanded={isExpanded}
+                      aria-controls={`${termId}-usages`}
+                      onClick={() => toggle(termId)}
+                    >
+                      <span>{titleCase(entry.name)}</span>
+                      <span className="glossary-usage-count">
+                        {termUsages.length} {termUsages.length === 1 ? 'usage' : 'usages'}
+                      </span>
+                    </button>
+                  ) : (
+                    titleCase(entry.name)
+                  )}
+                </dt>
+                {entry.synonyms && entry.synonyms.length > 0 && (
+                  <dd className="glossary-entry-also">Also: {entry.synonyms.join(', ')}</dd>
+                )}
+                <dd>
+                  <TermScopeContext.Provider value={{ enabled: true, skip: termId, href: (id) => `#${id}` }}>
+                    <RichTextView values={entry.definition} />
+                  </TermScopeContext.Provider>
+                </dd>
+                {isExpanded && (
+                  <dd id={`${termId}-usages`} className="glossary-usages">
+                    <ol>
+                      {termUsages.map((usage, index) => (
+                        <li key={index} className={usage.isIntroduction ? 'is-introduction' : undefined}>
+                          <a href={usageHref(usage)}>
+                            <span className="glossary-usage-place">
+                              {usage.isIntroduction && <span className="glossary-usage-introduced">Introduced</span>}
+                              {usage.partTitle ? `${usage.partTitle} · ${usage.pageTitle}` : usage.pageTitle}
+                            </span>
+                            <span className="glossary-usage-sentence">
+                              <UsageSentence usage={usage} />
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  </dd>
+                )}
+              </div>
+            );
+          })}
         </dl>
       )}
     </div>
   );
+}
+
+/** A usage's sentence, its uses of the term marked and its math shown as such. */
+function UsageSentence({ usage }: { usage: TermUsage }) {
+  const marks = [
+    ...usage.uses.map((use) => ({ ...use, expression: undefined })),
+    ...usage.math.map((math) => ({ ...math })),
+  ].sort((a, b) => a.start - b.start);
+
+  const pieces: ReactNode[] = [];
+  let at = 0;
+  for (const { start, end, expression } of marks) {
+    pieces.push(usage.sentence.slice(at, start));
+    pieces.push(
+      expression === undefined ? (
+        <mark key={start}>{usage.sentence.slice(start, end)}</mark>
+      ) : (
+        <MathExpression key={start} expression={expression} />
+      ),
+    );
+    at = end;
+  }
+  pieces.push(usage.sentence.slice(at));
+  return <>{pieces}</>;
 }
 
 function titleCase(name: string): string {
