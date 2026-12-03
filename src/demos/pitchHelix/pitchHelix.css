@@ -14,12 +14,13 @@
 .pitch-helix-strand {
   fill: none;
   stroke: var(--demo-line-muted);
-  stroke-width: 2;
   stroke-linejoin: round;
+  stroke-linecap: round;
 }
 
 .pitch-helix-strand.is-back {
   stroke: var(--demo-border);
+  stroke-linecap: butt;
   stroke-dasharray: 4 4;
 }
 

@@ -111,8 +111,11 @@ export function nearestIndex(notes: HelixNote[], cents: number): number {
 export const RADIUS = 120;
 export const OCTAVE_HEIGHT = 150;
 
-/** How far above the helix's middle the view looks from: enough to see its turns as ellipses. */
+/** How far the view looks down on the helix: enough to see its turns as ellipses. */
 const TILT = (20 * Math.PI) / 180;
+
+/** How far the eye is from the front note: near enough that the back of the helix looks smaller. */
+export const EYE_DISTANCE = 3.5 * RADIUS;
 
 /** How far up and down from the front note the view reaches, in octaves, fading out past the first. */
 export const REACH = 1.35;
@@ -124,25 +127,36 @@ export type Placed = {
 
   /** How far to the front: 1 at the very front, -1 at the very back. */
   depth: number;
+
+  /** How much bigger or smaller things there look than at the front note, by perspective. */
+  scale: number;
 };
 
 /**
  * Where a pitch is drawn, with `viewCents` at the front: around the helix by
  * its place in the octave (clockwise as seen from above, as on the octave
  * circle, so going up turns to the viewer's left), and up it by its height.
- * The front of the helix is drawn a little lower than its back, as seen from
- * above; the front note is at (0, 0).
+ * The view is in perspective, from an eye a little above the front note
+ * looking down at it, so the back of the helix looks smaller and higher; the
+ * front note is at (0, 0), at its own size.
+ *
+ * `heightCents` puts the point at another height on the same column, e.g. to
+ * end a pitch class's column at the edge of the view.
  */
-export function place(cents: number, viewCents: number): Placed {
+export function place(cents: number, viewCents: number, heightCents = cents): Placed {
+  // Where it is in the helix's own space: across, up and toward the viewer, from the front note.
   const turn = ((cents - viewCents) / CENTS_PER_OCTAVE) * 2 * Math.PI;
   const depth = Math.cos(turn);
-  const height = ((cents - viewCents) / CENTS_PER_OCTAVE) * OCTAVE_HEIGHT * Math.cos(TILT);
+  const across = -RADIUS * Math.sin(turn);
+  const up = ((heightCents - viewCents) / CENTS_PER_OCTAVE) * OCTAVE_HEIGHT;
+  const toward = (depth - 1) * RADIUS;
 
-  return {
-    x: -RADIUS * Math.sin(turn),
-    y: -height + (depth - 1) * RADIUS * Math.sin(TILT),
-    depth,
-  };
+  // Seen from the eye, tilted to look down, then nearer things drawn bigger.
+  const upInView = up * Math.cos(TILT) - toward * Math.sin(TILT);
+  const towardInView = toward * Math.cos(TILT) + up * Math.sin(TILT);
+  const scale = EYE_DISTANCE / (EYE_DISTANCE - towardInView);
+
+  return { x: across * scale, y: -upInView * scale, depth, scale };
 }
 
 /** How the turn from one note to the next eases in and out, from 0 to 1. */

@@ -27,6 +27,7 @@ import {
   sizeFromParams,
   startIndexFromParams,
   type HelixNote,
+  type Placed,
 } from './model';
 
 import '../demo.css';
@@ -41,6 +42,22 @@ const MARK_RADIUS = 17;
 /** The view: wide enough for the helix and its marks; tall enough for its reach up and down. */
 const HALF_WIDTH = RADIUS + MARK_RADIUS + 12;
 const HALF_HEIGHT = REACH * OCTAVE_HEIGHT;
+
+/**
+ * The view's middle, a little above the front note: in perspective the octave
+ * above looks taller than the one below, so this keeps them both in view.
+ */
+const MIDDLE_Y = (place(CENTS_PER_OCTAVE, 0).y + place(-CENTS_PER_OCTAVE, 0).y) / 2;
+const TOP_Y = MIDDLE_Y - HALF_HEIGHT;
+
+/**
+ * How far past the reach, in cents, the helix is drawn: the back of it looks
+ * higher than the front, so it comes into view from farther below.
+ */
+const OVERDRAW = 1800;
+
+/** How many 10-cent steps of the strand are drawn at one thickness. */
+const STEPS_PER_LENGTH = 6;
 
 export function PitchHelixDemo({ params, title }: { params: URLSearchParams; title: string }) {
   const [size] = useState(() => sizeFromParams(params));
@@ -200,42 +217,41 @@ function Helix({
   const fadeId = `pitch-helix-fade-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const reach = REACH * CENTS_PER_OCTAVE;
 
-  // The strand: short steps up the helix, split where it passes behind and comes back to the front.
+  // The strand: short steps up the helix, split where it passes behind and comes back to the front,
+  // and into short lengths, each as thick as perspective makes it there.
   // It ends at the lowest and highest notes in hearing, as there's nothing past them.
-  const strands: { points: string; isBack: boolean }[] = [];
-  const lowest = Math.max(viewCents - reach - 100, notes[0].cents);
-  const highest = Math.min(viewCents + reach + 100, notes.at(-1)!.cents);
+  const strands: { points: string; isBack: boolean; scale: number; steps: number }[] = [];
+  const lowest = Math.max(viewCents - reach - OVERDRAW, notes[0].cents);
+  const highest = Math.min(viewCents + reach + OVERDRAW, notes.at(-1)!.cents);
   for (let cents = lowest; cents <= highest + 5; cents += 10) {
     const at = place(Math.min(cents, highest), viewCents);
     const isBack = at.depth < 0;
     const point = `${at.x.toFixed(1)},${at.y.toFixed(1)}`;
     const last = strands.at(-1);
-    if (last?.isBack === isBack) {
+    if (last?.isBack === isBack && last.steps < STEPS_PER_LENGTH) {
       last.points += ` ${point}`;
+      last.steps++;
     } else {
-      // Joined to the last point, so the strand has no gaps where it turns.
-      strands.push({ points: last ? `${last.points.split(' ').at(-1)} ${point}` : point, isBack });
+      // Joined to the last point, so the strand has no gaps.
+      const points = last ? `${last.points.split(' ').at(-1)} ${point}` : point;
+      strands.push({ points, isBack, scale: at.scale, steps: 1 });
     }
   }
 
-  // A column for each pitch class, from its lowest note to its highest: where it is around the helix now.
+  // A column for each pitch class, from its lowest note to its highest, cut off past the view:
+  // where it is around the helix now. In perspective, the columns lean toward one point below.
   const columns = [...new Set(notes.map((each) => each.pitchClass))].map((pitchClass) => {
     const its = notes.filter((each) => each.pitchClass === pitchClass);
-    const bottom = place(its[0].cents, viewCents);
-    const top = place(its.at(-1)!.cents, viewCents);
-    return {
-      key: pitchClass,
-      color: its[0].color.css,
-      x: bottom.x,
-      depth: bottom.depth,
-      top: Math.max(-HALF_HEIGHT, top.y),
-      bottom: Math.min(HALF_HEIGHT, bottom.y),
-    };
+    const within = (cents: number) =>
+      Math.min(Math.max(cents, viewCents - reach - OVERDRAW), viewCents + reach + OVERDRAW);
+    const bottom = place(its[0].cents, viewCents, within(its[0].cents));
+    const top = place(its[0].cents, viewCents, within(its.at(-1)!.cents));
+    return { key: pitchClass, color: its[0].color.css, depth: bottom.depth, top, bottom };
   });
 
   // The notes in reach, back to front, so the front ones are drawn over the others.
   const shown = notes
-    .filter((each) => Math.abs(each.cents - viewCents) < reach + 50)
+    .filter((each) => Math.abs(each.cents - viewCents) < reach + OVERDRAW)
     .map((each) => ({ note: each, ...place(each.cents, viewCents) }))
     .sort((a, b) => a.depth - b.depth);
 
@@ -243,7 +259,12 @@ function Helix({
     strands
       .filter((each) => each.isBack === isBack)
       .map((each, i) => (
-        <polyline key={i} className={`pitch-helix-strand${isBack ? ' is-back' : ''}`} points={each.points} />
+        <polyline
+          key={i}
+          className={`pitch-helix-strand${isBack ? ' is-back' : ''}`}
+          points={each.points}
+          strokeWidth={(2 * each.scale).toFixed(2)}
+        />
       ));
   const column = (isBack: boolean) =>
     columns
@@ -252,10 +273,10 @@ function Helix({
         <line
           key={each.key}
           className="pitch-helix-column"
-          x1={each.x}
-          x2={each.x}
-          y1={each.top}
-          y2={each.bottom}
+          x1={each.bottom.x}
+          x2={each.top.x}
+          y1={each.bottom.y}
+          y2={each.top.y}
           stroke={each.color}
           opacity={0.15 + 0.35 * nearness(each.depth)}
         />
@@ -264,7 +285,7 @@ function Helix({
   return (
     <svg
       className="pitch-helix"
-      viewBox={`${-HALF_WIDTH} ${-HALF_HEIGHT} ${2 * HALF_WIDTH} ${2 * HALF_HEIGHT}`}
+      viewBox={`${-HALF_WIDTH} ${TOP_Y} ${2 * HALF_WIDTH} ${2 * HALF_HEIGHT}`}
       role="img"
       aria-label={`A helix of the scale's notes, one turn per octave, with ${front.label} at the front: every note of a pitch class is in one column, an octave above the one below it.`}
     >
@@ -279,7 +300,7 @@ function Helix({
         <mask id={fadeId} maskContentUnits="userSpaceOnUse">
           <rect
             x={-HALF_WIDTH}
-            y={-HALF_HEIGHT}
+            y={TOP_Y}
             width={2 * HALF_WIDTH}
             height={2 * HALF_HEIGHT}
             fill={`url(#${fadeId}-gradient)`}
@@ -298,9 +319,10 @@ function Helix({
     </svg>
   );
 
-  function noteMark({ note: each, x, y, depth }: { note: HelixNote; x: number; y: number; depth: number }) {
+  function noteMark({ note: each, x, y, depth, scale }: { note: HelixNote } & Placed) {
+    // Smaller by perspective the farther away it is, and fainter toward the back.
     const near = nearness(depth);
-    const radius = MARK_RADIUS * (0.6 + 0.4 * near);
+    const radius = MARK_RADIUS * scale;
     const isFront = each.id === front.id;
 
     return (
@@ -312,7 +334,9 @@ function Helix({
       >
         <NoteLetterTitle name={each.label} />
         {playingId === each.id && <circle className="note-pulse" cx={x} cy={y} r={radius} stroke={each.color.css} />}
-        {isFront && <circle className="pitch-helix-front-ring" cx={x} cy={y} r={radius + 4} stroke={each.color.css} />}
+        {isFront && (
+          <circle className="pitch-helix-front-ring" cx={x} cy={y} r={radius + 4 * scale} stroke={each.color.css} />
+        )}
         <circle cx={x} cy={y} r={radius} fill={each.color.css} />
         <NoteLabel
           name={each.label}

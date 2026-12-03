@@ -5,8 +5,8 @@ import {
   HIGHEST_HERTZ,
   LOWEST_HERTZ,
   nearestIndex,
-  OCTAVE_HEIGHT,
   place,
+  RADIUS,
   sizeFromParams,
   startIndexFromParams,
 } from './model';
@@ -62,20 +62,29 @@ describe('the pitch helix’s notes', () => {
 
 describe('where the helix draws a pitch', () => {
   it('puts the front note at the middle, at the very front', () => {
-    expect(place(204, 204)).toEqual({ x: -0, y: 0, depth: 1 });
+    const front = place(204, 204);
+    expect(Math.abs(front.x) + Math.abs(front.y)).toBe(0);
+    expect(front).toMatchObject({ depth: 1, scale: 1 });
   });
 
-  it('lines up every octave of a pitch class in one column, an octave’s height apart', () => {
+  it('lines up every octave of a pitch class in one column, higher up', () => {
     for (const view of [0, 150, 700]) {
       const lower = place(204, view);
-      const upper = place(204 + 1200, view);
-      expect(upper.x).toBeCloseTo(lower.x);
-      expect(upper.depth).toBeCloseTo(lower.depth);
-      expect(lower.y - upper.y).toBeCloseTo(OCTAVE_HEIGHT * Math.cos((20 * Math.PI) / 180));
+      const middle = place(204 + 1200, view);
+      const upper = place(204 + 2400, view);
+      expect(middle.depth).toBeCloseTo(lower.depth);
+      expect(middle.y).toBeLessThan(lower.y);
+
+      // In perspective, the column leans, but stays straight: the three are in a line.
+      const cross = (middle.x - lower.x) * (upper.y - lower.y) - (middle.y - lower.y) * (upper.x - lower.x);
+      expect(cross).toBeCloseTo(0);
     }
   });
 
-  it('puts the note a half octave away at the back', () => {
-    expect(place(600, 0).depth).toBeCloseTo(-1);
+  it('puts the note a half octave away at the back, smaller by perspective', () => {
+    const back = place(600, 0);
+    expect(back.depth).toBeCloseTo(-1);
+    expect(back.scale).toBeLessThan(0.7);
+    expect(Math.abs(place(300, 0).x)).toBeLessThan(RADIUS);
   });
 });
