@@ -407,6 +407,18 @@ describe('the diatonic scale from any chromatic note', () => {
     expect(html).toContain('Diatonic scale starting note');
   });
 
+  it('with turn=0, moves the diatonic scale round the still circle with the stepper', () => {
+    const html = renderToStaticMarkup(
+      <ScaleGeneratorDemo
+        params={new URLSearchParams('size=12&modes=1&turn=0&diatonic=lydian&scale=0&tune=joy-to-the-world')}
+        title="Diatonic"
+      />,
+    );
+
+    expect(html).toContain('Diatonic scale starting note');
+    expect(html).not.toContain('Shift start note');
+  });
+
   it('reads anchor=1 as both steppers and anchor=fixed as the diatonic one only', () => {
     expect(anchorFromParams(new URLSearchParams('anchor=1'))).toBe('both');
     expect(anchorFromParams(new URLSearchParams('anchor=fixed'))).toBe('fixed');
