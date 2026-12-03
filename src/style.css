@@ -781,14 +781,6 @@ th {
   border-top: 0;
   padding-top: 40px;
 }
-.section-page-part {
-  max-width: 790px;
-  margin: 48px 0 -24px;
-  color: #5c6760;
-  font-size: 15px;
-  font-weight: 600;
-}
-
 /* Previous and next, at the foot of each page: one at each side. */
 .section-page-links {
   display: flex;
@@ -822,7 +814,6 @@ th {
   font-weight: 600;
 }
 @media (prefers-color-scheme: dark) {
-  .section-page-part,
   .section-page-link-label {
     color: #b4c0b8;
   }
@@ -843,7 +834,6 @@ body {
 }
 .hero,
 .reading > *,
-.section-page-part,
 .section-page-links,
 .site-footer {
   max-width: 680px;
@@ -1138,5 +1128,188 @@ body {
   }
   .reading .contents-outline-summary {
     color: #b4c0b8;
+  }
+}
+
+/* --- Where you are in the story (see StoryMap.tsx) ------------------------ */
+
+/* A pill per part, as long as it has pages; the part you're in open, with
+   its title and a dot per page. */
+.story-map {
+  --map-accent: #357c72;
+  --map-closed: #d5dad2;
+  --map-dot: #8a958d;
+  --map-tip-border: #d4d6cf;
+  max-width: 680px;
+  margin: 40px auto -20px;
+}
+@media (prefers-color-scheme: dark) {
+  .story-map {
+    --map-accent: #7cc4b8;
+    --map-closed: #3a443e;
+    --map-dot: #8d9890;
+    --map-tip-border: #46524b;
+  }
+}
+/* Lined up with the text, and on one line, reaching into the margin if it must:
+   a part opening on hover only moves the parts after it, not the one pointed at. */
+.story-map-parts {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.story-map-part {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 22px;
+  min-width: calc(var(--pages) * 5px + 10px);
+  border-radius: 999px;
+  background: var(--map-closed);
+  transition: background 150ms ease;
+}
+
+/* A closed part is one link, to its first page, across the whole pill. */
+.story-map-part:not(.is-current) .story-map-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+/* Its dots, hidden until it's pointed at, then growing it to show them. */
+.story-map-dots {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.story-map-part:not(.is-current) .story-map-dots {
+  max-width: 0;
+  overflow: hidden;
+  padding: 0;
+  transition:
+    max-width 200ms ease,
+    padding 200ms ease;
+}
+.story-map-part:not(.is-current):is(:hover, :focus-within) {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--map-closed);
+}
+.story-map-part:not(.is-current):is(:hover, :focus-within) .story-map-dots {
+  max-width: calc(var(--pages) * 12px + 20px);
+  padding: 0 9px;
+  overflow: visible;
+}
+
+/* The part you're in: outlined, its title, then its dots. */
+.story-map-part.is-current {
+  gap: 8px;
+  height: 28px;
+  padding: 0 10px 0 12px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--map-accent);
+}
+.story-map-part.is-current .story-map-pill {
+  color: inherit;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* A page's dot, filled; yours, a ring. */
+.story-map-dot {
+  position: relative;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--map-dot);
+}
+.story-map-dot.is-here {
+  width: 10px;
+  height: 10px;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--map-accent);
+}
+@media (hover: hover) {
+  .story-map-dot:hover {
+    background: var(--map-accent);
+  }
+}
+
+/* A title dropped down under what's pointed at. */
+.story-map-tip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  z-index: 5;
+  display: none;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border: 1px solid var(--map-tip-border);
+  border-radius: 6px;
+  background: var(--panel-background);
+  color: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.story-map-part:is(:hover, :focus-within) > .story-map-tip.is-part,
+.story-map-dot:is(:hover, :focus-visible) > .story-map-tip {
+  display: block;
+}
+.story-map-part:has(.story-map-dot:hover) > .story-map-tip.is-part {
+  display: none;
+}
+
+/* Narrow screens: a line of text and a bar instead. */
+.story-map-compact {
+  display: none;
+}
+.story-map-compact-text {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #5c6760;
+}
+.story-map-compact-text strong {
+  color: #252725;
+}
+.story-map-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--map-closed);
+  overflow: hidden;
+}
+.story-map-bar-fill {
+  height: 100%;
+  background: var(--map-accent);
+}
+@media (prefers-color-scheme: dark) {
+  .story-map-compact-text {
+    color: #b4c0b8;
+  }
+  .story-map-compact-text strong {
+    color: #eeefea;
+  }
+}
+@media (max-width: 760px) {
+  .story-map-parts {
+    display: none;
+  }
+  .story-map-compact {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-map-part,
+  .story-map-part .story-map-dots {
+    transition: none;
   }
 }
