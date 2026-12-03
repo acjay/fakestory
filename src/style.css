@@ -781,14 +781,6 @@ th {
   border-top: 0;
   padding-top: 40px;
 }
-.section-page-part {
-  max-width: 790px;
-  margin: 48px 0 -24px;
-  color: #5c6760;
-  font-size: 15px;
-  font-weight: 600;
-}
-
 /* Previous and next, at the foot of each page: one at each side. */
 .section-page-links {
   display: flex;
@@ -822,7 +814,6 @@ th {
   font-weight: 600;
 }
 @media (prefers-color-scheme: dark) {
-  .section-page-part,
   .section-page-link-label {
     color: #b4c0b8;
   }
@@ -843,7 +834,6 @@ body {
 }
 .hero,
 .reading > *,
-.section-page-part,
 .section-page-links,
 .site-footer {
   max-width: 680px;
@@ -1138,5 +1128,315 @@ body {
   }
   .reading .contents-outline-summary {
     color: #b4c0b8;
+  }
+}
+
+/* --- Where you are in the story (see StoryMap.tsx) ------------------------ */
+
+/* A pill per part, as long as it has pages; the part you're in open, with
+   its title and a dot per page. */
+.story-map {
+  --map-accent: #357c72;
+  --map-closed: #d5dad2;
+  --map-dot: #8a958d;
+  --map-neck: 8px;
+  max-width: 680px;
+  margin: 40px auto -14px;
+}
+@media (prefers-color-scheme: dark) {
+  .story-map {
+    --map-accent: #7cc4b8;
+    --map-closed: #3a443e;
+    --map-dot: #8d9890;
+  }
+}
+/* Lined up with the text, and on one line, reaching into the margin if it must:
+   a part opening on hover only moves the parts after it, not the one pointed at. */
+/* Reaching a little above and below the pills, so drifting off them doesn't close them. */
+.story-map-parts {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+  z-index: 2;
+  margin: -12px 0;
+  padding: 12px 0;
+  list-style: none;
+}
+/* Every part is the same height, whether closed or open, so none moves as
+   others open and close; what it looks like is drawn inside it (::before):
+   closed, a slimmer filled pill; open, an outline its full height. Outlines
+   are inset shadows rather than borders, which browsers round to whole
+   pixels, so the pieces of an open tab (below) meet exactly. */
+.story-map-part {
+  --pill-inset: 3px;
+  --pill-radius: 11px;
+  --pill-fill: var(--map-closed);
+  --pill-line: transparent;
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: stretch;
+  height: 28px;
+  margin: 0;
+  transition: width 200ms ease;
+}
+.story-map-part::before {
+  content: '';
+  position: absolute;
+  inset: var(--pill-inset) 0;
+  z-index: -1;
+  border-radius: var(--pill-radius);
+  background: var(--pill-fill);
+  box-shadow: inset 0 0 0 1.5px var(--pill-line);
+  transition:
+    top 150ms ease,
+    bottom 150ms ease,
+    background 150ms ease;
+}
+
+/* The gap before a part is its own, so crossing from one to the next is never
+   between them. A little short of the whole gap: overlapping the part before
+   even by a fraction of a pixel, a pointer resting there would flip between
+   the two as each opened. */
+.story-map-gap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  width: 5px;
+}
+
+/* The part's title, a link to its own page: shown only in the part you're in. */
+.story-map-pill {
+  display: flex;
+  align-items: center;
+  padding: 0 0 0 12px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .story-map-pill:hover {
+    color: var(--map-accent);
+  }
+}
+
+/* Its dots, each a link spanning the pill's full height. */
+.story-map-dots {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  transition: opacity 150ms ease;
+}
+
+/* The part you're in, and another one pointed at: outlined and open. */
+.story-map-part:is(.is-current, .is-active) {
+  --pill-inset: 0px;
+  --pill-radius: 14px;
+  --pill-fill: transparent;
+  --pill-line: var(--map-accent);
+}
+
+/* A part with no sections (or the part you're in, if it has none): room after its title. */
+.story-map-part:has(.story-map-dots:empty) .story-map-pill {
+  padding-right: 12px;
+}
+
+/* Another part, closed or held part open: blank, one link to its first page across the whole pill. */
+.story-map-part:not(.is-current, .is-active) .story-map-pill {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  border-radius: var(--pill-radius);
+}
+.story-map-part:not(.is-current, .is-active) .story-map-title {
+  display: none;
+}
+.story-map-part:not(.is-current, .is-active) .story-map-dots {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Another part, open: only its dots, the first its own page; its title is in their panels. */
+.story-map-part.is-active {
+  --pill-line: var(--map-dot);
+}
+.story-map-part.is-active .story-map-pill {
+  width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* A page's dot: a link the pill's full height, meeting its neighbors' and the
+   pill's ends, so every point inside the pill is one of them. The dot itself
+   is drawn in the middle, filled; yours, a ring. */
+.story-map-dot {
+  display: flex;
+  flex: none;
+  box-sizing: content-box;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+}
+.story-map-dot:first-child {
+  padding-left: 4px;
+}
+.story-map-dot:last-child {
+  padding-right: 4px;
+}
+/* A part's only dot fills it, centered, as the part may be wider than the dot. */
+.story-map-dot:only-child {
+  flex: 1;
+}
+.story-map-dot::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--map-dot);
+}
+.story-map-dot.is-here::before {
+  width: 10px;
+  height: 10px;
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--map-accent);
+}
+.story-map-dot.is-pointed::before {
+  background: var(--map-accent);
+}
+
+/* On the part's own page, its title is where you are. */
+.story-map-pill[aria-current='page'] {
+  color: var(--map-accent);
+}
+
+/* Pointing at a dot opens the pill downward, like a tab, onto a panel about
+   its page: the pill's sides run straight down a little way, clear of the
+   parts beside it, then on into the panel's, its bottom left open. The panel
+   lines up with the pill's left side, and reaches past its right far enough
+   to round that corner. The pointer can move down onto it. */
+.story-map-part:has(> .story-map-panel)::before {
+  border-radius: var(--pill-radius) var(--pill-radius) 0 0;
+  box-shadow:
+    inset 1.5px 0 0 var(--pill-line),
+    inset -1.5px 0 0 var(--pill-line),
+    inset 0 1.5px 0 var(--pill-line);
+}
+.story-map-part:has(> .story-map-panel)::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  height: calc(var(--map-neck) + 1.5px);
+  background: var(--page-background);
+  box-shadow:
+    inset 1.5px 0 0 var(--pill-line),
+    inset -1.5px 0 0 var(--pill-line);
+}
+.story-map-panel {
+  position: absolute;
+  top: calc(100% + var(--map-neck));
+  left: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-sizing: border-box;
+  min-width: calc(100% + 14px);
+  width: max-content;
+  max-width: 360px;
+  padding: 8px 12px 10px;
+  border-radius: 0 10px 10px 10px;
+  background: var(--page-background);
+  box-shadow:
+    inset 0 0 0 1.5px var(--pill-line),
+    0 6px 16px rgba(0, 0, 0, 0.08);
+  color: inherit;
+  text-align: left;
+  text-decoration: none;
+  white-space: normal;
+}
+.story-map-panel-part {
+  color: #5c6760;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+@media (prefers-color-scheme: dark) {
+  .story-map-panel-part {
+    color: #b4c0b8;
+  }
+}
+.story-map-panel-title {
+  color: var(--map-accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+.story-map-panel-summary {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: #5c6760;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+@media (prefers-color-scheme: dark) {
+  .story-map-panel-summary {
+    color: #b4c0b8;
+  }
+}
+
+/* Narrow screens: a line of text and a bar instead. */
+.story-map-compact {
+  display: none;
+}
+.story-map-compact-text {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #5c6760;
+}
+.story-map-compact-text strong {
+  color: #252725;
+}
+.story-map-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--map-closed);
+  overflow: hidden;
+}
+.story-map-bar-fill {
+  height: 100%;
+  background: var(--map-accent);
+}
+@media (prefers-color-scheme: dark) {
+  .story-map-compact-text {
+    color: #b4c0b8;
+  }
+  .story-map-compact-text strong {
+    color: #eeefea;
+  }
+}
+@media (max-width: 760px) {
+  .story-map-parts {
+    display: none;
+  }
+  .story-map-compact {
+    display: block;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .story-map-part,
+  .story-map-part .story-map-dots {
+    transition: none;
   }
 }

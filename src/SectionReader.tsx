@@ -37,6 +37,7 @@ import {
   START_PAGE,
   type SectionPage,
 } from './sectionPages';
+import { StoryMap, storyMap } from './StoryMap';
 import { buildStoryLinks, StoryLinksProvider, type StoryLinks } from './storyLinks';
 
 /** `pageId` is the page to open on, from the address; null for the opening page. */
@@ -56,6 +57,7 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
   );
   const contents = useMemo(() => storyContents(story.blocks, links), [story.blocks, links]);
   const pages = useMemo(() => sectionPages(story.blocks, links, story.title), [story.blocks, links, story.title]);
+  const map = useMemo(() => storyMap(pages), [pages]);
   const pageOf = useMemo(() => pagesByAnchor([...pages, ...subpages], links), [pages, subpages, links]);
 
   // Sections left out (their part unreleased): links to them go to their part's page, with no place on it.
@@ -194,12 +196,13 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
               </article>
             ) : (
               <article>
-                {page.id === START_PAGE ? (
+                {/* Where this page is in the story: its part, and what's before and after. */}
+                <StoryMap parts={map} current={page.id} />
+
+                {page.id === START_PAGE && (
                   <div className="hero">
                     <h1>{story.title}</h1>
                   </div>
-                ) : (
-                  page.partTitle && <p className="section-page-part">{page.partTitle}</p>
                 )}
 
                 <div className="reading section-page">
