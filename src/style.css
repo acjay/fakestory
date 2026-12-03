@@ -1169,6 +1169,7 @@ body {
   height: 22px;
   min-width: 28px;
   padding: 0;
+  border: 1.5px solid transparent;
   border-radius: 999px;
   background: var(--map-closed);
   transition:
@@ -1177,6 +1178,10 @@ body {
     padding 200ms ease;
 }
 .story-map-pill {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  padding-left: 12px;
   color: inherit;
   text-decoration: none;
   font-size: 13px;
@@ -1191,9 +1196,7 @@ body {
   align-items: center;
 }
 .story-map-dots {
-  position: relative;
-  z-index: 1;
-  gap: 4px;
+  align-self: stretch;
 }
 .story-map-part:not(.is-current) .story-map-title,
 .story-map-part:not(.is-current) .story-map-dots {
@@ -1212,14 +1215,15 @@ body {
 /* Open, a part looks like the one you're in: outlined, its title, then its dots. */
 .story-map-part.is-current,
 .story-map-part:is(:hover, :focus-within) {
-  gap: 8px;
+  gap: 4px;
   height: 28px;
-  padding: 0 10px 0 12px;
+  padding: 0 4px 0 0;
+  border-color: var(--map-accent);
+  border-radius: 14px;
   background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--map-accent);
 }
 .story-map-part:not(.is-current):is(:hover, :focus-within) {
-  box-shadow: inset 0 0 0 1.5px var(--map-dot);
+  border-color: var(--map-dot);
 }
 .story-map-part:not(.is-current):is(:hover, :focus-within) .story-map-pill {
   position: static;
@@ -1237,47 +1241,98 @@ body {
   }
 }
 
-/* A page's dot, filled; yours, a ring. */
+/* A page's dot: a link the pill's full height, spanning to its neighbors',
+   so the pill has no gaps between them. The dot itself is drawn in the middle,
+   filled; yours, a ring. */
 .story-map-dot {
-  position: relative;
+  display: flex;
   flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+}
+.story-map-dot::before {
+  content: '';
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--map-dot);
 }
-.story-map-dot.is-here {
+.story-map-dot.is-here::before {
   width: 10px;
   height: 10px;
   background: transparent;
   box-shadow: inset 0 0 0 2px var(--map-accent);
 }
 @media (hover: hover) {
-  .story-map-dot:hover {
+  .story-map-dot:hover::before {
     background: var(--map-accent);
   }
 }
 
-/* A title dropped down under what's pointed at. */
-.story-map-tip {
+/* Pointing at a dot opens the pill downward, like a tab, onto a panel about
+   its section: the pill's sides run straight down into the panel's, its bottom
+   left open. The panel lines up with the pill's left side. */
+.story-map-part:has(.story-map-dot:is(:hover, :focus-visible)) {
+  border-bottom-color: transparent;
+  border-radius: 14px 14px 0 0;
+}
+.story-map-part:has(.story-map-dot:is(:hover, :focus-visible))::after {
+  content: '';
   position: absolute;
-  top: calc(100% + 8px);
-  left: 50%;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  height: 1.5px;
+  background: var(--page-background);
+}
+.story-map-panel {
+  position: absolute;
+  top: 100%;
+  left: -1.5px;
   z-index: 5;
   display: none;
-  transform: translateX(-50%);
-  padding: 4px 8px;
-  border: 1px solid var(--map-tip-border);
-  border-radius: 6px;
-  background: var(--panel-background);
+  flex-direction: column;
+  gap: 2px;
+  box-sizing: border-box;
+  min-width: calc(100% + 3px);
+  width: max-content;
+  max-width: 360px;
+  padding: 8px 12px 10px;
+  border: 1.5px solid var(--map-accent);
+  border-radius: 0 0 10px 10px;
+  background: var(--page-background);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
   color: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
+  text-align: left;
+  white-space: normal;
   pointer-events: none;
 }
-.story-map-dot:is(:hover, :focus-visible) > .story-map-tip {
-  display: block;
+.story-map-part:not(.is-current) .story-map-panel {
+  border-color: var(--map-dot);
+}
+.story-map-dot:is(:hover, :focus-visible) > .story-map-panel {
+  display: flex;
+}
+.story-map-panel-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+.story-map-panel-summary {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: #5c6760;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+@media (prefers-color-scheme: dark) {
+  .story-map-panel-summary {
+    color: #b4c0b8;
+  }
 }
 
 /* Narrow screens: a line of text and a bar instead. */

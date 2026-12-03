@@ -2,17 +2,18 @@
  * Where you are in the story, at the top of each page: a row of pills, one
  * per part. The part you're in is open, with its title and a dot for each of
  * its pages, yours ringed. The others are small closed pills, all alike,
- * that open the same way on hover (or focus), and pointing at a dot drops
- * down its section's title, so you can see what's before and after without
- * leaving the page. On narrow screens, it's a line of text and a bar
+ * that open the same way on hover (or focus). Pointing at a dot opens the
+ * pill downward, like a tab, onto a panel with its section's title and first
+ * line, so you can see what's before and after without leaving the page. On narrow screens, it's a line of text and a bar
  * of how far through the story you are instead.
  */
 
 import type { SectionPage } from './sectionPages';
 import { pageHref, START_PAGE } from './sectionPages';
+import { summaryOf } from './shareTags';
 
-/** A part and its pages: its own page (its introduction), then its sections'. */
-export type MapPart = { title: string; pages: { id: string; title: string }[] };
+/** A part and its pages: its own page (its introduction), then its sections', each with its first line. */
+export type MapPart = { title: string; pages: { id: string; title: string; summary?: string }[] };
 
 /** The story's pages grouped by part, leaving out the opening page, which comes before them all. */
 export function storyMap(pages: SectionPage[]): MapPart[] {
@@ -27,7 +28,8 @@ export function storyMap(pages: SectionPage[]): MapPart[] {
     if (page.partTitle === null || parts.length === 0) {
       parts.push({ title: page.title, pages: [] });
     }
-    parts[parts.length - 1].pages.push({ id: page.id, title: page.title });
+    const summary = summaryOf(page.blocks);
+    parts[parts.length - 1].pages.push({ id: page.id, title: page.title, ...(summary ? { summary } : {}) });
   }
 
   return parts;
@@ -72,8 +74,10 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
                     // Only the part you're in is in the tab order, to keep it short.
                     tabIndex={isCurrent ? undefined : -1}
                   >
-                    <span className="story-map-tip" aria-hidden="true">
-                      {page.title}
+                    {/* Under the pill, as if the pill were its tab: what the section is. */}
+                    <span className="story-map-panel" aria-hidden="true">
+                      <strong className="story-map-panel-title">{page.title}</strong>
+                      {page.summary && <span className="story-map-panel-summary">{page.summary}</span>}
                     </span>
                   </a>
                 ))}
