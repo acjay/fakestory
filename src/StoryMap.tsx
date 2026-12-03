@@ -466,6 +466,29 @@ function useScrolling(currentRef: RefObject<HTMLLIElement | null>, current: stri
   const closeRef = useRef(close);
   closeRef.current = close;
 
+  // Which ends of the row have more past the window's edge, for its edges to fade there (see style.css).
+  // Again as it scrolls, and as parts open and close.
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+    if (!scroller) {
+      return;
+    }
+    const mark = () => {
+      const past = scroller.scrollWidth - scroller.clientWidth;
+      scroller.toggleAttribute('data-more-before', scroller.scrollLeft > 1);
+      scroller.toggleAttribute('data-more-after', scroller.scrollLeft < past - 1);
+    };
+    mark();
+    scroller.addEventListener('scroll', mark, { passive: true });
+    const resized = new ResizeObserver(mark);
+    resized.observe(scroller);
+    resized.observe(scroller.firstElementChild!);
+    return () => {
+      scroller.removeEventListener('scroll', mark);
+      resized.disconnect();
+    };
+  }, []);
+
   // Where the page was when the row last moved; once the page scrolls on from there, back home.
   useEffect(() => {
     const scroller = scrollerRef.current;
