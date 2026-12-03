@@ -359,10 +359,11 @@ describe('the diatonic scale from any chromatic note', () => {
     );
 
     expect(html).toContain('<strong>The scale</strong>');
-    expect(html.match(/<td class="is-zero">0<\/td>/g)).toHaveLength(8); // from α, nothing differs
+    expect(html).toContain('<th scope="col">Gap from start</th>');
+    expect(html).not.toContain('scale-offset is-off'); // from α, nothing differs
   });
 
-  it('with anchor=fixed, has only the diatonic scale’s stepper, and each note’s distance from its start', () => {
+  it('with anchor=fixed, has only the diatonic scale’s stepper', () => {
     const html = renderToStaticMarkup(
       <ScaleGeneratorDemo
         params={new URLSearchParams('size=12&modes=1&diatonic=lydian&anchor=fixed')}
@@ -378,21 +379,23 @@ describe('the diatonic scale from any chromatic note', () => {
     expect(html).not.toContain('scale-offset is-off'); // from α, nothing differs
   });
 
-  it('with anchor=fixed, marks where a note and its gap differ from Pythagorean tuning', () => {
-    const html = renderToStaticMarkup(
-      <ScaleGeneratorDemo
-        params={new URLSearchParams('size=12&modes=1&diatonic=lydian&anchor=fixed&start=θ')}
-        title="Diatonic"
-      />,
-    );
+  it('marks where a note and its gap differ from Pythagorean tuning, whichever steppers it has', () => {
+    for (const query of ['pinned=1', 'anchor=1', 'anchor=fixed']) {
+      const html = renderToStaticMarkup(
+        <ScaleGeneratorDemo
+          params={new URLSearchParams(`size=12&modes=1&diatonic=lydian&start=θ&${query}`)}
+          title="Diatonic"
+        />,
+      );
 
-    expect(html).toContain('title="The 4th note is now 23 cents lower than in Pythagorean tuning"');
-    expect(html).toContain(
-      'title="The gap between the 3rd and 4th note is now 23 cents narrower than in Pythagorean tuning"',
-    );
-    expect(html).toContain(
-      'title="The gap between the 4th and 5th note is now 23 cents wider than in Pythagorean tuning"',
-    );
+      expect(html).toContain('title="The 4th note is now 23 cents lower than in Pythagorean tuning"');
+      expect(html).toContain(
+        'title="The gap between the 3rd and 4th note is now 23 cents narrower than in Pythagorean tuning"',
+      );
+      expect(html).toContain(
+        'title="The gap between the 4th and 5th note is now 23 cents wider than in Pythagorean tuning"',
+      );
+    }
   });
 
   it('reads anchor=1 as both steppers and anchor=fixed as the diatonic one only', () => {

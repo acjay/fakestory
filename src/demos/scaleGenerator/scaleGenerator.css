@@ -132,10 +132,6 @@
   color: var(--demo-muted);
 }
 
-.scale-generator-table td.is-zero {
-  color: var(--demo-muted);
-}
-
 .scale-generator-table td.is-off {
   color: var(--demo-error);
   font-weight: 600;

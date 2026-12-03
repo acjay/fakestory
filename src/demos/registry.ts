@@ -284,7 +284,7 @@ export const DEMOS: Record<string, DemoEntry> = {
         name: 'anchor',
         values: '1 or fixed',
         description:
-          'With diatonic: 1 gives two steppers instead of one. One turns the circle to put another chromatic note at the top, sounding at the base tone; the other moves the diatonic scale’s first note around the circle, which stays where it is. fixed gives only the second, and the table adds each note’s distance from the scale’s starting note.',
+          'With diatonic: 1 gives two steppers instead of one. One turns the circle to put another chromatic note at the top, sounding at the base tone; the other moves the diatonic scale’s first note around the circle, which stays where it is. fixed gives only the second.',
       },
       {
         name: 'pinned',

@@ -13,8 +13,7 @@
  * gaps, and the play button plays it. With `anchor=1` as well, the two shift
  * apart: one stepper turns the circle to put another chromatic note at the
  * top, at the base tone, and another moves the diatonic scale's first note
- * around it. With `anchor=fixed`, only the second: the circle stays, and
- * the table also gives each note's distance from the scale's first note.
+ * around it. With `anchor=fixed`, only the second: the circle stays.
  *
  * With `tune=linus-and-lucy` (or several, comma-separated), a button for
  * each plays an excerpt of a real piece in the scale, lighting up its notes on the circle as they sound.
@@ -579,33 +578,25 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
             <ScrollBox className="scale-generator-table-scroll">
               <table className="scale-generator-table scale-generator-notes">
                 <thead>
-                  {isAnchorFixed ? (
-                    <tr>
-                      <th scope="col">Note</th>
-                      <th scope="col">Gap from start</th>
-                      <th
-                        scope="col"
-                        className="scale-offset-head"
-                        title="How much higher (+) or lower (−) each note is than in Pythagorean tuning"
-                      >
-                        ±
-                      </th>
-                      <th scope="col">Gap from previous</th>
-                      <th
-                        scope="col"
-                        className="scale-offset-head"
-                        title="How much wider (+) or narrower (−) each gap is than in Pythagorean tuning"
-                      >
-                        ±
-                      </th>
-                    </tr>
-                  ) : (
-                    <tr>
-                      <th scope="col">Note</th>
-                      <th scope="col">Gap</th>
-                      <th scope="col">Difference</th>
-                    </tr>
-                  )}
+                  <tr>
+                    <th scope="col">Note</th>
+                    <th scope="col">Gap from start</th>
+                    <th
+                      scope="col"
+                      className="scale-offset-head"
+                      title="How much higher (+) or lower (−) each note is than in Pythagorean tuning"
+                    >
+                      ±
+                    </th>
+                    <th scope="col">Gap from previous</th>
+                    <th
+                      scope="col"
+                      className="scale-offset-head"
+                      title="How much wider (+) or narrower (−) each gap is than in Pythagorean tuning"
+                    >
+                      ±
+                    </th>
+                  </tr>
                 </thead>
                 <tbody>
                   {diatonicScale.map(({ note, cents }, index) => {
@@ -618,33 +609,23 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
                       </th>
                     );
 
-                    // With anchor=fixed: each gap, from the start and from the note before, with how far
-                    // it is from Pythagorean tuning beside it, where it differs.
-                    if (isAnchorFixed) {
-                      const pythagoreanGap = index === 0 ? 0 : NORMAL_DIATONIC[index] - NORMAL_DIATONIC[index - 1];
-                      const gapDifference = gap === null ? 0 : Math.round(gap - pythagoreanGap);
-                      return (
-                        <tr key={index}>
-                          {noteName}
-                          <td className="scale-gap">{Math.round(cents)}</td>
-                          <Offset
-                            cents={difference}
-                            title={`The ${ordinal(index + 1)} note is now ${Math.abs(difference)} cents ${difference < 0 ? 'lower' : 'higher'} than in Pythagorean tuning`}
-                          />
-                          <td className="scale-gap">{gap === null ? '–' : Math.round(gap)}</td>
-                          <Offset
-                            cents={gapDifference}
-                            title={`The gap between the ${ordinal(index)} and ${ordinal(index + 1)} note is now ${Math.abs(gapDifference)} cents ${gapDifference < 0 ? 'narrower' : 'wider'} than in Pythagorean tuning`}
-                          />
-                        </tr>
-                      );
-                    }
-
+                    // Each gap, from the start and from the note before, with how far it is from
+                    // Pythagorean tuning beside it, where it differs.
+                    const pythagoreanGap = index === 0 ? 0 : NORMAL_DIATONIC[index] - NORMAL_DIATONIC[index - 1];
+                    const gapDifference = gap === null ? 0 : Math.round(gap - pythagoreanGap);
                     return (
                       <tr key={index}>
                         {noteName}
-                        <td>{gap === null ? '–' : Math.round(gap)}</td>
-                        <td className={difference === 0 ? 'is-zero' : 'is-off'}>{signed(difference)}</td>
+                        <td className="scale-gap">{Math.round(cents)}</td>
+                        <Offset
+                          cents={difference}
+                          title={`The ${ordinal(index + 1)} note is now ${Math.abs(difference)} cents ${difference < 0 ? 'lower' : 'higher'} than in Pythagorean tuning`}
+                        />
+                        <td className="scale-gap">{gap === null ? '–' : Math.round(gap)}</td>
+                        <Offset
+                          cents={gapDifference}
+                          title={`The gap between the ${ordinal(index)} and ${ordinal(index + 1)} note is now ${Math.abs(gapDifference)} cents ${gapDifference < 0 ? 'narrower' : 'wider'} than in Pythagorean tuning`}
+                        />
                       </tr>
                     );
                   })}
@@ -652,9 +633,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
               </table>
             </ScrollBox>
             <p className="scale-generator-note">
-              {isAnchorFixed
-                ? '±: how far each differs from Pythagorean tuning, our original diatonic scale.'
-                : 'Difference: from our original diatonic scale.'}
+              ±: how far each differs from Pythagorean tuning, our original diatonic scale.
             </p>
           </div>
         )}
