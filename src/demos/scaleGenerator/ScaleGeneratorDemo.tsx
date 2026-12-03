@@ -20,7 +20,7 @@
  * each plays an excerpt of a real piece in the scale, lighting up its notes on the circle as they sound.
  */
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { ratioToCents } from '../../music/pitch';
 import { PERFECT_FIFTH } from '../../music/pitchClasses';
@@ -83,7 +83,6 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   // circle's rotation only ever adds up (or down), so going round past α it
   // keeps turning the same way instead of spinning back.
   const [hasModes] = useState(() => modesFromParams(params));
-  const modesId = useId();
   const [isPinned] = useState(() => hasModes && pinnedFromParams(params));
   const aroundOctave = [...circleNotes(size)].sort((a, b) => a.cents - b.cents);
   const [startIndex, setStartIndex] = useState(() => startIndexFromParams(params, aroundOctave));
@@ -515,19 +514,17 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
               describe={(note) => `Start on ${note.label}`}
             />
           )}
+          {/* Any other scale: the note it starts on, the circle turning to put it at the top, or
+              its root, round a still circle. */}
           {!hasAnchor && !hasDiatonic && (
-            <div className="demo-stepper" role="group" aria-labelledby={`${modesId}-label`}>
-              <span id={`${modesId}-label`} className="scale-generator-modes-label">
-                {turns ? 'Shift start note' : 'Shift root note'}
-              </span>
-              {/* Each names the note it would put at the top. */}
-              <button type="button" aria-label={`Start on ${noteAt(-1).label}`} onClick={() => shiftStart(-1)}>
-                ← <MathText text={noteAt(-1).label} />
-              </button>
-              <button type="button" aria-label={`Start on ${noteAt(1).label}`} onClick={() => shiftStart(1)}>
-                <MathText text={noteAt(1).label} /> →
-              </button>
-            </div>
+            <NoteStepper
+              label={turns ? 'Starting note' : 'Root note'}
+              previous={noteAt(-1)}
+              current={aroundOctave[startIndex]}
+              next={noteAt(1)}
+              onStep={shiftStart}
+              describe={(note) => `Start on ${note.label}`}
+            />
           )}
           {hasScaleButton && (
             <button type="button" className="scale-generator-play" onClick={playScale}>
