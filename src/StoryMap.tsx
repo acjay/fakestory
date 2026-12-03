@@ -2,15 +2,16 @@
  * Where you are in the story, at the top of each page: a row of pills, one
  * per part. The part you're in is open, with its title and a dot for each of
  * its pages, yours ringed. The others are small closed pills, all alike,
- * that open to their dots on hover (or focus), and stay open until the
- * pointer leaves the map, so the pills don't shift under it. Pointing at a
+ * that open to their dots on hover (or focus). One you move off fades back
+ * to blank but keeps its width for a while, so the parts after it don't jump
+ * out from under the pointer (see `useOpening`). Pointing at a
  * dot opens the pill downward, like a tab, onto a panel with its section's
  * title and first line, so you can see what's before and after without
  * leaving the page. On narrow screens, it's a line of text and a bar
  * of how far through the story you are instead.
  */
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import type { SectionPage } from './sectionPages';
 import { pageHref, START_PAGE } from './sectionPages';
@@ -48,25 +49,34 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
   // How far through the story: none on the opening page, all of it on the last.
   const progress = currentIndex < 0 ? 0 : (currentIndex + 1) / allPages.length;
 
-  // Parts pointed at since the pointer came onto the map. They stay open, as
-  // closing one would shift the parts after it, and the one under the pointer
-  // with them; they all close once it leaves.
-  const [opened, setOpened] = useState<ReadonlySet<number>>(new Set());
+  const currentPartIndex = currentPart ? parts.indexOf(currentPart) : -1;
+  const { listRef, currentRef, active, widthOf, enter, focus, close } = useOpening(parts, currentPartIndex);
 
   return (
     <nav className="story-map" aria-label="Where you are in the story">
       {/* Wide screens: a pill for each part. */}
-      <ol className="story-map-parts" onPointerLeave={() => setOpened(new Set())}>
+      <ol
+        ref={listRef}
+        className="story-map-parts"
+        onPointerLeave={close}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) {
+            close();
+          }
+        }}
+      >
         {parts.map((part, partIndex) => {
           const isCurrent = part === currentPart;
-          const isOpen = !isCurrent && opened.has(partIndex);
+          const isActive = !isCurrent && active === partIndex;
           return (
             <li
               key={part.pages[0].id}
-              className={`story-map-part${isCurrent ? ' is-current' : ''}${isOpen ? ' is-open' : ''}`}
-              onPointerEnter={() =>
-                setOpened((before) => (before.has(partIndex) ? before : new Set(before).add(partIndex)))
-              }
+              ref={isCurrent ? currentRef : undefined}
+              className={`story-map-part${isCurrent ? ' is-current' : ''}${isActive ? ' is-active' : ''}`}
+              // The others' widths are set here, so they can be held part open (see useOpening).
+              style={isCurrent ? undefined : { width: widthOf(partIndex) }}
+              onPointerEnter={(event) => enter(partIndex, event.clientX)}
+              onFocus={() => focus(partIndex)}
             >
               <a
                 className="story-map-pill"
@@ -128,4 +138,93 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
       </div>
     </nav>
   );
+}
+
+/** A closed part's width, and the space between parts, as in style.css. */
+const CLOSED_WIDTH = 28;
+const PART_GAP = 6;
+
+/** An open part's width, as in style.css: its dots, the space at each end, and its border; never narrower than closed. */
+function openWidth(pageCount: number): number {
+  return Math.max(CLOSED_WIDTH, pageCount * 16 + 2 * 4 + 2 * 1.5);
+}
+
+/** How far inside an opening part's right edge the pointer is kept: about half its last dot. */
+const POINTER_MARGIN = 12;
+
+/**
+ * Which part is open, and how wide the others are. Opening a part widens it,
+ * and moving off one narrows it, which shifts every part after it: moving to
+ * the right, the one you moved onto would slide off under the pointer. So a
+ * part you move off keeps its width, faded back to blank, and parts before
+ * the one you move onto narrow only as far as keeps the pointer inside it,
+ * earliest first. You may land at its far end, but on it. Parts after it
+ * close, which shifts nothing under the pointer; all close when it leaves.
+ */
+function useOpening(parts: MapPart[], currentPartIndex: number) {
+  const listRef = useRef<HTMLOListElement>(null);
+  const currentRef = useRef<HTMLLIElement>(null);
+
+  // The part pointed at or focused, and the widths of those held part open.
+  const [active, setActive] = useState<number | null>(null);
+  const [held, setHeld] = useState<ReadonlyMap<number, number>>(new Map());
+
+  const widthAt = (index: number, activeIndex: number | null, heldWidths: ReadonlyMap<number, number>) => {
+    if (index === currentPartIndex) {
+      return currentRef.current?.offsetWidth ?? 0;
+    }
+    return index === activeIndex ? openWidth(parts[index].pages.length) : (heldWidths.get(index) ?? CLOSED_WIDTH);
+  };
+
+  const enter = (index: number, pointerX: number) => {
+    const list = listRef.current;
+    if (index === active || !list) {
+      return;
+    }
+
+    // The part moved off keeps the width it's open to; parts from this one on close.
+    const widths = new Map(held);
+    if (active !== null && active !== currentPartIndex) {
+      widths.set(active, openWidth(parts[active].pages.length));
+    }
+    for (const each of [...widths.keys()].filter((each) => each >= index)) {
+      widths.delete(each);
+    }
+
+    // Where this part's right edge will be once it's open, before anything narrows.
+    let right = list.getBoundingClientRect().left;
+    for (let each = 0; each < index; each++) {
+      right += widthAt(each, index, widths) + PART_GAP;
+    }
+    right += widthAt(index, index, widths);
+
+    // Narrow the parts held open before it, earliest first, as far as keeps the pointer inside it.
+    let room = right - pointerX - POINTER_MARGIN;
+    for (let each = 0; each < index && room > 0; each++) {
+      const width = widths.get(each);
+      if (width === undefined) {
+        continue;
+      }
+      const narrower = Math.max(CLOSED_WIDTH, width - room);
+      room -= width - narrower;
+      if (narrower === CLOSED_WIDTH) {
+        widths.delete(each);
+      } else {
+        widths.set(each, narrower);
+      }
+    }
+
+    setHeld(widths);
+    setActive(index);
+  };
+
+  // From the keyboard, a part simply opens.
+  const focus = (index: number) => setActive(index);
+
+  const close = () => {
+    setActive(null);
+    setHeld(new Map());
+  };
+
+  return { listRef, currentRef, active, widthOf: (index: number) => widthAt(index, active, held), enter, focus, close };
 }

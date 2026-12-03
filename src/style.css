@@ -1165,44 +1165,17 @@ body {
 .story-map-part {
   position: relative;
   display: flex;
-  align-items: center;
+  flex: none;
+  align-items: stretch;
   height: 22px;
-  min-width: 28px;
-  padding: 0;
   border: 1.5px solid transparent;
   border-radius: 999px;
   background: var(--map-closed);
   transition:
     background 150ms ease,
+    border-color 150ms ease,
     height 200ms ease,
-    padding 200ms ease;
-}
-.story-map-pill {
-  display: flex;
-  align-items: center;
-  align-self: stretch;
-  padding-left: 12px;
-  color: inherit;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-/* Its title and dots, hidden in a closed part until it's pointed at. */
-.story-map-title,
-.story-map-dots {
-  display: flex;
-  align-items: center;
-}
-.story-map-dots {
-  align-self: stretch;
-}
-.story-map-part:not(.is-current) .story-map-title,
-.story-map-part:not(.is-current) .story-map-dots {
-  max-width: 0;
-  overflow: hidden;
-  transition: max-width 200ms ease;
+    width 200ms ease;
 }
 
 /* The gap before a part is its own, so crossing from one to the next is never between them. */
@@ -1215,37 +1188,16 @@ body {
   width: 7.5px;
 }
 
-/* A closed part is one link, to its first page, across the whole pill. */
-.story-map-part:not(.is-current) .story-map-pill {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-}
-
-/* Open, a part looks like the one you're in: outlined, its title, then its dots. */
-.story-map-part.is-current,
-.story-map-part:is(.is-open, :hover, :focus-within) {
-  gap: 4px;
-  height: 28px;
-  padding: 0 4px 0 0;
-  border-color: var(--map-accent);
-  border-radius: 14px;
-  background: transparent;
-}
-/* Another part, open: only its dots, the first its own page; its title is in their panels. */
-.story-map-part:not(.is-current):is(.is-open, :hover, :focus-within) {
-  padding-left: 4px;
-  border-color: var(--map-dot);
-}
-.story-map-part:not(.is-current):is(.is-open, :hover, :focus-within) .story-map-pill {
-  position: static;
-  width: 0;
-  padding: 0;
-  overflow: hidden;
-}
-.story-map-part:not(.is-current):is(.is-open, :hover, :focus-within) .story-map-dots {
-  max-width: 400px;
-  overflow: visible;
+/* The part's title, a link to its own page: shown only in the part you're in. */
+.story-map-pill {
+  display: flex;
+  align-items: center;
+  padding: 0 0 0 12px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
 }
 @media (hover: hover) {
   .story-map-pill:hover {
@@ -1253,15 +1205,65 @@ body {
   }
 }
 
-/* A page's dot: a link the pill's full height, spanning to its neighbors',
-   so the pill has no gaps between them. The dot itself is drawn in the middle,
-   filled; yours, a ring. */
+/* Its dots, each a link spanning the pill's full height. */
+.story-map-dots {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  transition: opacity 150ms ease;
+}
+
+/* The part you're in, and another one pointed at: outlined and open. */
+.story-map-part:is(.is-current, .is-active) {
+  height: 28px;
+  border-color: var(--map-accent);
+  border-radius: 14px;
+  background: transparent;
+}
+
+/* Another part, closed or held part open: blank, one link to its first page across the whole pill. */
+.story-map-part:not(.is-current, .is-active) .story-map-pill {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  border-radius: inherit;
+}
+.story-map-part:not(.is-current, .is-active) .story-map-title {
+  display: none;
+}
+.story-map-part:not(.is-current, .is-active) .story-map-dots {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Another part, open: only its dots, the first its own page; its title is in their panels. */
+.story-map-part.is-active {
+  border-color: var(--map-dot);
+}
+.story-map-part.is-active .story-map-pill {
+  width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* A page's dot: a link the pill's full height, meeting its neighbors' and the
+   pill's ends, so every point inside the pill is one of them. The dot itself
+   is drawn in the middle, filled; yours, a ring. */
 .story-map-dot {
   display: flex;
   flex: none;
+  box-sizing: content-box;
   align-items: center;
   justify-content: center;
   width: 16px;
+}
+.story-map-dot:first-child {
+  padding-left: 4px;
+}
+.story-map-dot:last-child {
+  padding-right: 4px;
 }
 .story-map-dot::before {
   content: '';
@@ -1398,7 +1400,6 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .story-map-part,
-  .story-map-part .story-map-title,
   .story-map-part .story-map-dots {
     transition: none;
   }
