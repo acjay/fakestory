@@ -1565,6 +1565,11 @@ body {
 .story-map-part.is-current > .story-map-pill + .story-map-dots {
   margin-left: calc(-1 * var(--held-clearance));
 }
+/* A part with no dots but its title has nothing to pass under it, and its title is all of it, its
+   right end too, which the title's background would cover. */
+.story-map-part.is-current:has(.story-map-dots:empty) > .story-map-pill::before {
+  display: none;
+}
 /* Held, what's scrolled past of the pill, to its left, is hidden. */
 .story-map-part.is-current[data-held] > .story-map-pill::before {
   box-shadow:
