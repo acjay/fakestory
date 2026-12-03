@@ -74,6 +74,20 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
   const { noteInput, isTouch } = useTouch(listRef, close);
   const { scrollerRef, startDrag } = useScrolling(currentRef, current, close);
 
+  // The part you're in keeps its title showing as the row scrolls past it (see style.css), so
+  // a panel under it starts there, and reaches no further than the window's edge, rather than
+  // lining up with the part's start off past the edge. Placed again as the row scrolls.
+  useLayoutEffect(() => {
+    const scroller = scrollerRef.current;
+    if (!scroller) {
+      return;
+    }
+    const place = () => placePanel(scroller);
+    place();
+    scroller.addEventListener('scroll', place, { passive: true });
+    return () => scroller.removeEventListener('scroll', place);
+  }, [pointed, scrollerRef]);
+
   // A panel a tap shows past the window's edge: the row scrolls over to show it.
   // (Not for a mouse, as that would move the row out from under it.)
   useEffect(() => {
@@ -361,6 +375,27 @@ function useTouch(listRef: RefObject<HTMLOListElement | null>, close: () => void
 
 /** How far a panel is kept from the window's right edge, scrolling the row if it must. */
 const PANEL_MARGIN = 16;
+
+/**
+ * Where a panel under the part you're in goes: from where its title shows,
+ * as wide as the part from there, but no wider than the window leaves room for.
+ */
+function placePanel(scroller: HTMLElement) {
+  const part = scroller.querySelector<HTMLElement>('.story-map-part.is-current');
+  if (!part) {
+    return;
+  }
+  const title = part.querySelector('.story-map-pill')!.getBoundingClientRect();
+  const partBox = part.getBoundingClientRect();
+  const visibleRight = scroller.getBoundingClientRect().left + scroller.clientWidth - PANEL_MARGIN;
+
+  const shift = title.left - partBox.left;
+  // Held there, past where it'd be (set as an attribute, as React sets the class).
+  part.toggleAttribute('data-held', shift > 0.5);
+  const width = Math.min(partBox.width + 14 - shift, visibleRight - title.left);
+  part.style.setProperty('--panel-left', `${shift}px`);
+  part.style.setProperty('--panel-min-width', `${width}px`);
+}
 
 /** How far the page scrolls, in pixels, before the row goes back to where it rests. */
 const SCROLL_HOME = 60;
