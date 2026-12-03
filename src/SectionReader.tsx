@@ -319,6 +319,13 @@ function useInPlaceNavigation(pages: SectionPage[], show: (pageId: string | null
 
       event.preventDefault();
       history.pushState(null, '', url.href);
+
+      // To the top before the new page shows, not only after: shown first, a shorter page
+      // would leave the old place past its end, and the browser pulling it back can leave
+      // phones' view a little down the page, under the header, even once at the top.
+      if (!url.hash) {
+        scrollTo(0, 0);
+      }
       flushSync(() => show(pageId));
       if (!scrollToHash()) {
         scrollTo(0, 0);
