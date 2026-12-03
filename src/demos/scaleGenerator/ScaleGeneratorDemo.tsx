@@ -472,7 +472,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
           )}
           {hasAnchor && (
             <NoteStepper
-              label={isAnchorFixed ? 'Diatonic scale starting note' : 'Diatonic scale from'}
+              label="Diatonic scale starting note"
               previous={noteAt(-1)}
               current={aroundOctave[startIndex]}
               next={noteAt(1)}

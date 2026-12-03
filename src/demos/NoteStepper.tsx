@@ -20,7 +20,7 @@ export function NoteStepper({
   onStep,
   describe = (note) => note.label,
 }: {
-  /** What the stepper chooses, e.g. "Diatonic scale from". */
+  /** What the stepper chooses, e.g. "Diatonic scale starting note". */
   label: string;
 
   previous: StepperNote;

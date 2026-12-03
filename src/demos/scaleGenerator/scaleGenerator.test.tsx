@@ -398,6 +398,15 @@ describe('the diatonic scale from any chromatic note', () => {
     }
   });
 
+  it('with anchor=1, has both steppers', () => {
+    const html = renderToStaticMarkup(
+      <ScaleGeneratorDemo params={new URLSearchParams('size=12&modes=1&diatonic=lydian&anchor=1')} title="Diatonic" />,
+    );
+
+    expect(html).toContain('Chromatic base note');
+    expect(html).toContain('Diatonic scale starting note');
+  });
+
   it('reads anchor=1 as both steppers and anchor=fixed as the diatonic one only', () => {
     expect(anchorFromParams(new URLSearchParams('anchor=1'))).toBe('both');
     expect(anchorFromParams(new URLSearchParams('anchor=fixed'))).toBe('fixed');
