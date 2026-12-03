@@ -102,6 +102,7 @@ export function SiteHeader({
   subpages = [],
   homeHref,
   pager,
+  progress,
 }: {
   contents: ContentsPart[];
   hrefFor?: (anchor: string) => string;
@@ -123,9 +124,12 @@ export function SiteHeader({
 
   /** Reading a section at a time: the pages before and after this one. */
   pager?: { previous?: { href: string; title: string }; next?: { href: string; title: string } };
+
+  /** Reading a section at a time: how far through the story this page is, 0 to 1, shown as the header's bottom edge. */
+  progress?: number;
 }) {
   return (
-    <header className="site-header">
+    <header className={`site-header${progress === undefined ? '' : ' has-progress'}`}>
       <a href={homeHref ?? '#main'} className="brand">
         <span className="brand-mark" aria-hidden="true">
           ♫
@@ -159,6 +163,12 @@ export function SiteHeader({
         <LinksMenu />
         <DevMenu />
       </div>
+
+      {progress !== undefined && (
+        <div className="site-header-progress" aria-hidden="true">
+          <div className="site-header-progress-fill" style={{ width: `${progress * 100}%` }} />
+        </div>
+      )}
     </header>
   );
 }

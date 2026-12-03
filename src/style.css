@@ -48,6 +48,35 @@ a {
   justify-content: space-between;
   border-bottom: 1px solid #d4d6cf;
 }
+/* Reading a section at a time, its bottom edge is how far through the story
+   you are: the line, with a thicker bar along it as far as you've come. */
+.site-header.has-progress {
+  border-bottom: 0;
+}
+.site-header-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: #d4d6cf;
+}
+.site-header-progress-fill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 0 2px 2px 0;
+  background: #357c72;
+}
+@media (prefers-color-scheme: dark) {
+  .site-header-progress {
+    background: #46524b;
+  }
+  .site-header-progress-fill {
+    background: #7cc4b8;
+  }
+}
 /* Its background, behind it and reaching past the page column on both sides
    (a backdrop rather than a clip, so its menus' panels can hang below it). */
 .site-header::before {
@@ -1293,19 +1322,37 @@ body {
     --map-dot: #8d9890;
   }
 }
-/* Lined up with the text, and on one line, reaching into the margin if it must:
-   a part opening on hover only moves the parts after it, not the one pointed at. */
+/* The row, on one line, scrolling sideways across the whole window when it's
+   wider than that (it starts lined up with the text). A scroller clips what
+   hangs below it, so it reaches far enough down for a panel, overlapping
+   what follows; that room lets the pointer through to it, as only the row
+   and its panels take it. No scrollbar: it's dragged or swiped. */
+.story-map-scroller {
+  position: relative;
+  z-index: 2;
+  margin: -12px calc(50% - 50vw) -140px;
+  padding: 0 16px 128px calc(50vw - 50%);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  pointer-events: none;
+}
+.story-map-scroller::-webkit-scrollbar {
+  display: none;
+}
 /* Reaching a little above and below the pills, so drifting off them doesn't close them. */
 .story-map-parts {
   display: flex;
   width: max-content;
   align-items: center;
   gap: 6px;
-  position: relative;
-  z-index: 2;
-  margin: -12px 0;
+  margin: 0;
   padding: 12px 0;
   list-style: none;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
 }
 /* Every part is the same height, whether closed or open, so none moves as
    others open and close; what it looks like is drawn inside it (::before):
@@ -1495,7 +1542,7 @@ body {
   box-sizing: border-box;
   min-width: calc(100% + 14px);
   width: max-content;
-  max-width: 360px;
+  max-width: min(360px, calc(100vw - 48px));
   padding: 8px 12px 10px;
   border-radius: 0 10px 10px 10px;
   background: var(--page-background);
@@ -1539,44 +1586,6 @@ body {
   }
 }
 
-/* Narrow screens: a line of text and a bar instead. */
-.story-map-compact {
-  display: none;
-}
-.story-map-compact-text {
-  margin: 0 0 6px;
-  font-size: 14px;
-  color: #5c6760;
-}
-.story-map-compact-text strong {
-  color: #252725;
-}
-.story-map-bar {
-  height: 4px;
-  border-radius: 999px;
-  background: var(--map-closed);
-  overflow: hidden;
-}
-.story-map-bar-fill {
-  height: 100%;
-  background: var(--map-accent);
-}
-@media (prefers-color-scheme: dark) {
-  .story-map-compact-text {
-    color: #b4c0b8;
-  }
-  .story-map-compact-text strong {
-    color: #eeefea;
-  }
-}
-@media (max-width: 760px) {
-  .story-map-parts {
-    display: none;
-  }
-  .story-map-compact {
-    display: block;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .story-map-part,
   .story-map-part .story-map-dots {
