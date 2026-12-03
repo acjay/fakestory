@@ -7,11 +7,13 @@
  * out from under the pointer (see `useOpening`). Pointing at a
  * dot opens the pill downward, like a tab, onto a panel with its section's
  * title and first line, so you can see what's before and after without
- * leaving the page. On narrow screens, it's a line of text and a bar
+ * leaving the page. By touch, a tap does what pointing does: on a closed
+ * part, opens it; on a dot, or the title of the part you're in, shows its
+ * panel. Then the panel is the link to the page (see `useTouch`). On narrow screens, it's a line of text and a bar
  * of how far through the story you are instead.
  */
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent, type RefObject } from 'react';
 
 import type { SectionPage } from './sectionPages';
 import { pageHref, START_PAGE } from './sectionPages';
@@ -54,6 +56,7 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
     parts,
     currentPartIndex,
   );
+  const { noteInput, tapOnly } = useTouch(listRef, close);
 
   return (
     <nav className="story-map" aria-label="Where you are in the story">
@@ -61,7 +64,10 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
       <ol
         ref={listRef}
         className="story-map-parts"
-        onPointerLeave={close}
+        onPointerDown={noteInput}
+        onKeyDown={noteInput}
+        // A touch leaves when it lifts, before its tap lands: only a mouse closes the map by leaving.
+        onPointerLeave={(event) => event.pointerType !== 'touch' && close()}
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) {
             close();
@@ -81,7 +87,7 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
               className={`story-map-part${isCurrent ? ' is-current' : ''}${isActive ? ' is-active' : ''}`}
               // The others' widths are set here, so they can be held part open (see useOpening).
               style={isCurrent ? undefined : { width: widthOf(partIndex) }}
-              onPointerEnter={(event) => enter(partIndex, event.clientX)}
+              onPointerEnter={(event) => enter(partIndex, event.clientX, event.pointerType === 'touch')}
               onFocus={() => focus(partIndex)}
             >
               {/* The gap before it, its own, so moving along the row is always over a part. */}
@@ -96,6 +102,8 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
                 aria-current={isCurrent && inPart === 0 ? 'page' : undefined}
                 onPointerEnter={isCurrent ? () => point(partIndex, 0) : undefined}
                 onFocus={isCurrent ? () => point(partIndex, 0) : undefined}
+                // Tapped, a closed part opens, and the title of yours shows its panel, if it has one.
+                onClick={(event) => (!isCurrent || part.pages[0].summary) && tapOnly(event)}
               >
                 <span className="story-map-title">{part.title}</span>
               </a>
@@ -118,6 +126,8 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
                         tabIndex={isCurrent ? undefined : -1}
                         onPointerEnter={() => point(partIndex, pageIndex)}
                         onFocus={() => point(partIndex, pageIndex)}
+                        // Tapped, it shows its panel, which is the link.
+                        onClick={tapOnly}
                       />
                     ),
                 )}
@@ -230,7 +240,7 @@ function useOpening(parts: MapPart[], currentPartIndex: number) {
     return index === activeIndex ? openWidth(parts[index].pages.length) : (heldWidths.get(index) ?? CLOSED_WIDTH);
   };
 
-  const enter = (index: number, pointerX: number) => {
+  const enter = (index: number, pointerX: number, isTouch: boolean) => {
     const { active, held, pointed } = latest.current;
     const list = listRef.current;
     if (index === active || !list) {
@@ -238,7 +248,8 @@ function useOpening(parts: MapPart[], currentPartIndex: number) {
     }
 
     // The part moved off keeps the width it's open to; parts from this one on close.
-    const widths = new Map(held);
+    // A tap isn't moving along the row, so it holds nothing open.
+    const widths = new Map(isTouch ? [] : held);
     if (active !== null && active !== currentPartIndex) {
       widths.set(active, openWidth(parts[active].pages.length));
     }
@@ -294,4 +305,39 @@ function useOpening(parts: MapPart[], currentPartIndex: number) {
     focus,
     close,
   };
+}
+
+/**
+ * By touch, there's no pointing before choosing, so a tap on a part or a dot
+ * does what pointing does, and doesn't follow its link; the panel it shows
+ * is the link. Which input the latest click comes from is noted as it starts,
+ * as not every browser's clicks say. A tap off the map closes it.
+ */
+function useTouch(listRef: RefObject<HTMLOListElement | null>, close: () => void) {
+  const isTouch = useRef(false);
+
+  const noteInput = (event: { type: string; pointerType?: string }) => {
+    isTouch.current = event.type === 'pointerdown' && event.pointerType === 'touch';
+  };
+
+  const tapOnly = (event: MouseEvent) => {
+    if (isTouch.current) {
+      event.preventDefault();
+    }
+  };
+
+  // Kept current, so the listener below needn't be added again each time the map redraws.
+  const closeRef = useRef(close);
+  closeRef.current = close;
+  useEffect(() => {
+    const closeIfOff = (event: PointerEvent) => {
+      if (event.pointerType === 'touch' && !listRef.current?.contains(event.target as Node)) {
+        closeRef.current();
+      }
+    };
+    document.addEventListener('pointerdown', closeIfOff);
+    return () => document.removeEventListener('pointerdown', closeIfOff);
+  }, [listRef]);
+
+  return { noteInput, tapOnly };
 }
