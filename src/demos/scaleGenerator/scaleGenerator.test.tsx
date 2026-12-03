@@ -137,7 +137,7 @@ describe('scale generator demo', () => {
     const html = render('size=1&max=3&table=0&captions=Start with α|Add 702 cents to α to get β');
 
     expect(html).toContain('aria-label="Next step"');
-    expect(html).toMatch(/Step 1 of 3: Start with <span class="math"><span class="katex">/); // α in KaTeX
+    expect(html).toMatch(/Step 1 of 3: <\/span>Start with <span class="math"><span class="katex">/); // α in KaTeX
     expect(html).not.toContain('aria-label="Scale size"');
   });
 
@@ -165,7 +165,7 @@ describe('scale generator demo', () => {
     expect(html).toContain('<strong>The notes</strong>');
     expect(html).not.toContain('Gaps by scale size');
     expect(html).not.toContain('is-current'); // nothing added yet at the first step
-    expect(html).toMatch(/Step 1 of 2: Start with <span class="math"><span class="katex">/);
+    expect(html).toMatch(/Step 1 of 2: <\/span>Start with <span class="math"><span class="katex">/);
     expect(
       html.match(/<th scope="row"><span class="scale-note-swatch"[^>]*><\/span><span class="math">/g),
     ).toHaveLength(3); // names in KaTeX
