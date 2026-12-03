@@ -195,7 +195,8 @@ describe('scale generator modes', () => {
   it('shows the start-note controls and play button, as a fixed circle', () => {
     const html = render('size=5&modes=1&start=β');
 
-    expect(html).toContain('Shift start note');
+    expect(html).toContain('Starting note');
+    expect(render('size=5&modes=1&turn=0&start=β')).toContain('Root note'); // round a still circle
     expect(html).toContain('aria-label="Start on ε"'); // the note below β
     expect(html).toContain('aria-label="Start on δ"'); // the note above β
     expect(html).toMatch(/Play the scale from.*β/);
