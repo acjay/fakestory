@@ -48,6 +48,36 @@ a {
   justify-content: space-between;
   border-bottom: 1px solid #d4d6cf;
 }
+/* Reading a section at a time, its bottom edge is how far through the story
+   you are: the line, with a thicker bar along it, centered on it, as far as
+   you've come. */
+.site-header.has-progress {
+  border-bottom: 0;
+}
+.site-header-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: #d4d6cf;
+}
+.site-header-progress-fill {
+  position: absolute;
+  left: 0;
+  top: -1px; /* centered on the line */
+  height: 3px;
+  border-radius: 0 2px 2px 0;
+  background: #357c72;
+}
+@media (prefers-color-scheme: dark) {
+  .site-header-progress {
+    background: #46524b;
+  }
+  .site-header-progress-fill {
+    background: #7cc4b8;
+  }
+}
 /* Its background, behind it and reaching past the page column on both sides
    (a backdrop rather than a clip, so its menus' panels can hang below it). */
 .site-header::before {
@@ -1293,19 +1323,60 @@ body {
     --map-dot: #8d9890;
   }
 }
-/* Lined up with the text, and on one line, reaching into the margin if it must:
-   a part opening on hover only moves the parts after it, not the one pointed at. */
+/* The row, on one line, scrolling sideways across the whole window when it's
+   wider than that (it starts lined up with the text). A scroller clips what
+   hangs below it, so it reaches far enough down for a panel, overlapping
+   what follows; that room lets the pointer through to it, as only the row
+   and its panels take it. No scrollbar: it's dragged or swiped. */
+.story-map-scroller {
+  position: relative;
+  z-index: 2;
+  margin: -12px calc(50% - 50vw) -140px;
+  padding: 0 16px 128px calc(50vw - 50%);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  pointer-events: none;
+}
+/* Where there's more of the row past the window's edge, it fades out there:
+   across the pills' band only, not the panels below it. */
+.story-map-scroller {
+  --fade-before: 0px;
+  --fade-after: 0px;
+  --row-band: 40px; /* the row's room above its pills, and the pills */
+  mask-image:
+    linear-gradient(to right, transparent, #000 var(--fade-before), #000 calc(100% - var(--fade-after)), transparent),
+    linear-gradient(#000, #000);
+  mask-size:
+    100% var(--row-band),
+    100% calc(100% - var(--row-band));
+  mask-position:
+    0 0,
+    0 var(--row-band);
+  mask-repeat: no-repeat;
+}
+.story-map-scroller[data-more-before] {
+  --fade-before: 20px;
+}
+.story-map-scroller[data-more-after] {
+  --fade-after: 20px;
+}
+.story-map-scroller::-webkit-scrollbar {
+  display: none;
+}
 /* Reaching a little above and below the pills, so drifting off them doesn't close them. */
 .story-map-parts {
   display: flex;
   width: max-content;
   align-items: center;
   gap: 6px;
-  position: relative;
-  z-index: 2;
-  margin: -12px 0;
+  margin: 0;
   padding: 12px 0;
   list-style: none;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
 }
 /* Every part is the same height, whether closed or open, so none moves as
    others open and close; what it looks like is drawn inside it (::before):
@@ -1454,6 +1525,69 @@ body {
   background: var(--map-accent);
 }
 
+/* The part you're in keeps its title showing as the row scrolls past it,
+   lined up with the text, its dots passing under it, until the part's end
+   comes along and takes it off. It draws its own rounded end, outline and
+   background, which match the pill's when it's not held there; held,
+   it fades the dots out at its right. Only its rounded end: the pill's own
+   lines run on under it, unbroken. */
+.story-map-part.is-current {
+  --held-clearance: calc(3 * 16px + 4px);
+}
+.story-map-part.is-current > .story-map-pill {
+  /* Kept a few dots and the pill's end short of the part's end, so those show as it's taken off:
+     a margin for where it can be held, taken back by the dots, so it doesn't move them. */
+  margin-right: var(--held-clearance);
+  position: sticky;
+  left: 0; /* within the scroller's padding: lined up with the text */
+  z-index: 1;
+}
+.story-map-part.is-current > .story-map-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--pill-radius) 0 0 var(--pill-radius);
+  /* Between the outline's lines, not over them: where it ends, between the screen's pixels,
+     it would dim the pill's own lines it lies on. */
+  background: linear-gradient(var(--page-background), var(--page-background)) center / 100% calc(100% - 5px) no-repeat;
+  box-shadow: inset 1.5px 0 0 var(--pill-line);
+}
+.story-map-part.is-current[data-held] > .story-map-pill::after {
+  content: '';
+  position: absolute;
+  top: 2px; /* clear of the outline, even rounded to the screen's pixels */
+  bottom: 2px;
+  left: 100%;
+  width: 28px;
+  background: linear-gradient(to right, var(--page-background) 25%, transparent);
+}
+.story-map-part.is-current > .story-map-pill + .story-map-dots {
+  margin-left: calc(-1 * var(--held-clearance));
+}
+/* A part with no dots but its title has nothing to pass under it, and its title is all of it, its
+   right end too, which the title's background would cover. */
+.story-map-part.is-current:has(.story-map-dots:empty) > .story-map-pill::before {
+  display: none;
+}
+/* Held, what's scrolled past of the pill, to its left, is hidden. */
+.story-map-part.is-current[data-held] > .story-map-pill::before {
+  box-shadow:
+    inset 1.5px 0 0 var(--pill-line),
+    -100px 0 0 1px var(--page-background),
+    -200px 0 0 1px var(--page-background);
+}
+/* Open onto a panel, the pill's bottom is open, so the title's is too. */
+.story-map-part.is-current:has(> .story-map-panel) > .story-map-pill::before {
+  border-radius: var(--pill-radius) 0 0 0;
+}
+.story-map-part.is-current[data-held]:has(> .story-map-panel) > .story-map-pill::before {
+  box-shadow:
+    inset 1.5px 0 0 var(--pill-line),
+    -100px 0 0 1px var(--page-background),
+    -200px 0 0 1px var(--page-background);
+}
+
 /* On the part's own page, its title is where you are. */
 .story-map-pill[aria-current='page'] {
   color: var(--map-accent);
@@ -1475,7 +1609,7 @@ body {
   content: '';
   position: absolute;
   top: 100%;
-  left: 0;
+  left: var(--panel-left, 0px); /* where its panel starts: under the title, if it's held */
   right: 0;
   z-index: 6;
   height: calc(var(--map-neck) + 1.5px);
@@ -1487,15 +1621,15 @@ body {
 .story-map-panel {
   position: absolute;
   top: calc(100% + var(--map-neck));
-  left: 0;
+  left: var(--panel-left, 0px);
   z-index: 5;
   display: flex;
   flex-direction: column;
   gap: 2px;
   box-sizing: border-box;
-  min-width: calc(100% + 14px);
+  min-width: var(--panel-min-width, calc(100% + 14px));
   width: max-content;
-  max-width: 360px;
+  max-width: min(360px, calc(100vw - 48px));
   padding: 8px 12px 10px;
   border-radius: 0 10px 10px 10px;
   background: var(--page-background);
@@ -1539,44 +1673,6 @@ body {
   }
 }
 
-/* Narrow screens: a line of text and a bar instead. */
-.story-map-compact {
-  display: none;
-}
-.story-map-compact-text {
-  margin: 0 0 6px;
-  font-size: 14px;
-  color: #5c6760;
-}
-.story-map-compact-text strong {
-  color: #252725;
-}
-.story-map-bar {
-  height: 4px;
-  border-radius: 999px;
-  background: var(--map-closed);
-  overflow: hidden;
-}
-.story-map-bar-fill {
-  height: 100%;
-  background: var(--map-accent);
-}
-@media (prefers-color-scheme: dark) {
-  .story-map-compact-text {
-    color: #b4c0b8;
-  }
-  .story-map-compact-text strong {
-    color: #eeefea;
-  }
-}
-@media (max-width: 760px) {
-  .story-map-parts {
-    display: none;
-  }
-  .story-map-compact {
-    display: block;
-  }
-}
 @media (prefers-reduced-motion: reduce) {
   .story-map-part,
   .story-map-part .story-map-dots {

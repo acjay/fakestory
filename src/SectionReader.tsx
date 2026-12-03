@@ -38,7 +38,7 @@ import {
   START_PAGE,
   type SectionPage,
 } from './sectionPages';
-import { StoryMap, storyMap } from './StoryMap';
+import { StoryMap, storyMap, storyProgress } from './StoryMap';
 import { buildStoryLinks, StoryLinksProvider, type StoryLinks } from './storyLinks';
 
 /** `pageId` is the page to open on, from the address; null for the opening page. */
@@ -179,6 +179,7 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
                     next: pages[index + 1] && { href: pageHref(pages[index + 1].id), title: pages[index + 1].title },
                   }
             }
+            progress={isOwnPage ? undefined : storyProgress(map, page.id)}
           />
 
           <InStoryContext.Provider value={true}>
