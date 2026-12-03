@@ -1505,8 +1505,15 @@ body {
    lined up with the text, its dots passing under it, until the part's end
    comes along and takes it off. It draws its own rounded end, outline and
    background, which match the pill's when it's not held there; held,
-   it fades the dots out at its right. */
+   it fades the dots out at its right. Only its rounded end: the pill's own
+   lines run on under it, unbroken. */
+.story-map-part.is-current {
+  --held-clearance: calc(3 * 16px + 4px);
+}
 .story-map-part.is-current > .story-map-pill {
+  /* Kept a few dots and the pill's end short of the part's end, so those show as it's taken off:
+     a margin for where it can be held, taken back by the dots, so it doesn't move them. */
+  margin-right: var(--held-clearance);
   position: sticky;
   left: 0; /* within the scroller's padding: lined up with the text */
   z-index: 1;
@@ -1517,11 +1524,10 @@ body {
   inset: 0;
   z-index: -1;
   border-radius: var(--pill-radius) 0 0 var(--pill-radius);
-  background: var(--page-background);
-  box-shadow:
-    inset 1.5px 0 0 var(--pill-line),
-    inset 0 1.5px 0 var(--pill-line),
-    inset 0 -1.5px 0 var(--pill-line);
+  /* Between the outline's lines, not over them: where it ends, between the screen's pixels,
+     it would dim the pill's own lines it lies on. */
+  background: linear-gradient(var(--page-background), var(--page-background)) center / 100% calc(100% - 5px) no-repeat;
+  box-shadow: inset 1.5px 0 0 var(--pill-line);
 }
 .story-map-part.is-current[data-held] > .story-map-pill::after {
   content: '';
@@ -1529,29 +1535,26 @@ body {
   top: 2px; /* clear of the outline, even rounded to the screen's pixels */
   bottom: 2px;
   left: 100%;
-  width: 10px;
-  background: linear-gradient(to right, var(--page-background), transparent);
+  width: 28px;
+  background: linear-gradient(to right, var(--page-background) 25%, transparent);
+}
+.story-map-part.is-current > .story-map-pill + .story-map-dots {
+  margin-left: calc(-1 * var(--held-clearance));
 }
 /* Held, what's scrolled past of the pill, to its left, is hidden. */
 .story-map-part.is-current[data-held] > .story-map-pill::before {
   box-shadow:
     inset 1.5px 0 0 var(--pill-line),
-    inset 0 1.5px 0 var(--pill-line),
-    inset 0 -1.5px 0 var(--pill-line),
     -100px 0 0 1px var(--page-background),
     -200px 0 0 1px var(--page-background);
 }
 /* Open onto a panel, the pill's bottom is open, so the title's is too. */
 .story-map-part.is-current:has(> .story-map-panel) > .story-map-pill::before {
   border-radius: var(--pill-radius) 0 0 0;
-  box-shadow:
-    inset 1.5px 0 0 var(--pill-line),
-    inset 0 1.5px 0 var(--pill-line);
 }
 .story-map-part.is-current[data-held]:has(> .story-map-panel) > .story-map-pill::before {
   box-shadow:
     inset 1.5px 0 0 var(--pill-line),
-    inset 0 1.5px 0 var(--pill-line),
     -100px 0 0 1px var(--page-background),
     -200px 0 0 1px var(--page-background);
 }
@@ -1577,7 +1580,7 @@ body {
   content: '';
   position: absolute;
   top: 100%;
-  left: 0;
+  left: var(--panel-left, 0px); /* where its panel starts: under the title, if it's held */
   right: 0;
   z-index: 6;
   height: calc(var(--map-neck) + 1.5px);
