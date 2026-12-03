@@ -1139,33 +1139,34 @@ body {
   --map-accent: #357c72;
   --map-closed: #d5dad2;
   --map-dot: #8a958d;
-  --map-tip-border: #d4d6cf;
+  --map-neck: 6px;
   max-width: 680px;
-  margin: 40px auto -20px;
+  margin: 40px auto -14px;
 }
 @media (prefers-color-scheme: dark) {
   .story-map {
     --map-accent: #7cc4b8;
     --map-closed: #3a443e;
     --map-dot: #8d9890;
-    --map-tip-border: #46524b;
   }
 }
 /* Lined up with the text, and on one line, reaching into the margin if it must:
    a part opening on hover only moves the parts after it, not the one pointed at. */
+/* Reaching a little above and below the pills, so drifting off them doesn't close them. */
 .story-map-parts {
   display: flex;
   width: max-content;
   align-items: center;
   gap: 6px;
-  margin: 0;
-  padding: 0;
+  margin: -12px 0;
+  padding: 12px 0;
   list-style: none;
 }
 .story-map-part {
   position: relative;
   display: flex;
   flex: none;
+  margin: 0;
   align-items: stretch;
   height: 22px;
   border: 1.5px solid transparent;
@@ -1278,20 +1279,28 @@ body {
   background: transparent;
   box-shadow: inset 0 0 0 2px var(--map-accent);
 }
-@media (hover: hover) {
-  .story-map-dot:hover::before {
-    background: var(--map-accent);
-  }
+.story-map-dot.is-pointed::before {
+  background: var(--map-accent);
+}
+
+/* On the part's own page, its title is where you are. */
+.story-map-pill[aria-current='page'] {
+  color: var(--map-accent);
 }
 
 /* Pointing at a dot opens the pill downward, like a tab, onto a panel about
-   its section: the pill's sides run straight down into the panel's, its bottom
-   left open. The panel lines up with the pill's left side. */
-.story-map-part:has(.story-map-dot:is(:hover, :focus-visible)) {
+   its page: the pill grows down a little way, below the parts beside it, its
+   sides running straight on into the panel's, its bottom left open. The panel
+   lines up with the pill's left side, and reaches past its right far enough
+   to round that corner. The pointer can move down onto it. */
+.story-map-part:has(> .story-map-panel) {
+  height: calc(28px + var(--map-neck));
+  margin-bottom: calc(-1 * var(--map-neck));
+  padding-bottom: var(--map-neck);
   border-bottom-color: transparent;
   border-radius: 14px 14px 0 0;
 }
-.story-map-part:has(.story-map-dot:is(:hover, :focus-visible))::after {
+.story-map-part:has(> .story-map-panel)::after {
   content: '';
   position: absolute;
   top: 100%;
@@ -1306,28 +1315,25 @@ body {
   top: 100%;
   left: -1.5px;
   z-index: 5;
-  display: none;
+  display: flex;
   flex-direction: column;
   gap: 2px;
   box-sizing: border-box;
-  min-width: calc(100% + 3px);
+  min-width: calc(100% + 3px + 14px);
   width: max-content;
   max-width: 360px;
   padding: 8px 12px 10px;
   border: 1.5px solid var(--map-accent);
-  border-radius: 0 0 10px 10px;
+  border-radius: 0 10px 10px 10px;
   background: var(--page-background);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
   color: inherit;
   text-align: left;
+  text-decoration: none;
   white-space: normal;
-  pointer-events: none;
 }
 .story-map-part:not(.is-current) .story-map-panel {
   border-color: var(--map-dot);
-}
-.story-map-dot:is(:hover, :focus-visible) > .story-map-panel {
-  display: flex;
 }
 .story-map-panel-part {
   color: #5c6760;
@@ -1341,6 +1347,7 @@ body {
   }
 }
 .story-map-panel-title {
+  color: var(--map-accent);
   font-size: 14px;
   font-weight: 600;
 }

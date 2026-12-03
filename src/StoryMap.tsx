@@ -52,6 +52,11 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
   const currentPartIndex = currentPart ? parts.indexOf(currentPart) : -1;
   const { listRef, currentRef, active, widthOf, enter, focus, close } = useOpening(parts, currentPartIndex);
 
+  // The page whose panel is showing: the last one pointed at in the part the
+  // pointer is in, so its panel stays as the pointer moves down onto it.
+  const [pointed, setPointed] = useState<{ part: number; page: number } | null>(null);
+  const point = (part: number, page: number) => setPointed({ part, page });
+
   return (
     <nav className="story-map" aria-label="Where you are in the story">
       {/* Wide screens: a pill for each part. */}
@@ -62,6 +67,7 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) {
             close();
+            setPointed(null);
           }
         }}
       >
@@ -73,43 +79,53 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
               key={part.pages[0].id}
               ref={isCurrent ? currentRef : undefined}
               className={`story-map-part${isCurrent ? ' is-current' : ''}${isActive ? ' is-active' : ''}`}
+              data-pointed={pointed?.part === partIndex ? '' : undefined}
               // The others' widths are set here, so they can be held part open (see useOpening).
               style={isCurrent ? undefined : { width: widthOf(partIndex) }}
               onPointerEnter={(event) => enter(partIndex, event.clientX)}
+              onPointerLeave={() => setPointed(null)}
               onFocus={() => focus(partIndex)}
             >
+              {/* Its title, a link to its own page: shown only in the part you're in,
+                  where it stands for that page, as the others' first dots do. */}
               <a
                 className="story-map-pill"
                 href={pageHref(part.pages[0].id)}
                 aria-label={part.title}
                 aria-current={isCurrent && inPart === 0 ? 'page' : undefined}
+                onPointerEnter={isCurrent ? () => point(partIndex, 0) : undefined}
+                onFocus={isCurrent ? () => point(partIndex, 0) : undefined}
               >
-                {/* Its title: shown only in the part you're in; the others' are in their panels. */}
                 <span className="story-map-title">{part.title}</span>
               </a>
 
-              {/* A dot for each page in the part: its introduction, then its sections. */}
+              {/* A dot for each page in the part: its introduction (but in the part
+                  you're in, that's its title), then its sections. */}
               <span className="story-map-dots">
-                {part.pages.map((page, pageIndex) => (
-                  <a
-                    key={page.id}
-                    className={`story-map-dot${page.id === current ? ' is-here' : ''}`}
-                    href={pageHref(page.id)}
-                    aria-label={page.title}
-                    aria-current={page.id === current ? 'page' : undefined}
-                    // Only the part you're in is in the tab order, to keep it short.
-                    tabIndex={isCurrent ? undefined : -1}
-                  >
-                    {/* Under the pill, as if the pill were its tab: what the section is. */}
-                    <span className="story-map-panel" aria-hidden="true">
-                      {/* Another part's section: which part it's in. */}
-                      {!isCurrent && pageIndex > 0 && <span className="story-map-panel-part">{part.title}</span>}
-                      <strong className="story-map-panel-title">{page.title}</strong>
-                      {page.summary && <span className="story-map-panel-summary">{page.summary}</span>}
-                    </span>
-                  </a>
-                ))}
+                {part.pages.map(
+                  (page, pageIndex) =>
+                    !(isCurrent && pageIndex === 0) && (
+                      <a
+                        key={page.id}
+                        className={`story-map-dot${page.id === current ? ' is-here' : ''}${
+                          pointed?.part === partIndex && pointed.page === pageIndex ? ' is-pointed' : ''
+                        }`}
+                        href={pageHref(page.id)}
+                        aria-label={page.title}
+                        aria-current={page.id === current ? 'page' : undefined}
+                        // Only the part you're in is in the tab order, to keep it short.
+                        tabIndex={isCurrent ? undefined : -1}
+                        onPointerEnter={() => point(partIndex, pageIndex)}
+                        onFocus={() => point(partIndex, pageIndex)}
+                      />
+                    ),
+                )}
               </span>
+
+              {/* Under the pill, as if the pill were its tab: what the page pointed at is. */}
+              {pointed?.part === partIndex && (
+                <PagePanel part={part} pageIndex={pointed.page} inCurrentPart={isCurrent} />
+              )}
             </li>
           );
         })}
@@ -137,6 +153,28 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
         </div>
       </div>
     </nav>
+  );
+}
+
+/**
+ * What a page is, under its part's pill: its title and first line, and for
+ * another part's section, which part it's in. The part you're in already
+ * shows its title, so its own page shows only its first line. A link to the
+ * page, like its dot.
+ */
+function PagePanel({ part, pageIndex, inCurrentPart }: { part: MapPart; pageIndex: number; inCurrentPart: boolean }) {
+  const page = part.pages[pageIndex];
+  const showsTitle = !(inCurrentPart && pageIndex === 0);
+  if (!showsTitle && !page.summary) {
+    return null;
+  }
+
+  return (
+    <a className="story-map-panel" href={pageHref(page.id)} tabIndex={-1} aria-hidden="true">
+      {!inCurrentPart && pageIndex > 0 && <span className="story-map-panel-part">{part.title}</span>}
+      {showsTitle && <strong className="story-map-panel-title">{page.title}</strong>}
+      {page.summary && <span className="story-map-panel-summary">{page.summary}</span>}
+    </a>
   );
 }
 
