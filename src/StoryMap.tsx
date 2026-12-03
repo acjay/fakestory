@@ -1,14 +1,12 @@
 /**
  * Where you are in the story, at the top of each page: a row of pills, one
- * per part, each as long as the part has pages. The part you're in is open,
- * with its title and a dot for each of its pages, yours ringed. The others
- * open a little on hover (or focus) to show their dots, and pointing at a
- * dot or a pill drops down its title, so you can see what's before and after
- * without leaving the page. On narrow screens, it's a line of text and a bar
+ * per part. The part you're in is open, with its title and a dot for each of
+ * its pages, yours ringed. The others are small closed pills, all alike,
+ * that open the same way on hover (or focus), and pointing at a dot drops
+ * down its section's title, so you can see what's before and after without
+ * leaving the page. On narrow screens, it's a line of text and a bar
  * of how far through the story you are instead.
  */
-
-import type { CSSProperties } from 'react';
 
 import type { SectionPage } from './sectionPages';
 import { pageHref, START_PAGE } from './sectionPages';
@@ -51,28 +49,16 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
         {parts.map((part) => {
           const isCurrent = part === currentPart;
           return (
-            <li
-              key={part.pages[0].id}
-              className={`story-map-part${isCurrent ? ' is-current' : ''}`}
-              // Each part as long as it has pages, closed, so you see how much is left.
-              style={{ '--pages': part.pages.length } as CSSProperties}
-            >
+            <li key={part.pages[0].id} className={`story-map-part${isCurrent ? ' is-current' : ''}`}>
               <a
                 className="story-map-pill"
                 href={pageHref(part.pages[0].id)}
                 aria-label={part.title}
                 aria-current={isCurrent && inPart === 0 ? 'page' : undefined}
               >
-                {/* The part you're in shows its title. */}
-                {isCurrent && <span className="story-map-title">{part.title}</span>}
+                {/* Its title: shown in the part you're in, and in the others once they open. */}
+                <span className="story-map-title">{part.title}</span>
               </a>
-
-              {/* The others drop theirs down when pointed at, unless it's at one of their pages. */}
-              {!isCurrent && (
-                <span className="story-map-tip is-part" aria-hidden="true">
-                  {part.title}
-                </span>
-              )}
 
               {/* A dot for each page in the part: its introduction, then its sections. */}
               <span className="story-map-dots">

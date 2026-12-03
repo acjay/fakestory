@@ -1167,10 +1167,39 @@ body {
   display: flex;
   align-items: center;
   height: 22px;
-  min-width: calc(var(--pages) * 5px + 10px);
+  min-width: 28px;
+  padding: 0;
   border-radius: 999px;
   background: var(--map-closed);
-  transition: background 150ms ease;
+  transition:
+    background 150ms ease,
+    height 200ms ease,
+    padding 200ms ease;
+}
+.story-map-pill {
+  color: inherit;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Its title and dots, hidden in a closed part until it's pointed at. */
+.story-map-title,
+.story-map-dots {
+  display: flex;
+  align-items: center;
+}
+.story-map-dots {
+  position: relative;
+  z-index: 1;
+  gap: 4px;
+}
+.story-map-part:not(.is-current) .story-map-title,
+.story-map-part:not(.is-current) .story-map-dots {
+  max-width: 0;
+  overflow: hidden;
+  transition: max-width 200ms ease;
 }
 
 /* A closed part is one link, to its first page, across the whole pill. */
@@ -1180,46 +1209,32 @@ body {
   border-radius: inherit;
 }
 
-/* Its dots, hidden until it's pointed at, then growing it to show them. */
-.story-map-dots {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.story-map-part:not(.is-current) .story-map-dots {
-  max-width: 0;
-  overflow: hidden;
-  padding: 0;
-  transition:
-    max-width 200ms ease,
-    padding 200ms ease;
-}
-.story-map-part:not(.is-current):is(:hover, :focus-within) {
-  background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--map-closed);
-}
-.story-map-part:not(.is-current):is(:hover, :focus-within) .story-map-dots {
-  max-width: calc(var(--pages) * 12px + 20px);
-  padding: 0 9px;
-  overflow: visible;
-}
-
-/* The part you're in: outlined, its title, then its dots. */
-.story-map-part.is-current {
+/* Open, a part looks like the one you're in: outlined, its title, then its dots. */
+.story-map-part.is-current,
+.story-map-part:is(:hover, :focus-within) {
   gap: 8px;
   height: 28px;
   padding: 0 10px 0 12px;
   background: transparent;
   box-shadow: inset 0 0 0 1.5px var(--map-accent);
 }
-.story-map-part.is-current .story-map-pill {
-  color: inherit;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
+.story-map-part:not(.is-current):is(:hover, :focus-within) {
+  box-shadow: inset 0 0 0 1.5px var(--map-dot);
+}
+.story-map-part:not(.is-current):is(:hover, :focus-within) .story-map-pill {
+  position: static;
+}
+.story-map-part:not(.is-current):is(:hover, :focus-within) .story-map-title {
+  max-width: 400px;
+}
+.story-map-part:not(.is-current):is(:hover, :focus-within) .story-map-dots {
+  max-width: 400px;
+  overflow: visible;
+}
+@media (hover: hover) {
+  .story-map-pill:hover {
+    color: var(--map-accent);
+  }
 }
 
 /* A page's dot, filled; yours, a ring. */
@@ -1261,12 +1276,8 @@ body {
   white-space: nowrap;
   pointer-events: none;
 }
-.story-map-part:is(:hover, :focus-within) > .story-map-tip.is-part,
 .story-map-dot:is(:hover, :focus-visible) > .story-map-tip {
   display: block;
-}
-.story-map-part:has(.story-map-dot:hover) > .story-map-tip.is-part {
-  display: none;
 }
 
 /* Narrow screens: a line of text and a bar instead. */
@@ -1309,6 +1320,7 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .story-map-part,
+  .story-map-part .story-map-title,
   .story-map-part .story-map-dots {
     transition: none;
   }
