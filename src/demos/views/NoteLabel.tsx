@@ -14,9 +14,9 @@ import { withExamples } from '../../regex';
 import 'katex/dist/katex.min.css';
 
 /** A note's name, split into its letter and its octave, if it has one. */
-const NOTE_NAME = withExamples(/^(?<letter>\p{Script=Greek})(?<octave>\d*)$/u, {
-  matches: { β2: { letter: 'β', octave: '2' }, γ: { letter: 'γ', octave: '' } },
-  rejects: ['7', 'β-1'],
+const NOTE_NAME = withExamples(/^(?<letter>\p{Script=Greek})(?<octave>(?:-?\d+)?)$/u, {
+  matches: { β2: { letter: 'β', octave: '2' }, γ: { letter: 'γ', octave: '' }, 'δ-1': { letter: 'δ', octave: '-1' } },
+  rejects: ['7', 'β-', 'β1x'],
 });
 
 export function NoteLabel({ name, ...text }: { name: string } & SVGProps<SVGTextElement>) {
@@ -34,7 +34,8 @@ export function NoteLabel({ name, ...text }: { name: string } & SVGProps<SVGText
       {octave && (
         // Lowered like a subscript, then the baseline restored for what follows.
         <tspan className="note-label-octave" dy="0.3em">
-          {octave}
+          {/* Below octave 0, with a true minus sign. */}
+          {octave.replace('-', '−')}
         </tspan>
       )}
     </text>

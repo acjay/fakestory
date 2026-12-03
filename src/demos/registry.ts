@@ -23,6 +23,7 @@ import { ModeExcerptsDemo } from './modeExcerpts/ModeExcerptsDemo';
 import { NoteButtonsDemo } from './noteButtons/NoteButtonsDemo';
 import { NumberLineDemo } from './numberLine/NumberLineDemo';
 import { PerspectiveDemo } from './perspective/PerspectiveDemo';
+import { PitchHelixDemo } from './pitchHelix/PitchHelixDemo';
 import { PureToneDemo } from './pureTone/PureToneDemo';
 import { ScaleGeneratorDemo } from './scaleGenerator/ScaleGeneratorDemo';
 import { withExamples } from '../regex';
@@ -622,6 +623,30 @@ export const DEMOS: Record<string, DemoEntry> = {
       },
     ],
     Component: NoteButtonsDemo,
+  },
+
+  'pitch-helix': {
+    title: 'The pitch helix',
+    released: '2026-12-03',
+    description:
+      'A scale wound up a helix, one turn per octave, so every note of a pitch class lines up in a column. Step up or down: the helix turns and shifts to bring the next note to the front and plays it, from the lowest note the ear can hear to the highest.',
+    parameters: [
+      {
+        name: 'size',
+        values: '5, 7 or 12',
+        description: 'How many notes per octave: the pentatonic, diatonic or chromatic scale. Default 5.',
+      },
+      {
+        name: 'start',
+        values: 'a note, e.g. γ2',
+        description: 'The note at the front to begin with, if it’s in the scale and in hearing. Default α1.',
+      },
+    ],
+    variants: [
+      { name: 'The diatonic scale', released: '2026-12-03', query: 'size=7' },
+      { name: 'The chromatic scale', released: '2026-12-03', query: 'size=12' },
+    ],
+    Component: PitchHelixDemo,
   },
 };
 
