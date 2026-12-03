@@ -52,8 +52,9 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
   const currentPartIndex = currentPart ? parts.indexOf(currentPart) : -1;
   const { listRef, currentRef, active, widthOf, enter, focus, close } = useOpening(parts, currentPartIndex);
 
-  // The page whose panel is showing: the last one pointed at in the part the
-  // pointer is in, so its panel stays as the pointer moves down onto it.
+  // The page whose panel is showing: the last one pointed at, until the pointer
+  // moves onto another part or off the map, so its panel stays as the pointer
+  // moves down onto it or drifts off the pill.
   const [pointed, setPointed] = useState<{ part: number; page: number } | null>(null);
   const point = (part: number, page: number) => setPointed({ part, page });
 
@@ -63,7 +64,10 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
       <ol
         ref={listRef}
         className="story-map-parts"
-        onPointerLeave={close}
+        onPointerLeave={() => {
+          close();
+          setPointed(null);
+        }}
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) {
             close();
@@ -82,8 +86,12 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
               data-pointed={pointed?.part === partIndex ? '' : undefined}
               // The others' widths are set here, so they can be held part open (see useOpening).
               style={isCurrent ? undefined : { width: widthOf(partIndex) }}
-              onPointerEnter={(event) => enter(partIndex, event.clientX)}
-              onPointerLeave={() => setPointed(null)}
+              onPointerEnter={(event) => {
+                enter(partIndex, event.clientX);
+                if (pointed?.part !== partIndex) {
+                  setPointed(null);
+                }
+              }}
               onFocus={() => focus(partIndex)}
             >
               {/* Its title, a link to its own page: shown only in the part you're in,
@@ -182,9 +190,9 @@ function PagePanel({ part, pageIndex, inCurrentPart }: { part: MapPart; pageInde
 const CLOSED_WIDTH = 28;
 const PART_GAP = 6;
 
-/** An open part's width, as in style.css: its dots, the space at each end, and its border; never narrower than closed. */
+/** An open part's width, as in style.css: its dots and the space at each end; never narrower than closed. */
 function openWidth(pageCount: number): number {
-  return Math.max(CLOSED_WIDTH, pageCount * 16 + 2 * 4 + 2 * 1.5);
+  return Math.max(CLOSED_WIDTH, pageCount * 16 + 2 * 4);
 }
 
 /** How far inside an opening part's right edge the pointer is kept: about half its last dot. */

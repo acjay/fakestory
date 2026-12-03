@@ -1139,7 +1139,7 @@ body {
   --map-accent: #357c72;
   --map-closed: #d5dad2;
   --map-dot: #8a958d;
-  --map-neck: 6px;
+  --map-neck: 8px;
   max-width: 680px;
   margin: 40px auto -14px;
 }
@@ -1158,24 +1158,26 @@ body {
   width: max-content;
   align-items: center;
   gap: 6px;
+  position: relative;
+  z-index: 2;
   margin: -12px 0;
   padding: 12px 0;
   list-style: none;
 }
 .story-map-part {
+  --pill-radius: 11px;
   position: relative;
   display: flex;
   flex: none;
   margin: 0;
   align-items: stretch;
   height: 22px;
-  border: 1.5px solid transparent;
+  --pill-line: transparent;
   border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px var(--pill-line);
   background: var(--map-closed);
   transition:
     background 150ms ease,
-    border-color 150ms ease,
-    height 200ms ease,
     width 200ms ease;
 }
 
@@ -1215,12 +1217,15 @@ body {
   transition: opacity 150ms ease;
 }
 
-/* The part you're in, and another one pointed at: outlined and open. */
+/* The part you're in, and another one pointed at: outlined and open. Another
+   part stays its closed height, so no part's edges move as they open and close. */
 .story-map-part:is(.is-current, .is-active) {
-  height: 28px;
-  border-color: var(--map-accent);
-  border-radius: 14px;
+  --pill-line: var(--map-accent);
   background: transparent;
+}
+.story-map-part.is-current {
+  --pill-radius: 14px;
+  height: 28px;
 }
 
 /* Another part, closed or held part open: blank, one link to its first page across the whole pill. */
@@ -1241,7 +1246,7 @@ body {
 
 /* Another part, open: only its dots, the first its own page; its title is in their panels. */
 .story-map-part.is-active {
-  border-color: var(--map-dot);
+  --pill-line: var(--map-dot);
 }
 .story-map-part.is-active .story-map-pill {
   width: 0;
@@ -1289,16 +1294,19 @@ body {
 }
 
 /* Pointing at a dot opens the pill downward, like a tab, onto a panel about
-   its page: the pill grows down a little way, below the parts beside it, its
-   sides running straight on into the panel's, its bottom left open. The panel
+   its page: the pill's sides run straight down a little way, clear of the
+   parts beside it, then on into the panel's, its bottom left open. (Drawn
+   apart from the pill, so the pill's own size doesn't change. Outlines are
+   inset shadows rather than borders, which browsers round to whole pixels
+   and so wouldn't meet exactly.) The panel
    lines up with the pill's left side, and reaches past its right far enough
    to round that corner. The pointer can move down onto it. */
 .story-map-part:has(> .story-map-panel) {
-  height: calc(28px + var(--map-neck));
-  margin-bottom: calc(-1 * var(--map-neck));
-  padding-bottom: var(--map-neck);
-  border-bottom-color: transparent;
-  border-radius: 14px 14px 0 0;
+  border-radius: var(--pill-radius) var(--pill-radius) 0 0;
+  box-shadow:
+    inset 1.5px 0 0 var(--pill-line),
+    inset -1.5px 0 0 var(--pill-line),
+    inset 0 1.5px 0 var(--pill-line);
 }
 .story-map-part:has(> .story-map-panel)::after {
   content: '';
@@ -1307,33 +1315,34 @@ body {
   left: 0;
   right: 0;
   z-index: 6;
-  height: 1.5px;
+  height: calc(var(--map-neck) + 1.5px);
   background: var(--page-background);
+  box-shadow:
+    inset 1.5px 0 0 var(--pill-line),
+    inset -1.5px 0 0 var(--pill-line);
 }
 .story-map-panel {
   position: absolute;
-  top: 100%;
-  left: -1.5px;
+  top: calc(100% + var(--map-neck));
+  left: 0;
   z-index: 5;
   display: flex;
   flex-direction: column;
   gap: 2px;
   box-sizing: border-box;
-  min-width: calc(100% + 3px + 14px);
+  min-width: calc(100% + 14px);
   width: max-content;
   max-width: 360px;
   padding: 8px 12px 10px;
-  border: 1.5px solid var(--map-accent);
   border-radius: 0 10px 10px 10px;
   background: var(--page-background);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  box-shadow:
+    inset 0 0 0 1.5px var(--pill-line),
+    0 6px 16px rgba(0, 0, 0, 0.08);
   color: inherit;
   text-align: left;
   text-decoration: none;
   white-space: normal;
-}
-.story-map-part:not(.is-current) .story-map-panel {
-  border-color: var(--map-dot);
 }
 .story-map-panel-part {
   color: #5c6760;
