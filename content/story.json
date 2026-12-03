@@ -126,7 +126,7 @@
           {
             "type": "text",
             "text": {
-              "content": "I have a story for you.",
+              "content": "I have a story for you, to help answer these questions, and many more.",
               "link": null
             },
             "annotations": {
@@ -137,7 +137,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "I have a story for you.",
+            "plain_text": "I have a story for you, to help answer these questions, and many more.",
             "href": null
           }
         ],
@@ -182,7 +182,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Welcome to The Fake Story of Music, a project exploring why our music system is the way it is. Our system of music terminology, notation, and theory is ",
+              "content": "Welcome to The Fake Story of Music, a project exploring why our music system is the way it is, building up from first principles. Our system of music terminology, notation, and theory is ",
               "link": null
             },
             "annotations": {
@@ -193,7 +193,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Welcome to The Fake Story of Music, a project exploring why our music system is the way it is. Our system of music terminology, notation, and theory is ",
+            "plain_text": "Welcome to The Fake Story of Music, a project exploring why our music system is the way it is, building up from first principles. Our system of music terminology, notation, and theory is ",
             "href": null
           },
           {
@@ -1467,6 +1467,364 @@
       }
     },
     {
+      "id": "42a5fa8f-f6f5-8058-99b5-c36091fb22fd",
+      "type": "heading_1",
+      "has_children": false,
+      "heading_1": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "A tip on perspective",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "A tip on perspective",
+            "href": null
+          }
+        ],
+        "is_toggleable": false,
+        "color": "default"
+      }
+    },
+    {
+      "id": "42a5fa8f-f6f5-803d-88b3-dfef920dc6a4",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Before we begin, my biggest suggestion for approaching this topic is to be able to move between multiple perspectives. Music is constantly changing, and our terminology for it reflects millennia of ideas and techniques. We regularly use terminology from a grab bag of languages, either in directly or lightly modified into English.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Before we begin, my biggest suggestion for approaching this topic is to be able to move between multiple perspectives. Music is constantly changing, and our terminology for it reflects millennia of ideas and techniques. We regularly use terminology from a grab bag of languages, either in directly or lightly modified into English.",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "42a5fa8f-f6f5-802b-9511-f9fd4917b2fd",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "E.g.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "E.g.",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "42a5fa8f-f6f5-80ab-a14d-fe704f010161",
+      "type": "bulleted_list_item",
+      "has_children": false,
+      "bulleted_list_item": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "diatonic - Greek",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "diatonic - Greek",
+            "href": null
+          }
+        ],
+        "color": "default"
+      }
+    },
+    {
+      "id": "42a5fa8f-f6f5-8043-9141-f499e3692553",
+      "type": "bulleted_list_item",
+      "has_children": false,
+      "bulleted_list_item": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "ficta - Latin",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "ficta - Latin",
+            "href": null
+          }
+        ],
+        "color": "default"
+      }
+    },
+    {
+      "id": "42a5fa8f-f6f5-8005-a0c5-c2b2a38a4f12",
+      "type": "bulleted_list_item",
+      "has_children": false,
+      "bulleted_list_item": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "forte - Italian",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "forte - Italian",
+            "href": null
+          }
+        ],
+        "color": "default"
+      }
+    },
+    {
+      "id": "42a5fa8f-f6f5-8094-b774-d4d0e6d1ea11",
+      "type": "bulleted_list_item",
+      "has_children": false,
+      "bulleted_list_item": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "clef - French",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "clef - French",
+            "href": null
+          }
+        ],
+        "color": "default"
+      }
+    },
+    {
+      "id": "42a5fa8f-f6f5-8087-82c6-fdd3127a4371",
+      "type": "bulleted_list_item",
+      "has_children": false,
+      "bulleted_list_item": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "scale - English",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "scale - English",
+            "href": null
+          }
+        ],
+        "color": "default"
+      }
+    },
+    {
+      "id": "42a5fa8f-f6f5-8072-ae75-da7a8172718a",
+      "type": "bulleted_list_item",
+      "has_children": false,
+      "bulleted_list_item": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "leitmotif - German",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "leitmotif - German",
+            "href": null
+          }
+        ],
+        "color": "default"
+      }
+    },
+    {
+      "id": "42a5fa8f-f6f5-806f-954f-c4cfdb67ea68",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "As music changes, so do definitions of concepts. Because of this, the meaning of a term may depend on the context in which it is being used, and it important to understand all of the meanings",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "As music changes, so do definitions of concepts. Because of this, the meaning of a term may depend on the context in which it is being used, and it important to understand all of the meanings",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "42a5fa8f-f6f5-8085-86cb-e5c7a8abff7f",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Sometimes, we're kind of stuck with antiquated conventions. In these situations, I think it's best to neither accept those conventions uncritcally nor completely reject them. ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Sometimes, we're kind of stuck with antiquated conventions. In these situations, I think it's best to neither accept those conventions uncritcally nor completely reject them. ",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "42a5fa8f-f6f5-80b9-b1e0-e9c82de46913",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Instead, I think it's useful to understand where the convention came from, and if I have a preferred way of looking at it, be able to map between the common way and my preferred way. You will see this in the ways in which I introduce my own notation to explore a concept, and then connect it with standard terminology when I think we've built the full background.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Instead, I think it's useful to understand where the convention came from, and if I have a preferred way of looking at it, be able to map between the common way and my preferred way. You will see this in the ways in which I introduce my own notation to explore a concept, and then connect it with standard terminology when I think we've built the full background.",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "42a5fa8f-f6f5-80e2-b27f-d38671ad3804",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "With that said, we are ready to dig in. ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "With that said, we are ready to dig in. ",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
       "id": "15e5fa8f-f6f5-80e0-ae21-e26b4cf350c6",
       "type": "divider",
       "has_children": false,
@@ -1565,7 +1923,7 @@
           {
             "type": "text",
             "text": {
-              "content": "This short section introduces some basic science behind musical sounds, but if you want to get right into notes and scales, you can ",
+              "content": "This section introduces some basic science behind musical sounds, but if you want to get right into notes and scales, you can ",
               "link": null
             },
             "annotations": {
@@ -1576,7 +1934,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "This short section introduces some basic science behind musical sounds, but if you want to get right into notes and scales, you can ",
+            "plain_text": "This section introduces some basic science behind musical sounds, but if you want to get right into notes and scales, you can ",
             "href": null
           },
           {
@@ -4614,7 +4972,7 @@
           {
             "type": "text",
             "text": {
-              "content": "I’ll spare you the math, but going up in pitch by our happy interval of a 3/2 ratio is the same as adding 702 cents. Here are some of the notes we’ve been talking about, shown by their distances from α1, in cents:",
+              "content": "I’ll spare you the math, but going up in pitch by our happy interval of a 3/2 ratio is the same as adding 702 cents. Here are some of the notes we’ve been talking about, shown by their distances from α1, in cents.",
               "link": null
             },
             "annotations": {
@@ -4625,7 +4983,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "I’ll spare you the math, but going up in pitch by our happy interval of a 3/2 ratio is the same as adding 702 cents. Here are some of the notes we’ve been talking about, shown by their distances from α1, in cents:",
+            "plain_text": "I’ll spare you the math, but going up in pitch by our happy interval of a 3/2 ratio is the same as adding 702 cents. Here are some of the notes we’ve been talking about, shown by their distances from α1, in cents.",
             "href": null
           }
         ],
@@ -5117,7 +5475,7 @@
           {
             "type": "text",
             "text": {
-              "content": "So far, we have visualized our notes on a number line, which extends upwards and downwards from our home octave. Each octave shows the same pattern. Here is our number line with the octave below the home octave, the home octave, and the octave above the home octave:",
+              "content": "So far, we have visualized our notes on a number line, which extends upwards and downwards from our home octave. Each octave shows the same pattern. Here is our number line with the octave below the home octave, the home octave, and the octave above the home octave.",
               "link": null
             },
             "annotations": {
@@ -5128,7 +5486,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "So far, we have visualized our notes on a number line, which extends upwards and downwards from our home octave. Each octave shows the same pattern. Here is our number line with the octave below the home octave, the home octave, and the octave above the home octave:",
+            "plain_text": "So far, we have visualized our notes on a number line, which extends upwards and downwards from our home octave. Each octave shows the same pattern. Here is our number line with the octave below the home octave, the home octave, and the octave above the home octave.",
             "href": null
           }
         ],
@@ -5154,7 +5512,7 @@
           {
             "type": "text",
             "text": {
-              "content": "But because of octave equivalence, we don’t need to actually show multiple octaves. We can also depict our notes in an octave-independent way along an octave circle:",
+              "content": "But because of octave equivalence, we don’t need to actually show multiple octaves. We can also depict our notes in an octave-independent way along an octave circle.",
               "link": null
             },
             "annotations": {
@@ -5165,7 +5523,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "But because of octave equivalence, we don’t need to actually show multiple octaves. We can also depict our notes in an octave-independent way along an octave circle:",
+            "plain_text": "But because of octave equivalence, we don’t need to actually show multiple octaves. We can also depict our notes in an octave-independent way along an octave circle.",
             "href": null
           }
         ],
@@ -5191,7 +5549,7 @@
           {
             "type": "text",
             "text": {
-              "content": "This gives us another way to look at building up our collection of notes. Because we are now flattening all octaves into one circle, we can skip the process of explicitly subtracting 1200 cents to get back into the home octave. Instead, we just loop right past α:",
+              "content": "This gives us another way to look at building up our collection of notes. Because we are now flattening all octaves into one circle, we can skip the process of explicitly subtracting 1200 cents to get back into the home octave. Instead, we just loop right past α.",
               "link": null
             },
             "annotations": {
@@ -5202,7 +5560,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "This gives us another way to look at building up our collection of notes. Because we are now flattening all octaves into one circle, we can skip the process of explicitly subtracting 1200 cents to get back into the home octave. Instead, we just loop right past α:",
+            "plain_text": "This gives us another way to look at building up our collection of notes. Because we are now flattening all octaves into one circle, we can skip the process of explicitly subtracting 1200 cents to get back into the home octave. Instead, we just loop right past α.",
             "href": null
           }
         ],
@@ -5606,7 +5964,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Let’s repeat the same trick to get some more notes. Adding our happy interval of 702 cents to γ, we get our 4th note. We’ll call it δ: ",
+              "content": "Let’s repeat the same trick to get some more notes. Adding our happy interval of 702 cents to γ, we get our 4th note. We’ll call it δ.",
               "link": null
             },
             "annotations": {
@@ -5617,7 +5975,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Let’s repeat the same trick to get some more notes. Adding our happy interval of 702 cents to γ, we get our 4th note. We’ll call it δ: ",
+            "plain_text": "Let’s repeat the same trick to get some more notes. Adding our happy interval of 702 cents to γ, we get our 4th note. We’ll call it δ.",
             "href": null
           }
         ],
@@ -5643,7 +6001,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Our next note is ε:",
+              "content": "Our next note is ε.",
               "link": null
             },
             "annotations": {
@@ -5654,7 +6012,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Our next note is ε:",
+            "plain_text": "Our next note is ε.",
             "href": null
           }
         ],
@@ -5969,7 +6327,7 @@
           {
             "type": "text",
             "text": {
-              "content": "The other nice thing about the pentatonic scale is that if you play any two notes together, they sound pretty good, especially if they aren’t separated by one of the small 204 cent gaps. In this demo, you can hear every possible combo, and as you can see, you can’t really go wrong:",
+              "content": "The other nice thing about the pentatonic scale is that if you play any two notes together, they sound pretty good, especially if they aren’t separated by one of the small 204 cent gaps. In this demo, you can hear every possible combo, and as you can see, you can’t really go wrong.",
               "link": null
             },
             "annotations": {
@@ -5980,7 +6338,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "The other nice thing about the pentatonic scale is that if you play any two notes together, they sound pretty good, especially if they aren’t separated by one of the small 204 cent gaps. In this demo, you can hear every possible combo, and as you can see, you can’t really go wrong:",
+            "plain_text": "The other nice thing about the pentatonic scale is that if you play any two notes together, they sound pretty good, especially if they aren’t separated by one of the small 204 cent gaps. In this demo, you can hear every possible combo, and as you can see, you can’t really go wrong.",
             "href": null
           }
         ],
@@ -6006,7 +6364,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Here are some famous songs that fit within the pentatonic scale:",
+              "content": "Here are some famous songs that fit within the pentatonic scale.",
               "link": null
             },
             "annotations": {
@@ -6017,7 +6375,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Here are some famous songs that fit within the pentatonic scale:",
+            "plain_text": "Here are some famous songs that fit within the pentatonic scale.",
             "href": null
           }
         ],
@@ -6195,7 +6553,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Here is our pentatonic scale arranged on an octave circle:",
+              "content": "Here is our pentatonic scale arranged on an octave circle.",
               "link": null
             },
             "annotations": {
@@ -6206,7 +6564,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Here is our pentatonic scale arranged on an octave circle:",
+            "plain_text": "Here is our pentatonic scale arranged on an octave circle.",
             "href": null
           }
         ],
@@ -6594,7 +6952,7 @@
           {
             "type": "text",
             "text": {
-              "content": "If we take our happy interval process two steps further, it breaks up those 294 cent gaps:",
+              "content": "If we take our happy interval process two steps further, it breaks up those 294 cent gaps.",
               "link": null
             },
             "annotations": {
@@ -6605,7 +6963,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "If we take our happy interval process two steps further, it breaks up those 294 cent gaps:",
+            "plain_text": "If we take our happy interval process two steps further, it breaks up those 294 cent gaps.",
             "href": null
           }
         ],
@@ -6665,7 +7023,7 @@
           {
             "type": "text",
             "text": {
-              "content": ". You have surely noticed this sounds like the major scale, but let’s not get ahead of ourselves! ",
+              "content": ". You have surely noticed this sounds like the major scale, with the exception of η sounding a bit off, but let’s not get ahead of ourselves! ",
               "link": null
             },
             "annotations": {
@@ -6676,13 +7034,13 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": ". You have surely noticed this sounds like the major scale, but let’s not get ahead of ourselves! ",
+            "plain_text": ". You have surely noticed this sounds like the major scale, with the exception of η sounding a bit off, but let’s not get ahead of ourselves! ",
             "href": null
           },
           {
             "type": "text",
             "text": {
-              "content": "We have a long way to go before we get to the major scale",
+              "content": "We still have a long way to go before we get to the major scale",
               "link": null
             },
             "annotations": {
@@ -6693,7 +7051,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "We have a long way to go before we get to the major scale",
+            "plain_text": "We still have a long way to go before we get to the major scale",
             "href": null,
             "annotation_ids": [
               "24e5fa8ff6f580089081001c1f82b33b"
@@ -7024,7 +7382,7 @@
           {
             "type": "text",
             "text": {
-              "content": " because the notes sound right together. Here are our perfect fifths:",
+              "content": " because the notes sound right together. Here are our perfect fifths.",
               "link": null
             },
             "annotations": {
@@ -7035,7 +7393,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": " because the notes sound right together. Here are our perfect fifths:",
+            "plain_text": " because the notes sound right together. Here are our perfect fifths.",
             "href": null
           }
         ],
@@ -7300,7 +7658,7 @@
           {
             "type": "text",
             "text": {
-              "content": "In this example, you can hear melodies based around each of the 7 diatonic notes. To help anchor you to the focal note, there are a couple options for hearing the home note under the melody.",
+              "content": "In this example, you can hear melodies based around each of the 7 diatonic notes. To help anchor you to the home note of each piece, there are a couple options for hearing the home note under the melody.",
               "link": null
             },
             "annotations": {
@@ -7311,7 +7669,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "In this example, you can hear melodies based around each of the 7 diatonic notes. To help anchor you to the focal note, there are a couple options for hearing the home note under the melody.",
+            "plain_text": "In this example, you can hear melodies based around each of the 7 diatonic notes. To help anchor you to the home note of each piece, there are a couple options for hearing the home note under the melody.",
             "href": null
           }
         ],
@@ -7326,6 +7684,34 @@
       "embed": {
         "caption": [],
         "url": "https://fakestory.music/demos/diatonic-excerpts/"
+      }
+    },
+    {
+      "id": "42a5fa8f-f6f5-80c1-9c66-c6164c1113aa",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Of course, music doesn’t lend itself to 7 notes. Next, we will build up to the 12-tone chromatic scale. That is where our musical system really begins to bloom. But don’t worry, the diatonic scale is not going anywhere.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Of course, music doesn’t lend itself to 7 notes. Next, we will build up to the 12-tone chromatic scale. That is where our musical system really begins to bloom. But don’t worry, the diatonic scale is not going anywhere.",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
       }
     },
     {
@@ -7455,7 +7841,7 @@
           {
             "type": "text",
             "text": {
-              "content": "You might have noticed a pattern in this process of expanding our set of tones. As we add tones at the next perfect fifth, it keeps breaking up one of the largest remaining gaps. In the diatonic scale, we have 5 gaps of 204 cents, so let’s add 5 more tones to break those up:",
+              "content": "You might have noticed a pattern in this process of expanding our set of tones. As we add tones at the next perfect fifth, it keeps breaking up one of the largest remaining gaps. In the diatonic scale, we have 5 gaps of 204 cents, so let’s add 5 more tones to break those up.",
               "link": null
             },
             "annotations": {
@@ -7466,7 +7852,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "You might have noticed a pattern in this process of expanding our set of tones. As we add tones at the next perfect fifth, it keeps breaking up one of the largest remaining gaps. In the diatonic scale, we have 5 gaps of 204 cents, so let’s add 5 more tones to break those up:",
+            "plain_text": "You might have noticed a pattern in this process of expanding our set of tones. As we add tones at the next perfect fifth, it keeps breaking up one of the largest remaining gaps. In the diatonic scale, we have 5 gaps of 204 cents, so let’s add 5 more tones to break those up.",
             "href": null
           }
         ],
@@ -7492,7 +7878,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Shown horizontally, here’s where we have ended up:",
+              "content": "Shown horizontally, here’s where we have ended up.",
               "link": null
             },
             "annotations": {
@@ -7503,7 +7889,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Shown horizontally, here’s where we have ended up:",
+            "plain_text": "Shown horizontally, here’s where we have ended up.",
             "href": null
           }
         ],
@@ -7645,136 +8031,6 @@
       }
     },
     {
-      "id": "4285fa8f-f6f5-80e7-a63d-d34f28304d70",
-      "type": "heading_2",
-      "has_children": false,
-      "heading_2": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "Pushing our luck",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "Pushing our luck",
-            "href": null
-          }
-        ],
-        "is_toggleable": false,
-        "color": "default"
-      }
-    },
-    {
-      "id": "10a5fa8f-f6f5-804b-a8f5-d375b8163e4b",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "Just to see, let’s take this process one more step:",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "Just to see, let’s take this process one more step:",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "4285fa8f-f6f5-80c2-b441-e82a73b9903c",
-      "type": "embed",
-      "has_children": false,
-      "embed": {
-        "caption": [],
-        "url": "https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=12&max=13&table=notes&captions=Start%20with%20the%20twelve%20chromatic%20notes,%20%CE%B1%20to%20%CE%BC%7CAdd%20702%20cents%20to%20%CE%BC%20to%20get%20%CE%BD&title=Adding%20a%2013th%20note"
-      }
-    },
-    {
-      "id": "4285fa8f-f6f5-80ca-8872-e0b445c2fbcc",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "Our new note ν1 is a very small distance from α1:",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "Our new note ν1 is a very small distance from α1:",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "4285fa8f-f6f5-8030-9e66-d6962378cc29",
-      "type": "embed",
-      "has_children": false,
-      "embed": {
-        "caption": [],
-        "url": "https://fakestory.alanjay1.workers.dev/demos/note-buttons/?buttons=%CE%B11%7C%CE%BD1&title=Almost%20the%20same%20note"
-      }
-    },
-    {
-      "id": "4285fa8f-f6f5-80af-a9e0-d1696bd692e0",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "These aren’t exactly the same sound, but they are close enough that it is reasonable to consider these notes to be the same, and stop at 12 notes.",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "These aren’t exactly the same sound, but they are close enough that it is reasonable to consider these notes to be the same, and stop at 12 notes.",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
       "id": "4285fa8f-f6f5-808c-9939-ce26d9aec8a9",
       "type": "heading_2",
       "has_children": false,
@@ -7811,7 +8067,7 @@
           {
             "type": "text",
             "text": {
-              "content": "If we terminate the process of Pythagorean tuning at 12 steps, we get the familiar circle of fifths (it will look more familiar later on, when we start using the standard note names):",
+              "content": "If we terminate the process of Pythagorean tuning at 12 steps, we get the familiar circle of fifths (it will look more familiar later on, when we start using the standard note names).",
               "link": null
             },
             "annotations": {
@@ -7822,7 +8078,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "If we terminate the process of Pythagorean tuning at 12 steps, we get the familiar circle of fifths (it will look more familiar later on, when we start using the standard note names):",
+            "plain_text": "If we terminate the process of Pythagorean tuning at 12 steps, we get the familiar circle of fifths (it will look more familiar later on, when we start using the standard note names).",
             "href": null
           }
         ],
@@ -7922,7 +8178,7 @@
           {
             "type": "text",
             "text": {
-              "content": "People do compose music using the chromatic scale",
+              "content": "People do compose music using the full chromatic scale",
               "link": null
             },
             "annotations": {
@@ -7933,7 +8189,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "People do compose music using the chromatic scale",
+            "plain_text": "People do compose music using the full chromatic scale",
             "href": null,
             "annotation_ids": [
               "1605fa8ff6f58029a76a001c685d73fd"
@@ -7942,7 +8198,7 @@
           {
             "type": "text",
             "text": {
-              "content": ", but not that often. It is complex and cumbersome to deal write music that treats all 12 tones as equals, at all times. In practice, ",
+              "content": ", without reservations, but not that often. It is complex and cumbersome to deal write music that treats all 12 tones as equals, at all times. In practice, ",
               "link": null
             },
             "annotations": {
@@ -7953,7 +8209,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": ", but not that often. It is complex and cumbersome to deal write music that treats all 12 tones as equals, at all times. In practice, ",
+            "plain_text": ", without reservations, but not that often. It is complex and cumbersome to deal write music that treats all 12 tones as equals, at all times. In practice, ",
             "href": null
           },
           {
@@ -8061,6 +8317,310 @@
       }
     },
     {
+      "id": "4285fa8f-f6f5-80e7-a63d-d34f28304d70",
+      "type": "heading_2",
+      "has_children": false,
+      "heading_2": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Pushing our luck",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Pushing our luck",
+            "href": null
+          }
+        ],
+        "is_toggleable": false,
+        "color": "default"
+      }
+    },
+    {
+      "id": "10a5fa8f-f6f5-804b-a8f5-d375b8163e4b",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "We don’t have to stop at 12 tones, so just to see what happens, let’s take this process one more step.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "We don’t have to stop at 12 tones, so just to see what happens, let’s take this process one more step.",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4285fa8f-f6f5-80c2-b441-e82a73b9903c",
+      "type": "embed",
+      "has_children": false,
+      "embed": {
+        "caption": [],
+        "url": "https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=12&max=13&table=notes&captions=Start%20with%20the%20twelve%20chromatic%20notes,%20%CE%B1%20to%20%CE%BC%7CAdd%20702%20cents%20to%20%CE%BC%20to%20get%20%CE%BD&title=Adding%20a%2013th%20note"
+      }
+    },
+    {
+      "id": "4285fa8f-f6f5-80ca-8872-e0b445c2fbcc",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Our new note ν1 is a very small distance from α1.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Our new note ν1 is a very small distance from α1.",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4285fa8f-f6f5-8030-9e66-d6962378cc29",
+      "type": "embed",
+      "has_children": false,
+      "embed": {
+        "caption": [],
+        "url": "https://fakestory.alanjay1.workers.dev/demos/note-buttons/?buttons=%CE%B11%7C%CE%BD1&title=Almost%20the%20same%20note"
+      }
+    },
+    {
+      "id": "4285fa8f-f6f5-80af-a9e0-d1696bd692e0",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "These aren’t exactly the same sound, but they are close enough that it is reasonable to consider these notes to be the same, and stop at 12 notes. And as we’ll see, stopping at 12 tones leaves us with convenient properties.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "These aren’t exactly the same sound, but they are close enough that it is reasonable to consider these notes to be the same, and stop at 12 notes. And as we’ll see, stopping at 12 tones leaves us with convenient properties.",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "42a5fa8f-f6f5-802f-ba77-fda4981ad933",
+      "type": "heading_2",
+      "has_children": false,
+      "heading_2": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Separating scale from tuning",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Separating scale from tuning",
+            "href": null
+          }
+        ],
+        "is_toggleable": false,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4285fa8f-f6f5-807b-bab4-cb8ee8532b52",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Let’s shift how we define the diatonic scale from a specific series of gaps, measured in cents, to a series of steps, which we define as half or whole steps. ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Let’s shift how we define the diatonic scale from a specific series of gaps, measured in cents, to a series of steps, which we define as half or whole steps. ",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "42a5fa8f-f6f5-8008-a50b-e2769dcb301d",
+      "type": "embed",
+      "has_children": false,
+      "embed": {
+        "caption": [],
+        "url": "https://fakestory.music/demos/change-in-perspective/"
+      }
+    },
+    {
+      "id": "42a5fa8f-f6f5-80f9-8c56-f9ee3ee41d21",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "We now can think of the diatonic scale as existing independently of exact tuning. It is a diatonic scale if:",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "We now can think of the diatonic scale as existing independently of exact tuning. It is a diatonic scale if:",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "42b5fa8f-f6f5-8058-b977-f39952788096",
+      "type": "bulleted_list_item",
+      "has_children": false,
+      "bulleted_list_item": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "It fits in an octave",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "It fits in an octave",
+            "href": null
+          }
+        ],
+        "color": "default"
+      }
+    },
+    {
+      "id": "42b5fa8f-f6f5-80c5-81c1-c11011532b06",
+      "type": "bulleted_list_item",
+      "has_children": false,
+      "bulleted_list_item": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "It has whole steps that are roughly twice as big as its half steps",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "It has whole steps that are roughly twice as big as its half steps",
+            "href": null
+          }
+        ],
+        "color": "default"
+      }
+    },
+    {
+      "id": "42b5fa8f-f6f5-80f6-bbd6-f80db7fdc176",
+      "type": "bulleted_list_item",
+      "has_children": false,
+      "bulleted_list_item": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "It follows the pattern whole-whole-whole-half-whole-whole-half, or any of the 6 rotations of that pattern.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "It follows the pattern whole-whole-whole-half-whole-whole-half, or any of the 6 rotations of that pattern.",
+            "href": null
+          }
+        ],
+        "color": "default"
+      }
+    },
+    {
       "id": "4285fa8f-f6f5-8083-989d-f07b17016ab3",
       "type": "heading_2",
       "has_children": false,
@@ -8097,7 +8657,7 @@
           {
             "type": "text",
             "text": {
-              "content": "The roughly equal spacing of its notes is one of the great things about the chromatic scale. This means that we can make versions of our diatonic scale starting on any of the 12 notes, which results in different sequences of 90 and 114 cent gaps. ",
+              "content": "The roughly equal spacing of the chromatic scale’s notes differentiates it from the diatonic scale, and now that we are thinking of the diatonic scale in terms of steps, we can shift it around to start on any of the 12 chromatic notes.",
               "link": null
             },
             "annotations": {
@@ -8108,7 +8668,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "The roughly equal spacing of its notes is one of the great things about the chromatic scale. This means that we can make versions of our diatonic scale starting on any of the 12 notes, which results in different sequences of 90 and 114 cent gaps. ",
+            "plain_text": "The roughly equal spacing of the chromatic scale’s notes differentiates it from the diatonic scale, and now that we are thinking of the diatonic scale in terms of steps, we can shift it around to start on any of the 12 chromatic notes.",
             "href": null
           }
         ],
@@ -8117,7 +8677,7 @@
       }
     },
     {
-      "id": "4285fa8f-f6f5-80d8-ba53-c37c918543b5",
+      "id": "42a5fa8f-f6f5-809f-9441-c535adc53e4e",
       "type": "paragraph",
       "has_children": false,
       "paragraph": {
@@ -8125,7 +8685,7 @@
           {
             "type": "text",
             "text": {
-              "content": "The diatonic scale has two gap sizes, the half step and the whole step. Let’s ignore the slightly different gap sizes in the chromatic scale and consider them all to be a chromatic step. We can map the diatonic half step to any chromatic step and the diatonic whole step to two consecutive chromatic steps. Now we can render a version of our diatonic scale, starting from any of the 12 chromatic scale notes:",
+              "content": "Previously, we used α as the starting note for generating ",
               "link": null
             },
             "annotations": {
@@ -8136,7 +8696,143 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "The diatonic scale has two gap sizes, the half step and the whole step. Let’s ignore the slightly different gap sizes in the chromatic scale and consider them all to be a chromatic step. We can map the diatonic half step to any chromatic step and the diatonic whole step to two consecutive chromatic steps. Now we can render a version of our diatonic scale, starting from any of the 12 chromatic scale notes:",
+            "plain_text": "Previously, we used α as the starting note for generating ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "both",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": true,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "both",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " the diatonic and chromatic scales, with the chromatic scale being the extension of the diatonic scale to 12 tones. Now, we’ll keep α as the base tone of the chromatic scale, but shift the note used to start the diatonic scale. The chromatic scale’s steps aren’t uniform, but we will ignore this and consider them all to be an interchangeable “chromatic step”. We can map the diatonic half step to any chromatic step and the diatonic whole step to two consecutive chromatic steps. Now we can shift our diatonic scale to any of the 12 chromatic scale notes.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " the diatonic and chromatic scales, with the chromatic scale being the extension of the diatonic scale to 12 tones. Now, we’ll keep α as the base tone of the chromatic scale, but shift the note used to start the diatonic scale. The chromatic scale’s steps aren’t uniform, but we will ignore this and consider them all to be an interchangeable “chromatic step”. We can map the diatonic half step to any chromatic step and the diatonic whole step to two consecutive chromatic steps. Now we can shift our diatonic scale to any of the 12 chromatic scale notes.",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "42b5fa8f-f6f5-8088-b72a-d991c2bc10f4",
+      "type": "embed",
+      "has_children": false,
+      "embed": {
+        "caption": [],
+        "url": "https://fakestory.music/demos/scale-generator/?size=12&modes=1&diatonic=lydian&anchor=fixed&title=Shifting%20the%20diatonic%20scale"
+      }
+    },
+    {
+      "id": "42a5fa8f-f6f5-8059-b69a-d8f10b9e8585",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "You can see on the right that some of the diatonic notes deviate from their normal positions.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "You can see on the right that some of the diatonic notes deviate from their normal positions.",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "42b5fa8f-f6f5-802b-ac55-ee8be17f137d",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "For a slightly different perspective, we could keep the diatonic scale starting note fixed to our ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "For a slightly different perspective, we could keep the diatonic scale starting note fixed to our ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "200Hz",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "200Hz",
+            "href": null,
+            "annotation_ids": [
+              "42b5fa8ff6f5807386bf001c0d625d1f"
+            ]
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " base frequency and shift the chromatic scale underneath it.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " base frequency and shift the chromatic scale underneath it.",
             "href": null
           }
         ],
@@ -8199,7 +8895,7 @@
           {
             "type": "text",
             "text": {
-              "content": " base frequency. Then, we are mapping the diatonic steps to the other chromatic notes. Note that the tuning of some of the notes in some of the 12 versions of the scale is different from the original diatonic scale.",
+              "content": " base frequency. Then, we are mapping the diatonic steps to the other chromatic notes.",
               "link": null
             },
             "annotations": {
@@ -8210,7 +8906,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": " base frequency. Then, we are mapping the diatonic steps to the other chromatic notes. Note that the tuning of some of the notes in some of the 12 versions of the scale is different from the original diatonic scale.",
+            "plain_text": " base frequency. Then, we are mapping the diatonic steps to the other chromatic notes.",
             "href": null
           }
         ],
@@ -8219,7 +8915,7 @@
       }
     },
     {
-      "id": "4285fa8f-f6f5-807b-bab4-cb8ee8532b52",
+      "id": "42b5fa8f-f6f5-8007-bd63-c40d2a6e91c0",
       "type": "paragraph",
       "has_children": false,
       "paragraph": {
@@ -8227,7 +8923,7 @@
           {
             "type": "text",
             "text": {
-              "content": "This may be confusing because we previously used α as the starting note for generating both scales. Here, we’re using any of the notes as the starting point of our diatonic scale, but instead of generating the rest of the diatonic scale by stacking perfect fifths, we are using the sequence of step sizes to build it.",
+              "content": "Finally, for full freedom, you can play with both types of shift in this demo.",
               "link": null
             },
             "annotations": {
@@ -8238,12 +8934,21 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "This may be confusing because we previously used α as the starting note for generating both scales. Here, we’re using any of the notes as the starting point of our diatonic scale, but instead of generating the rest of the diatonic scale by stacking perfect fifths, we are using the sequence of step sizes to build it.",
+            "plain_text": "Finally, for full freedom, you can play with both types of shift in this demo.",
             "href": null
           }
         ],
         "icon": null,
         "color": "default"
+      }
+    },
+    {
+      "id": "42a5fa8f-f6f5-80ce-8235-cba07f92557f",
+      "type": "embed",
+      "has_children": false,
+      "embed": {
+        "caption": [],
+        "url": "https://fakestory.music/demos/scale-generator/?size=12&modes=1&diatonic=lydian&anchor=1&title=Shifting%20the%20scales"
       }
     },
     {
@@ -8255,7 +8960,7 @@
           {
             "type": "text",
             "text": {
-              "content": "In other words, we can now think of the diatonic scale as something that exists independent of exact tuning. Instead, we are redefining it a specific way of dividing an octave into half and whole steps, where the exact sizes of those steps are determined separately—in this case, by the chromatic scale that is produced by 12 steps of Pythagorean tuning. Later on, we will look at other tunings of the chromatic scale, which can similarly be liberated from Pythagorean tuning.",
+              "content": "We have redefined the diatonic scale as a specific way of dividing an octave into half and whole steps, where the exact sizes of those steps are determined separately—in this case, by the chromatic scale that is produced by 12 steps of Pythagorean tuning. Later on, we will look at other tunings of the chromatic scale, which can similarly be liberated from Pythagorean tuning.",
               "link": null
             },
             "annotations": {
@@ -8266,7 +8971,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "In other words, we can now think of the diatonic scale as something that exists independent of exact tuning. Instead, we are redefining it a specific way of dividing an octave into half and whole steps, where the exact sizes of those steps are determined separately—in this case, by the chromatic scale that is produced by 12 steps of Pythagorean tuning. Later on, we will look at other tunings of the chromatic scale, which can similarly be liberated from Pythagorean tuning.",
+            "plain_text": "We have redefined the diatonic scale as a specific way of dividing an octave into half and whole steps, where the exact sizes of those steps are determined separately—in this case, by the chromatic scale that is produced by 12 steps of Pythagorean tuning. Later on, we will look at other tunings of the chromatic scale, which can similarly be liberated from Pythagorean tuning.",
             "href": null
           }
         ],
@@ -8311,7 +9016,7 @@
           {
             "type": "text",
             "text": {
-              "content": "The ability to produce multiple copies of the diatonic scale out of the chromatic scale unlocks ",
+              "content": "The ability to produce a variants of the diatonic scale on any of the chromatic scale notes unlocks ",
               "link": null
             },
             "annotations": {
@@ -8322,7 +9027,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "The ability to produce multiple copies of the diatonic scale out of the chromatic scale unlocks ",
+            "plain_text": "The ability to produce a variants of the diatonic scale on any of the chromatic scale notes unlocks ",
             "href": null
           },
           {
@@ -8345,7 +9050,7 @@
           {
             "type": "text",
             "text": {
-              "content": " and ",
+              "content": ", which is the shifting of a song to a different starting note than it was originally written in. Maybe this is to move it to a better range for a vocalist, or to be easier to play on a particular instrument.",
               "link": null
             },
             "annotations": {
@@ -8356,69 +9061,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": " and ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": "modulation",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": true,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "modulation",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": ". Transposition is performing a song with a different starting note than it was originally written in, which shifts the entire piece up or down in pitch. Maybe this is to move it to a better range for a vocalist, or to be easier to play on a particular instrument.",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": ". Transposition is performing a song with a different starting note than it was originally written in, which shifts the entire piece up or down in pitch. Maybe this is to move it to a better range for a vocalist, or to be easier to play on a particular instrument.",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "1605fa8f-f6f5-8044-9cd7-fbf35a7c0e88",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "Modulation is the compositional technique of changing to a different scale in the middle of a song.",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "Modulation is the compositional technique of changing to a different scale in the middle of a song.",
+            "plain_text": ", which is the shifting of a song to a different starting note than it was originally written in. Maybe this is to move it to a better range for a vocalist, or to be easier to play on a particular instrument.",
             "href": null
           }
         ],
@@ -8472,7 +9115,7 @@
           {
             "type": "text",
             "text": {
-              "content": "If you have a keen ear you may note that the song sounds slightly different in each tuning, which isn’t great. This may be a little more obvious if, instead of transposing the song, we play it over a retuned diatonic scale:",
+              "content": "If you have a keen ear you may note that the song sounds slightly different in each tuning, which isn’t great. This may be a little more obvious if, instead of transposing the song, we play it over a retuned diatonic scale.",
               "link": null
             },
             "annotations": {
@@ -8483,7 +9126,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "If you have a keen ear you may note that the song sounds slightly different in each tuning, which isn’t great. This may be a little more obvious if, instead of transposing the song, we play it over a retuned diatonic scale:",
+            "plain_text": "If you have a keen ear you may note that the song sounds slightly different in each tuning, which isn’t great. This may be a little more obvious if, instead of transposing the song, we play it over a retuned diatonic scale.",
             "href": null
           }
         ],
@@ -8593,7 +9236,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Now that we’ve covered this process in exhaustive detail, here’s a demo that will let you play with generating Pythagorean scales using of any size, which will help us see why 12 tones is special. Notice at what points it feels like the circle is evenly divided. Play around with different scale sizes:",
+              "content": "Now that we’ve covered this process in exhaustive detail, here’s a demo that will let you play with generating Pythagorean scales using of any size, which will help us see why 12 tones is special. Notice at what points it feels like the circle is evenly divided. Play around with different scale sizes.",
               "link": null
             },
             "annotations": {
@@ -8604,7 +9247,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Now that we’ve covered this process in exhaustive detail, here’s a demo that will let you play with generating Pythagorean scales using of any size, which will help us see why 12 tones is special. Notice at what points it feels like the circle is evenly divided. Play around with different scale sizes:",
+            "plain_text": "Now that we’ve covered this process in exhaustive detail, here’s a demo that will let you play with generating Pythagorean scales using of any size, which will help us see why 12 tones is special. Notice at what points it feels like the circle is evenly divided. Play around with different scale sizes.",
             "href": null
           }
         ],
@@ -12260,7 +12903,8 @@
       "table": {
         "table_width": 14,
         "has_column_header": false,
-        "has_row_header": false
+        "has_row_header": false,
+        "merged_cells": []
       },
       "children": [
         {
@@ -13863,7 +14507,8 @@
       "table": {
         "table_width": 9,
         "has_column_header": false,
-        "has_row_header": false
+        "has_row_header": false,
+        "merged_cells": []
       },
       "children": [
         {
@@ -15640,7 +16285,8 @@
       "table": {
         "table_width": 5,
         "has_column_header": false,
-        "has_row_header": false
+        "has_row_header": false,
+        "merged_cells": []
       },
       "children": [
         {
@@ -18151,7 +18797,8 @@
       "table": {
         "table_width": 14,
         "has_column_header": false,
-        "has_row_header": false
+        "has_row_header": false,
+        "merged_cells": []
       },
       "children": [
         {
@@ -19861,7 +20508,8 @@
       "table": {
         "table_width": 19,
         "has_column_header": false,
-        "has_row_header": false
+        "has_row_header": false,
+        "merged_cells": []
       },
       "children": [
         {
@@ -21723,7 +22371,8 @@
       "table": {
         "table_width": 16,
         "has_column_header": false,
-        "has_row_header": false
+        "has_row_header": false,
+        "merged_cells": []
       },
       "children": [
         {
@@ -24158,7 +24807,8 @@
       "table": {
         "table_width": 18,
         "has_column_header": false,
-        "has_row_header": false
+        "has_row_header": false,
+        "merged_cells": []
       },
       "children": [
         {
@@ -27780,6 +28430,68 @@
       }
     },
     {
+      "id": "16a5fa8f-f6f5-8000-9cc1-fe09f6349011",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "We can achieve this by modifying (e.g. ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "We can achieve this by modifying (e.g. ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "tempering",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": true,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "tempering",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ") our perfect fifth just a tad from 702 cents to 700, and then using the Pythagorean tuning method to build our chromatic scale. Now, our circle of fifths actually closes after 12 perfects upwards or downward from a base note! ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ") our perfect fifth just a tad from 702 cents to 700, and then using the Pythagorean tuning method to build our chromatic scale. Now, our circle of fifths actually closes after 12 perfects upwards or downward from a base note! ",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
       "id": "1645fa8f-f6f5-8073-857e-f06c542d06c2",
       "type": "paragraph",
       "has_children": false,
@@ -28502,7 +29214,8 @@
       "table": {
         "table_width": 8,
         "has_column_header": false,
-        "has_row_header": false
+        "has_row_header": false,
+        "merged_cells": []
       },
       "children": [
         {
@@ -31739,68 +32452,6 @@
       }
     },
     {
-      "id": "16a5fa8f-f6f5-8000-9cc1-fe09f6349011",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "We can achieve this by modifying (e.g. ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "We can achieve this by modifying (e.g. ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": "tempering",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": true,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "tempering",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": ") our perfect fifth just a tad from 702 cents to 700, and then using the Pythagorean tuning method to build our chromatic scale. Now, our circle of fifths actually closes after 12 perfects upwards or downward from a base note! ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": ") our perfect fifth just a tad from 702 cents to 700, and then using the Pythagorean tuning method to build our chromatic scale. Now, our circle of fifths actually closes after 12 perfects upwards or downward from a base note! ",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
       "id": "10b5fa8f-f6f5-8051-a3cc-fd0bb4af3f4e",
       "type": "paragraph",
       "has_children": false,
@@ -34727,7 +35378,7 @@
                 "text": {
                   "content": "Alan Johnson",
                   "link": {
-                    "url": "http://acjay.com/"
+                    "url": "https://acjay.com/"
                   }
                 },
                 "annotations": {
@@ -34739,7 +35390,7 @@
                   "color": "default"
                 },
                 "plain_text": "Alan Johnson",
-                "href": "http://acjay.com/"
+                "href": "https://acjay.com/"
               },
               {
                 "type": "text",
@@ -34836,7 +35487,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "On the other hand, I heavily used AI agents to execute ",
+                  "content": "On the other hand, I heavily used AI agents to build ",
                   "link": null
                 },
                 "annotations": {
@@ -34847,13 +35498,13 @@
                   "code": false,
                   "color": "default"
                 },
-                "plain_text": "On the other hand, I heavily used AI agents to execute ",
+                "plain_text": "On the other hand, I heavily used AI agents to build ",
                 "href": null
               },
               {
                 "type": "text",
                 "text": {
-                  "content": "the coding",
+                  "content": "the code",
                   "link": {
                     "url": "https://github.com/acjay/fakestory/"
                   }
@@ -34866,7 +35517,7 @@
                   "code": false,
                   "color": "default"
                 },
-                "plain_text": "the coding",
+                "plain_text": "the code",
                 "href": "https://github.com/acjay/fakestory/"
               },
               {
@@ -34936,7 +35587,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "I would love to hear your thoughts and feedback.",
+                  "content": "I would love to hear your thoughts and feedback",
                   "link": {
                     "url": "https://acjay.com/contact/#content"
                   }
@@ -34949,7 +35600,7 @@
                   "code": false,
                   "color": "default"
                 },
-                "plain_text": "I would love to hear your thoughts and feedback.",
+                "plain_text": "I would love to hear your thoughts and feedback",
                 "href": "https://acjay.com/contact/#content"
               }
             ],
@@ -36066,6 +36717,29 @@
         }
       ],
       "block": "1605fa8ff6f58047afd8cfb0cdbed227"
+    },
+    "42b5fa8ff6f5807386bf001c0d625d1f": {
+      "name": "dynamic",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "base tone",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "base tone",
+          "href": null
+        }
+      ],
+      "block": "42b5fa8ff6f5802bac55ee8be17f137d"
     },
     "4285fa8ff6f580b4906c001c168d236c": {
       "name": "dynamic",
