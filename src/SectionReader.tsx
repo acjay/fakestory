@@ -19,6 +19,7 @@ import { Blocks } from './BlockView';
 import { isLeftOut, revealsUnreleased, useUnreleased } from './unreleased';
 import { ContentsPage } from './ContentsPage';
 import { GlossaryPage } from './glossary';
+import { glossaryUsages } from './glossaryUsages';
 import { storyContents } from './contents';
 import { InStoryContext } from './demos/inStory';
 import type { Story } from './model';
@@ -69,8 +70,12 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
   const [pageId, setPageId] = useState(initialPageId);
   useInPlaceNavigation([...pages, ...subpages], setPageId);
 
-  // The glossary has a page too, outside the sections' order.
+  // The glossary has a page too, outside the sections' order, with where each term is used.
   const isGlossary = pageId === GLOSSARY_PAGE;
+  const usages = useMemo(
+    () => (isGlossary ? glossaryUsages(pages, story.glossary) : undefined),
+    [isGlossary, pages, story.glossary],
+  );
 
   // So does the full table of contents.
   const isContents = pageId === CONTENTS_PAGE;
@@ -179,7 +184,7 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
           <InStoryContext.Provider value={true}>
             {isGlossary ? (
               <article>
-                <GlossaryPage />
+                <GlossaryPage usages={usages} />
               </article>
             ) : isContents ? (
               <ContentsPage parts={contents} hrefFor={hrefFor} />
@@ -304,8 +309,10 @@ function useInPlaceNavigation(pages: SectionPage[], show: (pageId: string | null
       }
 
       // A place on this page: the browser jumps there itself. And an address
-      // with a query (e.g. ?unreleased=0) loads, so the page reads it.
-      if ((url.pathname === location.pathname && url.hash) || url.search) {
+      // with a query (e.g. ?unreleased=0) loads, so the page reads it, as does
+      // one with a text fragment (a glossary term's usage), which only the
+      // browser can find and highlight, as a page loads.
+      if ((url.pathname === location.pathname && url.hash) || url.search || url.hash.startsWith('#:~:')) {
         return;
       }
 

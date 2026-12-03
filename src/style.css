@@ -993,6 +993,123 @@ body {
   color: #5c6760;
   font-size: 15px !important;
 }
+/* A term used in the story: a button that opens where it's used. How many
+   shows on pointing at it (always, where there's no pointing), and while open. */
+.glossary-entry-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.glossary-usage-count {
+  margin-left: 6px;
+  color: #5c6760;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.glossary-entry-toggle:is(:hover, :focus-visible) .glossary-usage-count,
+.glossary-entry.is-expanded .glossary-usage-count {
+  opacity: 1;
+}
+@media (hover: none) {
+  .glossary-usage-count {
+    opacity: 0.7;
+  }
+}
+@media (hover: hover) {
+  .glossary-entry-toggle:hover {
+    color: #357c72;
+  }
+}
+
+/* Where a term is used: each sentence, under where it is in the story, a link there. */
+.glossary-usages ol {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.glossary-usages li {
+  margin: 0 0 6px;
+  border-left: 2px solid #d4d6cf;
+}
+.glossary-usages a {
+  display: block;
+  padding: 6px 12px;
+  color: inherit;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .glossary-usages a:hover {
+    background: rgba(53, 124, 114, 0.07);
+  }
+}
+.glossary-usage-place {
+  display: block;
+  color: #5c6760;
+  font-size: 13px;
+  font-weight: 600;
+}
+.glossary-usage-sentence {
+  display: block;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.glossary-usage-sentence mark {
+  background: none;
+  color: #244f49;
+  font-weight: 600;
+}
+
+/* Where the story introduces the term (its glossary comment's place), first. */
+.glossary-usages li.is-introduction {
+  border-left-color: #357c72;
+}
+.glossary-usage-introduced {
+  margin-right: 8px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(53, 124, 114, 0.12);
+  color: #244f49;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+@media (prefers-color-scheme: dark) {
+  .glossary-usage-count,
+  .glossary-usage-place {
+    color: #b4c0b8;
+  }
+  .glossary-usages li {
+    border-color: #46524b;
+  }
+  .glossary-usages li.is-introduction {
+    border-left-color: #7cc4b8;
+  }
+  .glossary-usage-sentence mark,
+  .glossary-usage-introduced {
+    color: #a5d1bb;
+  }
+  .glossary-usage-introduced {
+    background: rgba(124, 196, 184, 0.16);
+  }
+}
+@media (prefers-color-scheme: dark) and (hover: hover) {
+  .glossary-entry-toggle:hover {
+    color: #7cc4b8;
+  }
+}
+
 /* The entry just jumped to. */
 .glossary-entry:target dt {
   color: #244f49;

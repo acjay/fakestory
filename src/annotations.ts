@@ -174,7 +174,7 @@ class GlossaryBuilder {
     this.problems = problems;
   }
 
-  add(label: string, words: string, { attributes = {}, body }: Annotation) {
+  add(label: string, words: string, { attributes = {}, body, block }: Annotation) {
     const verbatim = attributes.sic === true;
     const anchored = words.trim();
     const use = typeof attributes.use === 'string' ? attributes.use.trim() : '';
@@ -204,6 +204,7 @@ class GlossaryBuilder {
     this.entries[id] = {
       name,
       definition: body,
+      introducedIn: block,
       ...(synonyms.length > 0 ? { synonyms } : {}),
       ...(verbatim ? { verbatim } : {}),
     };

@@ -101,6 +101,9 @@ export type GlossaryEntry = {
   /** Found only as written, not in the plural: "(sic)" in its comment. */
   verbatim?: boolean;
 
+  /** The block its comment is anchored in: where the story introduces it, by convention. */
+  introducedIn?: string;
+
   definition: RichText[];
 };
 

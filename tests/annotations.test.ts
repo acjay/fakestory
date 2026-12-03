@@ -162,7 +162,12 @@ describe('interpreting annotations', () => {
 
       expect(problems).toEqual([]);
       expect(story.glossary).toEqual({
-        'perfect-fifth': { name: 'perfect fifth', synonyms: ['fifth', 'P5'], definition: [text('A 3:2 ratio.')] },
+        'perfect-fifth': {
+          name: 'perfect fifth',
+          synonyms: ['fifth', 'P5'],
+          definition: [text('A 3:2 ratio.')],
+          introducedIn: 'p',
+        },
       });
     });
 
@@ -173,8 +178,13 @@ describe('interpreting annotations', () => {
       ]);
 
       expect(story.glossary).toEqual({
-        scale: { name: 'scale', definition: [text('A set of notes.')] },
-        'perfect-fifth': { name: 'perfect fifth', synonyms: ['fifths', 'P5'], definition: [text('A 3:2 ratio.')] },
+        scale: { name: 'scale', definition: [text('A set of notes.')], introducedIn: 'p' },
+        'perfect-fifth': {
+          name: 'perfect fifth',
+          synonyms: ['fifths', 'P5'],
+          definition: [text('A 3:2 ratio.')],
+          introducedIn: 'p',
+        },
       });
     });
 
@@ -182,7 +192,7 @@ describe('interpreting annotations', () => {
       const { story } = glossaryOf([['Pythagoreans', 'Glossary (sic): A school.']]);
 
       expect(story.glossary).toEqual({
-        pythagoreans: { name: 'Pythagoreans', verbatim: true, definition: [text('A school.')] },
+        pythagoreans: { name: 'Pythagoreans', verbatim: true, definition: [text('A school.')], introducedIn: 'p' },
       });
     });
 
