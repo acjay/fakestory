@@ -13,7 +13,8 @@
  * gaps, and the play button plays it. With `anchor=1` as well, the two shift
  * apart: one stepper turns the circle to put another chromatic note at the
  * top, at the base tone, and another moves the diatonic scale's first note
- * around it.
+ * around it. With `anchor=fixed`, only the second: the circle stays, and
+ * the table also gives each note's distance from the scale's first note.
  *
  * With `tune=linus-and-lucy` (or several, comma-separated), a button for
  * each plays an excerpt of a real piece in the scale, lighting up its notes on the circle as they sound.
@@ -112,7 +113,11 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   // With anchor=1, the chromatic note at the top (sounding at the base tone) shifts on its own,
   // turning the circle, apart from the diatonic scale's first note, `startIndex`. Where that
   // first note is, in cents counting on round the circle, so its rings slide the short way.
-  const [hasAnchor] = useState(() => hasDiatonic && anchorFromParams(params));
+  const [anchor] = useState(() => (hasDiatonic ? anchorFromParams(params) : null));
+  const hasAnchor = anchor !== null;
+
+  // With anchor=fixed, the circle stays put: only the diatonic scale moves.
+  const isAnchorFixed = anchor === 'fixed';
   const [anchorIndex, setAnchorIndex] = useState(startIndex);
   const [diatonicPlace, setDiatonicPlace] = useState(() => aroundOctave[startIndex]?.cents ?? 0);
 
@@ -456,7 +461,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
         <div className="demo-toolbar scale-generator-modes">
           {/* With anchor=1: which chromatic note sounds at the base tone, at the top, apart from
               which note the diatonic scale starts on. */}
-          {hasAnchor && (
+          {hasAnchor && !isAnchorFixed && (
             <NoteStepper
               label="Chromatic base note"
               previous={noteAt(-1, anchorIndex)}
@@ -468,7 +473,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
           )}
           {hasAnchor && (
             <NoteStepper
-              label="Diatonic scale from"
+              label={isAnchorFixed ? 'Diatonic scale starting note' : 'Diatonic scale from'}
               previous={noteAt(-1)}
               current={aroundOctave[startIndex]}
               next={noteAt(1)}
@@ -574,37 +579,83 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
             <ScrollBox className="scale-generator-table-scroll">
               <table className="scale-generator-table scale-generator-notes">
                 <thead>
-                  <tr>
-                    <th scope="col">Note</th>
-                    <th scope="col">Gap</th>
-                    <th scope="col">Difference</th>
-                  </tr>
+                  {isAnchorFixed ? (
+                    <tr>
+                      <th scope="col">Note</th>
+                      <th scope="col">Gap from start</th>
+                      <th
+                        scope="col"
+                        className="scale-offset-head"
+                        title="How much higher (+) or lower (−) each note is than in Pythagorean tuning"
+                      >
+                        ±
+                      </th>
+                      <th scope="col">Gap from previous</th>
+                      <th
+                        scope="col"
+                        className="scale-offset-head"
+                        title="How much wider (+) or narrower (−) each gap is than in Pythagorean tuning"
+                      >
+                        ±
+                      </th>
+                    </tr>
+                  ) : (
+                    <tr>
+                      <th scope="col">Note</th>
+                      <th scope="col">Gap</th>
+                      <th scope="col">Difference</th>
+                    </tr>
+                  )}
                 </thead>
                 <tbody>
                   {diatonicScale.map(({ note, cents }, index) => {
                     const gap = index === 0 ? null : cents - diatonicScale[index - 1].cents;
                     const difference = Math.round(cents - NORMAL_DIATONIC[index]);
+                    const noteName = (
+                      <th scope="row">
+                        <span className="scale-note-swatch" style={{ background: note.color.css }} aria-hidden="true" />
+                        <MathText text={note.label} />
+                      </th>
+                    );
+
+                    // With anchor=fixed: each gap, from the start and from the note before, with how far
+                    // it is from Pythagorean tuning beside it, where it differs.
+                    if (isAnchorFixed) {
+                      const pythagoreanGap = index === 0 ? 0 : NORMAL_DIATONIC[index] - NORMAL_DIATONIC[index - 1];
+                      const gapDifference = gap === null ? 0 : Math.round(gap - pythagoreanGap);
+                      return (
+                        <tr key={index}>
+                          {noteName}
+                          <td className="scale-gap">{Math.round(cents)}</td>
+                          <Offset
+                            cents={difference}
+                            title={`The ${ordinal(index + 1)} note is now ${Math.abs(difference)} cents ${difference < 0 ? 'lower' : 'higher'} than in Pythagorean tuning`}
+                          />
+                          <td className="scale-gap">{gap === null ? '–' : Math.round(gap)}</td>
+                          <Offset
+                            cents={gapDifference}
+                            title={`The gap between the ${ordinal(index)} and ${ordinal(index + 1)} note is now ${Math.abs(gapDifference)} cents ${gapDifference < 0 ? 'narrower' : 'wider'} than in Pythagorean tuning`}
+                          />
+                        </tr>
+                      );
+                    }
+
                     return (
                       <tr key={index}>
-                        <th scope="row">
-                          <span
-                            className="scale-note-swatch"
-                            style={{ background: note.color.css }}
-                            aria-hidden="true"
-                          />
-                          <MathText text={note.label} />
-                        </th>
+                        {noteName}
                         <td>{gap === null ? '–' : Math.round(gap)}</td>
-                        <td className={difference === 0 ? 'is-zero' : 'is-off'}>
-                          {difference > 0 ? `+${difference}` : difference < 0 ? `−${-difference}` : '0'}
-                        </td>
+                        <td className={difference === 0 ? 'is-zero' : 'is-off'}>{signed(difference)}</td>
                       </tr>
                     );
                   })}
                 </tbody>
               </table>
             </ScrollBox>
-            <p className="scale-generator-note">Difference: from our original diatonic scale.</p>
+            <p className="scale-generator-note">
+              {isAnchorFixed
+                ? '±: how far each differs from Pythagorean tuning, our original diatonic scale.'
+                : 'Difference: from our original diatonic scale.'}
+            </p>
           </div>
         )}
 
@@ -749,6 +800,32 @@ function notesColumns<T>(rows: T[], slots: number): { rows: T[]; toCome: number 
     const columnRows = rows.slice(index * perColumn, (index + 1) * perColumn);
     return { rows: columnRows, toCome: perColumn - columnRows.length };
   });
+}
+
+/** A difference in cents with its sign, e.g. "+23", "−23" or "0". */
+function signed(cents: number): string {
+  return cents > 0 ? `+${cents}` : cents < 0 ? `−${-cents}` : '0';
+}
+
+/**
+ * The cell beside a number in the table: how far it is from Pythagorean
+ * tuning, e.g. "−23", or empty if it isn't, in its own column so the
+ * differences line up.
+ */
+function Offset({ cents, title }: { cents: number; title: string }) {
+  if (cents === 0) {
+    return <td className="scale-offset" />;
+  }
+  return (
+    <td className="scale-offset is-off" title={title}>
+      {signed(cents)}
+    </td>
+  );
+}
+
+/** 1 → "1st", 2 → "2nd", 3 → "3rd", 4 → "4th": the scale's notes, up to the 8th. */
+function ordinal(n: number): string {
+  return `${n}${{ 1: 'st', 2: 'nd', 3: 'rd' }[n] ?? 'th'}`;
 }
 
 /** The usual diatonic scale, in cents above its first note, to compare with. */

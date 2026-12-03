@@ -282,9 +282,9 @@ export const DEMOS: Record<string, DemoEntry> = {
       },
       {
         name: 'anchor',
-        values: '1',
+        values: '1 or fixed',
         description:
-          'With diatonic: two steppers instead of one. One turns the circle to put another chromatic note at the top, sounding at the base tone; the other moves the diatonic scale’s first note around the circle, which stays where it is.',
+          'With diatonic: 1 gives two steppers instead of one. One turns the circle to put another chromatic note at the top, sounding at the base tone; the other moves the diatonic scale’s first note around the circle, which stays where it is. fixed gives only the second, and the table adds each note’s distance from the scale’s starting note.',
       },
       {
         name: 'pinned',
@@ -329,6 +329,12 @@ export const DEMOS: Record<string, DemoEntry> = {
         released: '2026-12-02',
         title: 'Shifting the scales',
         query: 'size=12&modes=1&diatonic=lydian&anchor=1',
+      },
+      {
+        name: 'Shifting the diatonic scale around the chromatic notes, α staying at the base tone',
+        released: '2026-12-02',
+        title: 'Shifting the diatonic scale',
+        query: 'size=12&modes=1&diatonic=lydian&anchor=fixed',
       },
       {
         name: 'Joy to the World over each version of the diatonic scale, at the same pitch',
