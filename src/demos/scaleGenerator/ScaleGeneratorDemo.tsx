@@ -12,8 +12,9 @@
  * diatonic scale from the note at the top: its notes ringed, a table of their
  * gaps, and the play button plays it. With `anchor=1` as well, the two shift
  * apart: one stepper turns the circle to put another chromatic note at the
- * top, at the base tone, and another moves the diatonic scale's first note
- * around it. With `anchor=fixed`, only the second: the circle stays.
+ * top, at the base tone, the scale's first note moving along so the scale
+ * stays about where it is, and another moves the diatonic scale's first
+ * note around the circle. With `anchor=fixed`, only the second: the circle stays.
  *
  * With `tune=linus-and-lucy` (or several, comma-separated), a button for
  * each plays an excerpt of a real piece in the scale, lighting up its notes on the circle as they sound.
@@ -222,15 +223,20 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
 
   /**
    * With anchor=1: turn the circle to put the next chromatic note at the top,
-   * at the base tone. The diatonic scale keeps its notes, its rings turning
-   * with them.
+   * at the base tone. The diatonic scale's first note moves on by one too, so
+   * the scale stays about where it was on the page while the circle turns
+   * under it: its rings slide to their new notes as the circle turns.
    */
   function shiftAnchor(direction: 1 | -1) {
     stopScale();
     const next = (anchorIndex + direction + aroundOctave.length) % aroundOctave.length;
+    const diatonic = diatonicStep(direction);
+
     setAnchorIndex(next);
+    setStartIndex(diatonic.start);
+    setDiatonicPlace(diatonic.place);
     setTurn({ count: turn.count + 1, from: rotation, to: turn.to + direction * gapTo(anchorIndex, direction) });
-    setRingMove({ from: ringPlaces, to: ringMove.to });
+    setRingMove({ from: ringPlaces, to: diatonic.rings });
   }
 
   /**
@@ -239,13 +245,19 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
    */
   function shiftDiatonic(direction: 1 | -1) {
     stopScale();
-    const next = (startIndex + direction + aroundOctave.length) % aroundOctave.length;
-    const place = diatonicPlace + direction * gapTo(startIndex, direction);
+    const diatonic = diatonicStep(direction);
 
-    setStartIndex(next);
-    setDiatonicPlace(place);
+    setStartIndex(diatonic.start);
+    setDiatonicPlace(diatonic.place);
     setTurn({ count: turn.count + 1, from: rotation, to: turn.to });
-    setRingMove({ from: ringPlaces, to: ringTargets(place, chromaticScaleFrom(aroundOctave, next, LYDIAN_STEPS)) });
+    setRingMove({ from: ringPlaces, to: diatonic.rings });
+  }
+
+  /** The diatonic scale's first note one note on (or back), where it is round the circle, and its rings' places. */
+  function diatonicStep(direction: 1 | -1) {
+    const start = (startIndex + direction + aroundOctave.length) % aroundOctave.length;
+    const place = diatonicPlace + direction * gapTo(startIndex, direction);
+    return { start, place, rings: ringTargets(place, chromaticScaleFrom(aroundOctave, start, LYDIAN_STEPS)) };
   }
 
   /** With anchor=1, cents above the note at the top: where a note sounds, the top at the base tone. */
