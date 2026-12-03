@@ -439,7 +439,7 @@
           {
             "type": "text",
             "text": {
-              "content": "I hope that this map gives you a hub for further exploring music theory, a topic which can be unbelievably disorienting, arcane, and prone to quackery. ",
+              "content": "I hope that this map gives you a hub for further exploring music theory, a topic which can be unbelievably disorienting, arcane, and prone to quackery. But learning music theory is also great fun once you have built strong conceptual frameworks in your mind.",
               "link": null
             },
             "annotations": {
@@ -450,7 +450,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "I hope that this map gives you a hub for further exploring music theory, a topic which can be unbelievably disorienting, arcane, and prone to quackery. ",
+            "plain_text": "I hope that this map gives you a hub for further exploring music theory, a topic which can be unbelievably disorienting, arcane, and prone to quackery. But learning music theory is also great fun once you have built strong conceptual frameworks in your mind.",
             "href": null
           }
         ],
@@ -1468,9 +1468,9 @@
     },
     {
       "id": "42a5fa8f-f6f5-8058-99b5-c36091fb22fd",
-      "type": "heading_1",
+      "type": "heading_2",
       "has_children": false,
-      "heading_1": {
+      "heading_2": {
         "rich_text": [
           {
             "type": "text",

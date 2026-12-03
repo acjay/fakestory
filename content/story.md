@@ -19,7 +19,7 @@ This is not a formal history how the development of music *actually* happened, w
 
 [^25a664f4]: Maps omit and simplify the infinite complexity of the real world into the details that are important for specific situations. They can be very useful, even if they’re wildly inaccurate.
 
-I hope that this map gives you a hub for further exploring music theory, a topic which can be unbelievably disorienting, arcane, and prone to quackery. 
+I hope that this map gives you a hub for further exploring music theory, a topic which can be unbelievably disorienting, arcane, and prone to quackery. But learning music theory is also great fun once you have built strong conceptual frameworks in your mind.
 
 The part of this that’s “fake” is the linearity of it. But the underlying concepts are all based on widely agreed upon knowledge of the math and physics behind sound and the studies of how we perceive it. This is just one way of making sense of music.
 
@@ -74,7 +74,7 @@ There are countless ways to create collections of pitches for making music, but 
 
 Rhythm is extremely important to every sort of music, but it’s not my expertise, so I’m going to ignore it completely to focus on *tonality*: the interlinked melodic and harmonic aspects of mainstream Western music.
 
-## A tip on perspective
+### A tip on perspective
 
 Before we begin, my biggest suggestion for approaching this topic is to be able to move between multiple perspectives. Music is constantly changing, and our terminology for it reflects millennia of ideas and techniques. We regularly use terminology from a grab bag of languages, either in directly or lightly modified into English.
 
