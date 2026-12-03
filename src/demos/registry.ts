@@ -238,7 +238,7 @@ export const DEMOS: Record<string, DemoEntry> = {
         name: 'captions',
         values: 'text, | between steps',
         description:
-          'Turn the size buttons into a step-through, one step per note added up to max, each saying this after “Step 2 of 3:”. Steps without one say what they add.',
+          'Turn the size buttons into a step-through, one step per note added up to max, each saying this beside its step number, e.g. “2 of 3”. Steps without one say what they add.',
       },
       {
         name: 'fixed',
@@ -449,7 +449,7 @@ export const DEMOS: Record<string, DemoEntry> = {
         name: 'captions',
         values: 'text, | between steps',
         description:
-          'What each step of a step-through says, after “Step 2 of 4:”. Steps without one say which notes they add.',
+          'What each step of a step-through says, beside its step number, e.g. “2 of 4”. Steps without one say which notes they add.',
       },
       { name: 'gaps', values: '1', description: 'Label the gap between neighboring notes.' },
       {

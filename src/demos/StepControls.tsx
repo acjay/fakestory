@@ -1,7 +1,8 @@
 /**
- * The controls for a step-through: ← and → buttons, then what the current
- * step does, e.g. "Step 2 of 3: Add 702 cents to α to get β". Shared by the
- * number line and the scale generator, so steps look and work the same.
+ * The controls for a step-through, in the note stepper's style: one rounded
+ * track with ← and → either side of where you are, "2 of 4", then what the
+ * current step does beside it, e.g. "Add 702 cents to α to get β". Shared by
+ * the number line and the scale generator, so steps look and work the same.
  */
 
 import { MathText } from './MathText';
@@ -24,16 +25,36 @@ export function StepControls({
 }) {
   return (
     <div className="demo-steps">
-      <div className="demo-stepper" role="group" aria-label="Steps">
-        <button type="button" aria-label="Previous step" disabled={step === 0} onClick={() => onStep(step - 1)}>
+      <div className="step-dial" role="group" aria-label="Steps">
+        <button
+          type="button"
+          className="step-dial-shift"
+          aria-label="Previous step"
+          disabled={step === 0}
+          onClick={() => onStep(step - 1)}
+        >
           ←
         </button>
-        <button type="button" aria-label="Next step" disabled={step === stepCount - 1} onClick={() => onStep(step + 1)}>
+        <span className="step-dial-current" aria-hidden="true">
+          {step + 1} of {stepCount}
+        </span>
+        <button
+          type="button"
+          className="step-dial-shift"
+          aria-label="Next step"
+          disabled={step === stepCount - 1}
+          onClick={() => onStep(step + 1)}
+        >
           →
         </button>
       </div>
+
+      {/* The step's number is in the dial for the eye; screen readers hear it with the caption. */}
       <output className="demo-step-caption" aria-live="polite">
-        Step {step + 1} of {stepCount}: <MathText text={caption} />
+        <span className="demo-visually-hidden">
+          Step {step + 1} of {stepCount}:{' '}
+        </span>
+        <MathText text={caption} />
       </output>
     </div>
   );
