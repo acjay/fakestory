@@ -365,6 +365,9 @@ const PANEL_MARGIN = 16;
 /** How far the page scrolls, in pixels, before the row goes back to where it rests. */
 const SCROLL_HOME = 60;
 
+/** How much of a long part shows after your page's dot, where the row rests: a few dots. */
+const HERE_MARGIN = 48;
+
 /** How far a mouse moves, pressed, before it's dragging the row rather than clicking. */
 const DRAG_START = 5;
 
@@ -393,10 +396,26 @@ function useScrolling(currentRef: RefObject<HTMLLIElement | null>, current: stri
       if (!part) {
         return 0;
       }
+      // Where something in the row is, from the row's start; and the text's edges, in the window.
+      const fromStart = (element: Element) =>
+        element.getBoundingClientRect().left - scroller.getBoundingClientRect().left + scroller.scrollLeft;
       const start = parseFloat(getComputedStyle(scroller).paddingLeft);
-      const fromStart = part.getBoundingClientRect().left - scroller.getBoundingClientRect().left + scroller.scrollLeft;
-      const fits = fromStart + part.offsetWidth <= scroller.clientWidth - start;
-      return fits ? 0 : fromStart - start;
+      const end = scroller.clientWidth - start;
+
+      // At the start, if your part fits; otherwise lined up with the text.
+      const partAt = fromStart(part);
+      if (partAt + part.offsetWidth <= end) {
+        return 0;
+      }
+      let left = partAt - start;
+
+      // But a long part can reach past the window: then on, until your page's dot shows, with a few after it.
+      const here = part.querySelector('.story-map-dot.is-here');
+      if (here) {
+        const hereEnd = fromStart(here) + here.getBoundingClientRect().width + HERE_MARGIN;
+        left = Math.max(left, hereEnd - end);
+      }
+      return Math.min(left, scroller.scrollWidth - scroller.clientWidth);
     };
     home.current = findHome();
     scroller.scrollLeft = home.current;
