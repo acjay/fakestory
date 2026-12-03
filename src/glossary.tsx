@@ -261,7 +261,8 @@ export function GlossaryLinks({ termIds }: { termIds: string[] }) {
  * in a definition link to their own entries on the page. A term used in the
  * story is a button that opens the list of where (`usages`): each sentence
  * it's used in, linked to its place, where it's introduced first. Pointing at
- * the term shows how many there are.
+ * the term shows how many there are. While a term's usages are open, it's the
+ * only entry showing, until it's closed or another entry is linked to.
  */
 export function GlossaryPage({ usages }: { usages?: Map<string, TermUsage[]> }) {
   const { glossary } = useReferences();
@@ -269,34 +270,65 @@ export function GlossaryPage({ usages }: { usages?: Map<string, TermUsage[]> }) 
     a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }),
   );
 
-  // The entries whose usages are showing: at first, the one the address names, if any.
-  const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
+  // The entry whose usages are showing, alone: at first, the one the address names, if any.
+  const [soloed, setSoloed] = useState<string | null>(null);
   useEffect(() => {
     const target = decodeURIComponent(location.hash.slice(1));
     if (usages?.has(target)) {
-      setExpanded(new Set([target]));
+      setSoloed(target);
     }
   }, [usages]);
-  const toggle = (termId: string) =>
-    setExpanded((before) => {
-      const after = new Set(before);
-      if (!after.delete(termId)) {
-        after.add(termId);
+
+  // After the entries change, the place to show: the top, opening one; the entry closed, closing it.
+  const scrollTo = useRef<string | null>(null);
+  useEffect(() => {
+    const target = scrollTo.current;
+    scrollTo.current = null;
+    if (target === 'top') {
+      window.scrollTo(0, 0);
+    } else if (target) {
+      document.getElementById(target)?.scrollIntoView();
+    }
+  }, [soloed]);
+
+  // A link to another entry (from a definition) shows them all again, at that one.
+  useEffect(() => {
+    const onHashChange = () => {
+      const target = decodeURIComponent(location.hash.slice(1));
+      if (glossary[target]) {
+        scrollTo.current = target;
+        setSoloed(null);
       }
-      return after;
-    });
+    };
+    addEventListener('hashchange', onHashChange);
+    return () => removeEventListener('hashchange', onHashChange);
+  }, [glossary]);
+
+  const toggle = (termId: string) => {
+    scrollTo.current = soloed === termId ? termId : 'top';
+    setSoloed(soloed === termId ? null : termId);
+  };
+  const shown = soloed ? entries.filter(([termId]) => termId === soloed) : entries;
 
   return (
     <div className="reading glossary-page">
       <h1 className="glossary-page-title">Glossary</h1>
 
+      {soloed && (
+        <p className="glossary-all-terms">
+          <button type="button" onClick={() => toggle(soloed)}>
+            <span aria-hidden="true">‹</span> All terms
+          </button>
+        </p>
+      )}
+
       {entries.length === 0 ? (
         <p>No terms yet.</p>
       ) : (
         <dl className="glossary-list">
-          {entries.map(([termId, entry]) => {
+          {shown.map(([termId, entry]) => {
             const termUsages = usages?.get(termId) ?? [];
-            const isExpanded = expanded.has(termId);
+            const isExpanded = soloed === termId;
             return (
               <div key={termId} id={termId} className={`glossary-entry${isExpanded ? ' is-expanded' : ''}`}>
                 <dt>
@@ -308,10 +340,10 @@ export function GlossaryPage({ usages }: { usages?: Map<string, TermUsage[]> }) 
                       aria-controls={`${termId}-usages`}
                       onClick={() => toggle(termId)}
                     >
-                      {titleCase(entry.name)}
-                      <sup className="glossary-usage-count">
+                      <span>{titleCase(entry.name)}</span>
+                      <span className="glossary-usage-count">
                         {termUsages.length} {termUsages.length === 1 ? 'usage' : 'usages'}
-                      </sup>
+                      </span>
                     </button>
                   ) : (
                     titleCase(entry.name)

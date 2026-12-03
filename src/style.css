@@ -996,6 +996,11 @@ body {
 /* A term used in the story: a button that opens where it's used. How many
    shows on pointing at it (always, where there's no pointing), and while open. */
 .glossary-entry-toggle {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
   padding: 0;
   border: 0;
   background: none;
@@ -1006,7 +1011,7 @@ body {
   cursor: pointer;
 }
 .glossary-usage-count {
-  margin-left: 6px;
+  flex: none;
   color: #5c6760;
   font-family:
     system-ui,
@@ -1030,6 +1035,27 @@ body {
 @media (hover: hover) {
   .glossary-entry-toggle:hover {
     color: #357c72;
+  }
+}
+
+/* Back to every term, from one whose usages are showing alone. */
+.glossary-all-terms {
+  margin-top: -16px;
+  margin-bottom: 12px;
+}
+.glossary-all-terms button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #357c72;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+@media (prefers-color-scheme: dark) {
+  .glossary-all-terms button {
+    color: #7cc4b8;
   }
 }
 

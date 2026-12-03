@@ -156,7 +156,7 @@ describe('the glossary page’s usages', () => {
     );
 
     expect(html).toContain('aria-expanded="false" aria-controls="octave-usages"');
-    expect(html).toContain('<sup class="glossary-usage-count">2 usages</sup>');
+    expect(html).toContain('<span>Octave</span><span class="glossary-usage-count">2 usages</span>');
     expect(html).toContain('<dt>Pitch</dt>');
   });
 });
