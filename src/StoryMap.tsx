@@ -50,13 +50,10 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
   const progress = currentIndex < 0 ? 0 : (currentIndex + 1) / allPages.length;
 
   const currentPartIndex = currentPart ? parts.indexOf(currentPart) : -1;
-  const { listRef, currentRef, active, widthOf, enter, focus, close } = useOpening(parts, currentPartIndex);
-
-  // The page whose panel is showing: the last one pointed at, until the pointer
-  // moves onto another part or off the map, so its panel stays as the pointer
-  // moves down onto it or drifts off the pill.
-  const [pointed, setPointed] = useState<{ part: number; page: number } | null>(null);
-  const point = (part: number, page: number) => setPointed({ part, page });
+  const { listRef, currentRef, active, pointed, widthOf, enter, point, focus, close } = useOpening(
+    parts,
+    currentPartIndex,
+  );
 
   return (
     <nav className="story-map" aria-label="Where you are in the story">
@@ -64,36 +61,32 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
       <ol
         ref={listRef}
         className="story-map-parts"
-        onPointerLeave={() => {
-          close();
-          setPointed(null);
-        }}
+        onPointerLeave={close}
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) {
             close();
-            setPointed(null);
           }
         }}
       >
         {parts.map((part, partIndex) => {
           const isCurrent = part === currentPart;
           const isActive = !isCurrent && active === partIndex;
+
+          // A panel shows only under a part that's open.
+          const pointedPage = pointed?.part === partIndex && (isCurrent || isActive) ? pointed.page : null;
           return (
             <li
               key={part.pages[0].id}
               ref={isCurrent ? currentRef : undefined}
               className={`story-map-part${isCurrent ? ' is-current' : ''}${isActive ? ' is-active' : ''}`}
-              data-pointed={pointed?.part === partIndex ? '' : undefined}
               // The others' widths are set here, so they can be held part open (see useOpening).
               style={isCurrent ? undefined : { width: widthOf(partIndex) }}
-              onPointerEnter={(event) => {
-                enter(partIndex, event.clientX);
-                if (pointed?.part !== partIndex) {
-                  setPointed(null);
-                }
-              }}
+              onPointerEnter={(event) => enter(partIndex, event.clientX)}
               onFocus={() => focus(partIndex)}
             >
+              {/* The gap before it, its own, so moving along the row is always over a part. */}
+              <span className="story-map-gap" aria-hidden="true" />
+
               {/* Its title, a link to its own page: shown only in the part you're in,
                   where it stands for that page, as the others' first dots do. */}
               <a
@@ -116,7 +109,7 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
                       <a
                         key={page.id}
                         className={`story-map-dot${page.id === current ? ' is-here' : ''}${
-                          pointed?.part === partIndex && pointed.page === pageIndex ? ' is-pointed' : ''
+                          pointedPage === pageIndex ? ' is-pointed' : ''
                         }`}
                         href={pageHref(page.id)}
                         aria-label={page.title}
@@ -131,9 +124,7 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
               </span>
 
               {/* Under the pill, as if the pill were its tab: what the page pointed at is. */}
-              {pointed?.part === partIndex && (
-                <PagePanel part={part} pageIndex={pointed.page} inCurrentPart={isCurrent} />
-              )}
+              {pointedPage !== null && <PagePanel part={part} pageIndex={pointedPage} inCurrentPart={isCurrent} />}
             </li>
           );
         })}
@@ -199,21 +190,38 @@ function openWidth(pageCount: number): number {
 const POINTER_MARGIN = 12;
 
 /**
- * Which part is open, and how wide the others are. Opening a part widens it,
- * and moving off one narrows it, which shifts every part after it: moving to
- * the right, the one you moved onto would slide off under the pointer. So a
- * part you move off keeps its width, faded back to blank, and parts before
- * the one you move onto narrow only as far as keeps the pointer inside it,
- * earliest first. You may land at its far end, but on it. Parts after it
- * close, which shifts nothing under the pointer; all close when it leaves.
+ * Which part is open, how wide the others are, and which page's panel shows.
+ * Opening a part widens it, and moving off one narrows it, which shifts every
+ * part after it: moving to the right, the one you moved onto would slide off
+ * under the pointer. So a part you move off keeps its width, faded back to
+ * blank, and parts before the one you move onto narrow only as far as keeps
+ * the pointer inside it, earliest first. You may land at its far end, but on
+ * it. Parts after it close, which shifts nothing under the pointer; all close
+ * when it leaves.
+ *
+ * A page's panel shows from when its dot is pointed at until the pointer
+ * moves onto another part or off the map, so it stays as the pointer moves
+ * down onto it or drifts off the pill.
+ *
+ * The pointer can cross several parts before the map redraws, so each event
+ * works from the latest state, kept in a ref, not from the last drawn.
  */
 function useOpening(parts: MapPart[], currentPartIndex: number) {
   const listRef = useRef<HTMLOListElement>(null);
   const currentRef = useRef<HTMLLIElement>(null);
 
-  // The part pointed at or focused, and the widths of those held part open.
-  const [active, setActive] = useState<number | null>(null);
-  const [held, setHeld] = useState<ReadonlyMap<number, number>>(new Map());
+  type State = {
+    active: number | null;
+    held: ReadonlyMap<number, number>;
+    pointed: { part: number; page: number } | null;
+  };
+  const closed: State = { active: null, held: new Map(), pointed: null };
+  const latest = useRef<State>(closed);
+  const [drawn, setDrawn] = useState<State>(closed);
+  const update = (changes: Partial<State>) => {
+    latest.current = { ...latest.current, ...changes };
+    setDrawn(latest.current);
+  };
 
   const widthAt = (index: number, activeIndex: number | null, heldWidths: ReadonlyMap<number, number>) => {
     if (index === currentPartIndex) {
@@ -223,6 +231,7 @@ function useOpening(parts: MapPart[], currentPartIndex: number) {
   };
 
   const enter = (index: number, pointerX: number) => {
+    const { active, held, pointed } = latest.current;
     const list = listRef.current;
     if (index === active || !list) {
       return;
@@ -260,17 +269,29 @@ function useOpening(parts: MapPart[], currentPartIndex: number) {
       }
     }
 
-    setHeld(widths);
-    setActive(index);
+    update({ active: index, held: widths, pointed: pointed?.part === index ? pointed : null });
   };
+
+  const point = (part: number, page: number) => update({ pointed: { part, page } });
 
   // From the keyboard, a part simply opens.
-  const focus = (index: number) => setActive(index);
-
-  const close = () => {
-    setActive(null);
-    setHeld(new Map());
+  const focus = (index: number) => {
+    if (latest.current.active !== index) {
+      update({ active: index });
+    }
   };
 
-  return { listRef, currentRef, active, widthOf: (index: number) => widthAt(index, active, held), enter, focus, close };
+  const close = () => update(closed);
+
+  return {
+    listRef,
+    currentRef,
+    active: drawn.active,
+    pointed: drawn.pointed,
+    widthOf: (index: number) => widthAt(index, drawn.active, drawn.held),
+    enter,
+    point,
+    focus,
+    close,
+  };
 }
