@@ -5475,7 +5475,7 @@
           {
             "type": "text",
             "text": {
-              "content": "So far, we have visualized our notes on a number line, which extends upwards and downwards from our home octave. Each octave shows the same pattern. Here is our number line with the octave below the home octave, the home octave, and the octave above the home octave.",
+              "content": "Instead of showing our notes repeating along number lines across octaves, it is useful to arrange our notes in a circle on a single generic octave. With octave equivalence, we don’t actually need all of these copies of the same note. This gives us a more compact representation of our collection of notes, since the relationships between notes repeats every octave. The idea of identifying notes independently from octaves is called ",
               "link": null
             },
             "annotations": {
@@ -5486,7 +5486,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "So far, we have visualized our notes on a number line, which extends upwards and downwards from our home octave. Each octave shows the same pattern. Here is our number line with the octave below the home octave, the home octave, and the octave above the home octave.",
+            "plain_text": "Instead of showing our notes repeating along number lines across octaves, it is useful to arrange our notes in a circle on a single generic octave. With octave equivalence, we don’t actually need all of these copies of the same note. This gives us a more compact representation of our collection of notes, since the relationships between notes repeats every octave. The idea of identifying notes independently from octaves is called ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "pitch class",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": true,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "pitch class",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ".",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ".",
             "href": null
           }
         ],
@@ -5495,16 +5529,16 @@
       }
     },
     {
-      "id": "4275fa8f-f6f5-809a-a180-c13d7bd987ed",
+      "id": "42c5fa8f-f6f5-80cd-9be8-d5b9e5b8768a",
       "type": "embed",
       "has_children": false,
       "embed": {
         "caption": [],
-        "url": "https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B10,%CE%B20,%CE%B30,%CE%B11,%CE%B21,%CE%B31,%CE%B12,%CE%B22,%CE%B32,%CE%B13,home&title=%CE%B1,%20%CE%B2%20and%20%CE%B3%20over%20three%20octaves"
+        "url": "https://fakestory.music/demos/line-to-circle/"
       }
     },
     {
-      "id": "4275fa8f-f6f5-8057-ab78-fbe24eb674fe",
+      "id": "42c5fa8f-f6f5-805e-8944-db1da1499d0f",
       "type": "paragraph",
       "has_children": false,
       "paragraph": {
@@ -5512,7 +5546,7 @@
           {
             "type": "text",
             "text": {
-              "content": "But because of octave equivalence, we don’t need to actually show multiple octaves. We can also depict our notes in an octave-independent way along an octave circle.",
+              "content": "The main quirk to keep in mind for the octave circle is that it is a little more abstract. Without specifying an octave, we don’t know what version of a pitch class to play. For the purposes of our demos, we’ll default to playing pitches in the home octave, between ",
               "link": null
             },
             "annotations": {
@@ -5523,7 +5557,81 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "But because of octave equivalence, we don’t need to actually show multiple octaves. We can also depict our notes in an octave-independent way along an octave circle.",
+            "plain_text": "The main quirk to keep in mind for the octave circle is that it is a little more abstract. Without specifying an octave, we don’t know what version of a pitch class to play. For the purposes of our demos, we’ll default to playing pitches in the home octave, between ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "200Hz",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "200Hz",
+            "href": null,
+            "annotation_ids": [
+              "42c5fa8ff6f580318c3a001c2e2efb49"
+            ]
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " and ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " and ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "400Hz",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "400Hz",
+            "href": null,
+            "annotation_ids": [
+              "42c5fa8ff6f580f49a2e001c07d6b97b"
+            ]
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ", but you can use the controls in the menu bar to play in other octaves, which is useful for playing with melodies.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ", but you can use the controls in the menu bar to play in other octaves, which is useful for playing with melodies.",
             "href": null
           }
         ],
@@ -5532,12 +5640,40 @@
       }
     },
     {
-      "id": "4275fa8f-f6f5-80e0-9d26-e97ec01c77a4",
+      "id": "42c5fa8f-f6f5-808e-9b1d-fecd5e49c3db",
       "type": "embed",
       "has_children": false,
       "embed": {
         "caption": [],
-        "url": "https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=3&fixed=1&title=%CE%B1,%20%CE%B2%20and%20%CE%B3%20on%20the%20octave%20circle"
+        "url": "https://fakestory.music/demos/scale-generator/?size=3&fixed=1&title=%CE%B1,%20%CE%B2%20and%20%CE%B3%20on%20the%20octave%20circle"
+      }
+    },
+    {
+      "id": "42c5fa8f-f6f5-80a2-b8b3-cff0c84b48ab",
+      "type": "heading_2",
+      "has_children": false,
+      "heading_2": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Octave circle arithmetic",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Octave circle arithmetic",
+            "href": null
+          }
+        ],
+        "is_toggleable": false,
+        "color": "default"
       }
     },
     {
@@ -5549,7 +5685,7 @@
           {
             "type": "text",
             "text": {
-              "content": "This gives us another way to look at building up our collection of notes. Because we are now flattening all octaves into one circle, we can skip the process of explicitly subtracting 1200 cents to get back into the home octave. Instead, we just loop right past α.",
+              "content": "Because we are now flattening all octaves into one circle, we can skip the process of explicitly subtracting 1200 cents to get back into the home octave. Instead, we just loop right past α.",
               "link": null
             },
             "annotations": {
@@ -5560,7 +5696,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "This gives us another way to look at building up our collection of notes. Because we are now flattening all octaves into one circle, we can skip the process of explicitly subtracting 1200 cents to get back into the home octave. Instead, we just loop right past α.",
+            "plain_text": "Because we are now flattening all octaves into one circle, we can skip the process of explicitly subtracting 1200 cents to get back into the home octave. Instead, we just loop right past α.",
             "href": null
           }
         ],
@@ -36231,6 +36367,52 @@
         }
       ],
       "block": "cbcafbd2f9094367aae381477c4baf3d"
+    },
+    "42c5fa8ff6f580318c3a001c2e2efb49": {
+      "name": "dynamic",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "base tone",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "base tone",
+          "href": null
+        }
+      ],
+      "block": "42c5fa8ff6f5805e8944db1da1499d0f"
+    },
+    "42c5fa8ff6f580f49a2e001c07d6b97b": {
+      "name": "dynamic",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "base tone + octave",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "base tone + octave",
+          "href": null
+        }
+      ],
+      "block": "42c5fa8ff6f5805e8944db1da1499d0f"
     },
     "1625fa8ff6f5808db419001c7c255779": {
       "name": "footnote",
