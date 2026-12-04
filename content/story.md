@@ -263,15 +263,17 @@ Or, we order them by frequency / cents from the base note, instead of the order 
 
 ### Introducing: the octave circle
 
-So far, we have visualized our notes on a number line, which extends upwards and downwards from our home octave. Each octave shows the same pattern. Here is our number line with the octave below the home octave, the home octave, and the octave above the home octave.
+Instead of showing our notes repeating along number lines across octaves, it is useful to arrange our notes in a circle on a single generic octave. With octave equivalence, we don’t actually need all of these copies of the same note. This gives us a more compact representation of our collection of notes, since the relationships between notes repeats every octave. The idea of identifying notes independently from octaves is called *pitch class*.
 
-**Demo:** [α, β and γ over three octaves](https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B10,%CE%B20,%CE%B30,%CE%B11,%CE%B21,%CE%B31,%CE%B12,%CE%B22,%CE%B32,%CE%B13,home&title=%CE%B1,%20%CE%B2%20and%20%CE%B3%20over%20three%20octaves) (number-line: `notes=α0,β0,γ0,α1,β1,γ1,α2,β2,γ2,α3,home`)
+**Demo:** [line-to-circle](https://fakestory.music/demos/line-to-circle/) (line-to-circle)
 
-But because of octave equivalence, we don’t need to actually show multiple octaves. We can also depict our notes in an octave-independent way along an octave circle.
+The main quirk to keep in mind for the octave circle is that it is a little more abstract. Without specifying an octave, we don’t know what version of a pitch class to play. For the purposes of our demos, we’ll default to playing pitches in the home octave, between <dynamic-content expr="base tone">200Hz</dynamic-content> and <dynamic-content expr="base tone + octave">400Hz</dynamic-content>, but you can use the controls in the menu bar to play in other octaves, which is useful for playing with melodies.
 
-**Demo:** [α, β and γ on the octave circle](https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=3&fixed=1&title=%CE%B1,%20%CE%B2%20and%20%CE%B3%20on%20the%20octave%20circle) (scale-generator: `size=3`, `fixed=1`)
+**Demo:** [α, β and γ on the octave circle](https://fakestory.music/demos/scale-generator/?size=3&fixed=1&title=%CE%B1,%20%CE%B2%20and%20%CE%B3%20on%20the%20octave%20circle) (scale-generator: `size=3`, `fixed=1`)
 
-This gives us another way to look at building up our collection of notes. Because we are now flattening all octaves into one circle, we can skip the process of explicitly subtracting 1200 cents to get back into the home octave. Instead, we just loop right past α.
+### Octave circle arithmetic
+
+Because we are now flattening all octaves into one circle, we can skip the process of explicitly subtracting 1200 cents to get back into the home octave. Instead, we just loop right past α.
 
 **Demo:** [From α to β to γ](https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=1&max=3&table=0&captions=Start%20with%20%CE%B1%7CAdd%20702%20cents%20to%20%CE%B1%20to%20get%20%CE%B2%7CAdd%20702%20cents%20to%20%CE%B2%20to%20get%20%CE%B3&title=From%20%CE%B1%20to%20%CE%B2%20to%20%CE%B3) (scale-generator: `size=1`, `max=3`, `table=0`, `captions=Start with α|Add 702 cents to α to get β|Add 702 cents to β to get γ`)
 
