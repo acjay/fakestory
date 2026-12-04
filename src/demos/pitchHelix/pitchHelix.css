@@ -1,0 +1,72 @@
+/* The pitch helix (see PitchHelixDemo.tsx). Loaded after the shared base, demo.css. */
+
+.pitch-helix {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+  margin: 0 auto;
+  /* A playing note's pulse may reach past the view. */
+  overflow: visible;
+}
+
+/* The strand the notes are wound on: fainter behind, where it's seen through the front. */
+.pitch-helix-strand {
+  fill: none;
+  stroke: var(--demo-line-muted);
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.pitch-helix-strand.is-back {
+  stroke: var(--demo-border);
+  stroke-linecap: butt;
+  stroke-dasharray: 4 4;
+}
+
+/* Each pitch class's column, through every octave of it, in its color. */
+.pitch-helix-column {
+  stroke-width: 2;
+}
+
+.pitch-helix-note {
+  cursor: pointer;
+}
+
+.pitch-helix-label {
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* The note at the front: ringed in its color. */
+.pitch-helix-front-ring {
+  fill: none;
+  stroke-width: 3;
+}
+
+.pitch-helix-controls {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.pitch-helix-front {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 8.5em;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.pitch-helix-hertz {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo button.note-stepper-shift:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
