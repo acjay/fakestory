@@ -38,6 +38,7 @@ import {
   START_PAGE,
   type SectionPage,
 } from './sectionPages';
+import { Splash } from './Splash';
 import { StoryMap, storyMap, storyProgress } from './StoryMap';
 import { buildStoryLinks, StoryLinksProvider, type StoryLinks } from './storyLinks';
 
@@ -206,7 +207,8 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
                 <StoryMap parts={map} current={page.id} />
 
                 {page.id === START_PAGE && (
-                  <div className="hero">
+                  <div className="hero has-splash">
+                    <Splash />
                     <h1>{story.title}</h1>
                   </div>
                 )}
@@ -215,7 +217,7 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
                   <Blocks blocks={page.blocks} />
                 </div>
 
-                <PageLinks previous={pages[index - 1]} next={pages[index + 1]} />
+                <PageLinks previous={pages[index - 1]} next={pages[index + 1]} isStart={page.id === START_PAGE} />
               </article>
             )}
           </InStoryContext.Provider>
@@ -254,17 +256,21 @@ function NotFound() {
   );
 }
 
-/** Links to the pages before and after this one, at the foot of the page. */
-function PageLinks({ previous, next }: { previous?: SectionPage; next?: SectionPage }) {
+/**
+ * Links to the pages before and after this one, at the foot of the page. On
+ * the opening page, the way in: the next page alone, in the middle, gently
+ * pulsing.
+ */
+function PageLinks({ previous, next, isStart }: { previous?: SectionPage; next?: SectionPage; isStart: boolean }) {
   return (
-    <nav className="section-page-links" aria-label="Sections">
+    <nav className={`section-page-links${isStart ? ' is-start' : ''}`} aria-label="Sections">
       {previous ? (
         <a className="section-page-link is-previous" href={pageHref(previous.id)} rel="prev">
           <span className="section-page-link-label">‹ Previous</span>
           <span className="section-page-link-title">{previous.title}</span>
         </a>
       ) : (
-        <span />
+        !isStart && <span />
       )}
       {next && (
         <a className="section-page-link is-next" href={pageHref(next.id)} rel="next">
