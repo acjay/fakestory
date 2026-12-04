@@ -1731,9 +1731,13 @@ body {
 .hero.has-splash {
   position: relative;
   isolation: isolate;
-  /* Room for the splash above and below the title, more as the window widens, as it grows with it. */
-  padding: clamp(56px, 7vw, 104px) 0 clamp(64px, 8vw, 112px);
+  /* Room for the splash around the title, more as the window widens, as it grows with it: the
+     same above and below, so the title sits evenly between the pills and the text. */
+  padding: clamp(56px, 7vw, 104px) 0;
   text-align: center;
+}
+.hero.has-splash + .reading.section-page {
+  padding-top: 0;
 }
 .hero.has-splash h1 {
   margin: 0 auto;
