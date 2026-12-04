@@ -40,11 +40,17 @@ describe('the pitch helix’s notes', () => {
     expect(higher[0].hertz).toBeGreaterThanOrEqual(LOWEST_HERTZ);
   });
 
-  it('come in 5, 7 or 12 per octave', () => {
+  it('come in 3, 5, 7 or 12 per octave', () => {
     expect(sizeFromParams(params(''))).toBe(5);
+    expect(sizeFromParams(params('size=3'))).toBe(3);
     expect(sizeFromParams(params('size=7'))).toBe(7);
     expect(sizeFromParams(params('size=12'))).toBe(12);
     expect(sizeFromParams(params('size=6'))).toBe(5);
+  });
+
+  it('with 3 per octave, are α γ β in order of pitch in each octave', () => {
+    const three = helixNotes(3, 200).filter((each) => each.label.endsWith('1') && !each.label.endsWith('-1'));
+    expect(three.map((each) => each.label)).toEqual(['α1', 'γ1', 'β1']);
   });
 
   it('start at α1, or the note the URL names', () => {
