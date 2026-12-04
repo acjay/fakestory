@@ -3,9 +3,23 @@
 .line-to-circle {
   display: block;
   width: 100%;
-  max-width: 600px;
+  max-width: 680px;
   height: auto;
   margin: 8px auto 0;
   /* A playing note's pulse may reach past the view. */
   overflow: visible;
+}
+
+/* The strand: black, like the number line, fading to the helix's lighter color as it winds (--ink, from 100% to 0%). */
+.line-to-circle .pitch-helix-strand {
+  stroke: color-mix(in srgb, var(--demo-text) var(--ink), var(--demo-line-muted));
+}
+.line-to-circle .pitch-helix-strand.is-back {
+  stroke: color-mix(in srgb, var(--demo-text) var(--ink), var(--demo-border));
+}
+
+/* The arrowheads at the strand's ends, the color it is there, fading as it flattens (--arrowheads). */
+.line-to-circle-arrowhead {
+  fill: color-mix(in srgb, var(--demo-text) var(--ink), var(--demo-line-muted));
+  opacity: var(--arrowheads);
 }

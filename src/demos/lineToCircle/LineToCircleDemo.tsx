@@ -8,9 +8,8 @@
  * it; on the line and the circle, it's ringed where it is, and plays at once.
  */
 
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState, type CSSProperties } from 'react';
 
-import { formatFrequency } from '../../music/dynamicNumbers';
 import { DemoError } from '../DemoError';
 import { DemoHeader } from '../DemoHeader';
 import { NoteDot } from '../pitchHelix/PitchHelixDemo';
@@ -22,7 +21,6 @@ import {
   captionsFromParams,
   circleTurn,
   HIGHEST_CENTS,
-  LINE_LENGTH,
   LOWEST_CENTS,
   morphNotes,
   place,
@@ -47,12 +45,31 @@ const TURN_MS = 450;
 const HELIX_STEP = 1;
 const CIRCLE_STEP = 2;
 
-/** The notes' marks, at the helix's middle: smaller farther away. */
+/** The notes' marks, at the helix's middle (smaller farther away), and on the circle, as in its demos. */
 const MARK_RADIUS = 14;
+const CIRCLE_MARK_RADIUS = 17;
 
-/** The view: wide enough for the number line, tall enough for the helix, in perspective. */
-const HALF_WIDTH = LINE_LENGTH / 2 + MARK_RADIUS + 12;
-const HALF_HEIGHT = 250;
+/**
+ * How far the strand reaches past α0 and α3, in cents, with an arrowhead at
+ * each end, as on the number line: past the notes' marks, it carries on.
+ */
+const STRAND_REACH = 250;
+
+/** The arrowheads' length and half width, as on the number line. */
+const ARROW_LENGTH = 14;
+const ARROW_HALF_WIDTH = 7;
+
+/** The view: wide enough for the number line and its arrowheads. */
+const HALF_WIDTH = 340;
+
+/**
+ * The view's height, up and down from its middle, for each shape: just the
+ * line's, the helix's in perspective, then the circle's. It changes with the
+ * shape, so neither the line nor the circle sits in empty space.
+ */
+const LINE_HALF_HEIGHT = 40;
+const HELIX_HALF_HEIGHT = 250;
+const CIRCLE_HALF_HEIGHT = 140;
 
 /** How many 10-cent steps of the strand are drawn at one thickness. */
 const STEPS_PER_LENGTH = 6;
@@ -85,7 +102,7 @@ export function LineToCircleDemo({ params, title }: { params: URLSearchParams; t
   });
 
   function playNote(each: MorphNote) {
-    void play(each.hertz, { id: each.id, text: `Playing ${each.label} (${formatFrequency(each.hertz)} Hz)` });
+    void play(each.hertz, { id: each.id, text: `Playing ${each.label}` });
   }
 
   function choose(next: MorphNote) {
@@ -133,7 +150,7 @@ export function LineToCircleDemo({ params, title }: { params: URLSearchParams; t
             type="button"
             className="note-stepper-shift"
             disabled={!below}
-            aria-label={below ? `Down to ${below.label}, ${formatFrequency(below.hertz)} hertz` : 'Lowest note'}
+            aria-label={below ? `Down to ${below.label}` : 'Lowest note'}
             onClick={() => choose(below)}
           >
             <span aria-hidden="true">↓</span>
@@ -141,13 +158,12 @@ export function LineToCircleDemo({ params, title }: { params: URLSearchParams; t
           </button>
           <output className="pitch-helix-front" aria-live="polite">
             <NoteDot note={chosen} isCurrent />
-            <span className="pitch-helix-hertz">{formatFrequency(chosen.hertz)} Hz</span>
           </output>
           <button
             type="button"
             className="note-stepper-shift"
             disabled={!above}
-            aria-label={above ? `Up to ${above.label}, ${formatFrequency(above.hertz)} hertz` : 'Highest note'}
+            aria-label={above ? `Up to ${above.label}` : 'Highest note'}
             onClick={() => choose(above)}
           >
             {above && <NoteDot note={above} />}
@@ -191,7 +207,7 @@ function Morph({
   // The strand: short steps along the curve, split where it passes behind and comes back to the
   // front, and into short lengths, each as thick as perspective makes it there.
   const strands: { points: string; isBack: boolean; scale: number; steps: number }[] = [];
-  for (let cents = LOWEST_CENTS; cents <= HIGHEST_CENTS; cents += 10) {
+  for (let cents = LOWEST_CENTS - STRAND_REACH; cents <= HIGHEST_CENTS + STRAND_REACH; cents += 10) {
     const point = at(cents);
     const xy = `${point.x.toFixed(1)},${point.y.toFixed(1)}`;
     const last = strands.at(-1);
@@ -254,24 +270,59 @@ function Morph({
         />
       ));
 
+  // An arrowhead at each end of the strand, pointing on along it: gone once it's a circle, which has no ends.
+  const arrowheads = [LOWEST_CENTS - STRAND_REACH, HIGHEST_CENTS + STRAND_REACH].map((end, i) => {
+    const tip = at(end);
+    const back = at(end + (i === 0 ? 10 : -10));
+    const length = Math.hypot(tip.x - back.x, tip.y - back.y) || 1;
+    const [alongX, alongY] = [(tip.x - back.x) / length, (tip.y - back.y) / length];
+    const [baseX, baseY] = [tip.x - alongX * ARROW_LENGTH * tip.scale, tip.y - alongY * ARROW_LENGTH * tip.scale];
+    const [sideX, sideY] = [-alongY * ARROW_HALF_WIDTH * tip.scale, alongX * ARROW_HALF_WIDTH * tip.scale];
+    const points = [
+      [tip.x, tip.y],
+      [baseX + sideX, baseY + sideY],
+      [baseX - sideX, baseY - sideY],
+    ];
+    return { isBack: tip.isBack, points: points.map((point) => point.map((n) => n.toFixed(1)).join(',')).join(' ') };
+  });
+  const arrowhead = (isBack: boolean) =>
+    shape.flatten < 1 &&
+    arrowheads
+      .filter((each) => each.isBack === isBack)
+      .map((each, i) => <polygon key={i} className="line-to-circle-arrowhead" points={each.points} />);
+
+  // Never less than what's drawn, e.g. the line as it lifts, slanting, before it's wound up.
+  const drawnHalfHeight = Math.max(...shown.map((each) => Math.abs(each.y) + MARK_RADIUS * each.scale + 8));
+  const halfHeight = Math.max(
+    drawnHalfHeight,
+    LINE_HALF_HEIGHT +
+      (HELIX_HALF_HEIGHT - LINE_HALF_HEIGHT) * shape.lift +
+      (CIRCLE_HALF_HEIGHT - HELIX_HALF_HEIGHT) * shape.flatten,
+  );
+
   return (
     <svg
       className="line-to-circle"
-      viewBox={`${-HALF_WIDTH} ${-HALF_HEIGHT} ${2 * HALF_WIDTH} ${2 * HALF_HEIGHT}`}
+      viewBox={`${-HALF_WIDTH} ${-halfHeight} ${2 * HALF_WIDTH} ${2 * halfHeight}`}
       role="img"
       aria-label={label}
+      // The strand is black, like the number line's, until it winds into a helix; its arrowheads fade
+      // away as it flattens into a circle.
+      style={{ '--ink': `${Math.round((1 - shape.wind) * 100)}%`, '--arrowheads': 1 - shape.flatten } as CSSProperties}
     >
       {column(true)}
       {strand(true)}
+      {arrowhead(true)}
       {shown.filter((each) => each.isBack).map(noteMark)}
       {column(false)}
       {strand(false)}
+      {arrowhead(false)}
       {shown.filter((each) => !each.isBack).map(noteMark)}
     </svg>
   );
 
   function noteMark({ note: each, x, y, scale, depth }: { note: MorphNote } & Placed) {
-    const radius = MARK_RADIUS * scale;
+    const radius = (MARK_RADIUS + (CIRCLE_MARK_RADIUS - MARK_RADIUS) * shape.flatten) * scale;
     const isChosen = each === chosen;
     const name = byPitchClass ? each.pitchClass : each.label;
 

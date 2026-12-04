@@ -62,8 +62,8 @@ export function morphNotes(baseFrequency: number): MorphNote[] {
 /** The steps' captions, unless the URL gives its own: `captions=First|Second|Third`. */
 const DEFAULT_CAPTIONS = [
   'α, β and γ over three octaves, on the number line',
-  'Wind the line up into a helix, one turn per octave: each note lines up with its octaves',
-  'Flatten the helix: each note’s octaves merge into one point on the octave circle',
+  'Wind the line into a helix, with one turn per octave',
+  'Flatten the helix into a circle, merging all of the notes an octave apart',
 ];
 
 export const STEP_COUNT = DEFAULT_CAPTIONS.length;
@@ -105,10 +105,10 @@ export const RADIUS = 130;
 export const OCTAVE_HEIGHT = 120;
 
 /** How long the number line is, from α0 to α3. */
-export const LINE_LENGTH = 540;
+export const LINE_LENGTH = 600;
 
-/** How much bigger the octave circle is drawn than the helix's turns. */
-const CIRCLE_ZOOM = 1.5;
+/** How big the octave circle is drawn, next to the helix's turns: about the size of the octave circle demos'. */
+const CIRCLE_ZOOM = 0.9;
 
 /** How far the view looks down on the helix, and how far the eye is from its middle. */
 const TILT = (20 * Math.PI) / 180;
@@ -160,7 +160,7 @@ export function place(cents: number, turnedTo: number, { lift, wind, flatten }: 
   const towardInView = toward * Math.cos(tilt) + up * Math.sin(tilt);
   const scale = EYE_DISTANCE / (EYE_DISTANCE - towardInView);
 
-  // Closer in as it flattens: the circle is shorter than the helix, so it can be bigger.
+  // Sized as it flattens to match the other demos' octave circles.
   const zoom = mix(1, CIRCLE_ZOOM, flatten);
 
   return {
