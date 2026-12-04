@@ -23,6 +23,7 @@ import { ModeExcerptsDemo } from './modeExcerpts/ModeExcerptsDemo';
 import { NoteButtonsDemo } from './noteButtons/NoteButtonsDemo';
 import { NumberLineDemo } from './numberLine/NumberLineDemo';
 import { PerspectiveDemo } from './perspective/PerspectiveDemo';
+import { LineToCircleDemo } from './lineToCircle/LineToCircleDemo';
 import { PitchHelixDemo } from './pitchHelix/PitchHelixDemo';
 import { PureToneDemo } from './pureTone/PureToneDemo';
 import { ScaleGeneratorDemo } from './scaleGenerator/ScaleGeneratorDemo';
@@ -654,6 +655,22 @@ export const DEMOS: Record<string, DemoEntry> = {
       { name: 'The chromatic scale', released: '2026-12-03', query: 'size=12' },
     ],
     Component: PitchHelixDemo,
+  },
+
+  'line-to-circle': {
+    title: 'From the number line to the octave circle',
+    released: '2026-12-04',
+    description:
+      'α, β and γ over three octaves, in three steps: on the number line; wound up into the pitch helix, one turn per octave, each note in a column with its octaves; then flattened into the octave circle, each note’s octaves merged into one point. Step through the notes in any step to hear them.',
+    parameters: [
+      {
+        name: 'captions',
+        values: 'three captions, separated by |',
+        description: 'What each step says, instead of the default captions.',
+      },
+    ],
+    variants: [],
+    Component: LineToCircleDemo,
   },
 };
 

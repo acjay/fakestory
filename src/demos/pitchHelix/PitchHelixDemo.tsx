@@ -357,7 +357,13 @@ function nearness(depth: number): number {
 }
 
 /** A note as its colored circle, with its name in it, as on the note stepper. */
-function NoteDot({ note, isCurrent = false }: { note: HelixNote; isCurrent?: boolean }) {
+export function NoteDot({
+  note,
+  isCurrent = false,
+}: {
+  note: Pick<HelixNote, 'label' | 'pitchClass' | 'color'>;
+  isCurrent?: boolean;
+}) {
   return (
     <span
       className={`note-dot${isCurrent ? ' is-current' : ''}`}
