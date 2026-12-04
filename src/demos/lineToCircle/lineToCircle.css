@@ -1,0 +1,11 @@
+/* From the number line to the octave circle (see LineToCircleDemo.tsx). Its strand, columns and notes are the pitch helix's. */
+
+.line-to-circle {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  margin: 8px auto 0;
+  /* A playing note's pulse may reach past the view. */
+  overflow: visible;
+}
