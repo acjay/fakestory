@@ -1731,21 +1731,25 @@ body {
 .hero.has-splash {
   position: relative;
   isolation: isolate;
-  padding: 120px 0 128px;
+  /* Room for the splash above and below the title, more as the window widens, as it grows with it. */
+  padding: clamp(56px, 7vw, 104px) 0 clamp(64px, 8vw, 112px);
   text-align: center;
 }
 .hero.has-splash h1 {
   margin: 0 auto;
 }
+/* As tall as the drawing is at the window's width, so it's never cropped at
+   the top and bottom on wide screens (on narrow ones, it's cropped at the
+   sides instead), and centered on the title, however that wraps. */
 .splash {
   position: absolute;
   z-index: -1;
-  top: 0;
-  bottom: 0;
+  top: 50%;
   left: calc(50% - 50vw);
   width: 100vw;
-  height: 100%;
-  opacity: 0.38;
+  height: max(300px, 40vw);
+  transform: translateY(-50%);
+  opacity: 0.45;
   /* Fading out at the top and bottom, into the page. */
   mask-image: linear-gradient(transparent, #000 18%, #000 78%, transparent);
   pointer-events: none;
@@ -1758,16 +1762,8 @@ body {
   stroke: var(--page-background);
 }
 @media (prefers-color-scheme: dark) {
-  .splash {
-    opacity: 0.45;
-  }
   .splash-strand {
     stroke: #8d9890;
-  }
-}
-@media (max-width: 600px) {
-  .hero.has-splash {
-    padding: 88px 0 96px;
   }
 }
 
