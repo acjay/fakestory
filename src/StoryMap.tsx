@@ -67,6 +67,7 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
   const inPart = currentPart ? currentPart.pages.findIndex((page) => page.id === current) : -1;
 
   const currentPartIndex = currentPart ? parts.indexOf(currentPart) : -1;
+  const isHome = current === START_PAGE;
   const { listRef, currentRef, active, pointed, widthOf, enter, point, focus, close } = useOpening(
     parts,
     currentPartIndex,
@@ -128,6 +129,20 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
             }
           }}
         >
+          {/* The opening page, before the parts: where you are, there. */}
+          <li className={`story-map-home${isHome ? ' is-current' : ''}`} ref={isHome ? currentRef : undefined}>
+            <a
+              className="story-map-home-link"
+              href={pageHref(START_PAGE)}
+              aria-label="The beginning"
+              aria-current={isHome ? 'page' : undefined}
+              draggable={false}
+              onPointerEnter={(event) => event.pointerType !== 'touch' && close()}
+            >
+              <HomeIcon />
+            </a>
+          </li>
+
           {parts.map((part, partIndex) => {
             const isCurrent = part === currentPart;
             const isActive = !isCurrent && active === partIndex;
@@ -200,6 +215,15 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
         </ol>
       </div>
     </nav>
+  );
+}
+
+/** A house, for the opening page. */
+function HomeIcon() {
+  return (
+    <svg className="story-map-home-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+      <path d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h3V9.5h2V13h3V6.5" />
+    </svg>
   );
 }
 

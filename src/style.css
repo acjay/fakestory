@@ -1679,3 +1679,150 @@ body {
     transition: none;
   }
 }
+
+/* --- The opening page (see Splash.tsx, StoryMap.tsx) ----------------------- */
+
+/* The way back to the opening page, before the parts: a house, outlined like
+   the part you're in while you're there. */
+.story-map-home {
+  position: relative;
+  display: flex;
+  flex: none;
+  height: 28px;
+  margin: 0;
+}
+.story-map-home-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  margin: 3px 0;
+  border-radius: 11px;
+  background: var(--map-closed);
+  color: var(--map-dot);
+  transition:
+    margin 150ms ease,
+    background 150ms ease;
+}
+.story-map-home.is-current .story-map-home-link {
+  margin: 0;
+  border-radius: 14px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--map-accent);
+  color: var(--map-accent);
+}
+@media (hover: hover) {
+  .story-map-home-link:hover {
+    color: var(--map-accent);
+  }
+}
+.story-map-home-icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The title over the splash: a strand and notes, from edge to edge of the
+   window, faded back so the title reads over it. */
+.hero.has-splash {
+  position: relative;
+  isolation: isolate;
+  padding: 120px 0 128px;
+  text-align: center;
+}
+.hero.has-splash h1 {
+  margin: 0 auto;
+}
+.splash {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  height: 100%;
+  opacity: 0.38;
+  /* Fading out at the top and bottom, into the page. */
+  mask-image: linear-gradient(transparent, #000 18%, #000 78%, transparent);
+  pointer-events: none;
+}
+.splash-strand {
+  stroke: #7d8a82;
+  stroke-linecap: round;
+}
+.splash-note {
+  stroke: var(--page-background);
+}
+@media (prefers-color-scheme: dark) {
+  .splash {
+    opacity: 0.45;
+  }
+  .splash-strand {
+    stroke: #8d9890;
+  }
+}
+@media (max-width: 600px) {
+  .hero.has-splash {
+    padding: 88px 0 96px;
+  }
+}
+
+/* The way in, on the opening page: the next page alone, in the middle, as a
+   button that gently pulses. */
+.section-page-links.is-start {
+  justify-content: center;
+  margin-top: 16px;
+}
+.section-page-links.is-start .section-page-link.is-next {
+  position: relative;
+  margin: 0;
+  max-width: none;
+  padding: 12px 28px;
+  border-radius: 999px;
+  text-align: center;
+  box-shadow: inset 0 0 0 1.5px #357c72;
+}
+.section-page-links.is-start .section-page-link.is-next::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgb(53 124 114 / 0.45);
+  animation: start-pulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes start-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgb(53 124 114 / 0.45);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 14px rgb(53 124 114 / 0);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .section-page-links.is-start .section-page-link.is-next {
+    box-shadow: inset 0 0 0 1.5px #7cc4b8;
+  }
+  .section-page-links.is-start .section-page-link.is-next::after {
+    animation-name: start-pulse-dark;
+  }
+  @keyframes start-pulse-dark {
+    0% {
+      box-shadow: 0 0 0 0 rgb(124 196 184 / 0.45);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 14px rgb(124 196 184 / 0);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-page-links.is-start .section-page-link.is-next::after {
+    animation: none;
+  }
+}
