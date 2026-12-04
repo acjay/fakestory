@@ -1,17 +1,27 @@
 /**
  * The landing page's splash (see splash.ts): behind the title, from edge to
  * edge of the window, faded so the title reads over it. Only decoration.
+ *
+ * It drifts very slowly, the notes traveling along the strand: redrawn a few
+ * times a second, which is plenty at that pace, and only while it's in view.
+ * Still, as first drawn, for readers who'd rather not have motion.
  */
 
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 
 import { SPLASH_HEIGHT, SPLASH_WIDTH, splashPieces } from './splash';
 
+/** How often it's redrawn while drifting. */
+const FRAMES_PER_SECOND = 20;
+
 export function Splash() {
-  const pieces = useMemo(splashPieces, []);
+  const ref = useRef<SVGSVGElement>(null);
+  const seconds = useDrift(ref);
+  const pieces = useMemo(() => splashPieces(seconds), [seconds]);
 
   return (
     <svg
+      ref={ref}
       className="splash"
       viewBox={`0 0 ${SPLASH_WIDTH} ${SPLASH_HEIGHT}`}
       // Filling the window's width, and cropped at the sides when it's narrow.
@@ -32,7 +42,7 @@ export function Splash() {
           />
         ) : (
           <circle
-            key={i}
+            key={`note-${piece.id}`}
             className="splash-note"
             cx={piece.at.x.toFixed(1)}
             cy={piece.at.y.toFixed(1)}
@@ -44,4 +54,50 @@ export function Splash() {
       )}
     </svg>
   );
+}
+
+/**
+ * How many seconds the splash has drifted: counting up while it's on screen
+ * (and the page is showing), held while it isn't, and 0 throughout for
+ * readers who prefer less motion.
+ */
+function useDrift(ref: RefObject<SVGSVGElement | null>): number {
+  const [seconds, setSeconds] = useState(0);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    let isVisible = true;
+    const observer = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+    });
+    observer.observe(element);
+
+    // Time spent in view, frame to frame: a frame after a pause (or a hidden tab) adds nothing.
+    let drifted = 0;
+    let lastFrame: number | null = null;
+    let lastDrawn = 0;
+    let frame = requestAnimationFrame(function tick(now) {
+      if (isVisible && lastFrame !== null) {
+        drifted += Math.min(now - lastFrame, 100) / 1000;
+      }
+      lastFrame = now;
+
+      if (now - lastDrawn >= 1000 / FRAMES_PER_SECOND) {
+        lastDrawn = now;
+        setSeconds(drifted);
+      }
+      frame = requestAnimationFrame(tick);
+    });
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, [ref]);
+
+  return seconds;
 }
