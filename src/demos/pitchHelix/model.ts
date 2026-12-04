@@ -14,8 +14,8 @@ import { CENTS_PER_OCTAVE, ratioToCents } from '../../music/pitch';
 import { pythagoreanPitchClasses } from '../../music/pitchClasses';
 import { note, noteFrequency, noteLabel, parseNote, type Note } from '../../music/notes';
 
-/** Scales the helix can show: the pentatonic (default), diatonic and chromatic. */
-const SIZES = [5, 7, 12];
+/** Scales the helix can show: α, β and γ alone, the pentatonic (default), diatonic and chromatic. */
+const SIZES = [3, 5, 7, 12];
 const DEFAULT_SIZE = 5;
 
 /** The limits of hearing, roughly: no note outside them. */
@@ -37,7 +37,7 @@ export type HelixNote = {
   pitchClass: string;
 };
 
-/** How many notes per octave, from `?size=7`: 5, 7 or 12. Anything else gives 5. */
+/** How many notes per octave, from `?size=7`: 3, 5, 7 or 12. Anything else gives 5. */
 export function sizeFromParams(params: URLSearchParams): number {
   const size = Number(params.get('size'));
   return SIZES.includes(size) ? size : DEFAULT_SIZE;

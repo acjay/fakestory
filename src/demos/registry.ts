@@ -633,8 +633,9 @@ export const DEMOS: Record<string, DemoEntry> = {
     parameters: [
       {
         name: 'size',
-        values: '5, 7 or 12',
-        description: 'How many notes per octave: the pentatonic, diatonic or chromatic scale. Default 5.',
+        values: '3, 5, 7 or 12',
+        description:
+          'How many notes per octave: α, β and γ alone, or the pentatonic, diatonic or chromatic scale. Default 5.',
       },
       {
         name: 'start',
@@ -643,6 +644,12 @@ export const DEMOS: Record<string, DemoEntry> = {
       },
     ],
     variants: [
+      {
+        name: 'α, β and γ on the pitch helix',
+        released: '2026-12-04',
+        query: 'size=3',
+        title: 'α, β and γ on the pitch helix',
+      },
       { name: 'The diatonic scale', released: '2026-12-03', query: 'size=7' },
       { name: 'The chromatic scale', released: '2026-12-03', query: 'size=12' },
     ],
