@@ -6,7 +6,7 @@
  * pitch class stays in its column, so octaves are always lined up.
  */
 
-import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useId, useMemo, useState, type CSSProperties } from 'react';
 
 import { formatFrequency } from '../../music/dynamicNumbers';
 import { noteToLatex } from '../../music/noteMath';
@@ -14,10 +14,10 @@ import { MathExpression } from '../../MathExpression';
 import { CENTS_PER_OCTAVE } from '../../music/pitch';
 import { DemoError } from '../DemoError';
 import { DemoHeader } from '../DemoHeader';
+import { useEased } from '../useEased';
 import { useNotePlayer } from '../useNotePlayer';
 import { NoteLabel, NoteLetterTitle } from '../views/NoteLabel';
 import {
-  ease,
   helixNotes,
   nearestIndex,
   OCTAVE_HEIGHT,
@@ -72,8 +72,10 @@ export function PitchHelixDemo({ params, title }: { params: URLSearchParams; tit
   const below = notes[index - 1];
   const above = notes[index + 1];
 
-  // Where the helix is turned to now, as the cents at the front: easing toward the front note.
-  const viewCents = useTurning(front, (arrived) => playNote(arrived));
+  // Where the helix is turned to now, as the cents at the front: easing toward the front note,
+  // then playing it. (The notes are made again when the base tone changes, but the front one
+  // stays where it was, so the helix doesn't turn.)
+  const viewCents = useEased(front.cents, TURN_MS, () => playNote(front));
 
   function playNote(each: HelixNote) {
     void play(each.hertz, { id: each.id, text: `Playing ${each.label} (${formatFrequency(each.hertz)} Hz)` });
@@ -135,65 +137,6 @@ export function PitchHelixDemo({ params, title }: { params: URLSearchParams; tit
       <DemoError error={error} />
     </div>
   );
-}
-
-/**
- * The cents at the front of the helix, turning toward a note whenever it
- * changes: eased over TURN_MS, from wherever it is (even partway through
- * another turn), then `onArrive` with the note. At once, without motion,
- * for readers who'd rather not have it. Not on the first draw: the helix
- * starts there, silently.
- */
-function useTurning(target: HelixNote, onArrive: (note: HelixNote) => void): number {
-  const [viewCents, setViewCents] = useState(target.cents);
-  const current = useRef(target.cents);
-  const isFirst = useRef(true);
-
-  // The latest note and callback, without restarting the turn when only they change: the
-  // notes are made again when the base tone changes, but the front one stays where it was.
-  const latest = useRef({ target, onArrive });
-  latest.current = { target, onArrive };
-  const arrive = () => latest.current.onArrive(latest.current.target);
-
-  useEffect(() => {
-    if (isFirst.current) {
-      isFirst.current = false;
-      return;
-    }
-
-    const from = current.current;
-    const to = target.cents;
-    if (from === to) {
-      return;
-    }
-
-    const show = (cents: number) => {
-      current.current = cents;
-      setViewCents(cents);
-    };
-
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      show(to);
-      arrive();
-      return;
-    }
-
-    let frame = requestAnimationFrame(function tick(startedAt) {
-      const turn = (now: number) => {
-        const t = Math.min(1, (now - startedAt) / TURN_MS);
-        show(from + (to - from) * ease(t));
-        if (t < 1) {
-          frame = requestAnimationFrame(turn);
-        } else {
-          arrive();
-        }
-      };
-      turn(startedAt);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [target.cents]);
-
-  return viewCents;
 }
 
 /**

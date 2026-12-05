@@ -7,6 +7,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 
+import { easeInOut, prefersReducedMotion } from '../motion';
+
 export function useEased(target: number, ms: number, onArrive?: () => void): number {
   const [value, setValue] = useState(target);
   const current = useRef(target);
@@ -26,7 +28,7 @@ export function useEased(target: number, ms: number, onArrive?: () => void): num
       setValue(next);
     };
 
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (prefersReducedMotion()) {
       show(target);
       latestOnArrive.current?.();
       return;
@@ -48,8 +50,4 @@ export function useEased(target: number, ms: number, onArrive?: () => void): num
   }, [target, ms]);
 
   return value;
-}
-
-function easeInOut(t: number): number {
-  return t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
 }

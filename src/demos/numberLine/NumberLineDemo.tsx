@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { colorForCents } from '../../music/colors';
 import { CENTS_PER_OCTAVE } from '../../music/pitch';
+import { prefersReducedMotion } from '../../motion';
 import { DemoError } from '../DemoError';
 import { DemoHeader } from '../DemoHeader';
 import { StepControls } from '../StepControls';
@@ -137,9 +138,8 @@ export function NumberLineDemo({ params, title }: { params: URLSearchParams; tit
 
     playNotes(first);
     if (then.length > 0) {
-      const reduceMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
       const longestNext = Math.max(0, ...arrivalsAt(config, next).map((arrival) => Math.abs(arrival.cents)));
-      landing.current = setTimeout(() => playNotes(then), reduceMotion ? 600 : slideDuration(longestNext));
+      landing.current = setTimeout(() => playNotes(then), prefersReducedMotion() ? 600 : slideDuration(longestNext));
     }
   }
 

@@ -6,6 +6,8 @@
 
 import { useEffect, useState } from 'react';
 
+import { easeInOut, prefersReducedMotion } from '../motion';
+
 export function useSlide(key: unknown, animate: boolean, duration: number): number {
   // The progress, and the key it belongs to.
   const [slide, setSlide] = useState({ key, progress: 1 });
@@ -37,13 +39,4 @@ export function useSlide(key: unknown, animate: boolean, duration: number): numb
     return animate && !prefersReducedMotion() ? 0 : 1;
   }
   return slide.progress;
-}
-
-function prefersReducedMotion(): boolean {
-  return globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-}
-
-/** Slow at both ends, like something set moving and coming to rest. */
-function easeInOut(t: number): number {
-  return t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
 }

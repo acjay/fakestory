@@ -158,8 +158,3 @@ export function place(cents: number, viewCents: number, heightCents = cents): Pl
 
   return { x: across * scale, y: -upInView * scale, depth, scale };
 }
-
-/** How the turn from one note to the next eases in and out, from 0 to 1. */
-export function ease(t: number): number {
-  return t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
-}
