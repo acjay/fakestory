@@ -8,6 +8,7 @@ import {
   frequencyFor,
   maxSizeFromParams,
   octaveFor,
+  optionsFromParams,
   LYDIAN_STEPS,
   chromaticScaleFrom,
   pythagoreanDiatonicCents,
@@ -51,6 +52,26 @@ describe('scale generator model', () => {
     expect(tableFromParams(new URLSearchParams('table=notes'))).toBe('notes');
     expect(tableFromParams(new URLSearchParams('table=0'))).toBeNull();
     expect(tableFromParams(new URLSearchParams('fixed=1&table=notes'))).toBeNull();
+  });
+
+  it('reads every option from the URL at once, each only where it applies', () => {
+    const plain = optionsFromParams(new URLSearchParams('size=20&max=7&pinned=1&anchor=1'));
+    expect(plain.size).toBe(7); // no more than the most it can grow to
+    expect(plain.isPinned).toBe(false); // only with modes
+    expect(plain.anchor).toBeNull(); // only with the diatonic scale
+    expect(plain.hasScaleButton).toBe(true);
+    expect(plain.tunes).toEqual([]);
+
+    const modes = optionsFromParams(
+      new URLSearchParams('modes=1&pinned=1&diatonic=lydian&anchor=fixed&scale=0&tune=joy-to-the-world'),
+    );
+    expect(modes.isFixed).toBe(true); // modes imply a fixed size
+    expect(modes.tableKind).toBeNull();
+    expect(modes.isPinned).toBe(true);
+    expect(modes.hasDiatonic).toBe(true);
+    expect(modes.anchor).toBe('fixed');
+    expect(modes.hasScaleButton).toBe(false);
+    expect(modes.tunes.map((tune) => tune.name)).toEqual(['Joy to the World']);
   });
 
   it('plays notes in the chosen octave, with Shift and Ctrl/⌘ as shortcuts', () => {
