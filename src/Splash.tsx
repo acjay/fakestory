@@ -5,17 +5,26 @@
  * It drifts very slowly, the notes traveling along the strand: redrawn a few
  * times a second, which is plenty at that pace, and only while it's in view.
  * Still, as first drawn, for readers who'd rather not have motion.
+ *
+ * Readers can keep it on behind every page, too (SiteBackground).
  */
 
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 
+import { useBackground } from './background';
 import { SPLASH_HEIGHT, SPLASH_WIDTH, splashPieces } from './splash';
 import { prefersReducedMotion } from './motion';
 
 /** How often it's redrawn while drifting. */
 const FRAMES_PER_SECOND = 20;
 
-export function Splash() {
+/** The splash behind every page, fixed in the window, if the reader has turned it on (see background.ts). */
+export function SiteBackground() {
+  const isOn = useBackground();
+  return isOn ? <Splash className="is-site-background" /> : null;
+}
+
+export function Splash({ className }: { className?: string }) {
   const ref = useRef<SVGSVGElement>(null);
   const seconds = useDrift(ref);
   const pieces = useMemo(() => splashPieces(seconds), [seconds]);
@@ -23,7 +32,7 @@ export function Splash() {
   return (
     <svg
       ref={ref}
-      className="splash"
+      className={className ? `splash ${className}` : 'splash'}
       viewBox={`0 0 ${SPLASH_WIDTH} ${SPLASH_HEIGHT}`}
       // Filling the window's width, and cropped at the sides when it's narrow.
       preserveAspectRatio="xMidYMid slice"
