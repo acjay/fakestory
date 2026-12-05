@@ -1578,10 +1578,10 @@ body {
     -200px 0 0 1px var(--page-background);
 }
 /* Open onto a panel, the pill's bottom is open, so the title's is too. */
-.story-map-part.is-current:has(> .story-map-panel) > .story-map-pill::before {
+.story-map-part.is-current.has-panel > .story-map-pill::before {
   border-radius: var(--pill-radius) 0 0 0;
 }
-.story-map-part.is-current[data-held]:has(> .story-map-panel) > .story-map-pill::before {
+.story-map-part.is-current[data-held].has-panel > .story-map-pill::before {
   box-shadow:
     inset 1.5px 0 0 var(--pill-line),
     -100px 0 0 1px var(--page-background),
@@ -1600,14 +1600,14 @@ body {
    to round that corner; near the row's end, it slides left (--panel-shift,
    set in StoryMap.tsx), rounding the corner it's slid clear of. The pointer
    can move down onto it. */
-.story-map-part:has(> .story-map-panel)::before {
+.story-map-part.has-panel::before {
   border-radius: var(--pill-radius) var(--pill-radius) 0 0;
   box-shadow:
     inset 1.5px 0 0 var(--pill-line),
     inset -1.5px 0 0 var(--pill-line),
     inset 0 1.5px 0 var(--pill-line);
 }
-.story-map-part:has(> .story-map-panel)::after {
+.story-map-part.has-panel::after {
   content: '';
   position: absolute;
   top: 100%;

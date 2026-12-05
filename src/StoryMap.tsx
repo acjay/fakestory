@@ -162,7 +162,10 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
               <li
                 key={part.pages[0].id}
                 ref={isCurrent ? currentRef : undefined}
-                className={`story-map-part${isCurrent ? ' is-current' : ''}${isActive ? ' is-active' : ''}`}
+                // Opened onto a panel: a class, not :has(), as Firefox can draw a frame before it matches.
+                className={`story-map-part${isCurrent ? ' is-current' : ''}${isActive ? ' is-active' : ''}${
+                  pointedPage !== null ? ' has-panel' : ''
+                }`}
                 // The others' widths are set here, so they can be held part open (see useOpening).
                 style={isCurrent ? undefined : { width: widthOf(partIndex) }}
                 // A touch opens a part when it taps, as it may be about to swipe the row instead.
