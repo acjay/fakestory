@@ -1,7 +1,8 @@
 /**
- * Whether the opening page's splash (see Splash.tsx) stays on behind every
- * page, as the site's background: the reader's choice from the controls
- * menu, off unless they turn it on, and remembered in the browser.
+ * Whether the opening page's splash (see Splash.tsx) stays on behind the
+ * other pages, as the site's background, fixed in the window: the reader's
+ * choice from the controls menu, off unless they turn it on, and remembered
+ * in the browser.
  */
 
 import { useSyncExternalStore } from 'react';

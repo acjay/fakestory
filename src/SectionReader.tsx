@@ -38,7 +38,6 @@ import {
   START_PAGE,
   type SectionPage,
 } from './sectionPages';
-import { useBackground } from './background';
 import { SiteBackground, Splash } from './Splash';
 import { StoryMap, storyMap, storyProgress } from './StoryMap';
 import { buildStoryLinks, StoryLinksProvider, type StoryLinks } from './storyLinks';
@@ -46,7 +45,6 @@ import { buildStoryLinks, StoryLinksProvider, type StoryLinks } from './storyLin
 /** `pageId` is the page to open on, from the address; null for the opening page. */
 export function SectionReader({ story: fullStory, pageId: initialPageId }: { story: Story; pageId: string | null }) {
   const story = useUnreleased(fullStory);
-  const hasBackground = useBackground();
 
   // Subpages (e.g. "About…") have pages too, outside the sections' order (see subpages.ts).
   const subpages = useMemo(
@@ -139,7 +137,8 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
   return (
     <ReferencesProvider value={{ glossary: story.glossary, footnotes: story.footnotes }}>
       <StoryLinksProvider value={pageLinks}>
-        <SiteBackground />
+        {/* The opening page keeps its splash behind the title instead. */}
+        {page?.id !== START_PAGE && <SiteBackground />}
         <main id="main" className="shell">
           <SiteHeader
             contents={contents}
@@ -191,8 +190,7 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
 
                 {view.page.id === START_PAGE && (
                   <div className="hero has-splash">
-                    {/* With the site's background on, it's behind the title already. */}
-                    {!hasBackground && <Splash />}
+                    <Splash />
                     <h1>{story.title}</h1>
                   </div>
                 )}

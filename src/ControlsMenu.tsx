@@ -2,7 +2,7 @@
  * The controls menu in the site header: sound on or off, the tone every
  * demo and note in the story plays with (base tone and timbre), light or
  * dark (see theme.ts), and whether the opening page's splash stays on behind
- * every page (see background.ts). In the story
+ * the other pages (see background.ts). In the story
  * these replace the ♪ button each demo has on its own page. Changes apply
  * everywhere at once, and are remembered in the browser (see
  * audio/toneSettings.ts).

@@ -6,7 +6,7 @@
  * times a second, which is plenty at that pace, and only while it's in view.
  * Still, as first drawn, for readers who'd rather not have motion.
  *
- * Readers can keep it on behind every page, too (SiteBackground).
+ * Readers can keep it on behind the other pages, too (SiteBackground).
  */
 
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
@@ -18,7 +18,7 @@ import { prefersReducedMotion } from './motion';
 /** How often it's redrawn while drifting. */
 const FRAMES_PER_SECOND = 20;
 
-/** The splash behind every page, fixed in the window, if the reader has turned it on (see background.ts). */
+/** The splash behind the other pages, fixed in the window, if the reader has turned it on (see background.ts). */
 export function SiteBackground() {
   const isOn = useBackground();
   return isOn ? <Splash className="is-site-background" /> : null;
