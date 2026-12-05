@@ -71,36 +71,21 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
   const [pageId, setPageId] = useState(initialPageId);
   useInPlaceNavigation([...pages, ...subpages], setPageId);
 
-  // The glossary has a page too, outside the sections' order, with where each term is used.
-  const isGlossary = pageId === GLOSSARY_PAGE;
-  const usages = useMemo(
-    () => (isGlossary ? glossaryUsages(pages, story.glossary) : undefined),
-    [isGlossary, pages, story.glossary],
-  );
-
-  // So does the full table of contents.
-  const isContents = pageId === CONTENTS_PAGE;
-
   // An address naming a place rather than a page (e.g. a section of a part
-  // that's unreleased) opens the page it's on; an unknown one says it's not found.
+  // that's unreleased) opens the page it's on.
   const resolvedId = [...pages, ...subpages].some((each) => each.id === pageId) ? pageId : pageId && pageOf.get(pageId);
-  const subpage = subpages.find((each) => each.id === resolvedId);
-  const isNotFound = !isGlossary && !isContents && pageId !== null && !resolvedId;
-  const index = Math.max(
-    0,
-    pages.findIndex((each) => each.id === (resolvedId ?? START_PAGE)),
-  );
-  const page = pages[index];
 
-  // Pages that aren't one of the story's sections.
-  const isOwnPage = isGlossary || isContents || isNotFound || Boolean(subpage);
-  const currentId = isGlossary
-    ? GLOSSARY_PAGE
-    : isContents
-      ? CONTENTS_PAGE
-      : isNotFound
-        ? NOT_FOUND_PAGE
-        : (subpage?.id ?? page.id);
+  // What the address shows, and its page's id (see viewOf).
+  const view = viewOf(pageId, resolvedId ?? null, pages, subpages);
+  const currentId = view.kind === 'section' || view.kind === 'subpage' ? view.page.id : OWN_PAGE_IDS[view.kind];
+  const page = view.kind === 'section' ? view.page : null;
+  const index = page ? pages.indexOf(page) : -1;
+
+  // The glossary's page lists where each term is used.
+  const usages = useMemo(
+    () => (view.kind === 'glossary' ? glossaryUsages(pages, story.glossary) : undefined),
+    [view.kind, pages, story.glossary],
+  );
 
   // Links within the story: to a place on this page, or to the page it's on.
   const pageLinks: StoryLinks = useMemo(
@@ -132,23 +117,18 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
   // show the page's own, at that place, if it's on the page. (Not when
   // unreleased sections are about to show: one of them may be the place.)
   useEffect(() => {
-    if (!isGlossary && pageId !== null && resolvedId && resolvedId !== pageId && !revealsUnreleased()) {
+    if (view.kind !== 'glossary' && pageId !== null && resolvedId && resolvedId !== pageId && !revealsUnreleased()) {
       const place = leftOut.has(pageId) ? location.hash : `#${pageId}`;
       history.replaceState(null, '', pageHref(resolvedId) + place);
       scrollToHash();
     }
-  }, [isGlossary, pageId, resolvedId, leftOut]);
+  }, [view.kind, pageId, resolvedId, leftOut]);
 
   // The page's title in the browser.
+  const title = viewTitle(view, story.title);
   useEffect(() => {
-    document.title = isGlossary
-      ? `Glossary · ${story.title}`
-      : isContents
-        ? contentsTitle(story.title)
-        : isNotFound
-          ? notFoundTitle(story.title)
-          : pageTitle(subpage ?? page, story.title);
-  }, [isGlossary, isContents, isNotFound, subpage, page, story.title]);
+    document.title = title;
+  }, [title]);
 
   // Where a heading is: on the page it starts, or a place on the page it's on.
   const hrefFor = (anchor: string) =>
@@ -161,52 +141,52 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
           <SiteHeader
             contents={contents}
             hrefFor={hrefFor}
-            current={isOwnPage || page.id === START_PAGE ? null : page.id}
+            current={page && page.id !== START_PAGE ? page.id : null}
             alternate={{
-              href: allOnOnePageHref(isOwnPage || page.id === START_PAGE ? undefined : page.id),
+              href: allOnOnePageHref(page && page.id !== START_PAGE ? page.id : undefined),
               label: 'Read it all on one page',
             }}
             hasGlossary={Object.keys(story.glossary).length > 0}
             subpages={subpages}
             homeHref="/"
             pager={
-              isOwnPage
-                ? undefined
-                : {
+              page
+                ? {
                     previous: pages[index - 1] && {
                       href: pageHref(pages[index - 1].id),
                       title: pages[index - 1].title,
                     },
                     next: pages[index + 1] && { href: pageHref(pages[index + 1].id), title: pages[index + 1].title },
                   }
+                : undefined
             }
-            progress={isOwnPage ? undefined : storyProgress(map, page.id)}
+            progress={page ? storyProgress(map, page.id) : undefined}
           />
 
           <InStoryContext.Provider value={true}>
-            {isGlossary ? (
+            {view.kind === 'glossary' ? (
               <article>
                 <GlossaryPage usages={usages} />
               </article>
-            ) : isContents ? (
+            ) : view.kind === 'contents' ? (
               <ContentsPage parts={contents} hrefFor={hrefFor} />
-            ) : isNotFound ? (
+            ) : view.kind === 'notFound' ? (
               <NotFound />
-            ) : subpage ? (
+            ) : view.kind === 'subpage' ? (
               <article>
                 <div className="reading section-page">
                   <section className="section-heading">
-                    <h2>{subpage.title}</h2>
+                    <h2>{view.page.title}</h2>
                   </section>
-                  <Blocks blocks={subpage.blocks} />
+                  <Blocks blocks={view.page.blocks} />
                 </div>
               </article>
             ) : (
               <article>
                 {/* Where this page is in the story: its part, and what's before and after. */}
-                <StoryMap parts={map} current={page.id} />
+                <StoryMap parts={map} current={view.page.id} />
 
-                {page.id === START_PAGE && (
+                {view.page.id === START_PAGE && (
                   <div className="hero has-splash">
                     <Splash />
                     <h1>{story.title}</h1>
@@ -214,10 +194,10 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
                 )}
 
                 <div className="reading section-page">
-                  <Blocks blocks={page.blocks} />
+                  <Blocks blocks={view.page.blocks} />
                 </div>
 
-                <PageLinks previous={pages[index - 1]} next={pages[index + 1]} isStart={page.id === START_PAGE} />
+                <PageLinks previous={pages[index - 1]} next={pages[index + 1]} isStart={view.page.id === START_PAGE} />
               </article>
             )}
           </InStoryContext.Provider>
@@ -227,6 +207,59 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
       </StoryLinksProvider>
     </ReferencesProvider>
   );
+}
+
+/**
+ * What a page's address shows: one of the story's sections, a subpage (e.g.
+ * "About…"), or one of the site's own pages. An address that's none of
+ * these, nor a place on one, isn't found; no address is the opening page.
+ */
+type View =
+  | { kind: 'section'; page: SectionPage }
+  | { kind: 'subpage'; page: SectionPage }
+  | { kind: 'glossary' }
+  | { kind: 'contents' }
+  | { kind: 'notFound' };
+
+/** The site's own pages' ids, which are their addresses. */
+const OWN_PAGE_IDS = { glossary: GLOSSARY_PAGE, contents: CONTENTS_PAGE, notFound: NOT_FOUND_PAGE };
+
+/** `resolvedId` is the page `pageId` names, or the page with the place it names on it. */
+function viewOf(pageId: string | null, resolvedId: string | null, pages: SectionPage[], subpages: SectionPage[]): View {
+  if (pageId === GLOSSARY_PAGE) {
+    return { kind: 'glossary' };
+  }
+  if (pageId === CONTENTS_PAGE) {
+    return { kind: 'contents' };
+  }
+  if (pageId !== null && !resolvedId) {
+    return { kind: 'notFound' };
+  }
+
+  const subpage = subpages.find((each) => each.id === resolvedId);
+  if (subpage) {
+    return { kind: 'subpage', page: subpage };
+  }
+  return { kind: 'section', page: pages.find((each) => each.id === (resolvedId ?? START_PAGE)) ?? pages[0] };
+}
+
+/** The browser's title for what an address shows. */
+function viewTitle(view: View, storyTitle: string): string {
+  switch (view.kind) {
+    case 'glossary':
+      return glossaryTitle(storyTitle);
+    case 'contents':
+      return contentsTitle(storyTitle);
+    case 'notFound':
+      return notFoundTitle(storyTitle);
+    default:
+      return pageTitle(view.page, storyTitle);
+  }
+}
+
+/** The browser's title for the glossary's page. */
+export function glossaryTitle(storyTitle: string): string {
+  return `Glossary · ${storyTitle}`;
 }
 
 /** The browser's title for the full table of contents. */

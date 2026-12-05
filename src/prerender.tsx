@@ -11,7 +11,7 @@ import { renderToString } from 'react-dom/server';
 import { withUnreleased } from './unreleased';
 import { currentStory } from './loadStory';
 import { SectionReader } from './SectionReader';
-import { contentsTitle, notFoundTitle } from './SectionReader';
+import { contentsTitle, glossaryTitle, notFoundTitle } from './SectionReader';
 import {
   CONTENTS_PAGE,
   GLOSSARY_PAGE,
@@ -105,7 +105,7 @@ export function renderPages(): RenderedPage[] {
       ? [
           {
             path: pageHref(GLOSSARY_PAGE),
-            title: `Glossary · ${story.title}`,
+            title: glossaryTitle(story.title),
             html: render(GLOSSARY_PAGE),
             head: shareTags({
               title: 'Glossary',
