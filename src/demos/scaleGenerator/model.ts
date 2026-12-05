@@ -11,6 +11,7 @@ import { colorForCents } from '../../music/colors';
 import { DEFAULT_BASE_FREQUENCY, ratioToCents } from '../../music/pitch';
 import { gapStatistics, PERFECT_FIFTH, pythagoreanPitchClasses, type GapStatistics } from '../../music/pitchClasses';
 import type { CircleNote } from '../views/OctaveCircle';
+import { tunesFromParams, type Tune } from './tunes';
 
 export const MIN_SIZE = 1;
 
@@ -23,9 +24,48 @@ export const DEFAULT_SIZE = 12;
 export type OctaveChoice = -1 | 0 | 1;
 
 /**
- * Starting size from the embed URL: `?size=7` starts with seven notes.
- * Missing or invalid values fall back to 12.
+ * Everything the embed URL sets, read once when the demo starts. Each comes
+ * from its own function, below, which says what it does.
  */
+export type ScaleGeneratorOptions = {
+  /** How many notes it starts with, no more than `maxSize`. */
+  size: number;
+  maxSize: number;
+  isFixed: boolean;
+  tableKind: TableKind;
+  /** With captions, the size buttons become a step-through from the starting size to max. */
+  captions: string[] | null;
+  hasModes: boolean;
+  isPinned: boolean;
+  turns: boolean;
+  /** Whether there's a button to play the scale: not with `?scale=0`, e.g. when the demo plays a tune instead. */
+  hasScaleButton: boolean;
+  hasDiatonic: boolean;
+  anchor: 'both' | 'fixed' | null;
+  tunes: Tune[];
+};
+
+export function optionsFromParams(params: URLSearchParams): ScaleGeneratorOptions {
+  const maxSize = maxSizeFromParams(params);
+  const hasModes = modesFromParams(params);
+  const hasDiatonic = hasModes && diatonicFromParams(params);
+
+  return {
+    size: Math.min(sizeFromParams(params), maxSize),
+    maxSize,
+    isFixed: isFixedFromParams(params),
+    tableKind: tableFromParams(params),
+    captions: captionsFromParams(params),
+    hasModes,
+    isPinned: hasModes && pinnedFromParams(params),
+    turns: turnsFromParams(params),
+    hasScaleButton: params.get('scale') !== '0',
+    hasDiatonic,
+    anchor: hasDiatonic ? anchorFromParams(params) : null,
+    tunes: tunesFromParams(params),
+  };
+}
+
 /**
  * Whether the embed URL fixes the scale at its size, `?fixed=1`: just the
  * circle, as a diagram, without the size buttons or the gaps table.
@@ -212,6 +252,10 @@ export function noteRows(size: number): { id: string; name: string; cents: numbe
     .map((note) => ({ id: note.id, name: note.label, cents: note.cents, color: note.color }));
 }
 
+/**
+ * Starting size from the embed URL: `?size=7` starts with seven notes.
+ * Missing or invalid values fall back to 12.
+ */
 export function sizeFromParams(params: URLSearchParams): number {
   const size = Number(params.get('size'));
   return Number.isInteger(size) && size >= MIN_SIZE && size <= MAX_SIZE ? size : DEFAULT_SIZE;

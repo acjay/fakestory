@@ -38,62 +38,45 @@ import { OctaveCircle, type CircleNote, type Modifiers } from '../views/OctaveCi
 import {
   circleNotes,
   frequencyFor,
-  captionsFromParams,
-  isFixedFromParams,
   scaleStepCaption,
   noteRows,
-  tableFromParams,
-  maxSizeFromParams,
-  modesFromParams,
-  anchorFromParams,
   LYDIAN_STEPS,
   chromaticScaleFrom,
-  diatonicFromParams,
   pythagoreanDiatonicCents,
-  pinnedFromParams,
-  turnsFromParams,
   scaleFrom,
   startIndexFromParams,
   MIN_SIZE,
   OCTAVE_NAMES,
   OCTAVE_SHORTCUTS,
   octaveFor,
-  sizeFromParams,
+  optionsFromParams,
   statisticsTable,
   type OctaveChoice,
 } from './model';
 
-import { tunesFromParams, tuneNote, tuneNoteInScale, type Tune } from './tunes';
+import { tuneNote, tuneNoteInScale, type Tune } from './tunes';
 
 import '../demo.css';
 import './scaleGenerator.css';
 
 export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams; title: string }) {
-  const [maxSize] = useState(() => maxSizeFromParams(params));
-  const [size, setSize] = useState(() => Math.min(sizeFromParams(params), maxSize));
-  const [isFixed] = useState(() => isFixedFromParams(params));
-  const [tableKind] = useState(() => tableFromParams(params));
+  // What the embed URL sets, read once (see model.ts).
+  const [options] = useState(() => optionsFromParams(params));
+  const { size: startSize, maxSize, isFixed, tableKind, captions } = options;
+  const { hasModes, isPinned, turns, hasScaleButton, hasDiatonic, anchor, tunes } = options;
 
-  // With captions, the size buttons become a step-through from the starting size to max.
-  const [captions] = useState(() => captionsFromParams(params));
-  const [startSize] = useState(size);
+  const [size, setSize] = useState(startSize);
   const [octave, setOctave] = useState<OctaveChoice>(0);
   const { tone, playing, parts, error, play, stop } = useNotePlayer();
 
   // Modes: which note is at the top, and the turn that brings it there. The
   // circle's rotation only ever adds up (or down), so going round past α it
-  // keeps turning the same way instead of spinning back.
-  const [hasModes] = useState(() => modesFromParams(params));
-  const [isPinned] = useState(() => hasModes && pinnedFromParams(params));
+  // keeps turning the same way instead of spinning back. With turn=0, the
+  // circle stays still and only the scale's notes move round it.
   const aroundOctave = [...circleNotes(size)].sort((a, b) => a.cents - b.cents);
   const [startIndex, setStartIndex] = useState(() => startIndexFromParams(params, aroundOctave));
   const [turn, setTurn] = useState(() => ({ count: 0, from: 0, to: aroundOctave[startIndex]?.cents ?? 0 }));
   const turnProgress = useSlide(turn.count, turn.count > 0, TURN_MS);
-  // With turn=0, the circle stays still and only the scale's notes move round it.
-  const [turns] = useState(() => turnsFromParams(params));
-
-  // With scale=0, no button to play the scale, e.g. when the demo plays a tune instead.
-  const [hasScaleButton] = useState(() => params.get('scale') !== '0');
   const rotation = hasModes && turns ? turn.from + (turn.to - turn.from) * turnProgress : 0;
 
   // The notes of a scale being played, one after another.
@@ -101,19 +84,13 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   const stopScale = () => scaleTimers.current.splice(0).forEach(clearTimeout);
   useEffect(() => stopScale, []);
 
-  // Pieces in this scale, if the URL names any, to play on the circle, and
-  // the one playing, until it ends or is stopped.
-  const [tunes] = useState(() => tunesFromParams(params));
-
   // With diatonic=lydian, our diatonic scale picked from the chromatic notes,
   // from the note at the top.
-  const [hasDiatonic] = useState(() => hasModes && diatonicFromParams(params));
   const diatonicScale = hasDiatonic ? chromaticScaleFrom(aroundOctave, startIndex, LYDIAN_STEPS) : null;
 
   // With anchor=1, the chromatic note at the top (sounding at the base tone) shifts on its own,
   // turning the circle, apart from the diatonic scale's first note, `startIndex`. Where that
   // first note is, in cents counting on round the circle, so its rings slide the short way.
-  const [anchor] = useState(() => (hasDiatonic ? anchorFromParams(params) : null));
   const hasAnchor = anchor !== null;
 
   // With anchor=fixed, the circle stays put: only the diatonic scale moves.
@@ -132,6 +109,8 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
     return { from: places, to: places };
   });
   const ringPlaces = ringMove.to.map((to, k) => ringMove.from[k] + (to - ringMove.from[k]) * turnProgress);
+
+  // The tune playing, if the URL names any to play on the circle, until it ends or is stopped.
   const [playingTune, setPlayingTune] = useState<string | null>(null);
 
   // While Shift and/or Ctrl/⌘ are held, the octave they'd play in instead
