@@ -10,6 +10,7 @@
 import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 
 import { SPLASH_HEIGHT, SPLASH_WIDTH, splashPieces } from './splash';
+import { prefersReducedMotion } from './motion';
 
 /** How often it's redrawn while drifting. */
 const FRAMES_PER_SECOND = 20;
@@ -66,7 +67,7 @@ function useDrift(ref: RefObject<SVGSVGElement | null>): number {
 
   useEffect(() => {
     const element = ref.current;
-    if (!element || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!element || prefersReducedMotion()) {
       return;
     }
 

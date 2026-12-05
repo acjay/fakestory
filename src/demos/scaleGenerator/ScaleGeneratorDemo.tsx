@@ -24,6 +24,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { ratioToCents } from '../../music/pitch';
 import { PERFECT_FIFTH } from '../../music/pitchClasses';
+import { prefersReducedMotion } from '../../motion';
 import { DemoError } from '../DemoError';
 import { ScrollBox } from '../ScrollBox';
 import { DemoHeader } from '../DemoHeader';
@@ -184,10 +185,9 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
     const fromFrequency = frequencyFor(from.cents, octave, tone.baseFrequency);
     void play(fromFrequency, { id: from.id, text: `Playing ${from.label}` });
 
-    const reduceMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
     landing.current = setTimeout(
       () => void play(fromFrequency * PERFECT_FIFTH, { id: to.id, text: `Playing ${to.label}` }),
-      reduceMotion ? 600 : SLIDE_MS,
+      prefersReducedMotion() ? 600 : SLIDE_MS,
     );
   }
 
