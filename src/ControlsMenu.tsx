@@ -1,7 +1,8 @@
 /**
  * The controls menu in the site header: sound on or off, the tone every
- * demo and note in the story plays with (base tone and timbre), and light or
- * dark (see theme.ts). In the story
+ * demo and note in the story plays with (base tone and timbre), light or
+ * dark (see theme.ts), and whether the opening page's splash stays on behind
+ * the other pages (see background.ts). In the story
  * these replace the ♪ button each demo has on its own page. Changes apply
  * everywhere at once, and are remembered in the browser (see
  * audio/toneSettings.ts).
@@ -15,6 +16,7 @@ import { PROFILE_LABELS } from './audio/voices';
 import { ToneSettingsFields } from './demos/ToneSettingsControl';
 import { useToneSettings } from './demos/useToneSettings';
 import { HeaderMenu } from './HeaderMenu';
+import { setBackground, useBackground } from './background';
 import { setTheme, THEMES, useTheme } from './theme';
 
 import './demos/demo.css';
@@ -36,6 +38,7 @@ export function ControlsMenu() {
 export function ControlsPanel({ initialView = 'overview' }: { initialView?: 'overview' | 'tone' }) {
   const tone = useToneSettings();
   const theme = useTheme();
+  const hasBackground = useBackground();
   const [view, setView] = useState(initialView);
 
   function setSound(on: boolean) {
@@ -84,6 +87,24 @@ export function ControlsPanel({ initialView = 'overview' }: { initialView?: 'ove
           {THEMES.map(({ value, label }) => (
             <button key={value} type="button" aria-pressed={theme === value} onClick={() => setTheme(value)}>
               {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="controls-row">
+        <span className="controls-label" id="controls-background-label">
+          Background
+        </span>
+        <div className="demo-segmented demo-segmented-compact" role="group" aria-labelledby="controls-background-label">
+          {[true, false].map((on) => (
+            <button
+              key={String(on)}
+              type="button"
+              aria-pressed={hasBackground === on}
+              onClick={() => setBackground(on)}
+            >
+              {on ? 'On' : 'Off'}
             </button>
           ))}
         </div>

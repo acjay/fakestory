@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 
 import { Blocks } from './BlockView';
+import { SiteBackground } from './Splash';
 import { useUnreleased } from './unreleased';
 import { storyContents } from './contents';
 import { ContentsMenu } from './ContentsMenu';
@@ -41,6 +42,7 @@ export function Reader({ story: fullStory }: { story: Story }) {
   return (
     <ReferencesProvider value={{ glossary: story.glossary, footnotes: story.footnotes }}>
       <StoryLinksProvider value={links}>
+        <SiteBackground />
         <main id="main" className="shell">
           <SiteHeader
             contents={contents}

@@ -1669,6 +1669,14 @@ body {
   mask-image: linear-gradient(transparent, #000 18%, #000 78%, transparent);
   pointer-events: none;
 }
+/* Kept on behind the other pages (see background.ts): fixed in the middle of the window, at the
+   size it is on the opening page, and fainter, as text runs over it everywhere, not just a title. */
+.splash.is-site-background {
+  position: fixed;
+  z-index: -1;
+  top: 50%;
+  opacity: 0.3;
+}
 .splash-strand {
   stroke: #7d8a82;
   stroke-linecap: round;

@@ -38,7 +38,7 @@ import {
   START_PAGE,
   type SectionPage,
 } from './sectionPages';
-import { Splash } from './Splash';
+import { SiteBackground, Splash } from './Splash';
 import { StoryMap, storyMap, storyProgress } from './StoryMap';
 import { buildStoryLinks, StoryLinksProvider, type StoryLinks } from './storyLinks';
 
@@ -137,6 +137,8 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
   return (
     <ReferencesProvider value={{ glossary: story.glossary, footnotes: story.footnotes }}>
       <StoryLinksProvider value={pageLinks}>
+        {/* The opening page keeps its splash behind the title instead. */}
+        {page?.id !== START_PAGE && <SiteBackground />}
         <main id="main" className="shell">
           <SiteHeader
             contents={contents}
