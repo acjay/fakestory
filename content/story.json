@@ -72,7 +72,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Where does our system of major and minor system come from?",
+              "content": "Where does our system of major and minor keys come from?",
               "link": null
             },
             "annotations": {
@@ -83,7 +83,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Where does our system of major and minor system come from?",
+            "plain_text": "Where does our system of major and minor keys come from?",
             "href": null
           }
         ],
@@ -306,7 +306,7 @@
           {
             "type": "text",
             "text": {
-              "content": "This is not a formal history how the development of music ",
+              "content": "This is not a formal history of how the development of music ",
               "link": null
             },
             "annotations": {
@@ -317,7 +317,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "This is not a formal history how the development of music ",
+            "plain_text": "This is not a formal history of how the development of music ",
             "href": null
           },
           {
@@ -340,7 +340,7 @@
           {
             "type": "text",
             "text": {
-              "content": " happened, which was way more complex and nonlinear. It may even unknowable. History is an incomplete record of snapshots of people’s thinking. But on some level, I don’t think this makes my story ",
+              "content": " happened, which was way more complex and nonlinear. It may even be unknowable. History is an incomplete record of snapshots of people’s thinking. But on some level, I don’t think this makes my story ",
               "link": null
             },
             "annotations": {
@@ -351,7 +351,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": " happened, which was way more complex and nonlinear. It may even unknowable. History is an incomplete record of snapshots of people’s thinking. But on some level, I don’t think this makes my story ",
+            "plain_text": " happened, which was way more complex and nonlinear. It may even be unknowable. History is an incomplete record of snapshots of people’s thinking. But on some level, I don’t think this makes my story ",
             "href": null
           },
           {
@@ -617,7 +617,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Music is a lot of things and it’s different around the world, so we should be clear on what type of music we’re discussing. The Fake Story of Music is explores the underpinnings of mainstream Western-style music, with its 12-tone pitch system and major / minor tonality. ",
+              "content": "Music is a lot of things and it’s different around the world, so we should be clear on what type of music we’re discussing. ",
               "link": null
             },
             "annotations": {
@@ -628,7 +628,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Music is a lot of things and it’s different around the world, so we should be clear on what type of music we’re discussing. The Fake Story of Music is explores the underpinnings of mainstream Western-style music, with its 12-tone pitch system and major / minor tonality. ",
+            "plain_text": "Music is a lot of things and it’s different around the world, so we should be clear on what type of music we’re discussing. ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "The Fake Story of Music is explores",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "The Fake Story of Music is explores",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " the underpinnings of mainstream Western-style music, with its 12-tone pitch system and major / minor tonality. ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " the underpinnings of mainstream Western-style music, with its 12-tone pitch system and major / minor tonality. ",
             "href": null
           }
         ],
@@ -735,7 +769,7 @@
           {
             "type": "text",
             "text": {
-              "content": "The key distinguishing feature of Western music is its focus on harmony, which is the effect produced by tones of different pitches happening at the same time and the progression between different configurations of pitches. Typically, there’s at least one identifiable melody coexisting with the harmonic progression.",
+              "content": "The key distinguishing feature of Western music is its focus on harmony, which is the effect produced by tones of different pitches happening at the same time and ",
               "link": null
             },
             "annotations": {
@@ -746,7 +780,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "The key distinguishing feature of Western music is its focus on harmony, which is the effect produced by tones of different pitches happening at the same time and the progression between different configurations of pitches. Typically, there’s at least one identifiable melody coexisting with the harmonic progression.",
+            "plain_text": "The key distinguishing feature of Western music is its focus on harmony, which is the effect produced by tones of different pitches happening at the same time and ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "the progression between different configurations of pitches",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "the progression between different configurations of pitches",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ". Typically, there’s at least one identifiable melody coexisting with the harmonic progression.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ". Typically, there’s at least one identifiable melody coexisting with the harmonic progression.",
             "href": null
           }
         ],
@@ -915,7 +983,7 @@
           {
             "type": "text",
             "text": {
-              "content": "There’s so much more that could be written about every topic I’ll touch on, but I have tried introduce a new concept only when I think it adds substantially to the understandability of the story. In the footnotes and Further Reading, I have left breadcrumbs for further exploration. This hopefully keeps us on track through a narrative that is already very complicated.",
+              "content": "There’s so much more that could be written about every topic I’ll touch on, but ",
               "link": null
             },
             "annotations": {
@@ -926,7 +994,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "There’s so much more that could be written about every topic I’ll touch on, but I have tried introduce a new concept only when I think it adds substantially to the understandability of the story. In the footnotes and Further Reading, I have left breadcrumbs for further exploration. This hopefully keeps us on track through a narrative that is already very complicated.",
+            "plain_text": "There’s so much more that could be written about every topic I’ll touch on, but ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "I have tried introduce a new concept",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "I have tried introduce a new concept",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " only when I think it adds substantially to the understandability of the story. In the footnotes and Further Reading, I have left breadcrumbs for further exploration. This hopefully keeps us on track through a narrative that is already very complicated.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " only when I think it adds substantially to the understandability of the story. In the footnotes and Further Reading, I have left breadcrumbs for further exploration. This hopefully keeps us on track through a narrative that is already very complicated.",
             "href": null
           }
         ],
@@ -1721,7 +1823,7 @@
           {
             "type": "text",
             "text": {
-              "content": "As music changes, so do definitions of concepts. Because of this, the meaning of a term may depend on the context in which it is being used, and it important to understand all of the meanings",
+              "content": "As music changes, so do definitions of concepts. Because of this, the meaning of a term may depend on the context in which it is being used, and ",
               "link": null
             },
             "annotations": {
@@ -1732,7 +1834,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "As music changes, so do definitions of concepts. Because of this, the meaning of a term may depend on the context in which it is being used, and it important to understand all of the meanings",
+            "plain_text": "As music changes, so do definitions of concepts. Because of this, the meaning of a term may depend on the context in which it is being used, and ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "it important to understand",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "it important to understand",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " all of the meanings",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " all of the meanings",
             "href": null
           }
         ],
@@ -1749,7 +1885,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Sometimes, we're kind of stuck with antiquated conventions. In these situations, I think it's best to neither accept those conventions uncritcally nor completely reject them. ",
+              "content": "Sometimes, we're kind of stuck with antiquated conventions. In these situations, I think it's best to neither accept those conventions ",
               "link": null
             },
             "annotations": {
@@ -1760,7 +1896,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Sometimes, we're kind of stuck with antiquated conventions. In these situations, I think it's best to neither accept those conventions uncritcally nor completely reject them. ",
+            "plain_text": "Sometimes, we're kind of stuck with antiquated conventions. In these situations, I think it's best to neither accept those conventions ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "uncritcally",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "uncritcally",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " nor completely reject them. ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " nor completely reject them. ",
             "href": null
           }
         ],
@@ -2495,7 +2665,7 @@
           {
             "type": "text",
             "text": {
-              "content": "The particular mix of partials is one of main things that differentiates the sound qualities of instruments playing the same note, which is known as ",
+              "content": "The particular mix of partials is ",
               "link": null
             },
             "annotations": {
@@ -2506,7 +2676,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "The particular mix of partials is one of main things that differentiates the sound qualities of instruments playing the same note, which is known as ",
+            "plain_text": "The particular mix of partials is ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "one of main things",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "one of main things",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " that differentiates the sound qualities of instruments playing the same note, which is known as ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " that differentiates the sound qualities of instruments playing the same note, which is known as ",
             "href": null
           },
           {
@@ -2733,7 +2937,7 @@
           {
             "type": "text",
             "text": {
-              "content": "The basis of harmony is that some combinations of tones sound better than other combinations, and there are principles that determine compabibility. Tones that sound good together are called ",
+              "content": "The basis of harmony is that some combinations of tones sound better than other combinations, and there are principles that determine ",
               "link": null
             },
             "annotations": {
@@ -2744,7 +2948,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "The basis of harmony is that some combinations of tones sound better than other combinations, and there are principles that determine compabibility. Tones that sound good together are called ",
+            "plain_text": "The basis of harmony is that some combinations of tones sound better than other combinations, and there are principles that determine ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "compabibility",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "compabibility",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ". Tones that sound good together are called ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ". Tones that sound good together are called ",
             "href": null
           },
           {
@@ -3273,7 +3511,7 @@
           {
             "type": "text",
             "text": {
-              "content": ". Most songs are heavily based on the diatonic scale, but use the additional 5 notes from chromatic scale to make pieces more interesting, which is known as ",
+              "content": ". Most songs are heavily based on the diatonic scale, but use the additional 5 notes ",
               "link": null
             },
             "annotations": {
@@ -3284,7 +3522,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": ". Most songs are heavily based on the diatonic scale, but use the additional 5 notes from chromatic scale to make pieces more interesting, which is known as ",
+            "plain_text": ". Most songs are heavily based on the diatonic scale, but use the additional 5 notes ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "from chromatic scale",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "from chromatic scale",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " to make pieces more interesting, which is known as ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " to make pieces more interesting, which is known as ",
             "href": null
           },
           {
@@ -3335,7 +3607,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Now, forget you saw that keyboard. I showed it to anchor where we’re going, but we’re going build up to it from the very basics.",
+              "content": "Now, forget you saw that keyboard. I showed it to anchor where we’re going, but ",
               "link": null
             },
             "annotations": {
@@ -3346,7 +3618,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Now, forget you saw that keyboard. I showed it to anchor where we’re going, but we’re going build up to it from the very basics.",
+            "plain_text": "Now, forget you saw that keyboard. I showed it to anchor where we’re going, but ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "we’re going build up to it",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "we’re going build up to it",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " from the very basics.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " from the very basics.",
             "href": null
           }
         ],
@@ -3585,7 +3891,7 @@
           {
             "type": "text",
             "text": {
-              "content": "For the purpose of this project, all of the scales we will consider fit within the space between two notes related a 2:1 ratio.",
+              "content": "For the purpose of this project, all of the scales we will consider fit within the space between two notes ",
               "link": null
             },
             "annotations": {
@@ -3596,7 +3902,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "For the purpose of this project, all of the scales we will consider fit within the space between two notes related a 2:1 ratio.",
+            "plain_text": "For the purpose of this project, all of the scales we will consider fit within the space between two notes ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "related a 2:1 ratio",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "related a 2:1 ratio",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ".",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ".",
             "href": null
           }
         ],
@@ -3757,7 +4097,7 @@
           {
             "type": "text",
             "text": {
-              "content": ", you get a new note that sounds almost exactly alike, just “higher”. We say the new note is an ",
+              "content": ", you get ",
               "link": null
             },
             "annotations": {
@@ -3768,7 +4108,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": ", you get a new note that sounds almost exactly alike, just “higher”. We say the new note is an ",
+            "plain_text": ", you get ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "a new note that sounds almost exactly alike",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "a new note that sounds almost exactly alike",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ", just “higher”. We say the new note is an ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ", just “higher”. We say the new note is an ",
             "href": null
           },
           {
@@ -4128,7 +4502,7 @@
           {
             "type": "text",
             "text": {
-              "content": " is completely arbitrary. Everything you’ll read going forward works the exact same with the ",
+              "content": " is completely arbitrary. Everything you’ll read going forward ",
               "link": null
             },
             "annotations": {
@@ -4139,7 +4513,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": " is completely arbitrary. Everything you’ll read going forward works the exact same with the ",
+            "plain_text": " is completely arbitrary. Everything you’ll read going forward ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "works the exact same",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "works the exact same",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " with the ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " with the ",
             "href": null
           },
           {
@@ -4255,7 +4663,7 @@
           {
             "type": "text",
             "text": {
-              "content": ", which happens when notes two notes have fundamental frequencies related by a simple ratio. Besides notes of the same pitch, which have a frequency ratio of 1:1 and notes separated by octaves, which are related by powers of 2, the next best thing you can do in terms of overlap is a frequency ratio of 3:2. I’ll call this ",
+              "content": ", which happens ",
               "link": null
             },
             "annotations": {
@@ -4266,7 +4674,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": ", which happens when notes two notes have fundamental frequencies related by a simple ratio. Besides notes of the same pitch, which have a frequency ratio of 1:1 and notes separated by octaves, which are related by powers of 2, the next best thing you can do in terms of overlap is a frequency ratio of 3:2. I’ll call this ",
+            "plain_text": ", which happens ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "when notes two notes have",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "when notes two notes have",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " fundamental frequencies related by a simple ratio. Besides notes of the same pitch, which have a frequency ratio of 1:1 and notes separated by octaves, which are related by powers of 2, the next best thing you can do in terms of overlap is a frequency ratio of 3:2. I’ll call this ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " fundamental frequencies related by a simple ratio. Besides notes of the same pitch, which have a frequency ratio of 1:1 and notes separated by octaves, which are related by powers of 2, the next best thing you can do in terms of overlap is a frequency ratio of 3:2. I’ll call this ",
             "href": null
           },
           {
@@ -4944,7 +5386,7 @@
           {
             "type": "text",
             "text": {
-              "content": ". Multiplying a frequency by 2 is the same a pitch distance of adding 1200 cents to the first note. Dividing a frequency by 2 is the same as subtracting 1200 cents from the first note. In other words, we say that an octave is 1200 cents wide.",
+              "content": ". Multiplying a frequency by 2 is ",
               "link": null
             },
             "annotations": {
@@ -4955,7 +5397,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": ". Multiplying a frequency by 2 is the same a pitch distance of adding 1200 cents to the first note. Dividing a frequency by 2 is the same as subtracting 1200 cents from the first note. In other words, we say that an octave is 1200 cents wide.",
+            "plain_text": ". Multiplying a frequency by 2 is ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "the same a pitch distance of adding",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "the same a pitch distance of adding",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " 1200 cents to the first note. Dividing a frequency by 2 is the same as subtracting 1200 cents from the first note. In other words, we say that an octave is 1200 cents wide.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " 1200 cents to the first note. Dividing a frequency by 2 is the same as subtracting 1200 cents from the first note. In other words, we say that an octave is 1200 cents wide.",
             "href": null
           }
         ],
@@ -5130,7 +5606,7 @@
           {
             "type": "text",
             "text": {
-              "content": ". If we can add 702 cents to get a β from a α, why not see what happens when we apply the same to β? We’ll add another 702 cents from β1 to get a new note that is 1404 cents from α1. This note is above α2 (which is at 1200), so we’re going to call it γ2. We’re trying to live within our home octave though, so we subtract an octave (1200 cents) to get the note an octave below γ2. Now we’ve got γ1 at 204 cents above α1.",
+              "content": ". If we can add 702 cents to ",
               "link": null
             },
             "annotations": {
@@ -5141,7 +5617,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": ". If we can add 702 cents to get a β from a α, why not see what happens when we apply the same to β? We’ll add another 702 cents from β1 to get a new note that is 1404 cents from α1. This note is above α2 (which is at 1200), so we’re going to call it γ2. We’re trying to live within our home octave though, so we subtract an octave (1200 cents) to get the note an octave below γ2. Now we’ve got γ1 at 204 cents above α1.",
+            "plain_text": ". If we can add 702 cents to ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "get a β from a α",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "get a β from a α",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ", why not see what happens when we apply the same to β? We’ll add another 702 cents from β1 to get a new note that is 1404 cents from α1. This note is above α2 (which is at 1200), so we’re going to call it γ2. We’re trying to live within our home octave though, so we subtract an octave (1200 cents) to get the note an octave below γ2. Now we’ve got γ1 at 204 cents above α1.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ", why not see what happens when we apply the same to β? We’ll add another 702 cents from β1 to get a new note that is 1404 cents from α1. This note is above α2 (which is at 1200), so we’re going to call it γ2. We’re trying to live within our home octave though, so we subtract an octave (1200 cents) to get the note an octave below γ2. Now we’ve got γ1 at 204 cents above α1.",
             "href": null
           }
         ],
@@ -5167,7 +5677,7 @@
           {
             "type": "text",
             "text": {
-              "content": "To touch base with what’s happening in frequency, adding 702 cents twice and then subtracting 1200 cents is the same as multiplying the first frequency by 3/2 twice and then dividing by 2. This results in frequency ratio of 9/8, putting γ1 at 225Hz.",
+              "content": "To touch base with what’s happening in frequency, adding 702 cents twice and then subtracting 1200 cents is the same as multiplying the first frequency by 3/2 twice and then dividing by 2. ",
               "link": null
             },
             "annotations": {
@@ -5178,7 +5688,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "To touch base with what’s happening in frequency, adding 702 cents twice and then subtracting 1200 cents is the same as multiplying the first frequency by 3/2 twice and then dividing by 2. This results in frequency ratio of 9/8, putting γ1 at 225Hz.",
+            "plain_text": "To touch base with what’s happening in frequency, adding 702 cents twice and then subtracting 1200 cents is the same as multiplying the first frequency by 3/2 twice and then dividing by 2. ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "This results in frequency ratio",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "This results in frequency ratio",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " of 9/8, putting γ1 at 225Hz.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " of 9/8, putting γ1 at 225Hz.",
             "href": null
           }
         ],
@@ -5475,7 +6019,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Instead of showing our notes repeating along number lines across octaves, it is useful to arrange our notes in a circle on a single generic octave. With octave equivalence, we don’t actually need all of these copies of the same note. This gives us a more compact representation of our collection of notes, since the relationships between notes repeats every octave. The idea of identifying notes independently from octaves is called ",
+              "content": "Instead of showing our notes repeating along number lines across octaves, it is useful to arrange our notes in a circle on a single generic octave. With octave equivalence, we don’t actually need all of these copies of the same note. This gives us a more compact representation of our collection of notes, since ",
               "link": null
             },
             "annotations": {
@@ -5486,7 +6030,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Instead of showing our notes repeating along number lines across octaves, it is useful to arrange our notes in a circle on a single generic octave. With octave equivalence, we don’t actually need all of these copies of the same note. This gives us a more compact representation of our collection of notes, since the relationships between notes repeats every octave. The idea of identifying notes independently from octaves is called ",
+            "plain_text": "Instead of showing our notes repeating along number lines across octaves, it is useful to arrange our notes in a circle on a single generic octave. With octave equivalence, we don’t actually need all of these copies of the same note. This gives us a more compact representation of our collection of notes, since ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "the relationships between notes repeats",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "the relationships between notes repeats",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " every octave. The idea of identifying notes independently from octaves is called ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " every octave. The idea of identifying notes independently from octaves is called ",
             "href": null
           },
           {
@@ -5620,7 +6198,7 @@
           {
             "type": "text",
             "text": {
-              "content": ", but you can use the controls in the menu bar to play in other octaves, which is useful for playing with melodies.",
+              "content": ", but you can use the controls in the demo menu bar to play in other octaves. That is useful for playing with melodies.",
               "link": null
             },
             "annotations": {
@@ -5631,7 +6209,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": ", but you can use the controls in the menu bar to play in other octaves, which is useful for playing with melodies.",
+            "plain_text": ", but you can use the controls in the demo menu bar to play in other octaves. That is useful for playing with melodies.",
             "href": null
           }
         ],
@@ -5963,7 +6541,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Our spacing is a little wacky. we’ve got spacings of 204 cents, 498 cents and 498 cents. the spacing between γ1 and β1 is more than twice the spacing between α1 and γ1. That means if we make melodies with these 3 notes, we’re going to sound like we’re making uneven steps.",
+              "content": "Our spacing is a little wacky. ",
               "link": null
             },
             "annotations": {
@@ -5974,7 +6552,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Our spacing is a little wacky. we’ve got spacings of 204 cents, 498 cents and 498 cents. the spacing between γ1 and β1 is more than twice the spacing between α1 and γ1. That means if we make melodies with these 3 notes, we’re going to sound like we’re making uneven steps.",
+            "plain_text": "Our spacing is a little wacky. ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "we’ve got spacings of 204 cents, 498 cents and 498 cents. the spacing",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "we’ve got spacings of 204 cents, 498 cents and 498 cents. the spacing",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " between γ1 and β1 is more than twice the spacing between α1 and γ1. That means if we make melodies with these 3 notes, we’re going to sound like we’re making uneven steps.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " between γ1 and β1 is more than twice the spacing between α1 and γ1. That means if we make melodies with these 3 notes, we’re going to sound like we’re making uneven steps.",
             "href": null
           }
         ],
@@ -6045,7 +6657,7 @@
           {
             "type": "text",
             "text": {
-              "content": "The ordering of how many steps of our process of stacking happy intervals, which is a measure of how closely related each note is to the original note, α1.",
+              "content": "The ordering of how many steps of our process of stacking happy intervals",
               "link": null
             },
             "annotations": {
@@ -6056,7 +6668,24 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "The ordering of how many steps of our process of stacking happy intervals, which is a measure of how closely related each note is to the original note, α1.",
+            "plain_text": "The ordering of how many steps of our process of stacking happy intervals",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ", which is a measure of how closely related each note is to the original note, α1.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ", which is a measure of how closely related each note is to the original note, α1.",
             "href": null
           }
         ],
@@ -6401,7 +7030,7 @@
           {
             "type": "text",
             "text": {
-              "content": ". It’s very familiar to people who play lead guitar, it appears in music from many different cultures. You can do ",
+              "content": ". ",
               "link": null
             },
             "annotations": {
@@ -6412,7 +7041,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": ". It’s very familiar to people who play lead guitar, it appears in music from many different cultures. You can do ",
+            "plain_text": ". ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "It’s very familiar to people who play lead guitar, it appears in music from many different cultures",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "It’s very familiar to people who play lead guitar, it appears in music from many different cultures",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ". You can do ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ". You can do ",
             "href": null
           },
           {
@@ -6808,7 +7471,7 @@
           {
             "type": "text",
             "text": {
-              "content": "musically speaking, it’s that not important",
+              "content": "musically speaking, ",
               "link": null
             },
             "annotations": {
@@ -6819,7 +7482,27 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "musically speaking, it’s that not important",
+            "plain_text": "musically speaking, ",
+            "href": null,
+            "annotation_ids": [
+              "15c5fa8ff6f580d8b9f8001cf023d11d"
+            ]
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "it’s that not important",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "it’s that not important",
             "href": null,
             "annotation_ids": [
               "15c5fa8ff6f580d8b9f8001cf023d11d"
@@ -6998,7 +7681,7 @@
           {
             "type": "text",
             "text": {
-              "content": " of the scale type, and we’ll come back to modes in a later section. But you can see how each mode has a different vibe. But the scale, in theory can start on any note and go upward or downward any number of steps, as long as the intervals are taken in order. Put another way, what defines a scale to us is the sequence of ",
+              "content": " of the scale type, and we’ll come back to modes in a later section. But you can see how each mode has a different vibe. But ",
               "link": null
             },
             "annotations": {
@@ -7009,7 +7692,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": " of the scale type, and we’ll come back to modes in a later section. But you can see how each mode has a different vibe. But the scale, in theory can start on any note and go upward or downward any number of steps, as long as the intervals are taken in order. Put another way, what defines a scale to us is the sequence of ",
+            "plain_text": " of the scale type, and we’ll come back to modes in a later section. But you can see how each mode has a different vibe. But ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "the scale, in theory can start",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "the scale, in theory can start",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " on any note and go upward or downward any number of steps, as long as the intervals are taken in order. Put another way, what defines a scale to us is the sequence of ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " on any note and go upward or downward any number of steps, as long as the intervals are taken in order. Put another way, what defines a scale to us is the sequence of ",
             "href": null
           },
           {
@@ -7224,7 +7941,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Notice that this is a somewhat less evenly divided than the pentatonic. We’ve got two gap sizes: 90 and 204 cents. These are often called the ",
+              "content": "Notice that ",
               "link": null
             },
             "annotations": {
@@ -7235,7 +7952,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Notice that this is a somewhat less evenly divided than the pentatonic. We’ve got two gap sizes: 90 and 204 cents. These are often called the ",
+            "plain_text": "Notice that ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "this is a somewhat less evenly divided than the pentatonic",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "this is a somewhat less evenly divided than the pentatonic",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ". We’ve got two gap sizes: 90 and 204 cents. These are often called the ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ". We’ve got two gap sizes: 90 and 204 cents. These are often called the ",
             "href": null
           },
           {
@@ -7555,7 +8306,7 @@
           {
             "type": "text",
             "text": {
-              "content": "To summarize, we use this Pythagorean method to generate our diatonic scale, we call the happy interval a “fifth” because of the distance between the notes once we have 7 tones in our scale. ",
+              "content": "To summarize, we use this Pythagorean method to generate our diatonic scale, we call",
               "link": null
             },
             "annotations": {
@@ -7566,7 +8317,24 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "To summarize, we use this Pythagorean method to generate our diatonic scale, we call the happy interval a “fifth” because of the distance between the notes once we have 7 tones in our scale. ",
+            "plain_text": "To summarize, we use this Pythagorean method to generate our diatonic scale, we call",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " the happy interval a “fifth” because of the distance between the notes once we have 7 tones in our scale. ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " the happy interval a “fifth” because of the distance between the notes once we have 7 tones in our scale. ",
             "href": null
           }
         ],
@@ -7710,7 +8478,7 @@
           {
             "type": "text",
             "text": {
-              "content": "I dropped the circle so that we don’t confuse this with the octave circle. In this representation, there are no spaces between the notes where more notes could fit, just these 7 notes.",
+              "content": "I dropped the circle so that we don’t confuse this with the octave circle",
               "link": null
             },
             "annotations": {
@@ -7721,7 +8489,24 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "I dropped the circle so that we don’t confuse this with the octave circle. In this representation, there are no spaces between the notes where more notes could fit, just these 7 notes.",
+            "plain_text": "I dropped the circle so that we don’t confuse this with the octave circle",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ". In this representation, there are no spaces between the notes where more notes could fit, just these 7 notes.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ". In this representation, there are no spaces between the notes where more notes could fit, just these 7 notes.",
             "href": null
           }
         ],
@@ -8085,7 +8870,7 @@
           {
             "type": "text",
             "text": {
-              "content": " completely equal! A 12-tone scale with roughly equal spacing is what we call the ",
+              "content": " ",
               "link": null
             },
             "annotations": {
@@ -8096,7 +8881,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": " completely equal! A 12-tone scale with roughly equal spacing is what we call the ",
+            "plain_text": " ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "completely equal!",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "completely equal!",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " A 12-tone scale with roughly equal spacing is what we call the ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " A 12-tone scale with roughly equal spacing is what we call the ",
             "href": null
           },
           {
@@ -8203,7 +9022,7 @@
           {
             "type": "text",
             "text": {
-              "content": "If we terminate the process of Pythagorean tuning at 12 steps, we get the familiar circle of fifths (it will look more familiar later on, when we start using the standard note names).",
+              "content": "If we ",
               "link": null
             },
             "annotations": {
@@ -8214,7 +9033,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "If we terminate the process of Pythagorean tuning at 12 steps, we get the familiar circle of fifths (it will look more familiar later on, when we start using the standard note names).",
+            "plain_text": "If we ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "terminate the process of Pythagorean tuning at 12 steps",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "terminate the process of Pythagorean tuning at 12 steps",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ", we get the familiar circle of fifths (it will look more familiar later on, when we start using the standard note names).",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ", we get the familiar circle of fifths (it will look more familiar later on, when we start using the standard note names).",
             "href": null
           }
         ],
@@ -8334,7 +9187,7 @@
           {
             "type": "text",
             "text": {
-              "content": ", without reservations, but not that often. It is complex and cumbersome to deal write music that treats all 12 tones as equals, at all times. In practice, ",
+              "content": ", without reservations, but not that often. It is complex and ",
               "link": null
             },
             "annotations": {
@@ -8345,7 +9198,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": ", without reservations, but not that often. It is complex and cumbersome to deal write music that treats all 12 tones as equals, at all times. In practice, ",
+            "plain_text": ", without reservations, but not that often. It is complex and ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "cumbersome to deal write music",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "cumbersome to deal write music",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " that treats all 12 tones as equals, at all times. In practice, ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " that treats all 12 tones as equals, at all times. In practice, ",
             "href": null
           },
           {
@@ -9152,7 +10039,7 @@
           {
             "type": "text",
             "text": {
-              "content": "The ability to produce a variants of the diatonic scale on any of the chromatic scale notes unlocks ",
+              "content": "The ability to ",
               "link": null
             },
             "annotations": {
@@ -9163,7 +10050,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "The ability to produce a variants of the diatonic scale on any of the chromatic scale notes unlocks ",
+            "plain_text": "The ability to ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "produce a variants",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "produce a variants",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " of the diatonic scale on any of the chromatic scale notes unlocks ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " of the diatonic scale on any of the chromatic scale notes unlocks ",
             "href": null
           },
           {
@@ -9372,7 +10293,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Now that we’ve covered this process in exhaustive detail, here’s a demo that will let you play with generating Pythagorean scales using of any size, which will help us see why 12 tones is special. Notice at what points it feels like the circle is evenly divided. Play around with different scale sizes.",
+              "content": "Now that we’ve covered this process in exhaustive detail, here’s a demo that will let you play with generating Pythagorean scales ",
               "link": null
             },
             "annotations": {
@@ -9383,7 +10304,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Now that we’ve covered this process in exhaustive detail, here’s a demo that will let you play with generating Pythagorean scales using of any size, which will help us see why 12 tones is special. Notice at what points it feels like the circle is evenly divided. Play around with different scale sizes.",
+            "plain_text": "Now that we’ve covered this process in exhaustive detail, here’s a demo that will let you play with generating Pythagorean scales ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "using of any size",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "using of any size",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ", which will help us see why 12 tones is special. Notice at what points it feels like the circle is evenly divided. Play around with different scale sizes.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ", which will help us see why 12 tones is special. Notice at what points it feels like the circle is evenly divided. Play around with different scale sizes.",
             "href": null
           }
         ],
@@ -9491,7 +10446,7 @@
           {
             "type": "text",
             "text": {
-              "content": "After 12 tones, you have to go all the way to 17 to get to the next point of only having 2 gap sizes, but the improvement in the largest gap size is only 24 cents. We would have to go all the way to 29 tones to eliminate all 90 cent gaps. The 13th tone introduces an gap of 23 cents, but if we wanted every gap to be at most that size, we’d have to make it all the way up to 53 tones!",
+              "content": "After 12 tones, you have to go all the way to 17 to get to the next point of only having 2 gap sizes, but the improvement in the largest gap size is only 24 cents. We would have to go all the way to 29 tones to eliminate all 90 cent gaps. The 13th tone introduces ",
               "link": null
             },
             "annotations": {
@@ -9502,7 +10457,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "After 12 tones, you have to go all the way to 17 to get to the next point of only having 2 gap sizes, but the improvement in the largest gap size is only 24 cents. We would have to go all the way to 29 tones to eliminate all 90 cent gaps. The 13th tone introduces an gap of 23 cents, but if we wanted every gap to be at most that size, we’d have to make it all the way up to 53 tones!",
+            "plain_text": "After 12 tones, you have to go all the way to 17 to get to the next point of only having 2 gap sizes, but the improvement in the largest gap size is only 24 cents. We would have to go all the way to 29 tones to eliminate all 90 cent gaps. The 13th tone introduces ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "an gap of 23 cents",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "an gap of 23 cents",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ", but if we wanted every gap to be at most that size, we’d have to make it all the way up to 53 tones!",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ", but if we wanted every gap to be at most that size, we’d have to make it all the way up to 53 tones!",
             "href": null
           }
         ],
@@ -10574,7 +11563,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Now that we have aligned our system with the standard note names, we should adopt the standard tuning that most music uses, which is the ",
+              "content": "Now that we have aligned our system with the standard note names",
               "link": null
             },
             "annotations": {
@@ -10585,7 +11574,24 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Now that we have aligned our system with the standard note names, we should adopt the standard tuning that most music uses, which is the ",
+            "plain_text": "Now that we have aligned our system with the standard note names",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ", we should adopt the standard tuning that most music uses, which is the ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ", we should adopt the standard tuning that most music uses, which is the ",
             "href": null
           },
           {
@@ -10676,7 +11682,7 @@
           {
             "type": "text",
             "text": {
-              "content": "It will be useful to adopt a new perspective on distance between notes in a given scale, which is to measure how many scale steps the notes span. Up to this point, the cents scale has been our usual our perspective on distance between pitches. This is most useful for thinking about how we build increasingly large collections of pitches. But now that we have reached a stopping point at 12, we will see that the steps perspective is what underlies music notation. ",
+              "content": "It will be useful to adopt a new perspective on distance between notes in a given scale, which is to measure how many scale steps the notes span. Up to this point, the cents scale has been ",
               "link": null
             },
             "annotations": {
@@ -10687,7 +11693,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "It will be useful to adopt a new perspective on distance between notes in a given scale, which is to measure how many scale steps the notes span. Up to this point, the cents scale has been our usual our perspective on distance between pitches. This is most useful for thinking about how we build increasingly large collections of pitches. But now that we have reached a stopping point at 12, we will see that the steps perspective is what underlies music notation. ",
+            "plain_text": "It will be useful to adopt a new perspective on distance between notes in a given scale, which is to measure how many scale steps the notes span. Up to this point, the cents scale has been ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "our usual our perspective",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "our usual our perspective",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " on distance between pitches. This is most useful for thinking about how we build increasingly large collections of pitches. But now that we have reached a stopping point at 12, we will see that the steps perspective is what underlies music notation. ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " on distance between pitches. This is most useful for thinking about how we build increasingly large collections of pitches. But now that we have reached a stopping point at 12, we will see that the steps perspective is what underlies music notation. ",
             "href": null
           }
         ],
@@ -10704,7 +11744,7 @@
           {
             "type": "text",
             "text": {
-              "content": "For example, let's take notes A to E from our scale above, a perfect fifth part. The note names foreground the diatonic perspective and as does the “perfect fifth” terminology. ",
+              "content": "For example, let's take notes A to E from our scale above, ",
               "link": null
             },
             "annotations": {
@@ -10715,7 +11755,75 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "For example, let's take notes A to E from our scale above, a perfect fifth part. The note names foreground the diatonic perspective and as does the “perfect fifth” terminology. ",
+            "plain_text": "For example, let's take notes A to E from our scale above, ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "a perfect fifth part",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "a perfect fifth part",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ". ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ". ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "The note names foreground the diatonic perspective and as does",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "The note names foreground the diatonic perspective and as does",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " the “perfect fifth” terminology. ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " the “perfect fifth” terminology. ",
             "href": null
           }
         ],
@@ -10872,7 +11980,7 @@
           {
             "type": "text",
             "text": {
-              "content": "We generate these notes using Pythagorean tuning to create notes by perfect fifth, so when we name the notes beyond our diatonic scale, we have to follow the the rules for intervals. The name of the next note must be 4 letters ahead of the previous note. B, what we originally called ",
+              "content": "We generate these notes using Pythagorean tuning to create notes by perfect fifth, so when we name the notes beyond our diatonic scale, we have to follow ",
               "link": null
             },
             "annotations": {
@@ -10883,7 +11991,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "We generate these notes using Pythagorean tuning to create notes by perfect fifth, so when we name the notes beyond our diatonic scale, we have to follow the the rules for intervals. The name of the next note must be 4 letters ahead of the previous note. B, what we originally called ",
+            "plain_text": "We generate these notes using Pythagorean tuning to create notes by perfect fifth, so when we name the notes beyond our diatonic scale, we have to follow ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "the the rules for intervals",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "the the rules for intervals",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ". The name of the next note must be 4 letters ahead of the previous note. B, what we originally called ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ". The name of the next note must be 4 letters ahead of the previous note. B, what we originally called ",
             "href": null
           },
           {
@@ -11764,7 +12906,7 @@
           {
             "type": "text",
             "text": {
-              "content": "You can see that everything is pretty straightforward until you move the final diatonic note, B. From here, the diatonic count takes us to the letter F, but the chromatic count takes us one half step above F. Calling this note F# reconciles these two facts.",
+              "content": "You can see that everything is pretty straightforward ",
               "link": null
             },
             "annotations": {
@@ -11775,7 +12917,58 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "You can see that everything is pretty straightforward until you move the final diatonic note, B. From here, the diatonic count takes us to the letter F, but the chromatic count takes us one half step above F. Calling this note F# reconciles these two facts.",
+            "plain_text": "You can see that everything is pretty straightforward ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "until you move the final diatonic note, B",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "until you move the final diatonic note, B",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ".",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ".",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " From here, the diatonic count takes us to the letter F, but the chromatic count takes us one half step above F. Calling this note F# reconciles these two facts.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " From here, the diatonic count takes us to the letter F, but the chromatic count takes us one half step above F. Calling this note F# reconciles these two facts.",
             "href": null
           }
         ],
@@ -11981,7 +13174,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Let’s define this note in standard notation. Taking 4 letters away from F, we can that its diatonic name must be some kind of B. The flat sign tells us we’re looking at a note below a natural note. So we’ll call our new note B-flat (Bb). ",
+              "content": "Let’s define this note in standard notation. Taking 4 letters away from F, ",
               "link": null
             },
             "annotations": {
@@ -11992,7 +13185,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Let’s define this note in standard notation. Taking 4 letters away from F, we can that its diatonic name must be some kind of B. The flat sign tells us we’re looking at a note below a natural note. So we’ll call our new note B-flat (Bb). ",
+            "plain_text": "Let’s define this note in standard notation. Taking 4 letters away from F, ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "we can that its diatonic name",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "we can that its diatonic name",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " must be some kind of B. The flat sign tells us we’re looking at a note below a natural note. So we’ll call our new note B-flat (Bb). ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " must be some kind of B. The flat sign tells us we’re looking at a note below a natural note. So we’ll call our new note B-flat (Bb). ",
             "href": null
           }
         ],
@@ -12914,7 +14141,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Assuming we have picked 12 tones for our chromatic scale, for a while, lets forget about cents and focus on how the diatonic and chromatic scales fit together.",
+              "content": "Assuming we have picked 12 tones for our chromatic scale, for a while, ",
               "link": null
             },
             "annotations": {
@@ -12925,7 +14152,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Assuming we have picked 12 tones for our chromatic scale, for a while, lets forget about cents and focus on how the diatonic and chromatic scales fit together.",
+            "plain_text": "Assuming we have picked 12 tones for our chromatic scale, for a while, ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "lets forget",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "lets forget",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " about cents and focus on how the diatonic and chromatic scales fit together.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " about cents and focus on how the diatonic and chromatic scales fit together.",
             "href": null
           }
         ],
@@ -14561,7 +15822,7 @@
           {
             "type": "text",
             "text": {
-              "content": "First of, note that in each row, the gaps are in the same pattern, just starting from a different note. So B is always right next to C and E next to F, but all other notes have a gap between them.",
+              "content": "First of, note",
               "link": null
             },
             "annotations": {
@@ -14572,7 +15833,24 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "First of, note that in each row, the gaps are in the same pattern, just starting from a different note. So B is always right next to C and E next to F, but all other notes have a gap between them.",
+            "plain_text": "First of, note",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " that in each row, the gaps are in the same pattern, just starting from a different note. So B is always right next to C and E next to F, but all other notes have a gap between them.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " that in each row, the gaps are in the same pattern, just starting from a different note. So B is always right next to C and E next to F, but all other notes have a gap between them.",
             "href": null
           }
         ],
@@ -16052,7 +17330,7 @@
           {
             "type": "text",
             "text": {
-              "content": ". This distinguished differences in the gaps between numbers that have the same interval number. For instance, for the mode starting on A, C is the 3rd note, and it is 3 chromatic steps away from A. For the mode starting on C, E is the 3rd note, and it is 4 chromatic steps away from C. So both of these are the 3rd note, but we need to distinguish between the different sizes. Every mode has its own unique set of interval qualities, and this it what makes them sound different.",
+              "content": ". ",
               "link": null
             },
             "annotations": {
@@ -16063,7 +17341,75 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": ". This distinguished differences in the gaps between numbers that have the same interval number. For instance, for the mode starting on A, C is the 3rd note, and it is 3 chromatic steps away from A. For the mode starting on C, E is the 3rd note, and it is 4 chromatic steps away from C. So both of these are the 3rd note, but we need to distinguish between the different sizes. Every mode has its own unique set of interval qualities, and this it what makes them sound different.",
+            "plain_text": ". ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "This distinguished differences",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "This distinguished differences",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " in the gaps between numbers that have the same interval number. For instance, for the mode starting on A, C is the 3rd note, and it is 3 chromatic steps away from A. For the mode starting on C, E is the 3rd note, and it is 4 chromatic steps away from C. So both of these are the 3rd note, but we need to distinguish between the different sizes. Every mode has its own unique set of interval qualities, and ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " in the gaps between numbers that have the same interval number. For instance, for the mode starting on A, C is the 3rd note, and it is 3 chromatic steps away from A. For the mode starting on C, E is the 3rd note, and it is 4 chromatic steps away from C. So both of these are the 3rd note, but we need to distinguish between the different sizes. Every mode has its own unique set of interval qualities, and ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "this it what makes them sound different",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "this it what makes them sound different",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ".",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ".",
             "href": null
           }
         ],
@@ -16395,7 +17741,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Our scales above only contain natural notes, but you can see how adjusting either not flat or sharp keeps the interval number the same, but changes the interval quality:",
+              "content": "Our scales above only contain natural notes, but you can see how ",
               "link": null
             },
             "annotations": {
@@ -16406,7 +17752,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Our scales above only contain natural notes, but you can see how adjusting either not flat or sharp keeps the interval number the same, but changes the interval quality:",
+            "plain_text": "Our scales above only contain natural notes, but you can see how ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "adjusting either not flat or sharp",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "adjusting either not flat or sharp",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " keeps the interval number the same, but changes the interval quality:",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " keeps the interval number the same, but changes the interval quality:",
             "href": null
           }
         ],
@@ -17269,7 +18649,7 @@
           {
             "type": "text",
             "text": {
-              "content": "We have made it pretty far only dealing in the perfect fifths of Pythagorean tuning, but in order to understand tonality, we have to break out of that straight jacket. We will go back to the drawing board and take a different perspective on how to get other pitches from a starting pitch. Then we’ll see how if we smash it together with the chromatic scale, we get something pretty weird, but also pretty special.",
+              "content": "We have made it pretty far only dealing in the perfect fifths of Pythagorean tuning, but in order to understand tonality, we have to break out of that ",
               "link": null
             },
             "annotations": {
@@ -17280,7 +18660,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "We have made it pretty far only dealing in the perfect fifths of Pythagorean tuning, but in order to understand tonality, we have to break out of that straight jacket. We will go back to the drawing board and take a different perspective on how to get other pitches from a starting pitch. Then we’ll see how if we smash it together with the chromatic scale, we get something pretty weird, but also pretty special.",
+            "plain_text": "We have made it pretty far only dealing in the perfect fifths of Pythagorean tuning, but in order to understand tonality, we have to break out of that ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "straight jacket",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "straight jacket",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ". We will go back to the drawing board and take a different perspective on how to get other pitches from a starting pitch. Then we’ll see how if we smash it together with the chromatic scale, we get something pretty weird, but also pretty special.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ". We will go back to the drawing board and take a different perspective on how to get other pitches from a starting pitch. Then we’ll see how if we smash it together with the chromatic scale, we get something pretty weird, but also pretty special.",
             "href": null
           }
         ],
@@ -17474,7 +18888,7 @@
           {
             "type": "text",
             "text": {
-              "content": "The ratios are all found in the harmonic ",
+              "content": "The ratios are all found in the harmonic",
               "link": null
             },
             "annotations": {
@@ -17485,7 +18899,24 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "The ratios are all found in the harmonic ",
+            "plain_text": "The ratios are all found in the harmonic",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " ",
             "href": null
           }
         ],
@@ -18441,7 +19872,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Since it turns out the perfect fourth has been hiding in plain sight, we’ll turn our attention to the new ratios: 5:4 and 6:5, which are much more interesting. These two intervals are like fraternal twins: very closely related, but also, unique. For just a brief period, let’s call 5:4 our “north interval” and 6:5 our “south interval”, because they’re complementary to each other. Much in the same way the octave can be split a stacked perfect fourth and perfect fifth, the perfect fifth, our happy interval, can be split into a north interval and a south interval.  Mathematically, 5/4 * 6/5 = 3/2. For this reason, one north interval and one south interval groups very well with the perfect fifth, similarly to the power chord in last section:",
+              "content": "Since it turns out the perfect fourth has been hiding in plain sight, we’ll turn our attention to the new ratios: 5:4 and 6:5, which are much more interesting. These two intervals are like fraternal twins: very closely related, but also, unique. For just a brief period, let’s call 5:4 our “north interval” and 6:5 our “south interval”, because they’re complementary to each other. Much in the same way ",
               "link": null
             },
             "annotations": {
@@ -18452,7 +19883,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Since it turns out the perfect fourth has been hiding in plain sight, we’ll turn our attention to the new ratios: 5:4 and 6:5, which are much more interesting. These two intervals are like fraternal twins: very closely related, but also, unique. For just a brief period, let’s call 5:4 our “north interval” and 6:5 our “south interval”, because they’re complementary to each other. Much in the same way the octave can be split a stacked perfect fourth and perfect fifth, the perfect fifth, our happy interval, can be split into a north interval and a south interval.  Mathematically, 5/4 * 6/5 = 3/2. For this reason, one north interval and one south interval groups very well with the perfect fifth, similarly to the power chord in last section:",
+            "plain_text": "Since it turns out the perfect fourth has been hiding in plain sight, we’ll turn our attention to the new ratios: 5:4 and 6:5, which are much more interesting. These two intervals are like fraternal twins: very closely related, but also, unique. For just a brief period, let’s call 5:4 our “north interval” and 6:5 our “south interval”, because they’re complementary to each other. Much in the same way ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "the octave can be split a stacked perfect fourth and perfect fifth",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "the octave can be split a stacked perfect fourth and perfect fifth",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ", the perfect fifth, our happy interval, can be split into a north interval and a south interval.  Mathematically, 5/4 * 6/5 = 3/2. For this reason, one north interval and one south interval groups very well with the perfect fifth, similarly to the power chord in last section:",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ", the perfect fifth, our happy interval, can be split into a north interval and a south interval.  Mathematically, 5/4 * 6/5 = 3/2. For this reason, one north interval and one south interval groups very well with the perfect fifth, similarly to the power chord in last section:",
             "href": null
           }
         ],
@@ -18755,7 +20220,7 @@
           {
             "type": "text",
             "text": {
-              "content": "The first of these 3-note grouping we call a ",
+              "content": "The first of these 3-note grouping",
               "link": null
             },
             "annotations": {
@@ -18766,7 +20231,24 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "The first of these 3-note grouping we call a ",
+            "plain_text": "The first of these 3-note grouping",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " we call a ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " we call a ",
             "href": null
           },
           {
@@ -18851,7 +20333,7 @@
           {
             "type": "text",
             "text": {
-              "content": "It’s one thing to note that chords sound stable. This has been known since ancient history. But musical composition with chords didn’t really take off until that 1500s. Perhaps this is because once you have 3 notes playing at the same time, if you want to link chords together to make music that flows, you need to discover ways of doing it elegantly. And you need constraints to keep things from getting out of hand.",
+              "content": "It’s one thing to note that chords sound stable. This has been known since ancient history. But musical composition with chords didn’t really take off ",
               "link": null
             },
             "annotations": {
@@ -18862,7 +20344,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "It’s one thing to note that chords sound stable. This has been known since ancient history. But musical composition with chords didn’t really take off until that 1500s. Perhaps this is because once you have 3 notes playing at the same time, if you want to link chords together to make music that flows, you need to discover ways of doing it elegantly. And you need constraints to keep things from getting out of hand.",
+            "plain_text": "It’s one thing to note that chords sound stable. This has been known since ancient history. But musical composition with chords didn’t really take off ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "until that 1500s",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "until that 1500s",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ". Perhaps this is because once you have 3 notes playing at the same time, if you want to link chords together to make music that flows, you need to discover ways of doing it elegantly. And you need constraints to keep things from getting out of hand.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ". Perhaps this is because once you have 3 notes playing at the same time, if you want to link chords together to make music that flows, you need to discover ways of doing it elegantly. And you need constraints to keep things from getting out of hand.",
             "href": null
           }
         ],
@@ -18907,7 +20423,7 @@
           {
             "type": "text",
             "text": {
-              "content": "As it turns out, our old friend, the diatonic scale is pretty close to what we need. Let’s revisit our diatonic mode starting on A.",
+              "content": "As it turns out, ",
               "link": null
             },
             "annotations": {
@@ -18918,7 +20434,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "As it turns out, our old friend, the diatonic scale is pretty close to what we need. Let’s revisit our diatonic mode starting on A.",
+            "plain_text": "As it turns out, ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "our old friend, the diatonic scale is",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "our old friend, the diatonic scale is",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " pretty close to what we need. Let’s revisit our diatonic mode starting on A.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " pretty close to what we need. Let’s revisit our diatonic mode starting on A.",
             "href": null
           }
         ],
@@ -21973,7 +23523,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Notice is that 6 out of our 7 chords have a perfect fifth, between their first and fifth note, giving us 3 major chords and 3 minor chords to choose from.",
+              "content": "Notice is that 6 out of our 7 chords",
               "link": null
             },
             "annotations": {
@@ -21984,7 +23534,24 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Notice is that 6 out of our 7 chords have a perfect fifth, between their first and fifth note, giving us 3 major chords and 3 minor chords to choose from.",
+            "plain_text": "Notice is that 6 out of our 7 chords",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " have a perfect fifth, between their first and fifth note, giving us 3 major chords and 3 minor chords to choose from.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " have a perfect fifth, between their first and fifth note, giving us 3 major chords and 3 minor chords to choose from.",
             "href": null
           }
         ],
@@ -22289,7 +23856,7 @@
           {
             "type": "text",
             "text": {
-              "content": "The uneveness of the diatonic scale is one of its most interesting features. Because the diatonic scale has different gap sizes, it sounds different which of these notes is picked to be the tonic.",
+              "content": "The uneveness of the diatonic scale is one of its most interesting features. Because the diatonic scale has different gap sizes, ",
               "link": null
             },
             "annotations": {
@@ -22300,7 +23867,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "The uneveness of the diatonic scale is one of its most interesting features. Because the diatonic scale has different gap sizes, it sounds different which of these notes is picked to be the tonic.",
+            "plain_text": "The uneveness of the diatonic scale is one of its most interesting features. Because the diatonic scale has different gap sizes, ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "it sounds different which of these notes is picked",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "it sounds different which of these notes is picked",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " to be the tonic.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " to be the tonic.",
             "href": null
           }
         ],
@@ -24290,7 +25891,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Within each of these groups of 3 modes, one is the most common, becoming known and widely used as our our major and minor scales.",
+              "content": "Within each of these groups of 3 modes, one is the most common, becoming known and widely used as ",
               "link": null
             },
             "annotations": {
@@ -24301,7 +25902,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Within each of these groups of 3 modes, one is the most common, becoming known and widely used as our our major and minor scales.",
+            "plain_text": "Within each of these groups of 3 modes, one is the most common, becoming known and widely used as ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "our our major and minor scales",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "our our major and minor scales",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ".",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ".",
             "href": null
           }
         ],
@@ -24408,7 +26043,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Why this is has to do with what works for melody writing. The diatonic scale has big gaps and small gaps. Melodies tend to move in steps along the scale, with periodic larger movements. The most characteristic tones of the major-ish modes are the tonic and 3rd tones. The tonic is important for obvious reasons. The third is important because it establishes the “major” vibe. The 5th tone is also very, very important, but being a perfect interval it belong to both major and minor chords, so it doesn’t contribute to the “major” personality of the mode.",
+              "content": "Why this is has to do with what works for melody writing. The diatonic scale has big gaps and small gaps. Melodies tend to move in steps along the scale, with periodic larger movements. The most characteristic tones of the major-ish modes are the tonic and 3rd tones. The tonic is important for obvious reasons. The third is important because it establishes the “major” vibe. The 5th tone is also very, very important, ",
               "link": null
             },
             "annotations": {
@@ -24419,7 +26054,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Why this is has to do with what works for melody writing. The diatonic scale has big gaps and small gaps. Melodies tend to move in steps along the scale, with periodic larger movements. The most characteristic tones of the major-ish modes are the tonic and 3rd tones. The tonic is important for obvious reasons. The third is important because it establishes the “major” vibe. The 5th tone is also very, very important, but being a perfect interval it belong to both major and minor chords, so it doesn’t contribute to the “major” personality of the mode.",
+            "plain_text": "Why this is has to do with what works for melody writing. The diatonic scale has big gaps and small gaps. Melodies tend to move in steps along the scale, with periodic larger movements. The most characteristic tones of the major-ish modes are the tonic and 3rd tones. The tonic is important for obvious reasons. The third is important because it establishes the “major” vibe. The 5th tone is also very, very important, ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "but being a perfect interval it belong",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "but being a perfect interval it belong",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " to both major and minor chords, so it doesn’t contribute to the “major” personality of the mode.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " to both major and minor chords, so it doesn’t contribute to the “major” personality of the mode.",
             "href": null
           }
         ],
@@ -24622,7 +26291,7 @@
           {
             "type": "text",
             "text": {
-              "content": ", our second most common scale, and the one we turn to when writing music to evoke sadder or darker emotions. You may also know that writing music in minor keys is also more complicated, often using the notes of what we call the harmonic and melodic minor scales. In other words, the mode starting with A i I am a lot less convinced that I can explain why the mode starting on A became our minor scale, instead of the other minor-ish modes.",
+              "content": ", our second most common scale, and the one we turn to when writing music to evoke sadder or darker emotions. You may also know that writing music in minor keys is also more complicated, often using the notes of what we call the harmonic and melodic minor scales. In other words, ",
               "link": null
             },
             "annotations": {
@@ -24633,7 +26302,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": ", our second most common scale, and the one we turn to when writing music to evoke sadder or darker emotions. You may also know that writing music in minor keys is also more complicated, often using the notes of what we call the harmonic and melodic minor scales. In other words, the mode starting with A i I am a lot less convinced that I can explain why the mode starting on A became our minor scale, instead of the other minor-ish modes.",
+            "plain_text": ", our second most common scale, and the one we turn to when writing music to evoke sadder or darker emotions. You may also know that writing music in minor keys is also more complicated, often using the notes of what we call the harmonic and melodic minor scales. In other words, ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "the mode starting with A i I am a lot less convinced",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "the mode starting with A i I am a lot less convinced",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " that I can explain why the mode starting on A became our minor scale, instead of the other minor-ish modes.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " that I can explain why the mode starting on A became our minor scale, instead of the other minor-ish modes.",
             "href": null
           }
         ],
@@ -24861,7 +26564,7 @@
           {
             "type": "text",
             "text": {
-              "content": "But I have been intentionally ignoring some of the complexity the chromatic scale. It’s time to grapple that complexity on our way to the idea of equal temperament, which turned out to be the key to unlocking the full potential of the system.",
+              "content": "But I have been intentionally ignoring ",
               "link": null
             },
             "annotations": {
@@ -24872,7 +26575,75 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "But I have been intentionally ignoring some of the complexity the chromatic scale. It’s time to grapple that complexity on our way to the idea of equal temperament, which turned out to be the key to unlocking the full potential of the system.",
+            "plain_text": "But I have been intentionally ignoring ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "some of the complexity the chromatic scale",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "some of the complexity the chromatic scale",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ". It’s time to ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ". It’s time to ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "grapple that complexity",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "grapple that complexity",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " on our way to the idea of equal temperament, which turned out to be the key to unlocking the full potential of the system.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " on our way to the idea of equal temperament, which turned out to be the key to unlocking the full potential of the system.",
             "href": null
           }
         ],
@@ -28608,7 +30379,7 @@
           {
             "type": "text",
             "text": {
-              "content": ") our perfect fifth just a tad from 702 cents to 700, and then using the Pythagorean tuning method to build our chromatic scale. Now, our circle of fifths actually closes after 12 perfects upwards or downward from a base note! ",
+              "content": ") our perfect fifth just a tad from 702 cents to 700, and then using the Pythagorean tuning method to build our chromatic scale. Now, our circle of fifths actually closes after ",
               "link": null
             },
             "annotations": {
@@ -28619,7 +30390,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": ") our perfect fifth just a tad from 702 cents to 700, and then using the Pythagorean tuning method to build our chromatic scale. Now, our circle of fifths actually closes after 12 perfects upwards or downward from a base note! ",
+            "plain_text": ") our perfect fifth just a tad from 702 cents to 700, and then using the Pythagorean tuning method to build our chromatic scale. Now, our circle of fifths actually closes after ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "12 perfects upwards or downward",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "12 perfects upwards or downward",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " from a base note! ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " from a base note! ",
             "href": null
           }
         ],
@@ -28736,7 +30541,7 @@
           {
             "type": "text",
             "text": {
-              "content": " from A#/Bb is problematic in this way, ",
+              "content": " ",
               "link": null
             },
             "annotations": {
@@ -28747,7 +30552,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": " from A#/Bb is problematic in this way, ",
+            "plain_text": " ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "from A#/Bb is problematic",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "from A#/Bb is problematic",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " in this way, ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " in this way, ",
             "href": null
           },
           {
@@ -28770,7 +30609,7 @@
           {
             "type": "text",
             "text": {
-              "content": ". And this on top of the fact that our major and minor thirds are kind of far from the true 5:4 and 6:5 ratios led musicians to eventually converge on a better solution.",
+              "content": ". ",
               "link": null
             },
             "annotations": {
@@ -28781,7 +30620,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": ". And this on top of the fact that our major and minor thirds are kind of far from the true 5:4 and 6:5 ratios led musicians to eventually converge on a better solution.",
+            "plain_text": ". ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "And this on top of the fact",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "And this on top of the fact",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " that our major and minor thirds are kind of far from the true 5:4 and 6:5 ratios led musicians to eventually converge on a better solution.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " that our major and minor thirds are kind of far from the true 5:4 and 6:5 ratios led musicians to eventually converge on a better solution.",
             "href": null
           }
         ],
@@ -28962,7 +30835,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Using other frequency ratios besides 3:2, we can get additional notes that give us better sounding triads. Pythagorean tuning approximates this, but has the problem of one note having bad interavals.",
+              "content": "Using other frequency ratios besides 3:2, we can get additional notes that give us better sounding triads. Pythagorean tuning approximates this, but has the problem of one note having ",
               "link": null
             },
             "annotations": {
@@ -28973,7 +30846,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Using other frequency ratios besides 3:2, we can get additional notes that give us better sounding triads. Pythagorean tuning approximates this, but has the problem of one note having bad interavals.",
+            "plain_text": "Using other frequency ratios besides 3:2, we can get additional notes that give us better sounding triads. Pythagorean tuning approximates this, but has the problem of one note having ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "bad interavals",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "bad interavals",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ".",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ".",
             "href": null
           }
         ],
@@ -29051,7 +30958,7 @@
           {
             "type": "text",
             "text": {
-              "content": ". Every chosen system makes tradeoffs. You could have more notes than 12 to try to avoid some of the tradeoffs, but even that’s not a free lunch. For one thing, this makes an already complex system even more complex. Also, you lose the ability for a single note to serve multiple roles in a composition, which very useful.",
+              "content": ". Every chosen system makes tradeoffs. You could have more notes than 12 to try to avoid some of the tradeoffs, but even that’s not a free lunch. For one thing, this makes an already complex system even more complex. Also, you lose the ability for a single note to serve multiple roles in a composition, ",
               "link": null
             },
             "annotations": {
@@ -29062,7 +30969,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": ". Every chosen system makes tradeoffs. You could have more notes than 12 to try to avoid some of the tradeoffs, but even that’s not a free lunch. For one thing, this makes an already complex system even more complex. Also, you lose the ability for a single note to serve multiple roles in a composition, which very useful.",
+            "plain_text": ". Every chosen system makes tradeoffs. You could have more notes than 12 to try to avoid some of the tradeoffs, but even that’s not a free lunch. For one thing, this makes an already complex system even more complex. Also, you lose the ability for a single note to serve multiple roles in a composition, ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "which very useful",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "which very useful",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ".",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ".",
             "href": null
           }
         ],
@@ -29296,7 +31237,7 @@
           {
             "type": "text",
             "text": {
-              "content": "We didn’t talk about it much, but in ternian music, the tonic chord and the chords on the fourth and fifth diatonic note are the most important. So here, we’re talking about A-major (A, C#, E), A-minor (A, C, E), D-major (D, F#, A), D-minor (D, F, A), E-major (E, G#, B) and E-minor (E, G, B). This is 10 distinct notes, and if we tune these justly, that only leaves two more notes, A#/Bb and D#/Eb. Different choices could be made for these, but we won’t worry about it.",
+              "content": "We didn’t talk about it much, but ",
               "link": null
             },
             "annotations": {
@@ -29307,7 +31248,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "We didn’t talk about it much, but in ternian music, the tonic chord and the chords on the fourth and fifth diatonic note are the most important. So here, we’re talking about A-major (A, C#, E), A-minor (A, C, E), D-major (D, F#, A), D-minor (D, F, A), E-major (E, G#, B) and E-minor (E, G, B). This is 10 distinct notes, and if we tune these justly, that only leaves two more notes, A#/Bb and D#/Eb. Different choices could be made for these, but we won’t worry about it.",
+            "plain_text": "We didn’t talk about it much, but ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "in ternian music",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "in ternian music",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ", the tonic chord and the chords on the fourth and fifth diatonic note are the most important. So here, we’re talking about A-major (A, C#, E), A-minor (A, C, E), D-major (D, F#, A), D-minor (D, F, A), E-major (E, G#, B) and E-minor (E, G, B). This is 10 distinct notes, and if we tune these justly, that only leaves two more notes, A#/Bb and D#/Eb. Different choices could be made for these, but we won’t worry about it.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ", the tonic chord and the chords on the fourth and fifth diatonic note are the most important. So here, we’re talking about A-major (A, C#, E), A-minor (A, C, E), D-major (D, F#, A), D-minor (D, F, A), E-major (E, G#, B) and E-minor (E, G, B). This is 10 distinct notes, and if we tune these justly, that only leaves two more notes, A#/Bb and D#/Eb. Different choices could be made for these, but we won’t worry about it.",
             "href": null
           }
         ],
@@ -32478,7 +34453,7 @@
           {
             "type": "text",
             "text": {
-              "content": "As long as we are being forced to make some kind of tradeoffs in our tuning, let’s look at a compromise that ",
+              "content": "As long as we are being forced to make some kind of tradeoffs in our tuning, let’s look at a compromise that",
               "link": null
             },
             "annotations": {
@@ -32489,7 +34464,24 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "As long as we are being forced to make some kind of tradeoffs in our tuning, let’s look at a compromise that ",
+            "plain_text": "As long as we are being forced to make some kind of tradeoffs in our tuning, let’s look at a compromise that",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " ",
             "href": null
           }
         ],
@@ -33588,7 +35580,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Note that now, our major third is 400 cents and our minor third is 300 cents, compared to the just tunings of 386 cents and 316 cents and the Pythagorean tunings of 408 cents and 294 cents. So the minor third is closer to just and the major third is further.  Here’s the difference ",
+              "content": "Note that now, our major third is 400 cents and our minor third is 300 cents, compared to the just tunings of 386 cents and 316 cents and the Pythagorean tunings of 408 cents and 294 cents. So the minor third is closer to just and ",
               "link": null
             },
             "annotations": {
@@ -33599,7 +35591,75 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Note that now, our major third is 400 cents and our minor third is 300 cents, compared to the just tunings of 386 cents and 316 cents and the Pythagorean tunings of 408 cents and 294 cents. So the minor third is closer to just and the major third is further.  Here’s the difference ",
+            "plain_text": "Note that now, our major third is 400 cents and our minor third is 300 cents, compared to the just tunings of 386 cents and 316 cents and the Pythagorean tunings of 408 cents and 294 cents. So the minor third is closer to just and ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "the major third is further",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "the major third is further",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ".  ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ".  ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "Here’s the difference",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Here’s the difference",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " ",
             "href": null
           }
         ],
@@ -33699,7 +35759,7 @@
           {
             "type": "text",
             "text": {
-              "content": "We lose the fact that different diatonic scales made from a 12-tone chromatic scale sound distinct. This is kind of the point, but occasionally, this distinctiveness of different scales has used been creatively.",
+              "content": "We lose the fact that different diatonic scales made from a 12-tone chromatic scale sound distinct. This is kind of the point, but occasionally, ",
               "link": null
             },
             "annotations": {
@@ -33710,7 +35770,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "We lose the fact that different diatonic scales made from a 12-tone chromatic scale sound distinct. This is kind of the point, but occasionally, this distinctiveness of different scales has used been creatively.",
+            "plain_text": "We lose the fact that different diatonic scales made from a 12-tone chromatic scale sound distinct. This is kind of the point, but occasionally, ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "this distinctiveness of different scales has used been creatively",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "this distinctiveness of different scales has used been creatively",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ".",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ".",
             "href": null
           }
         ],
@@ -33898,7 +35992,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Globally, music is written in many different scales, and it turns out that the 12 tones of 12-tet are enough the we can do approximations of many of these other scales. We can play music from different cultures, and although it won’t sound as great as the original scales and tunings, it’s workable. But most importantly, we can borrow and blend styles within the same piece.",
+              "content": "Globally, music is written in many different scales, and it turns out that the ",
               "link": null
             },
             "annotations": {
@@ -33909,7 +36003,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Globally, music is written in many different scales, and it turns out that the 12 tones of 12-tet are enough the we can do approximations of many of these other scales. We can play music from different cultures, and although it won’t sound as great as the original scales and tunings, it’s workable. But most importantly, we can borrow and blend styles within the same piece.",
+            "plain_text": "Globally, music is written in many different scales, and it turns out that the ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "12 tones of 12-tet are enough the we can do approximations",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "12 tones of 12-tet are enough the we can do approximations",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " of many of these other scales. We can play music from different cultures, and although it won’t sound as great as the original scales and tunings, it’s workable. But most importantly, we can borrow and blend styles within the same piece.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " of many of these other scales. We can play music from different cultures, and although it won’t sound as great as the original scales and tunings, it’s workable. But most importantly, we can borrow and blend styles within the same piece.",
             "href": null
           }
         ],
@@ -34022,7 +36150,7 @@
           {
             "type": "text",
             "text": {
-              "content": " equal temperament and a 12-tone chromatic scale. But the terminology is inherited from earlier phases of music history and practice, resulting in a confusing mashup. Most practicing musicians settle for an incomplete, intuitive understanding and move on with their lives. For those of us obsessed with “why”, we spend years following threads to down rabbit holes and arriving at false conclusions. The challenge of producing this project was to a tangled web of concepts, with millennia of historical baggage, and make it into something linear and simplified. ",
+              "content": " equal temperament and a 12-tone chromatic scale. But the terminology is inherited from earlier phases of music history and practice, resulting in a confusing mashup. Most practicing musicians settle for an incomplete, intuitive understanding and move on with their lives. For those of us obsessed with “why”, we spend years following threads to down rabbit holes and arriving at false conclusions. ",
               "link": null
             },
             "annotations": {
@@ -34033,7 +36161,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": " equal temperament and a 12-tone chromatic scale. But the terminology is inherited from earlier phases of music history and practice, resulting in a confusing mashup. Most practicing musicians settle for an incomplete, intuitive understanding and move on with their lives. For those of us obsessed with “why”, we spend years following threads to down rabbit holes and arriving at false conclusions. The challenge of producing this project was to a tangled web of concepts, with millennia of historical baggage, and make it into something linear and simplified. ",
+            "plain_text": " equal temperament and a 12-tone chromatic scale. But the terminology is inherited from earlier phases of music history and practice, resulting in a confusing mashup. Most practicing musicians settle for an incomplete, intuitive understanding and move on with their lives. For those of us obsessed with “why”, we spend years following threads to down rabbit holes and arriving at false conclusions. ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "The challenge of producing this project was to a tangled web of concepts",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "The challenge of producing this project was to a tangled web of concepts",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ", with millennia of historical baggage, and make it into something linear and simplified. ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ", with millennia of historical baggage, and make it into something linear and simplified. ",
             "href": null
           }
         ],
@@ -34140,7 +36302,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Besides giving you a better understanding of tonal music theory, I also hope your curiosity is stoked for what lies outside of it. There’s so much to marvel at in the way our musical system works, but it should be clear that it is the result of a choices, limits, and tradeoffs. Especially in a world of electronic instruments, the constraints that produced our system don’t always apply.",
+              "content": "Besides giving you a better understanding of tonal music theory, I also hope your curiosity is stoked for what lies outside of it. There’s so much to marvel at in the way our musical system works, but it should be clear that it is ",
               "link": null
             },
             "annotations": {
@@ -34151,7 +36313,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Besides giving you a better understanding of tonal music theory, I also hope your curiosity is stoked for what lies outside of it. There’s so much to marvel at in the way our musical system works, but it should be clear that it is the result of a choices, limits, and tradeoffs. Especially in a world of electronic instruments, the constraints that produced our system don’t always apply.",
+            "plain_text": "Besides giving you a better understanding of tonal music theory, I also hope your curiosity is stoked for what lies outside of it. There’s so much to marvel at in the way our musical system works, but it should be clear that it is ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "the result of a choices, limits, and tradeoffs",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "the result of a choices, limits, and tradeoffs",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ". Especially in a world of electronic instruments, the constraints that produced our system don’t always apply.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ". Especially in a world of electronic instruments, the constraints that produced our system don’t always apply.",
             "href": null
           }
         ],
@@ -34597,7 +36793,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Our musical notation system prioritizes being able to show diatonic music efficiently.",
+              "content": "Most of the music we listen to is mostly diatonic, and our musical notation system prioritizes being able to show diatonic music efficiently. ",
               "link": null
             },
             "annotations": {
@@ -34608,7 +36804,41 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Our musical notation system prioritizes being able to show diatonic music efficiently.",
+            "plain_text": "Most of the music we listen to is mostly diatonic, and our musical notation system prioritizes being able to show diatonic music efficiently. ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "The sharps and flats indicate where the notes are deviating from purely diatonic music",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "The sharps and flats indicate where the notes are deviating from purely diatonic music",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ".",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ".",
             "href": null
           }
         ],
@@ -34649,7 +36879,25 @@
       "type": "paragraph",
       "has_children": false,
       "paragraph": {
-        "rich_text": [],
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "We tend to name our notes using the diatonic scale’s naming conventions, whether or not the music is strictly diatonic. Between any two named notes, the convention is to count the number of letters the interval spans to determine the interval size, and then the number of chromatic steps determines the interval quality. Based on choices of tuning, these intervals may or may not be exactly the same.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "We tend to name our notes using the diatonic scale’s naming conventions, whether or not the music is strictly diatonic. Between any two named notes, the convention is to count the number of letters the interval spans to determine the interval size, and then the number of chromatic steps determines the interval quality. Based on choices of tuning, these intervals may or may not be exactly the same.",
+            "href": null
+          }
+        ],
         "icon": null,
         "color": "default"
       }
@@ -34992,7 +37240,7 @@
               {
                 "type": "text",
                 "text": {
-                  "content": "Greek music - tetrachords, the genus system, the greter p",
+                  "content": "Greek music - tetrachords, the genus system, the greater perfect system",
                   "link": null
                 },
                 "annotations": {
@@ -35003,7 +37251,7 @@
                   "code": false,
                   "color": "default"
                 },
-                "plain_text": "Greek music - tetrachords, the genus system, the greter p",
+                "plain_text": "Greek music - tetrachords, the genus system, the greater perfect system",
                 "href": null
               }
             ],

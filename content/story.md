@@ -4,7 +4,7 @@
 
 If, like me, you love music and you need to know the *why’s* behind everything, maybe you have wondered:
 
-- Where does our system of major and minor system come from?
+- Where does our system of major and minor keys come from?
 - How did we end up with a system of 7 named notes, with “accidental” notes between some of them?
 
 I have a story for you, to help answer these questions, and many more.
@@ -15,7 +15,7 @@ Welcome to The Fake Story of Music, a project exploring why our music system is 
 
 Did it have to be this way? This project is my attempt to put everything I have learned about this topic into a digestible narrative.
 
-This is not a formal history how the development of music *actually* happened, which was way more complex and nonlinear. It may even unknowable. History is an incomplete record of snapshots of people’s thinking. But on some level, I don’t think this makes my story *wrong*. My goal is to help make sense of why we converged on the system we have, not to produce a rigorous work of history. As they say, “the map is not the territory”.[^25a664f4] This is a map.
+This is not a formal history of how the development of music *actually* happened, which was way more complex and nonlinear. It may even be unknowable. History is an incomplete record of snapshots of people’s thinking. But on some level, I don’t think this makes my story *wrong*. My goal is to help make sense of why we converged on the system we have, not to produce a rigorous work of history. As they say, “the map is not the territory”.[^25a664f4] This is a map.
 
 [^25a664f4]: Maps omit and simplify the infinite complexity of the real world into the details that are important for specific situations. They can be very useful, even if they’re wildly inaccurate.
 
@@ -267,7 +267,7 @@ Instead of showing our notes repeating along number lines across octaves, it is 
 
 **Demo:** [line-to-circle](https://fakestory.music/demos/line-to-circle/) (line-to-circle)
 
-The main quirk to keep in mind for the octave circle is that it is a little more abstract. Without specifying an octave, we don’t know what version of a pitch class to play. For the purposes of our demos, we’ll default to playing pitches in the home octave, between <dynamic-content expr="base tone">200Hz</dynamic-content> and <dynamic-content expr="base tone + octave">400Hz</dynamic-content>, but you can use the controls in the menu bar to play in other octaves, which is useful for playing with melodies.
+The main quirk to keep in mind for the octave circle is that it is a little more abstract. Without specifying an octave, we don’t know what version of a pitch class to play. For the purposes of our demos, we’ll default to playing pitches in the home octave, between <dynamic-content expr="base tone">200Hz</dynamic-content> and <dynamic-content expr="base tone + octave">400Hz</dynamic-content>, but you can use the controls in the demo menu bar to play in other octaves. That is useful for playing with melodies.
 
 **Demo:** [α, β and γ on the octave circle](https://fakestory.music/demos/scale-generator/?size=3&fixed=1&title=%CE%B1,%20%CE%B2%20and%20%CE%B3%20on%20the%20octave%20circle) (scale-generator: `size=3`, `fixed=1`)
 
@@ -1186,9 +1186,11 @@ The terms were then reused to describe intervals and scales, in somewhat differe
 
 ### Why is our musical notation system the way it is?
 
-Our musical notation system prioritizes being able to show diatonic music efficiently.
+Most of the music we listen to is mostly diatonic, and our musical notation system prioritizes being able to show diatonic music efficiently. The sharps and flats indicate where the notes are deviating from purely diatonic music.
 
 ### Why are there multiple intervals with the same size, like augmented fifth and minor sixth?
+
+We tend to name our notes using the diatonic scale’s naming conventions, whether or not the music is strictly diatonic. Between any two named notes, the convention is to count the number of letters the interval spans to determine the interval size, and then the number of chromatic steps determines the interval quality. Based on choices of tuning, these intervals may or may not be exactly the same.
 
 ### Why does our most familiar scale, the major scale, start on “C”?
 
@@ -1209,7 +1211,7 @@ There’s so much I had to omit to keep this project on track, which is worth fu
   - Consonance and dissonance
 - Music history
 
-  - Greek music - tetrachords, the genus system, the greter p
+  - Greek music - tetrachords, the genus system, the greater perfect system
   - Medieval church modes
   - The interplay between music theories and compositional practice
 - Music theory
