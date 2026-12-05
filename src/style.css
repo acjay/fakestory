@@ -1614,11 +1614,15 @@ body {
   left: var(--panel-left, 0px); /* where its panel starts: under the title, if it's held */
   right: 0;
   z-index: 6;
-  height: calc(var(--map-neck) + 1.5px);
-  background: var(--page-background);
-  box-shadow:
-    inset 1.5px 0 0 var(--pill-line),
-    inset -1.5px 0 0 var(--pill-line);
+  /* It covers the panel's top line a couple of pixels past its width: browsers that round the
+     two to different device pixels (Firefox on Android) would otherwise leave a sliver of it
+     showing. Its sides stop at the bottom of that line, not running on into the panel. */
+  --neck-overlap: 2px;
+  height: calc(var(--map-neck) + 1.5px + var(--neck-overlap));
+  background:
+    linear-gradient(var(--pill-line), var(--pill-line)) left top / 1.5px calc(100% - var(--neck-overlap)) no-repeat,
+    linear-gradient(var(--pill-line), var(--pill-line)) right top / 1.5px calc(100% - var(--neck-overlap)) no-repeat,
+    var(--page-background);
 }
 .story-map-panel {
   position: absolute;
