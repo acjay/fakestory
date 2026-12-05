@@ -77,7 +77,9 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
 
   // The part you're in keeps its title showing as the row scrolls past it (see style.css), so
   // a panel under it starts there, and reaches no further than the window's edge, rather than
-  // lining up with the part's start off past the edge. Placed again as the row scrolls.
+  // lining up with the part's start off past the edge. And a panel near the row's end slides
+  // left, rather than widen the row. Placed again as the row scrolls, and as parts open and
+  // close, growing and shrinking over a moment, which moves the row's end and the panel's tab.
   useLayoutEffect(() => {
     const scroller = scrollerRef.current;
     if (!scroller) {
@@ -86,7 +88,14 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
     const place = () => placePanel(scroller);
     place();
     scroller.addEventListener('scroll', place, { passive: true });
-    return () => scroller.removeEventListener('scroll', place);
+
+    const resized = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(place);
+    scroller.querySelectorAll('.story-map-parts, .story-map-panel').forEach((element) => resized?.observe(element));
+
+    return () => {
+      scroller.removeEventListener('scroll', place);
+      resized?.disconnect();
+    };
   }, [pointed, scrollerRef]);
 
   // A panel a tap shows past the window's edge: the row scrolls over to show it.
@@ -153,7 +162,10 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
               <li
                 key={part.pages[0].id}
                 ref={isCurrent ? currentRef : undefined}
-                className={`story-map-part${isCurrent ? ' is-current' : ''}${isActive ? ' is-active' : ''}`}
+                // Opened onto a panel: a class, not :has(), as Firefox can draw a frame before it matches.
+                className={`story-map-part${isCurrent ? ' is-current' : ''}${isActive ? ' is-active' : ''}${
+                  pointedPage !== null ? ' has-panel' : ''
+                }`}
                 // The others' widths are set here, so they can be held part open (see useOpening).
                 style={isCurrent ? undefined : { width: widthOf(partIndex) }}
                 // A touch opens a part when it taps, as it may be about to swipe the row instead.
@@ -400,11 +412,24 @@ function useTouch(listRef: RefObject<HTMLOListElement | null>, close: () => void
 /** How far a panel is kept from the window's right edge, scrolling the row if it must. */
 const PANEL_MARGIN = 16;
 
+/** How round a panel's top corners are, where they're clear of its tab. */
+const PANEL_CORNER = 10;
+
 /**
- * Where a panel under the part you're in goes: from where its title shows,
- * as wide as the part from there, but no wider than the window leaves room for.
+ * Where a panel goes. Under the part you're in, it starts from where its
+ * title shows, as wide as the part from there, but no wider than the window
+ * leaves room for. Then, under any part, if it'd reach past the end of the
+ * row and the window's edge both, making the row wider just to show it, it
+ * slides left, its tab moving in from its left edge, as far as to its right
+ * edge for the last part. Where it's slid clear of the tab, its top corner
+ * is rounded.
  */
 function placePanel(scroller: HTMLElement) {
+  placeCurrentPanel(scroller);
+  slidePanel(scroller);
+}
+
+function placeCurrentPanel(scroller: HTMLElement) {
   const part = scroller.querySelector<HTMLElement>('.story-map-part.is-current');
   if (!part) {
     return;
@@ -419,6 +444,28 @@ function placePanel(scroller: HTMLElement) {
   const width = Math.min(partBox.width + 14 - shift, visibleRight - title.left);
   part.style.setProperty('--panel-left', `${shift}px`);
   part.style.setProperty('--panel-min-width', `${width}px`);
+}
+
+function slidePanel(scroller: HTMLElement) {
+  const panel = scroller.querySelector<HTMLElement>('.story-map-panel');
+  if (!panel) {
+    return;
+  }
+
+  // Where it'd be, unslid.
+  panel.style.setProperty('--panel-shift', '0px');
+  const box = panel.getBoundingClientRect();
+  const tab = panel.parentElement!.getBoundingClientRect();
+  const rowEnd = scroller.querySelector('.story-map-parts')!.getBoundingClientRect().right;
+  const visibleRight = scroller.getBoundingClientRect().left + scroller.clientWidth - PANEL_MARGIN;
+
+  // Slid back to whichever is further right, the row's end or the window's edge, but not past its tab.
+  const limit = Math.max(rowEnd, visibleRight);
+  const shift = Math.min(Math.max(0, box.right - limit), Math.max(0, box.right - tab.right));
+
+  panel.style.setProperty('--panel-shift', `${shift}px`);
+  panel.style.setProperty('--panel-corner-start', `${Math.min(PANEL_CORNER, shift)}px`);
+  panel.style.setProperty('--panel-corner-end', `${Math.min(PANEL_CORNER, box.right - shift - tab.right)}px`);
 }
 
 /** How far the page scrolls, in pixels, before the row goes back to where it rests. */

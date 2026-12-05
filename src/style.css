@@ -1490,10 +1490,10 @@ body {
     -200px 0 0 1px var(--page-background);
 }
 /* Open onto a panel, the pill's bottom is open, so the title's is too. */
-.story-map-part.is-current:has(> .story-map-panel) > .story-map-pill::before {
+.story-map-part.is-current.has-panel > .story-map-pill::before {
   border-radius: var(--pill-radius) 0 0 0;
 }
-.story-map-part.is-current[data-held]:has(> .story-map-panel) > .story-map-pill::before {
+.story-map-part.is-current[data-held].has-panel > .story-map-pill::before {
   box-shadow:
     inset 1.5px 0 0 var(--pill-line),
     -100px 0 0 1px var(--page-background),
@@ -1509,15 +1509,20 @@ body {
    its page: the pill's sides run straight down a little way, clear of the
    parts beside it, then on into the panel's, its bottom left open. The panel
    lines up with the pill's left side, and reaches past its right far enough
-   to round that corner. The pointer can move down onto it. */
-.story-map-part:has(> .story-map-panel)::before {
+   to round that corner; near the row's end, it slides left (--panel-shift,
+   set in StoryMap.tsx), rounding the corner it's slid clear of. The pointer
+   can move down onto it. */
+.story-map-part.has-panel::before {
+  /* Straight to its open shape: fading from a closed pill's fill and growing to its full height,
+     it would show its bottom edge across the top of the neck below it for a few frames. */
+  transition: none;
   border-radius: var(--pill-radius) var(--pill-radius) 0 0;
   box-shadow:
     inset 1.5px 0 0 var(--pill-line),
     inset -1.5px 0 0 var(--pill-line),
     inset 0 1.5px 0 var(--pill-line);
 }
-.story-map-part:has(> .story-map-panel)::after {
+.story-map-part.has-panel::after {
   content: '';
   position: absolute;
   top: 100%;
@@ -1526,14 +1531,18 @@ body {
   z-index: 6;
   height: calc(var(--map-neck) + 1.5px);
   background: var(--page-background);
+  /* Its sides, then a strip just below it, between them: covering the panel's top line only
+     exactly, browsers that round the two to different device pixels (Firefox on Android) left a
+     sliver of it showing. Clear of the sides, the panel's own shows through where they line up. */
   box-shadow:
     inset 1.5px 0 0 var(--pill-line),
-    inset -1.5px 0 0 var(--pill-line);
+    inset -1.5px 0 0 var(--pill-line),
+    0 3.5px 0 -1.5px var(--page-background);
 }
 .story-map-panel {
   position: absolute;
   top: calc(100% + var(--map-neck));
-  left: var(--panel-left, 0px);
+  left: calc(var(--panel-left, 0px) - var(--panel-shift, 0px));
   z-index: 5;
   display: flex;
   flex-direction: column;
@@ -1543,7 +1552,7 @@ body {
   width: max-content;
   max-width: min(360px, calc(100vw - 48px));
   padding: 8px 12px 10px;
-  border-radius: 0 10px 10px 10px;
+  border-radius: var(--panel-corner-start, 0px) var(--panel-corner-end, 10px) 10px 10px;
   background: var(--page-background);
   box-shadow:
     inset 0 0 0 1.5px var(--pill-line),
