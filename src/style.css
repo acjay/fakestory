@@ -1601,6 +1601,9 @@ body {
    set in StoryMap.tsx), rounding the corner it's slid clear of. The pointer
    can move down onto it. */
 .story-map-part.has-panel::before {
+  /* Straight to its open shape: fading from a closed pill's fill and growing to its full height,
+     it would show its bottom edge across the top of the neck below it for a few frames. */
+  transition: none;
   border-radius: var(--pill-radius) var(--pill-radius) 0 0;
   box-shadow:
     inset 1.5px 0 0 var(--pill-line),
