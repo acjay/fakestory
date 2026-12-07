@@ -7,7 +7,7 @@
 
 import { useSyncExternalStore } from 'react';
 
-/** Where the choice is kept: "off", or nothing for on. */
+/** Where the choice is kept: "off", or nothing for on. public/preferences.js reads the same key. */
 export const BACKGROUND_STORAGE_KEY = 'fakestory-background';
 
 const listeners = new Set<() => void>();
@@ -45,6 +45,14 @@ export function setBackground(on: boolean) {
 
 function apply(on: boolean) {
   isOn = on;
+
+  // Marked on <html> too, as public/preferences.js marks it before the page is drawn: the
+  // built pages have the background in them, and the stylesheet hides it there if it's off.
+  if (on) {
+    delete document.documentElement.dataset.background;
+  } else {
+    document.documentElement.dataset.background = 'off';
+  }
   listeners.forEach((listener) => listener());
 }
 

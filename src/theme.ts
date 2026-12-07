@@ -2,7 +2,7 @@
  * Light or dark: the system's, or the reader's choice from the controls
  * menu, remembered in the browser. A choice is set as `data-theme` on <html>,
  * which the stylesheets follow (see scripts/postcss-theme-choice.ts);
- * public/theme.js applies a remembered one before the page is drawn.
+ * public/preferences.js applies a remembered one before the page is drawn.
  */
 
 import { useSyncExternalStore } from 'react';
@@ -15,7 +15,7 @@ export const THEMES: { value: Theme; label: string }[] = [
   { value: 'dark', label: 'Dark' },
 ];
 
-/** Where the choice is kept; public/theme.js reads the same key. */
+/** Where the choice is kept; public/preferences.js reads the same key. */
 export const THEME_STORAGE_KEY = 'fakestory-theme';
 
 const listeners = new Set<() => void>();
