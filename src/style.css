@@ -1670,12 +1670,14 @@ body {
   pointer-events: none;
 }
 /* Kept on behind the other pages (see background.ts): fixed in the middle of the window, at the
-   size it is on the opening page, and fainter, as text runs over it everywhere, not just a title. */
+   size it is on the opening page, and fainter and a little out of focus, as text runs over it
+   everywhere, not just a title, so it stays well behind what's being read. */
 .splash.is-site-background {
   position: fixed;
   z-index: -1;
   top: 50%;
-  opacity: 0.3;
+  opacity: 0.2;
+  filter: blur(2.5px);
 }
 .splash-strand {
   stroke: #7d8a82;
