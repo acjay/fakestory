@@ -4,7 +4,7 @@
 
 If, like me, you love music and you need to know the *why’s* behind everything, maybe you have wondered:
 
-- Where does our system of major and minor system come from?
+- Where does our system of major and minor keys come from?
 - How did we end up with a system of 7 named notes, with “accidental” notes between some of them?
 
 I have a story for you, to help answer these questions, and many more.
@@ -15,7 +15,7 @@ Welcome to The Fake Story of Music, a project exploring why our music system is 
 
 Did it have to be this way? This project is my attempt to put everything I have learned about this topic into a digestible narrative.
 
-This is not a formal history how the development of music *actually* happened, which was way more complex and nonlinear. It may even unknowable. History is an incomplete record of snapshots of people’s thinking. But on some level, I don’t think this makes my story *wrong*. My goal is to help make sense of why we converged on the system we have, not to produce a rigorous work of history. As they say, “the map is not the territory”.[^25a664f4] This is a map.
+This is not a formal history of how the development of music *actually* happened, which was way more complex and nonlinear. It may even be unknowable. History is an incomplete record of snapshots of people’s thinking. But on some level, I don’t think this makes my story *wrong*. My goal is to help make sense of why we converged on the system we have, not to produce a rigorous work of history. As they say, “the map is not the territory”.[^25a664f4] This is a map.
 
 [^25a664f4]: Maps omit and simplify the infinite complexity of the real world into the details that are important for specific situations. They can be very useful, even if they’re wildly inaccurate.
 
@@ -30,13 +30,13 @@ The part of this that’s “fake” is the linearity of it. But the underlying 
 
 ### What kind of music are we talking
 
-Music is a lot of things and it’s different around the world, so we should be clear on what type of music we’re discussing. The Fake Story of Music is explores the underpinnings of mainstream Western-style music, with its 12-tone pitch system and major / minor tonality. 
+Music is a lot of things and it’s different around the world, so we should be clear on what type of music we’re discussing. The Fake Story of Music explores the underpinnings of mainstream Western-style music, with its 12-tone pitch system and major / minor tonality. 
 
 Please don’t read too much into the word “Western” here. It is just a placeholder. Our music didn’t fully originate in the West and it’s certainly not owned by the West. And by “mainstream”, I mean the conventions of the music popular today from the Baroque era through contemporary genres.
 
 I know enough about music history to know there has *never* been a time when composers limited themselves to the major / minor paradigm. But it seems to me that the vast majority of music that is listened to by Western audiences does, and this holds across a huge range of genres. This series seeks to explain, or justify, that convergence.
 
-The key distinguishing feature of Western music is its focus on harmony, which is the effect produced by tones of different pitches happening at the same time and the progression between different configurations of pitches. Typically, there’s at least one identifiable melody coexisting with the harmonic progression.
+The key distinguishing feature of Western music is its focus on harmony, which is the effect produced by tones of different pitches happening at the same time. Typically, there’s at least one identifiable melody coexisting with supporting tones, creating a harmonic progression.
 
 ### Where we’re going
 
@@ -44,7 +44,7 @@ The goal of this series is to build a mental model for our musical system, brick
 
 I believe that our system emerged due to the objective realities of acoustics and perception of sound, combined with the pull towards systems that balance *creative potential* with *manageable complexity*—for composers, listeners, and instrument designers. These factors acted as an “invisible hand”, guiding the evolution of our musical system. The result is a beautiful and adaptable system.
 
-There’s so much more that could be written about every topic I’ll touch on, but I have tried introduce a new concept only when I think it adds substantially to the understandability of the story. In the footnotes and Further Reading, I have left breadcrumbs for further exploration. This hopefully keeps us on track through a narrative that is already very complicated.
+There’s so much more that could be written about every topic I’ll touch on, but I have tried to introduce each new concept only when I think it adds substantially to the understandability of the story. In the footnotes and Further Reading, I have left breadcrumbs for further exploration. This hopefully keeps us on track through a narrative that is already very complicated.
 
 ### Assumptions and scope
 
@@ -87,9 +87,9 @@ E.g.
 - scale - English
 - leitmotif - German
 
-As music changes, so do definitions of concepts. Because of this, the meaning of a term may depend on the context in which it is being used, and it important to understand all of the meanings
+As music changes, so do definitions of concepts. Because of this, the meaning of a term may depend on the context in which it is being used, and it is important to understand all of the meanings
 
-Sometimes, we're kind of stuck with antiquated conventions. In these situations, I think it's best to neither accept those conventions uncritcally nor completely reject them. 
+Sometimes, we're kind of stuck with antiquated conventions. In these situations, I think it's best to neither accept those conventions uncritically nor completely reject them. 
 
 Instead, I think it's useful to understand where the convention came from, and if I have a preferred way of looking at it, be able to map between the common way and my preferred way. You will see this in the ways in which I introduce my own notation to explore a concept, and then connect it with standard terminology when I think we've built the full background.
 
@@ -125,7 +125,7 @@ For instance, a harmonic tone with a fundamental frequency of 100Hz will have ov
 
 ### Harmonic tone demo
 
-The particular mix of partials is one of main things that differentiates the sound qualities of instruments playing the same note, which is known as *timbre*. Use the demo to experiment with using various numbers of partials. Try keeping the fundamental frequency fixed while adding more partials. In the context of this demo, you may be able to hear the partials separately as you add and subtract them, but generally, our brains tend to fuse all of the partials into one tone.
+The particular mix of partials is one of the main things that differentiates the sound qualities of instruments playing the same note, which is known as *timbre*. Use the demo to experiment with using various numbers of partials. Try keeping the fundamental frequency fixed while adding more partials. In the context of this demo, you may be able to hear the partials separately as you add and subtract them, but generally, our brains tend to fuse all of the partials into one tone.
 
 **Demo:** [harmonic-tone](https://fakestory.alanjay1.workers.dev/demos/harmonic-tone/) (harmonic-tone)
 
@@ -141,7 +141,7 @@ Woodwind, brass, and string instruments naturally produce harmonic tones, as doe
 
 ### Sonic compatibility
 
-The basis of harmony is that some combinations of tones sound better than other combinations, and there are principles that determine compabibility. Tones that sound good together are called *consonant*, and those that don’t are *dissonant*. Generally, consonant combinations of tones tend to have strong overlap of their partials. For harmonic tones, the overlap is greatest when the fundamental frequencies of the tones are close to ratios with small, whole numbers. This is because the partials of each tone are related to their fundamental frequencies by whole numbers.
+The basis of harmony is that some combinations of tones sound better than other combinations, and there are principles that determine compatibility. Tones that sound good together are called *consonant*, and those that don’t are *dissonant*. Generally, consonant combinations of tones tend to have strong overlap of their partials. For harmonic tones, the overlap is greatest when the fundamental frequencies of the tones are close to ratios with small, whole numbers. This is because the partials of each tone are related to their fundamental frequencies by whole numbers.
 
 **Demo:** [harmonic-compatibility](https://fakestory.alanjay1.workers.dev/demos/harmonic-compatibility) (harmonic-compatibility)
 
@@ -172,9 +172,9 @@ If you count all of the keys, you get a 12-note scale, called the chromatic scal
 
 **Demo:** [The chromatic scale](https://fakestory.alanjay1.workers.dev/demos/keyboard/?scale=chromatic&title=The%20chromatic%20scale) (keyboard: `scale=chromatic`)
 
-Modern music uses both of these scales *at the same time*. Most songs are heavily based on the diatonic scale, but use the additional 5 notes from chromatic scale to make pieces more interesting, which is known as *chromaticism*. In diatonic music, the use of non-diatonic notes requires justification. If you take a music theory class, you learn a bunch of these techniques. 
+Modern music uses both of these scales *at the same time*. Most songs are heavily based on the diatonic scale, but use the additional 5 notes from the chromatic scale to make pieces more interesting, which is known as *chromaticism*. In diatonic music, the use of non-diatonic notes requires justification. If you take a music theory class, you learn a bunch of these techniques. 
 
-Now, forget you saw that keyboard. I showed it to anchor where we’re going, but we’re going build up to it from the very basics.
+Now, forget you saw that keyboard. I showed it to anchor where we’re going, but we’re going to build up to it from the very basics.
 
 ### Building a scale
 
@@ -188,13 +188,13 @@ Instead of using our traditional note naming system, for this section, I'm going
 
 ### The octave
 
-For the purpose of this project, all of the scales we will consider fit within the space between two notes related a 2:1 ratio.
+For the purpose of this project, all of the scales we will consider fit within the space between two notes related by a 2:1 ratio.
 
 Every note has a fundamental frequency. We’re going to start our journey with a single note at <dynamic-content expr="base tone">200Hz</dynamic-content>, which I’m going to call $\alpha_1$.
 
 **Demo:** [Our base tone](https://fakestory.alanjay1.workers.dev/demos/note-buttons/?buttons=%CE%B11&title=Our%20base%20tone) (note-buttons: `buttons=α1`)
 
-If you double α1’s frequency to <dynamic-content expr="base tone + octave">400Hz</dynamic-content>, you get a new note that sounds almost exactly alike, just “higher”. We say the new note is an [*octave*](https://fakestory.music/terminology/octave) above the first one. We’ll call it $\alpha_2$.
+If you double α1’s frequency to <dynamic-content expr="base tone + octave">400Hz</dynamic-content>, you get a new note that sounds almost exactly the same, just “higher”. We say the new note is an [*octave*](https://fakestory.music/terminology/octave) above the first one. We’ll call it $\alpha_2$.
 
 **Demo:** [An octave up](https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B11,%CE%B12&scale=hertz&ring=%CE%B12&title=An%20octave%20up) (number-line: `notes=α1,α2`, `scale=hertz`, `ring=α2`)
 
@@ -204,11 +204,11 @@ If you divide its frequency in half, you get a new note at <dynamic-content expr
 
 In music, we consider notes an octave apart to be basically interchangeable, especially from the standpoint of harmony. This idea is called *octave equivalence*.
 
-<dynamic-content expr="base tone">200Hz</dynamic-content> will be the base frequency of our scales, with all other pitches defined relative to that. The choice of <dynamic-content expr="base tone">200Hz</dynamic-content> for $\alpha_1$ is completely arbitrary. Everything you’ll read going forward works the exact same with the choice of a different base frequency. To demonstrate this in a concrete way, if you change the base frequency in any of the demos, everything in the text and all of the sound in the demos will adjust.
+<dynamic-content expr="base tone">200Hz</dynamic-content> will be the base frequency of our scales, with all other pitches defined relative to that. The choice of <dynamic-content expr="base tone">200Hz</dynamic-content> for $\alpha_1$ is completely arbitrary. Everything you’ll read going forward works the exact same way with a different base frequency. To demonstrate this in a concrete way, if you change the base frequency in the controls menu, everything in the text and all of the sound in the demos will adjust.
 
 ### Our “happy interval”
 
-We know that two notes sound nice together when they have a lot of overlap in their overtones[^c9d383e2], which happens when notes two notes have fundamental frequencies related by a simple ratio. Besides notes of the same pitch, which have a frequency ratio of 1:1 and notes separated by octaves, which are related by powers of 2, the next best thing you can do in terms of overlap is a frequency ratio of 3:2. I’ll call this our “happy interval[^29194d82]”.  We will eventually abandon this for the more familiar terminology, but stick with me.
+We know that two notes sound nice together when they have a lot of overlap in their overtones[^c9d383e2], which happens when two notes have fundamental frequencies related by a simple ratio. Besides notes of the same pitch, which have a frequency ratio of 1:1 and notes separated by octaves, which are related by powers of 2, the next best thing you can do in terms of overlap is a frequency ratio of 3:2. I’ll call this our “happy interval[^29194d82]”.  We will eventually abandon this for the more familiar terminology, but stick with me.
 
 [^c9d383e2]: I'm not going to cover the concepts of overtones and harmonics. I've seen lots of good explainers on this, Ave I don't think I have a unique take on it. Hopefully, you can trust me that simple ratios make notes sound good together. Todo: include links to good explainers, ideally, with demos. 
 [^29194d82]: You might recognize this as a perfect fifth. But I’m avoiding using terminology until it makes sense. I don’t want to talk about a “fifth” pitch until we have 4 that come before it. So let’s not get ahead of ourselves.<br><br>(I made an exception for “octave”, which refers to 8 pitches. It was too difficult to work around.)<br><br>Lastly, don’t take “happy” literally, from an emotional perspective. It is just a shorthand word for the fact that this interval sounds correct and stable.
@@ -223,7 +223,7 @@ Also notice that $\beta_2$ is twice the frequency of $\beta_1$. It is an octave 
 
 ### Hertz and cents
 
-At this point, we’re going to switch from thinking about pitch frequency, in Hz, to thinking about pitch distance, in a musical unit called *cents*. Multiplying a frequency by 2 is the same a pitch distance of adding 1200 cents to the first note. Dividing a frequency by 2 is the same as subtracting 1200 cents from the first note. In other words, we say that an octave is 1200 cents wide.
+At this point, we’re going to switch from thinking about pitch frequency, in Hz, to thinking about pitch distance, in a musical unit called *cents*. Multiplying a frequency by 2 is the same as adding 1200 cents to the first note. Dividing a frequency by 2 is the same as subtracting 1200 cents from the first note. In other words, we say that an octave is 1200 cents wide.
 
 I’ll spare you the math, but going up in pitch by our happy interval of a 3/2 ratio is the same as adding 702 cents. Here are some of the notes we’ve been talking about, shown by their distances from α1, in cents.
 
@@ -235,13 +235,13 @@ Also notice that when we view things in the cents scale, every octave is the sam
 
 ### 3’s a crowd
 
-It’s pretty limiting to have a two-note system, so we want to create some more notes to play with[^03a40baa]. If we can add 702 cents to get a β from a α, why not see what happens when we apply the same to β? We’ll add another 702 cents from β1 to get a new note that is 1404 cents from α1. This note is above α2 (which is at 1200), so we’re going to call it γ2. We’re trying to live within our home octave though, so we subtract an octave (1200 cents) to get the note an octave below γ2. Now we’ve got γ1 at 204 cents above α1.
+It’s pretty limiting to have a two-note system, so we want to create some more notes to play with[^03a40baa]. If we can add 702 cents to get a β from an α, why not see what happens when we apply the same to β? We’ll add another 702 cents from β1 to get a new note that is 1404 cents from α1. This note is above α2 (which is at 1200), so we’re going to call it γ2. We’re trying to live within our home octave though, so we subtract an octave (1200 cents) to get the note an octave below γ2. Now we’ve got γ1 at 204 cents above α1.
 
 [^03a40baa]: In actual music history, there is a lot of convergence on the “happy interval” as the way to get the 2nd pitch in a scale. From there, many different decisions have been made from where to go to get the 3rd pitch, and so on. In the fake story, we’re going to follow a process that was one of many ideas, before it became the standard.
 
 **Demo:** [3’s a crowd](https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B11%7C%CE%B12,home%7C%CE%B21%7C%CE%B32%7C%CE%B31&captions=Start%20with%20%CE%B11.%7CAdd%20%CE%B12%20an%20octave%20(1200%20cents)%20above%20%CE%B11%20to%20define%20our%20home%20octave.%7CAdd%20%CE%B21%20702%20cents%20above%20%CE%B11.%7CAdd%20%CE%B3%20702%20cents%20above%20%CE%B21.%20Name%20it%20%CE%B32,%20because%20it%20is%20above%20%CE%B12.%7CAdd%20%CE%B31%20an%20octave%20(1200%20cents)%20below%20%CE%B32.&title=3%E2%80%99s%20a%20crowd) (number-line: `notes=α1|α2,home|β1|γ2|γ1`, `captions=Start with α1.|Add α2 an octave (1200 cents) above α1 to define our home octave.|Add β1 702 cents above α1.|Add γ 702 cents above β1. Name it γ2, because it is above α2.|Add γ1 an octave (1200 cents) below γ2.`)
 
-To touch base with what’s happening in frequency, adding 702 cents twice and then subtracting 1200 cents is the same as multiplying the first frequency by 3/2 twice and then dividing by 2. This results in frequency ratio of 9/8, putting γ1 at 225Hz.
+To touch base with what’s happening in frequency, adding 702 cents twice and then subtracting 1200 cents is the same as multiplying the first frequency by 3/2 twice and then dividing by 2. This results in a frequency ratio of 9/8, putting γ1 at 225Hz.
 
 Now we’ve got 3 notes in our home octave:
 
@@ -263,11 +263,11 @@ Or, we order them by frequency / cents from the base note, instead of the order 
 
 ### Introducing: the octave circle
 
-Instead of showing our notes repeating along number lines across octaves, it is useful to arrange our notes in a circle on a single generic octave. With octave equivalence, we don’t actually need all of these copies of the same note. This gives us a more compact representation of our collection of notes, since the relationships between notes repeats every octave. The idea of identifying notes independently from octaves is called *pitch class*.
+Instead of showing our notes repeating along number lines across octaves, it is useful to arrange our notes in a circle on a single generic octave. With octave equivalence, we don’t actually need all of these copies of the same note. This gives us a more compact representation of our collection of notes, since the relationships between notes repeat every octave. The idea of identifying notes independently from octaves is called *pitch class*.
 
 **Demo:** [line-to-circle](https://fakestory.music/demos/line-to-circle/) (line-to-circle)
 
-The main quirk to keep in mind for the octave circle is that it is a little more abstract. Without specifying an octave, we don’t know what version of a pitch class to play. For the purposes of our demos, we’ll default to playing pitches in the home octave, between <dynamic-content expr="base tone">200Hz</dynamic-content> and <dynamic-content expr="base tone + octave">400Hz</dynamic-content>, but you can use the controls in the menu bar to play in other octaves, which is useful for playing with melodies.
+The main quirk to keep in mind for the octave circle is that it is a little more abstract. Without specifying an octave, we don’t know what version of a pitch class to play. For the purposes of our demos, we’ll default to playing pitches in the home octave, between <dynamic-content expr="base tone">200Hz</dynamic-content> and <dynamic-content expr="base tone + octave">400Hz</dynamic-content>, but you can use the controls in the demo menu bar to play in other octaves. That is useful for playing with melodies.
 
 **Demo:** [α, β and γ on the octave circle](https://fakestory.music/demos/scale-generator/?size=3&fixed=1&title=%CE%B1,%20%CE%B2%20and%20%CE%B3%20on%20the%20octave%20circle) (scale-generator: `size=3`, `fixed=1`)
 
@@ -286,12 +286,12 @@ I want to pause here to point out a few things:
 - When you order these notes in frequency, the best sounding notes *aren’t* the closest together in frequency. β notes sound great with α notes. But γ notes don’t sound as good with α notes, even though they’re only separated by 200 cents. ***What makes two notes sound good together is when their frequency ratio is a simple fraction*** (e.g. the numerator plus the denominator is small), **not** ***whether they are close together***. 3/2 is simpler than 9/8.
 
   **Demo:** [Two-note harmonies](https://fakestory.alanjay1.workers.dev/demos/note-buttons/?buttons=%CE%B11,%CE%B31%7C%CE%B11,%CE%B21&title=Two-note%20harmonies) (note-buttons: `buttons=α1,γ1|α1,β1`)
-- Our spacing is a little wacky. we’ve got spacings of 204 cents, 498 cents and 498 cents. the spacing between γ1 and β1 is more than twice the spacing between α1 and γ1. That means if we make melodies with these 3 notes, we’re going to sound like we’re making uneven steps.
+- Our spacing is a little wacky. We’ve got spacings of 204 cents, 498 cents and 498 cents. The spacing between γ1 and β1 is more than twice the spacing between α1 and γ1. That means if we make melodies with these 3 notes, we’re going to sound like we’re making uneven steps.
 
 To restate a crucial fact, we have two different orderings of notes to keep in mind at the same time:
 
 1. The ordering of the notes by frequency, once they are normalized to our home octave, between α1 and α2.
-2. The ordering of how many steps of our process of stacking happy intervals, which is a measure of how closely related each note is to the original note, α1.
+2. The ordering of how many steps of our process of stacking happy intervals it took to generate each note, which is a measure of how closely related each note is to the original note, α1.
 
 ### The quest for even spacing
 
@@ -312,7 +312,7 @@ For the first time since we only had two notes, we have a roughly equal division
 
 ### The pentatonic scale
 
-This five pitch collection is very special in music. It is called the *pentatonic* (5-tone) *scale*. It’s very familiar to people who play lead guitar, it appears in music from many different cultures. You can do *a lot* melodically with a pentatonic scale.
+This five pitch collection is very special in music. It is called the *pentatonic* (5-tone) *scale*. It’s very familiar to people who play lead guitar, and it appears in music from many different cultures. You can do *a lot* melodically with a pentatonic scale.
 
 The other nice thing about the pentatonic scale is that if you play any two notes together, they sound pretty good, especially if they aren’t separated by one of the small 204 cent gaps. In this demo, you can hear every possible combo, and as you can see, you can’t really go wrong.
 
@@ -336,7 +336,7 @@ This representation shows that scales divide up an octave, emphasizing that no n
 
 [^34524cf5]: In tonal music, we’re accustomed to having a tonic note, which serves as the starting point of the scale. In my understanding of the older Western style of modal music, there was one extended scale (or multiple overlapping scales) and individual pieces were written in modes, which had a reciting tone and a final tone.
 
-α1 has been special to us in this discussion because it’s our starting note for generating all the rest of the notes. But, musically speaking, it’s that not important[^f023d11d]. We’ll see later on that there are reasons other notes could stand out as our focal points.
+α1 has been special to us in this discussion because it’s our starting note for generating all the rest of the notes. But, musically speaking, it’s not that important[^f023d11d]. We’ll see later on that there are reasons other notes could stand out as our focal points.
 
 [^f023d11d]: Imagine you have a harp designed with strings that are tuned to the pentatonic scale across a few octaves. You might choose to start and end a piece you’re composing on any of the strings. The person who designed the instrument started with a base note, but that’s not necessarily something that the composers and performers care about.
 
@@ -344,7 +344,7 @@ From this pentatonic scale type, we could build a specific pentatonic scale by s
 
 **Demo:** [Same starting pitch, different scale](https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=5&modes=1&pinned=1&title=Same%20starting%20pitch%2C%20different%20scale) (scale-generator: `size=5`, `modes=1`, `pinned=1`)
 
-Varying the choice of starting note for a scale defines different *modes* of the scale type, and we’ll come back to modes in a later section. But you can see how each mode has a different vibe. But the scale, in theory can start on any note and go upward or downward any number of steps, as long as the intervals are taken in order. Put another way, what defines a scale to us is the sequence of *spacings* between the pitches, which add up to 1200 cents.
+Varying the choice of starting note for a scale defines different *modes* of the scale type, and we’ll come back to modes in a later section. But you can see how each mode has a different vibe. But the scale, in theory, can start on any note and go upward or downward any number of steps, as long as the intervals are taken in order. Put another way, what defines a scale to us is the sequence of *spacings* between the pitches, which add up to 1200 cents.
 
 ### Onwards to 7 tones
 
@@ -356,7 +356,7 @@ This set of intervals is called the *diatonic scale*. You have surely noticed th
 
 [^1f82b33b]: This scale is known as the *Lydian mode* of the diatonic scale. Most musicians learn about this much later than the major scale (Ionian mode) and minor scale (Aeolian mode). But in this Fake Story, as well as actual history, Lydian comes first. We’ll discuss later how the major scale came to supercede it.
 
-Notice that this is a somewhat less evenly divided than the pentatonic. We’ve got two gap sizes: 90 and 204 cents. These are often called the *semitone (*or *half step*) and *whole tone* (or *whole step*).
+Notice that this is somewhat less evenly divided than the pentatonic. We’ve got two gap sizes: 90 and 204 cents. These are often called the *semitone (*or *half step*) and *whole tone* (or *whole step*).
 
 This 7-note scale has many of the same advantages of the pentatonic scale. It’s more difficult to work with, in that it’s easier to do things that sound bad. Adjacent notes in the diatonic scale sound dissonant together. But the diatonic scale lets people compose more complex music and use 3- and 4-note harmonies. We’ll get back to that in a bit.
 
@@ -368,7 +368,7 @@ Also, we can finally justify some familiar terminology for our happy interval. I
 
 **Demo:** [Diatonic fifths](https://fakestory.alanjay1.workers.dev/demos/interval-lines/?title=Diatonic%20fifths) (interval-lines)
 
-To summarize, we use this Pythagorean method to generate our diatonic scale, we call the happy interval a “fifth” because of the distance between the notes once we have 7 tones in our scale. 
+To summarize, we use this Pythagorean method to generate our diatonic scale, and we call the happy interval a “fifth” because of the distance between the notes once we have 7 tones in our scale. 
 
 The final note we created was η1 at 612 cents, which is 584 below to α2. But since our scale is stopping on η, α will always be the next note and is considered its fifth. Because it is a smaller interval than a perfect fifth, it is called a diminished fifth. As a harmony, the diminished fifth sounds significantly less pleasant than the perfect fifth.
 
@@ -378,7 +378,7 @@ Instead of ordering the notes as they appear in the octave, we can arrange them 
 
 **Demo:** [The diatonic circle of fifths](https://fakestory.alanjay1.workers.dev/demos/circle-of-fifths/?title=The%20diatonic%20circle%20of%20fifths) (circle-of-fifths)
 
-I dropped the circle so that we don’t confuse this with the octave circle. In this representation, there are no spaces between the notes where more notes could fit, just these 7 notes.
+In the demo, I dropped the circle so that we don’t confuse this with the octave circle. In this representation, there are no spaces between the notes where more notes could fit, just these 7 notes.
 
 ### Uneveness: a feature, not a bug
 
@@ -408,13 +408,13 @@ Shown horizontally, here’s where we have ended up.
 
 **Demo:** [More evenness](https://fakestory.alanjay1.workers.dev/demos/number-line/?fifths=12&gaps=1&title=More%20evenness) (number-line: `fifths=12`, `gaps=1`)
 
-Wow, so now our gap sizes are only 90 and 114 cents. That *almost* completely equal! A 12-tone scale with roughly equal spacing is what we call the *chromatic scale*, and it’s the basis of Western music for the past few hundred years. This is where we get 12 keys per octave on the piano.
+Wow, so now our gap sizes are only 90 and 114 cents. That’s *almost* completely equal! A 12-tone scale with roughly equal spacing is what we call the *chromatic scale*, and it’s the basis of Western music for the past few hundred years. This is where we get 12 keys per octave on the piano.
 
 The basic unit of the chromatic scale is the semitone, which represents one step in the chromatic scale, ignoring for now the fact that the semitones are not uniform in size.
 
 ### The chromatic circle of fifths
 
-If we terminate the process of Pythagorean tuning at 12 steps, we get the familiar circle of fifths (it will look more familiar later on, when we start using the standard note names).
+If we terminate the process of Pythagorean tuning after generating 12 notes, we get the familiar circle of fifths (it will look more familiar later on, when we start using the standard note names).
 
 **Demo:** [The circle of fifths](https://fakestory.alanjay1.workers.dev/demos/circle-of-fifths/?size=12&title=The%20circle%20of%20fifths) (circle-of-fifths: `size=12`)
 
@@ -424,7 +424,7 @@ Note again that the final gap is smaller than the others[^b5c69ad9].
 
 **Demo:** [The chromatic fifths](https://fakestory.music/demos/note-buttons/?label=cents&buttons=%CE%B11,%CE%B21|%CE%B81,%CE%B91|%CE%B31,%CE%B41|%CE%BA1,%CE%BB1|%CE%B51,%CE%B61|%CE%BC1,%CE%B12|%CE%B71,%CE%B82|%CE%B21,%CE%B32|%CE%B91,%CE%BA2|%CE%B41,%CE%B52|%CE%BB1,%CE%BC2|%CE%B61,%CE%B72&title=The%20chromatic%20fifths) (note-buttons: `label=cents`, `buttons=α1,β1|θ1,ι1|γ1,δ1|κ1,λ1|ε1,ζ1|μ1,α2|η1,θ2|β1,γ2|ι1,κ2|δ1,ε2|λ1,μ2|ζ1,η2`)
 
-People do compose music using the full chromatic scale[^685d73fd], without reservations, but not that often. It is complex and cumbersome to deal write music that treats all 12 tones as equals, at all times. In practice, it is much more common to use more manageable scales[^efe28878], like the diatonic or pentatonic scales, at any one time. The idea of *key* in music is effectively the selection of a smaller scale out of the chromatic scale for a song or section of a song. I would argue that for most music, the chromatic scale is better thought of as a gamut than a proper scale.
+People do compose music using the full chromatic scale[^685d73fd], without reservations, but not that often. It is complex and cumbersome to write music that treats all 12 tones as equals, at all times. In practice, it is much more common to use more manageable scales[^efe28878], like the diatonic or pentatonic scales, at any one time. The idea of *key* in music is effectively the selection of a smaller scale out of the chromatic scale for a song or section of a song. I would argue that for most music, the chromatic scale is better thought of as a gamut than a proper scale.
 
 [^685d73fd]: There’s an interesting point to be made that composers have always been interested in the full 12-tone scale, before and after the advent of tonality.
 [^efe28878]: Many different cultures independently developed the pentatonic and diatonic scales. It’s extremely likely that [the chromatic scale was independently discovered many times](https://en.wikipedia.org/wiki/Chromatic_scale#Non-Western_cultures), too. But the Western musical world is unique in incorporating the chromatic scale into the core of its musical theory, as the “parent” scale of many pentatonic and diatonic scales. Some non-expert research on my part indicates that there was a brief period where the chromatic scale had caught on (e.g. [the works of Carlo Gesualdo](https://en.wikipedia.org/wiki/Carlo_Gesualdo)), but major/minor tonality had not yet emerged. I believe major/minor tonality is what really made the chromatic scale stick.
@@ -479,7 +479,7 @@ We have redefined the diatonic scale as a specific way of dividing an octave int
 
 ### Transposition and modulation
 
-The ability to produce a variants of the diatonic scale on any of the chromatic scale notes unlocks *transposition*, which is the shifting of a song to a different starting note than it was originally written in. Maybe this is to move it to a better range for a vocalist, or to be easier to play on a particular instrument.
+The ability to produce variants of the diatonic scale on any of the chromatic scale notes unlocks *transposition*, which is the shifting of a song to a different starting note than it was originally written in. Maybe this is to move it to a better range for a vocalist, or to be easier to play on a particular instrument.
 
 The song Joy to the World hits every note in the diatonic scale. You can hear how it sounds when it is transposed to be played in a diatonic scale based on a different note than α.
 
@@ -495,7 +495,7 @@ But to my ear, the difference is still pretty subtle. To me, this is because our
 
 ### Beyond the chromatic scale
 
-Now that we’ve covered this process in exhaustive detail, here’s a demo that will let you play with generating Pythagorean scales using of any size, which will help us see why 12 tones is special. Notice at what points it feels like the circle is evenly divided. Play around with different scale sizes.
+Now that we’ve covered this process in exhaustive detail, here’s a demo that will let you play with generating Pythagorean scales of any size, which will help us see why 12 tones is special. Notice at what points it feels like the circle is evenly divided. Play around with different scale sizes.
 
 **Demo:** [The ever-tightening circle](https://fakestory.alanjay1.workers.dev/demos/scale-generator/?size=12&title=The%20ever-tightening%20circle) (scale-generator: `size=12`)
 
@@ -504,7 +504,7 @@ We can see here that stacking our perfect fifths gives us an ever more packed oc
 - the biggest gap size shrinks compared to the previous scale size, and 
 - there are only two different gap sizes. 
 
-After 12 tones, you have to go all the way to 17 to get to the next point of only having 2 gap sizes, but the improvement in the largest gap size is only 24 cents. We would have to go all the way to 29 tones to eliminate all 90 cent gaps. The 13th tone introduces an gap of 23 cents, but if we wanted every gap to be at most that size, we’d have to make it all the way up to 53 tones!
+After 12 tones, you have to go all the way to 17 to get to the next point of only having 2 gap sizes, but the improvement in the largest gap size is only 24 cents. We would have to go all the way to 29 tones to eliminate all 90 cent gaps. The 13th tone introduces a gap of 23 cents, but if we wanted every gap to be at most that size, we’d have to make it all the way up to 53 tones!
 
 We’re in ridiculous territory now. It would be really challenging to design instruments that can divide the octave into more than 12 notes. Although, as you might imagine, there are musicians who have experimented with larger scales.
 
@@ -1186,9 +1186,11 @@ The terms were then reused to describe intervals and scales, in somewhat differe
 
 ### Why is our musical notation system the way it is?
 
-Our musical notation system prioritizes being able to show diatonic music efficiently.
+Most of the music we listen to is mostly diatonic, and our musical notation system prioritizes being able to show diatonic music efficiently. The sharps and flats indicate where the notes are deviating from purely diatonic music.
 
 ### Why are there multiple intervals with the same size, like augmented fifth and minor sixth?
+
+We tend to name our notes using the diatonic scale’s naming conventions, whether or not the music is strictly diatonic. Between any two named notes, the convention is to count the number of letters the interval spans to determine the interval size, and then the number of chromatic steps determines the interval quality. Based on choices of tuning, these intervals may or may not be exactly the same.
 
 ### Why does our most familiar scale, the major scale, start on “C”?
 
@@ -1209,7 +1211,7 @@ There’s so much I had to omit to keep this project on track, which is worth fu
   - Consonance and dissonance
 - Music history
 
-  - Greek music - tetrachords, the genus system, the greter p
+  - Greek music - tetrachords, the genus system, the greater perfect system
   - Medieval church modes
   - The interplay between music theories and compositional practice
 - Music theory
