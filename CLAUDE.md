@@ -13,14 +13,6 @@ The shared workflow (below) refers to these.
 - **Serve a build:** `npx vite preview --outDir <dir> --port <port>`
 - **Format:** `npm run format` (Prettier). **Type-check:** `npx tsc --noEmit -p .` **Test:** `npx vitest run`
 
-## Code style
-
-In regular expressions, name capture groups (`(?<letter>[A-G])`) and read them by name; use `(?:…)` for groups that only group.
-
-- `replaceMatches` in `src/regex.ts` gives a `.replace` callback the groups by name.
-- Give a pattern that does real work examples of what it matches and doesn't, with `withExamples` (also in `src/regex.ts`), right where it's defined. `tests/regex-examples.test.ts` checks them all.
-- Tiny, obvious patterns (`/\s+/`, `/-/g`) don't need examples.
-
 ## Demos
 
 Every demo in `src/demos/registry.ts`, and every variant, has a `released` date (YYYY-MM-DD). The demo index's newest-first view (`/demos/?view=newest`) uses it; the author picks up new URLs to embed there.

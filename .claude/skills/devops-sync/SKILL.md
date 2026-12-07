@@ -1,9 +1,11 @@
 ---
 name: devops-sync
-description: Update this project's copy of the shared workflow and skills from the acjay/devops repository, or set a new project up with them, and open a pull request with the result. Use when asked to update or sync the shared workflow, after a change to acjay/devops, or when starting a new project.
+description: Update this project's copy of the shared workflow and skills from the acjay/devops repository, and open a pull request with the result. Use when asked to update or sync the shared workflow, or after a change to acjay/devops. To start a new project, use new-project instead.
 ---
 
 # Sync the shared workflow
+
+To set up a new project, follow `new-project` instead. It runs this sync as one of its steps.
 
 This project's `.claude/devops/WORKFLOW.md`, and its shared skills, are copies from [acjay/devops](https://github.com/acjay/devops). The list of shared skills is in `.claude/devops/skills.txt`.
 

@@ -1,4 +1,5 @@
 devops-sync
+new-project
 open-pr
 record-frames
 screenshot-sheet
