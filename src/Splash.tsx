@@ -18,7 +18,7 @@ import { prefersReducedMotion } from './motion';
 /** How often it's redrawn while drifting. */
 const FRAMES_PER_SECOND = 20;
 
-/** The splash behind the other pages, fixed in the window, if the reader has turned it on (see background.ts). */
+/** The splash behind the other pages, fixed in the window, unless the reader has turned it off (see background.ts). */
 export function SiteBackground() {
   const isOn = useBackground();
   // Its notes smaller than on the opening page, so they're specks behind the text rather than
