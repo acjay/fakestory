@@ -1676,7 +1676,7 @@ body {
   position: fixed;
   z-index: -1;
   top: 50%;
-  opacity: 0.2;
+  opacity: 0.15;
   filter: blur(2.5px);
 }
 .splash-strand {
