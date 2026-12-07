@@ -1,0 +1,6 @@
+devops-sync
+open-pr
+record-frames
+screenshot-sheet
+verify-refactor
+verify-visual
