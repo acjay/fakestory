@@ -18,15 +18,26 @@ import { prefersReducedMotion } from './motion';
 /** How often it's redrawn while drifting. */
 const FRAMES_PER_SECOND = 20;
 
-/** The splash behind the other pages, fixed in the window, if the reader has turned it on (see background.ts). */
+/** The splash behind the other pages, fixed in the window, unless the reader has turned it off (see background.ts). */
 export function SiteBackground() {
   const isOn = useBackground();
-  return isOn ? <Splash className="is-site-background" /> : null;
+  // Its notes smaller than on the opening page, so they're specks behind the text rather than
+  // blots, and drifting at half the pace, so it draws the eye less while reading.
+  return isOn ? <Splash className="is-site-background" noteScale={2 / 3} pace={0.5} /> : null;
 }
 
-export function Splash({ className }: { className?: string }) {
+/** `noteScale` sizes the notes, and `pace` sets how fast it drifts, against the opening page's. */
+export function Splash({
+  className,
+  noteScale = 1,
+  pace = 1,
+}: {
+  className?: string;
+  noteScale?: number;
+  pace?: number;
+}) {
   const ref = useRef<SVGSVGElement>(null);
-  const seconds = useDrift(ref);
+  const seconds = useDrift(ref, pace);
   const pieces = useMemo(() => splashPieces(seconds), [seconds]);
 
   return (
@@ -56,9 +67,9 @@ export function Splash({ className }: { className?: string }) {
             className="splash-note"
             cx={piece.at.x.toFixed(1)}
             cy={piece.at.y.toFixed(1)}
-            r={piece.radius.toFixed(1)}
+            r={(piece.radius * noteScale).toFixed(1)}
             fill={piece.color}
-            strokeWidth={(piece.radius / 6).toFixed(1)}
+            strokeWidth={((piece.radius * noteScale) / 6).toFixed(1)}
           />
         ),
       )}
@@ -68,10 +79,10 @@ export function Splash({ className }: { className?: string }) {
 
 /**
  * How many seconds the splash has drifted: counting up while it's on screen
- * (and the page is showing), held while it isn't, and 0 throughout for
- * readers who prefer less motion.
+ * (and the page is showing), at `pace` times the clock's, held while it
+ * isn't, and 0 throughout for readers who prefer less motion.
  */
-function useDrift(ref: RefObject<SVGSVGElement | null>): number {
+function useDrift(ref: RefObject<SVGSVGElement | null>, pace: number): number {
   const [seconds, setSeconds] = useState(0);
 
   useEffect(() => {
@@ -92,7 +103,7 @@ function useDrift(ref: RefObject<SVGSVGElement | null>): number {
     let lastDrawn = 0;
     let frame = requestAnimationFrame(function tick(now) {
       if (isVisible && lastFrame !== null) {
-        drifted += Math.min(now - lastFrame, 100) / 1000;
+        drifted += (Math.min(now - lastFrame, 100) / 1000) * pace;
       }
       lastFrame = now;
 
@@ -107,7 +118,7 @@ function useDrift(ref: RefObject<SVGSVGElement | null>): number {
       cancelAnimationFrame(frame);
       observer.disconnect();
     };
-  }, [ref]);
+  }, [ref, pace]);
 
   return seconds;
 }

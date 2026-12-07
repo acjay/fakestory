@@ -1670,12 +1670,18 @@ body {
   pointer-events: none;
 }
 /* Kept on behind the other pages (see background.ts): fixed in the middle of the window, at the
-   size it is on the opening page, and fainter, as text runs over it everywhere, not just a title. */
+   size it is on the opening page, and fainter and a little out of focus, as text runs over it
+   everywhere, not just a title, so it stays well behind what's being read. */
 .splash.is-site-background {
   position: fixed;
   z-index: -1;
   top: 50%;
-  opacity: 0.3;
+  opacity: 0.15;
+  filter: blur(2.5px);
+}
+/* Turned off, it's hidden in the built pages, which have it drawn in, until the script takes it out. */
+[data-background='off'] .splash.is-site-background {
+  display: none;
 }
 .splash-strand {
   stroke: #7d8a82;
