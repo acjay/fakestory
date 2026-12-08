@@ -15,7 +15,7 @@ import type { ComponentType } from 'react';
 import { BaseToneDemo } from './baseTone/BaseToneDemo';
 import { CircleOfFifthsDemo } from './circleOfFifths/CircleOfFifthsDemo';
 import { DiatonicNamesDemo } from './diatonicNames/DiatonicNamesDemo';
-import { AddingSharpsDemo, SharpsBeyond12Demo } from './sharps/SharpsDemo';
+import { AddingFlatsDemo, AddingSharpsDemo, SharpsBeyond12Demo } from './sharps/SharpsDemo';
 import { HarmonicCompatibilityDemo } from './harmonicCompatibility/HarmonicCompatibilityDemo';
 import { ClangDemo } from './clang/ClangDemo';
 import { HarmonicToneDemo } from './harmonicTone/HarmonicToneDemo';
@@ -721,6 +721,22 @@ export const DEMOS: Record<string, DemoEntry> = {
     ],
     variants: [],
     Component: SharpsBeyond12Demo,
+  },
+
+  'adding-flats': {
+    title: 'Adding the flats',
+    released: '2026-12-08',
+    description:
+      'From the seven diatonic notes, named, on the octave circle: a fifth down from F, a new note, β⁻, then named B♭; then the next four flats, E♭ to G♭, each named as it lands. Click a note to hear it.',
+    parameters: [
+      {
+        name: 'captions',
+        values: 'four captions, separated by |',
+        description: 'What each step says, instead of the default captions.',
+      },
+    ],
+    variants: [],
+    Component: AddingFlatsDemo,
   },
 };
 

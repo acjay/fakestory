@@ -64,9 +64,10 @@ type Props = {
   movingId?: string | null;
 
   /**
-   * An arc inside the ring, clockwise from one place to another (in cents,
-   * which may run past 1200), labeled with the interval: how the newest note
-   * got there. `to` can be partway, while that note slides.
+   * An arc inside the ring from one place to another (in cents, which may
+   * run past 1200 or below 0), labeled with the interval: how the newest
+   * note got there. Clockwise, or counterclockwise if `to` is below `from`,
+   * for an interval down. `to` can be partway, while that note slides.
    */
   move?: { from: number; to: number; label: string } | null;
 
@@ -206,7 +207,7 @@ export function OctaveCircle({
       <circle className="octave-circle-ring" cx={CENTER} cy={CENTER} r={RADIUS} />
 
       {/* How the newest note got here: an arc inside the ring, clockwise. */}
-      {move && move.to - move.from >= MIN_MOVE_CENTS && (
+      {move && Math.abs(move.to - move.from) >= MIN_MOVE_CENTS && (
         <g aria-hidden="true">
           <path
             className="octave-circle-move"
@@ -318,12 +319,13 @@ function position(cents: number, radius: number): [number, number] {
   return [CENTER + radius * Math.cos(angle), CENTER + radius * Math.sin(angle)];
 }
 
-/** An SVG arc, clockwise from one place on the circle to another. */
+/** An SVG arc from one place on the circle to another: clockwise going up, counterclockwise going down. */
 function arcPath(fromCents: number, toCents: number, radius: number): string {
   const [x1, y1] = position(fromCents, radius);
   const [x2, y2] = position(toCents, radius);
-  const isLarge = toCents - fromCents > CENTS_PER_OCTAVE / 2 ? 1 : 0;
-  return `M ${x1} ${y1} A ${radius} ${radius} 0 ${isLarge} 1 ${x2} ${y2}`;
+  const isLarge = Math.abs(toCents - fromCents) > CENTS_PER_OCTAVE / 2 ? 1 : 0;
+  const isClockwise = toCents >= fromCents ? 1 : 0;
+  return `M ${x1} ${y1} A ${radius} ${radius} 0 ${isLarge} ${isClockwise} ${x2} ${y2}`;
 }
 
 /** Smaller marks as the circle fills up, within readable bounds. */

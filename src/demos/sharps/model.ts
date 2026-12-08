@@ -7,34 +7,70 @@
  * F♯ is the eighth note, F𝄪 (double sharp) the fifteenth, F♯𝄪 (triple
  * sharp) the twenty-second.
  *
- * Two demos step through this: adding the sharps (from the seven notes to
- * twelve), and the sharps beyond twelve notes (to twenty-two).
+ * Going the other way, fifths down from α (F), each letter is four back,
+ * B E A D G C F, and each time round adds a flat: β⁻ is B♭.
+ *
+ * Three demos step through this: adding the sharps (from the seven notes to
+ * twelve), the sharps beyond twelve notes (to twenty-two), and adding the
+ * flats (from the seven notes to twelve, the other way).
  */
 
-import { circleNotes } from '../scaleGenerator/model';
+import { colorForCents } from '../../music/colors';
+import { pythagoreanPitchClass } from '../../music/pitchClasses';
 import type { CircleNote } from '../views/OctaveCircle';
 
 /** The letters in the order the fifths reach them, from α. */
 const LETTERS_BY_FIFTHS = ['F', 'C', 'G', 'D', 'A', 'E', 'B'];
 
-/** The signs for each time round: none, sharp, double sharp, triple sharp. */
+/** The signs for each time round, up: none, sharp, double sharp, triple sharp. */
 const SHARPS = ['', '♯', '𝄪', '♯𝄪'];
 
-/** The most notes either demo shows. */
-export const MAX_NOTES = 22;
+/** And down: flat, double flat. */
+const FLATS = ['♭', '𝄫'];
 
-/** The notes, in the order the fifths add them: α (F), β (C), … */
-export const NOTES: CircleNote[] = circleNotes(MAX_NOTES);
-
-/** The name of the note the fifths add `index`th, from α at 0: e.g. "F" for 0, "F♯" for 7, "F𝄪" for 14. */
-export function sharpName(index: number): string {
-  return LETTERS_BY_FIFTHS[index % LETTERS_BY_FIFTHS.length] + SHARPS[Math.floor(index / LETTERS_BY_FIFTHS.length)];
+/**
+ * The name of the note `fifths` fifths from α, up or (negative) down: e.g.
+ * "F" for 0, "F♯" for 7, "F𝄪" for 14, "B♭" for -1.
+ */
+export function letterName(fifths: number): string {
+  const count = LETTERS_BY_FIFTHS.length;
+  const letter = LETTERS_BY_FIFTHS[((fifths % count) + count) % count];
+  const round = Math.floor(fifths / count);
+  return letter + (round >= 0 ? SHARPS[round] : FLATS[-round - 1]);
 }
 
-/** A step-through: how many notes each step has on the circle, and what it says. */
-export type SharpsPlan = { counts: number[]; captions: string[] };
+/** A note on the circle, with its place in the stack of fifths (negative going down from α). */
+export type FifthsNote = CircleNote & { fifths: number };
 
-export const ADDING_SHARPS: SharpsPlan = {
+/** The notes these many fifths from α, in this order, ready for the octave circle. */
+export function fifthsNotes(places: number[]): FifthsNote[] {
+  return places.map((fifths) => {
+    const pitchClass = pythagoreanPitchClass(fifths);
+    return {
+      id: pitchClass.id,
+      label: pitchClass.name,
+      cents: pitchClass.cents,
+      color: colorForCents(pitchClass.cents),
+      fifths,
+    };
+  });
+}
+
+/** α to η: the seven diatonic notes, in the order the fifths add them. */
+const DIATONIC = [0, 1, 2, 3, 4, 5, 6];
+
+/** Every note up to this many fifths up from α. */
+const upTo = (count: number) => Array.from({ length: count }, (_, i) => i);
+
+/**
+ * A step-through: the notes, in the order they're added; how many are on the
+ * circle at each step, and how many of them are named (all of them, unless
+ * given); and what each step says.
+ */
+export type FifthsPlan = { notes: FifthsNote[]; counts: number[]; named?: number[]; captions: string[] };
+
+export const ADDING_SHARPS: FifthsPlan = {
+  notes: fifthsNotes(upTo(12)),
   counts: [7, 8, 12],
   captions: [
     'Our seven diatonic notes, with their letter names',
@@ -43,7 +79,8 @@ export const ADDING_SHARPS: SharpsPlan = {
   ],
 };
 
-export const SHARPS_BEYOND_12: SharpsPlan = {
+export const SHARPS_BEYOND_12: FifthsPlan = {
+  notes: fifthsNotes(upTo(22)),
   counts: [12, 14, 15, 21, 22],
   captions: [
     'Our 12 chromatic notes',
@@ -54,8 +91,30 @@ export const SHARPS_BEYOND_12: SharpsPlan = {
   ],
 };
 
+export const ADDING_FLATS: FifthsPlan = {
+  notes: fifthsNotes([...DIATONIC, -1, -2, -3, -4, -5]),
+  counts: [7, 8, 8, 12],
+  named: [7, 7, 8, 12],
+  captions: [
+    'Our seven diatonic notes, with their letter names',
+    'Now the other way: subtract 702 cents from F, a fifth down, for a new note we’ll call β⁻',
+    'Its letter is four back from F, B, but it’s 114 cents below B, so it’s B flat: B♭',
+    'Four more fifths down, each four letters back and flat: E♭, A♭, D♭ and G♭',
+  ],
+};
+
+/**
+ * Which note a note grows from (by its place in the plan's notes): the one a
+ * fifth below it, going up from α, or above it, going down.
+ */
+export function sourceIn(notes: FifthsNote[], index: number): { index: number; direction: 1 | -1 } {
+  const { fifths } = notes[index];
+  const direction = fifths < 0 ? -1 : 1;
+  return { index: notes.findIndex((note) => note.fifths === fifths - direction), direction };
+}
+
 /** The plan's captions, from `?captions=…|…` (`|` between steps), keeping its own for any left out. */
-export function captionsFromParams(params: URLSearchParams, plan: SharpsPlan): string[] {
+export function captionsFromParams(params: URLSearchParams, plan: FifthsPlan): string[] {
   const given = params.get('captions')?.split('|');
   return plan.captions.map((caption, index) => given?.[index]?.trim() || caption);
 }
