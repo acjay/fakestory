@@ -549,6 +549,12 @@ export const DEMOS: Record<string, DemoEntry> = {
         description:
           'One line per pair, in this order, e.g. α1,β1|β1,γ2. Default: the ascending fifth from each note of the home octave. A pair whose interval differs from most is shown in red.',
       },
+      {
+        name: 'names',
+        values: 'standard',
+        description:
+          'Show the notes by their standard letter names (α is F, β is C, and so on) instead of Greek letters. Notes beyond the seven diatonic ones keep their Greek names.',
+      },
     ],
     variants: [
       {
@@ -556,6 +562,12 @@ export const DEMOS: Record<string, DemoEntry> = {
         released: '2026-11-30',
         title: 'One of these things is not like the other',
         query: '',
+      },
+      {
+        name: 'Diatonic fifths, standard naming',
+        released: '2026-12-08',
+        title: 'Diatonic fifths, standard naming',
+        query: 'names=standard',
       },
     ],
     Component: IntervalLinesDemo,
