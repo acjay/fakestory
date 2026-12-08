@@ -1,0 +1,184 @@
+/**
+ * Interval names: pick two notes, each a letter with any number of sharps or
+ * flats, and see the interval from the first up to the second named, e.g.
+ * "perfect fifth (P5)", however wacky ("triply augmented fourth"), with its
+ * size in Pythagorean tuning. The octave circle rings both notes in their
+ * pickers' colors, among the seven natural notes, with an arc from the first
+ * to the second. A button plays them one after the other, then together.
+ */
+
+import { useState, type CSSProperties } from 'react';
+
+import { DemoError } from '../DemoError';
+import { DemoHeader } from '../DemoHeader';
+import { useNotePlayer } from '../useNotePlayer';
+import { useTimers } from '../useTimers';
+import { OctaveCircle, type CircleNote } from '../views/OctaveCircle';
+import { fifthsNotes, letterName } from '../sharps/model';
+import {
+  accidentalName,
+  fifthsFromF,
+  intervalBetween,
+  LETTERS,
+  MAX_ACCIDENTALS,
+  notesFromParams,
+  spell,
+  type SpelledNote,
+} from './model';
+
+import '../demo.css';
+import '../diatonicNames/diatonicNames.css';
+import './intervalNames.css';
+
+/** Each note's color: its picker's edge, and its ring on the circle. */
+const COLORS = ['#e8590c', '#1c7ed6'];
+
+/** The seven natural notes, always on the circle, by their places in the fifths from F. */
+const NATURALS = [0, 1, 2, 3, 4, 5, 6];
+
+/** The time between the notes when the interval plays, then together. */
+const NOTE_MS = 700;
+
+export function IntervalNamesDemo({ params, title }: { params: URLSearchParams; title: string }) {
+  const [chosen, setChosen] = useState(() => notesFromParams(params));
+  const { tone, playing, error, play } = useNotePlayer();
+  const sequence = useTimers();
+
+  const interval = intervalBetween(chosen[0], chosen[1]);
+  const fifths = chosen.map(fifthsFromF);
+  const notes = fifthsNotes([...new Set([...NATURALS, ...fifths])]);
+  const [first, second] = fifths.map((each) => notes.find((note) => note.fifths === each)!);
+
+  function choose(index: number, note: SpelledNote) {
+    sequence.clear();
+    setChosen((current) => current.map((each, i) => (i === index ? note : each)) as [SpelledNote, SpelledNote]);
+  }
+
+  const frequencyOf = (cents: number) => tone.baseFrequency * 2 ** (cents / 1200);
+
+  function playNote(note: CircleNote) {
+    void play(frequencyOf(note.cents), { id: note.id, text: `Playing ${letterName(fifthsOf(note))}` });
+  }
+  const fifthsOf = (note: CircleNote) => notes.find((each) => each.id === note.id)?.fifths ?? 0;
+
+  /** The first note, the second the interval above it, then both together. */
+  function playInterval() {
+    sequence.clear();
+    const low = frequencyOf(first.cents);
+    const high = low * 2 ** (interval.cents / 1200);
+    const text = `Playing ${spell(chosen[0])} and ${spell(chosen[1])}`;
+
+    sequence.at(0, () => void play(low, { id: first.id, text }));
+    sequence.at(NOTE_MS, () => void play(high, { id: second.id, text }));
+    sequence.at(2 * NOTE_MS, () => void play([low, high], { id: 'both', ids: [first.id, second.id], text }));
+  }
+
+  const cents = Math.round(interval.cents);
+
+  return (
+    <div className="demo diatonic-names-demo interval-names-demo">
+      <DemoHeader title={title} />
+
+      <div className="interval-names-pickers">
+        {chosen.map((note, index) => (
+          <NotePicker
+            key={index}
+            label={`Note ${index + 1}`}
+            color={COLORS[index]}
+            note={note}
+            onChange={(next) => choose(index, next)}
+          />
+        ))}
+      </div>
+
+      <div className="interval-names-result">
+        <output className="interval-names-name" aria-live="polite">
+          {spell(chosen[0])} up to {spell(chosen[1])}: <strong>{interval.name}</strong> ({interval.short})
+        </output>
+        <span className="interval-names-size">
+          {cents < 0 ? '−' : '+'}
+          {Math.abs(cents)}¢{cents < 0 ? ', so the second note is a little lower' : ''}
+        </span>
+        <button type="button" onClick={playInterval}>
+          ▶ Play the interval
+        </button>
+      </div>
+
+      <DemoError error={error} />
+
+      <div className="diatonic-names-circle">
+        <OctaveCircle
+          notes={notes}
+          showGaps={false}
+          names={notes.map((note) => ({ key: note.id, text: letterName(note.fifths), cents: note.cents }))}
+          nameRows={2}
+          rings={[
+            { key: 'first', cents: first.cents, noteId: first.id, color: COLORS[0] },
+            { key: 'second', cents: second.cents, noteId: second.id, color: COLORS[1], isDashed: true, outset: 5 },
+          ]}
+          move={{ from: first.cents, to: first.cents + interval.cents, label: `${interval.short}` }}
+          playingId={playing?.id}
+          playingIds={playing?.ids}
+          onActivate={playNote}
+          label={`Octave circle with the natural notes, ${spell(chosen[0])} ringed as note 1 and ${spell(chosen[1])} as note 2, a ${interval.name} apart.`}
+        />
+      </div>
+    </div>
+  );
+}
+
+/** One note's picker: its letter, and a stepper for its sharps or flats, edged in the note's color. */
+function NotePicker({
+  label,
+  color,
+  note,
+  onChange,
+}: {
+  label: string;
+  color: string;
+  note: SpelledNote;
+  onChange: (note: SpelledNote) => void;
+}) {
+  const shift = (by: number) => onChange({ ...note, accidentals: note.accidentals + by });
+
+  return (
+    <fieldset className="interval-names-picker" style={{ '--picker-color': color } as CSSProperties}>
+      <legend>
+        {label}: <strong>{spell(note)}</strong>
+      </legend>
+
+      <div className="demo-segmented demo-segmented-compact" role="group" aria-label={`${label} letter`}>
+        {LETTERS.map((letter) => (
+          <button
+            key={letter}
+            type="button"
+            aria-pressed={note.letter === letter}
+            onClick={() => onChange({ ...note, letter })}
+          >
+            {letter}
+          </button>
+        ))}
+      </div>
+
+      <div className="demo-stepper" role="group" aria-label={`${label} sharps and flats`}>
+        <button
+          type="button"
+          aria-label="One flat more"
+          disabled={note.accidentals <= -MAX_ACCIDENTALS}
+          onClick={() => shift(-1)}
+        >
+          ♭
+        </button>
+        <output aria-live="polite">{accidentalName(note.accidentals)}</output>
+        <button
+          type="button"
+          aria-label="One sharp more"
+          disabled={note.accidentals >= MAX_ACCIDENTALS}
+          onClick={() => shift(1)}
+        >
+          ♯
+        </button>
+      </div>
+    </fieldset>
+  );
+}
