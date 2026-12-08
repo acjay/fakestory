@@ -7,7 +7,8 @@
  * F♯ is the eighth note, F𝄪 (double sharp) the fifteenth, F♯𝄪 (triple
  * sharp) the twenty-second.
  *
- * The demo steps through adding the sharps, from the seven notes to twelve.
+ * Two demos step through this: adding the sharps (from the seven notes to
+ * twelve), and the sharps beyond twelve notes (to twenty-two).
  */
 
 import { circleNotes } from '../scaleGenerator/model';
@@ -19,8 +20,8 @@ const LETTERS_BY_FIFTHS = ['F', 'C', 'G', 'D', 'A', 'E', 'B'];
 /** The signs for each time round: none, sharp, double sharp, triple sharp. */
 const SHARPS = ['', '♯', '𝄪', '♯𝄪'];
 
-/** The most notes the demo shows. */
-export const MAX_NOTES = 12;
+/** The most notes either demo shows. */
+export const MAX_NOTES = 22;
 
 /** The notes, in the order the fifths add them: α (F), β (C), … */
 export const NOTES: CircleNote[] = circleNotes(MAX_NOTES);
@@ -39,6 +40,17 @@ export const ADDING_SHARPS: SharpsPlan = {
     'Our seven diatonic notes, with their letter names',
     'Add 702 cents to B to get θ. Its letter is four on from B, F, but it’s 114 cents above F, so it’s F sharp: F♯',
     'Four more fifths, each four letters on and sharp: C♯, G♯, D♯ and A♯',
+  ],
+};
+
+export const SHARPS_BEYOND_12: SharpsPlan = {
+  counts: [12, 14, 15, 21, 22],
+  captions: [
+    'Our 12 chromatic notes',
+    'Two more fifths: four letters on from A♯ is E, so E♯, then B♯, each just 24 cents above F and C',
+    'The next is four letters on from B♯, F again, but now two sharps above F: F double sharp, F𝄪',
+    'The rest of the double sharps: C𝄪, G𝄪, D𝄪, A𝄪, E𝄪 and B𝄪',
+    'And round once more: F triple sharp, F♯𝄪',
   ],
 };
 
