@@ -1,0 +1,5 @@
+/* Two chromatic scales (see TwoChromaticScalesDemo.tsx): the switch and play button, centered over the circle. */
+
+.two-chromatic-scales-toolbar {
+  justify-content: center;
+}
