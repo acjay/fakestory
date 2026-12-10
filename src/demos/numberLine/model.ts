@@ -19,6 +19,7 @@ import { colorForCents, type PitchColor } from '../../music/colors';
 import { CENTS_PER_OCTAVE, DEFAULT_BASE_FREQUENCY, ratioToCents } from '../../music/pitch';
 import { PERFECT_FIFTH, pythagoreanPitchClasses } from '../../music/pitchClasses';
 import { HOME_OCTAVE, note, noteCents, noteLabel, noteRatio, parseNote, type Note } from '../../music/notes';
+import { formatDistance, type PitchUnits } from '../../music/pitchDistances';
 
 /** A perfect fifth, about 702 cents. */
 const FIFTH_CENTS = ratioToCents(PERFECT_FIFTH);
@@ -173,17 +174,28 @@ export function frequencyOf(lineNote: LineNote, baseFrequency = DEFAULT_BASE_FRE
   return baseFrequency * lineNote.ratio;
 }
 
-/** The value printed under a note: "702¢" or "300 Hz". */
-export function valueLabel(lineNote: LineNote, scale: Scale, baseFrequency = DEFAULT_BASE_FREQUENCY): string {
+/** The value printed under a note: "702¢", "0.585 oct" or "300 Hz". */
+export function valueLabel(
+  lineNote: LineNote,
+  scale: Scale,
+  baseFrequency = DEFAULT_BASE_FREQUENCY,
+  units: PitchUnits = 'cents',
+): string {
   return scale === 'cents'
-    ? `${Math.round(lineNote.cents)}¢`
+    ? formatDistance(lineNote.cents, units)
     : `${formatHertz(frequencyOf(lineNote, baseFrequency))} Hz`;
 }
 
-/** The gap from one note up to the next: "+204¢" or "+25 Hz". */
-export function gapLabel(from: LineNote, to: LineNote, scale: Scale, baseFrequency = DEFAULT_BASE_FREQUENCY): string {
+/** The gap from one note up to the next: "+204¢", "+0.170 oct" or "+25 Hz". */
+export function gapLabel(
+  from: LineNote,
+  to: LineNote,
+  scale: Scale,
+  baseFrequency = DEFAULT_BASE_FREQUENCY,
+  units: PitchUnits = 'cents',
+): string {
   return scale === 'cents'
-    ? `+${Math.round(to.cents - from.cents)}¢`
+    ? formatDistance(to.cents - from.cents, units, { signed: true })
     : `+${formatHertz(frequencyOf(to, baseFrequency) - frequencyOf(from, baseFrequency))} Hz`;
 }
 
@@ -256,20 +268,21 @@ export function arrivalsAt(config: LineConfig, step: number): Arrival[] {
     });
 }
 
-/** An interval's label, partway through sliding (`progress` from 0 to 1): "+702¢", "−1200¢" or "+100 Hz". */
+/** An interval's label, partway through sliding (`progress` from 0 to 1): "+702¢", "−1 oct" or "+100 Hz". */
 export function intervalLabel(
   arrival: Arrival,
   scale: Scale,
   progress = 1,
   baseFrequency = DEFAULT_BASE_FREQUENCY,
+  units: PitchUnits = 'cents',
 ): string {
-  const size =
-    scale === 'cents'
-      ? arrival.cents
-      : frequencyOf(arrival.note, baseFrequency) - frequencyOf(arrival.from, baseFrequency);
-  const sofar = Math.round(Math.abs(size) * progress);
+  if (scale === 'cents') {
+    return formatDistance(arrival.cents * progress, units, { signed: true });
+  }
 
-  return `${size < 0 ? '−' : '+'}${sofar}${scale === 'cents' ? '¢' : ' Hz'}`;
+  const size = frequencyOf(arrival.note, baseFrequency) - frequencyOf(arrival.from, baseFrequency);
+  const sofar = Math.round(Math.abs(size) * progress);
+  return `${size < 0 ? '−' : '+'}${sofar} Hz`;
 }
 
 /**

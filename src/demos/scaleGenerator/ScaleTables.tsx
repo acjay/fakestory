@@ -6,6 +6,8 @@
 
 import { useEffect, useRef } from 'react';
 
+import { formatDistance, spokenDistance, type PitchUnits } from '../../music/pitchDistances';
+import { usePitchUnits } from '../../pitchUnits';
 import { MathText } from '../MathText';
 import { ScrollBox } from '../ScrollBox';
 import type { CircleNote } from '../views/OctaveCircle';
@@ -13,11 +15,15 @@ import { noteRows, pythagoreanDiatonicCents, statisticsTable } from './model';
 
 /** Our diatonic scale picked from the chromatic notes, each note's gap from the start and from the one before. */
 export function DiatonicScaleTable({ scale }: { scale: { note: CircleNote; cents: number }[] }) {
+  const units = usePitchUnits();
+  const number = (cents: number) => formatDistance(cents, units, { withUnit: false });
+  const spoken = (cents: number) => spokenDistance(formatDistance(Math.abs(cents), units));
+
   return (
     <div className="scale-generator-statistics is-notes">
       <div className="demo-panel-head demo-rows-head">
         <strong>The scale</strong>
-        <span>in cents</span>
+        <span>in {units}</span>
       </div>
       <ScrollBox className="scale-generator-table-scroll">
         <table className="scale-generator-table scale-generator-notes">
@@ -60,15 +66,17 @@ export function DiatonicScaleTable({ scale }: { scale: { note: CircleNote; cents
               return (
                 <tr key={index}>
                   {noteName}
-                  <td className="scale-gap">{Math.round(cents)}</td>
+                  <td className="scale-gap">{number(cents)}</td>
                   <Offset
                     cents={difference}
-                    title={`The ${ordinal(index + 1)} note is now ${Math.abs(difference)} cents ${difference < 0 ? 'lower' : 'higher'} than in Pythagorean tuning`}
+                    units={units}
+                    title={`The ${ordinal(index + 1)} note is now ${spoken(difference)} ${difference < 0 ? 'lower' : 'higher'} than in Pythagorean tuning`}
                   />
-                  <td className="scale-gap">{gap === null ? '–' : Math.round(gap)}</td>
+                  <td className="scale-gap">{gap === null ? '–' : number(gap)}</td>
                   <Offset
                     cents={gapDifference}
-                    title={`The gap between the ${ordinal(index)} and ${ordinal(index + 1)} note is now ${Math.abs(gapDifference)} cents ${gapDifference < 0 ? 'narrower' : 'wider'} than in Pythagorean tuning`}
+                    units={units}
+                    title={`The gap between the ${ordinal(index)} and ${ordinal(index + 1)} note is now ${spoken(gapDifference)} ${gapDifference < 0 ? 'narrower' : 'wider'} than in Pythagorean tuning`}
                   />
                 </tr>
               );
@@ -84,16 +92,18 @@ export function DiatonicScaleTable({ scale }: { scale: { note: CircleNote; cents
 }
 
 /**
- * The scale's notes and their cents, in order around the octave, the newest
+ * The scale's notes and their distance above the first, in order around the octave, the newest
  * highlighted. `slots` is how many rows to keep room for: in a step-through,
  * every note it will reach.
  */
 export function NotesTable({ size, slots, newestId }: { size: number; slots: number; newestId: string | null }) {
+  const units = usePitchUnits();
+
   return (
     <div className="scale-generator-statistics is-notes">
       <div className="demo-panel-head demo-rows-head">
         <strong>The notes</strong>
-        <span>in cents</span>
+        <span>in {units}</span>
       </div>
 
       {/* Side by side in two halves past 7 notes, to save height. */}
@@ -105,7 +115,7 @@ export function NotesTable({ size, slots, newestId }: { size: number; slots: num
                 <thead>
                   <tr>
                     <th scope="col">Note</th>
-                    <th scope="col">Cents</th>
+                    <th scope="col">{units === 'cents' ? 'Cents' : 'Octaves'}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -125,7 +135,7 @@ export function NotesTable({ size, slots, newestId }: { size: number; slots: num
                           />
                           <MathText text={row.name} />
                         </th>
-                        <td>{Math.round(row.cents)}</td>
+                        <td>{formatDistance(row.cents, units, { withUnit: false })}</td>
                       </tr>
                     );
                   })}
@@ -159,6 +169,9 @@ export function NotesTable({ size, slots, newestId }: { size: number; slots: num
 
 /** The gaps for every size of scale so far, the current one kept in view. */
 export function GapsTable({ size }: { size: number }) {
+  const units = usePitchUnits();
+  const number = (cents: number) => formatDistance(cents, units, { withUnit: false });
+
   // Keep the current size's row in view, scrolling only the table's own box.
   const tableScroll = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -173,7 +186,7 @@ export function GapsTable({ size }: { size: number }) {
     <div className="scale-generator-statistics">
       <div className="demo-panel-head demo-rows-head">
         <strong>Gaps by scale size</strong>
-        <span>in cents</span>
+        <span>in {units}</span>
       </div>
 
       {/* Scrolls on its own once there are more sizes than fit beside the circle. */}
@@ -196,10 +209,10 @@ export function GapsTable({ size }: { size: number }) {
                 aria-current={rowSize === size || undefined}
               >
                 <th scope="row">{rowSize}</th>
-                <td>{Math.round(statistics.biggest)}</td>
-                <td>{Math.round(statistics.smallest)}</td>
+                <td>{number(statistics.biggest)}</td>
+                <td>{number(statistics.smallest)}</td>
                 <td>{statistics.sizes}</td>
-                <td>{statistics.sizes > 1 ? Math.round(statistics.standardDeviation) : '–'}</td>
+                <td>{statistics.sizes > 1 ? number(statistics.standardDeviation) : '–'}</td>
               </tr>
             ))}
           </tbody>
@@ -229,23 +242,18 @@ function notesColumns<T>(rows: T[], slots: number): { rows: T[]; toCome: number 
   });
 }
 
-/** A difference in cents with its sign, e.g. "+23", "−23" or "0". */
-function signed(cents: number): string {
-  return cents > 0 ? `+${cents}` : cents < 0 ? `−${-cents}` : '0';
-}
-
 /**
  * The cell beside a number in the table: how far it is from Pythagorean
- * tuning, e.g. "−23", or empty if it isn't, in its own column so the
+ * tuning, e.g. "−23" (or "−0.019" in octaves), or empty if it isn't, in its own column so the
  * differences line up.
  */
-function Offset({ cents, title }: { cents: number; title: string }) {
+function Offset({ cents, units, title }: { cents: number; units: PitchUnits; title: string }) {
   if (cents === 0) {
     return <td className="scale-offset" />;
   }
   return (
     <td className="scale-offset is-off" title={title}>
-      {signed(cents)}
+      {formatDistance(cents, units, { signed: true, withUnit: false })}
     </td>
   );
 }

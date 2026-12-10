@@ -9,6 +9,8 @@ import { useEffect, useRef, useState } from 'react';
 
 import { colorForCents } from '../../music/colors';
 import { CENTS_PER_OCTAVE } from '../../music/pitch';
+import { formatDistance, spokenDistance } from '../../music/pitchDistances';
+import { usePitchUnits } from '../../pitchUnits';
 import { prefersReducedMotion } from '../../motion';
 import { DemoError } from '../DemoError';
 import { DemoHeader } from '../DemoHeader';
@@ -35,6 +37,7 @@ export function NumberLineDemo({ params, title }: { params: URLSearchParams; tit
   const [config] = useState(() => configFromParams(params));
   const [step, setStep] = useState(0);
   const { tone, playing, error, play } = useNotePlayer();
+  const units = usePitchUnits();
 
   const { scale, stepCount } = config;
   const shown = visibleNotes(config, step);
@@ -65,7 +68,7 @@ export function NumberLineDemo({ params, title }: { params: URLSearchParams; tit
         id: lineNote.id,
         label: lineNote.id,
         position,
-        value: valueLabel(lineNote, scale, tone.baseFrequency),
+        value: valueLabel(lineNote, scale, tone.baseFrequency, units),
         color: lineNote.color,
       };
     }
@@ -73,7 +76,7 @@ export function NumberLineDemo({ params, title }: { params: URLSearchParams; tit
     // Partway: the note, and the value under it, between its source and its place.
     const value =
       scale === 'cents'
-        ? `${Math.round(along(arrival.from.cents, lineNote.cents))}¢`
+        ? formatDistance(along(arrival.from.cents, lineNote.cents), units)
         : `${Math.round(along(frequencyOf(arrival.from, tone.baseFrequency), frequencyOf(lineNote, tone.baseFrequency)))} Hz`;
 
     return {
@@ -109,10 +112,10 @@ export function NumberLineDemo({ params, title }: { params: URLSearchParams; tit
     id: arrival.note.id,
     from: positionValue(arrival.from, scale),
     to: along(positionValue(arrival.from, scale), positionValue(arrival.note, scale)),
-    label: intervalLabel(arrival, scale, progress, tone.baseFrequency),
+    label: intervalLabel(arrival, scale, progress, tone.baseFrequency, units),
   }));
   const gaps = config.showGaps
-    ? shown.slice(0, -1).map((lineNote, i) => gapLabel(lineNote, shown[i + 1], scale, tone.baseFrequency))
+    ? shown.slice(0, -1).map((lineNote, i) => gapLabel(lineNote, shown[i + 1], scale, tone.baseFrequency, units))
     : undefined;
 
   // Stepping forward plays the step: the notes its new notes come from, then
@@ -148,15 +151,18 @@ export function NumberLineDemo({ params, title }: { params: URLSearchParams; tit
     if (lineNote) {
       void play(frequencyOf(lineNote, tone.baseFrequency), {
         id: mark.id,
-        text: `Playing ${mark.label} (${mark.value})`,
+        text: `Playing ${mark.label} (${spokenDistance(mark.value)})`,
       });
     }
   }
 
-  const description =
-    `Number line spaced by ${scale === 'cents' ? 'cents' : 'frequency'}, showing ` +
-    shown.map((lineNote) => `${lineNote.id} at ${valueLabel(lineNote, scale, tone.baseFrequency)}`).join(', ') +
-    (gaps ? `. Gaps: ${gaps.join(', ')}.` : '.');
+  const description = spokenDistance(
+    `Number line spaced by ${scale === 'cents' ? units : 'frequency'}, showing ` +
+      shown
+        .map((lineNote) => `${lineNote.id} at ${valueLabel(lineNote, scale, tone.baseFrequency, units)}`)
+        .join(', ') +
+      (gaps ? `. Gaps: ${gaps.join(', ')}.` : '.'),
+  );
 
   return (
     <div className="demo number-line-demo">

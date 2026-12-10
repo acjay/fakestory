@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatDistance, formatOctaves, splitPitchDistances } from './pitchDistances';
+import { formatDistance, formatOctaves, splitPitchDistances, spokenDistance, textInUnits } from './pitchDistances';
 
 /** The text, with each distance as it reads in octaves. */
 const inOctaves = (text: string) =>
@@ -46,5 +46,19 @@ describe('formatting distances', () => {
     expect(formatDistance(701.955, 'octaves', { signed: true })).toBe('+0.585 oct');
     expect(formatDistance(-114, 'octaves')).toBe('−0.095 oct');
     expect(formatDistance(1200, 'octaves')).toBe('1 oct');
+    expect(formatDistance(204, 'octaves', { signed: true, withUnit: false })).toBe('+0.170');
+    expect(formatDistance(204, 'cents', { signed: true, withUnit: false })).toBe('+204');
+  });
+
+  it('rewrites demo captions in either unit', () => {
+    expect(textInUnits('Add 702 cents to γ', 'octaves')).toBe('Add 0.585 octaves to γ');
+    expect(textInUnits('Add 702 cents to γ', 'cents')).toBe('Add 702 cents to γ');
+    expect(textInUnits('Add α2 an octave (1200 cents) above α1.', 'octaves')).toBe('Add α2 an octave above α1.');
+  });
+
+  it('spells out demo labels for screen readers', () => {
+    expect(spokenDistance('+702¢')).toBe('+702 cents');
+    expect(spokenDistance('1¢ and 11¢')).toBe('1 cent and 11 cents');
+    expect(spokenDistance('−1 oct, 0.585 oct and 21 oct')).toBe('−1 octave, 0.585 octaves and 21 octaves');
   });
 });

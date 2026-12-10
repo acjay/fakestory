@@ -11,6 +11,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type RefObject } from 'react';
 
 import type { PitchColor } from '../../music/colors';
+import { spokenDistance } from '../../music/pitchDistances';
 import { NoteLabel, NoteLetterTitle } from './NoteLabel';
 import { ScrollBox } from '../ScrollBox';
 
@@ -25,7 +26,7 @@ export type LineMark = {
   /** Where it sits, in the same units as `domain`. */
   position: number;
 
-  /** Printed under the line, e.g. "702¢". */
+  /** Printed under the line, e.g. "702¢" or "0.585 oct". */
   value: string;
 
   color: PitchColor;
@@ -323,7 +324,7 @@ export function NumberLine({
               style={mark.enterDelay !== undefined ? { animationDelay: `${mark.enterDelay}ms` } : undefined}
               role="button"
               tabIndex={0}
-              aria-label={[mark.label || 'A note', mark.value.replace('¢', ' cents')].filter(Boolean).join(', ')}
+              aria-label={[mark.label || 'A note', spokenDistance(mark.value)].filter(Boolean).join(', ')}
               aria-pressed={isPlaying}
               onClick={(event) => activate(mark, event)}
               onKeyDown={(event) => {

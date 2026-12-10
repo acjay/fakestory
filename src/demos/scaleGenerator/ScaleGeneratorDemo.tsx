@@ -23,6 +23,8 @@
 import { useState } from 'react';
 
 import { ratioToCents } from '../../music/pitch';
+import { formatDistance, spokenDistance } from '../../music/pitchDistances';
+import { usePitchUnits } from '../../pitchUnits';
 import { PERFECT_FIFTH } from '../../music/pitchClasses';
 import { prefersReducedMotion } from '../../motion';
 import { DemoError } from '../DemoError';
@@ -65,6 +67,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   const [size, setSize] = useState(startSize);
   const [octave, setOctave] = useState<OctaveChoice>(0);
   const { tone, playing, parts, error, play, stop } = useNotePlayer();
+  const units = usePitchUnits();
 
   // Modes: which note the scale starts on, the circle turned to bring it to the top (see useCircleTurns).
   const aroundOctave = [...circleNotes(size)].sort((a, b) => a.cents - b.cents);
@@ -121,7 +124,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
     sliding && newest ? settled.map((note) => (note === newest ? { ...note, cents: slidCents } : note)) : settled;
   const move =
     previous && newest
-      ? { from: previous.cents, to: slidCents, label: `+${Math.round(FIFTH_CENTS * progress)}¢` }
+      ? { from: previous.cents, to: slidCents, label: formatDistance(FIFTH_CENTS * progress, units, { signed: true }) }
       : null;
 
   function grow() {
@@ -272,7 +275,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
     const cents = hasAnchor ? aboveTop(note.cents) : note.cents;
     void play(frequencyFor(cents, playOctave, tone.baseFrequency), {
       id: note.id,
-      text: `Playing ${note.label} (${Math.round(cents)}¢), ${OCTAVE_NAMES[playOctave].toLowerCase()} octave`,
+      text: `Playing ${note.label} (${spokenDistance(formatDistance(cents, units))}), ${OCTAVE_NAMES[playOctave].toLowerCase()} octave`,
     });
   }
 

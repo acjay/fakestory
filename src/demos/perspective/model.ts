@@ -8,6 +8,7 @@
  */
 
 import { colorForCents, type PitchColor } from '../../music/colors';
+import { formatDistance, type PitchUnits } from '../../music/pitchDistances';
 import { pythagoreanPitchClasses } from '../../music/pitchClasses';
 
 export type ScaleNote = {
@@ -78,9 +79,9 @@ function byFifths(notes: ScaleNote[]): ScaleNote[] {
 /** Gaps bigger than this are whole steps; the rest, half steps. Ours are 204 and 90 cents. */
 const HALF_STEP_LIMIT = 150;
 
-/** Each gap in the diatonic scale in cents, e.g. "+204¢". */
-export function centsGaps(scale: ScaleNote[] = SCALE): string[] {
-  return scale.slice(1).map((note, index) => `+${Math.round(note.cents - scale[index].cents)}¢`);
+/** Each gap in the diatonic scale by its size, e.g. "+204¢" or "+0.170 oct". */
+export function centsGaps(scale: ScaleNote[] = SCALE, units: PitchUnits = 'cents'): string[] {
+  return scale.slice(1).map((note, index) => formatDistance(note.cents - scale[index].cents, units, { signed: true }));
 }
 
 /** Each gap in the diatonic scale as a step, on two lines to save width: "Whole\nstep" or "Half\nstep". */
@@ -91,14 +92,14 @@ export function stepGaps(scale: ScaleNote[] = SCALE): string[] {
 }
 
 /** What each step says, unless the URL gives its own (`captions=first|second|third|fourth`). */
-export const DEFAULT_CAPTIONS = [
+export const defaultCaptions = (units: PitchUnits = 'cents') => [
   'Start with our base note, α1',
-  'Add six notes to make our diatonic scale, Pythagorean-tuned, up to α2: each gap measured in cents',
+  `Add six notes to make our diatonic scale, Pythagorean-tuned, up to α2: each gap measured in ${units}`,
   'Add five more to make our chromatic scale',
   'Now the diatonic scale as steps: its notes numbered 1 to 8, each gap a whole step or a half step, the other notes nameless placeholders',
 ];
 
-export function captionsFromParams(params: URLSearchParams): string[] {
+export function captionsFromParams(params: URLSearchParams, units: PitchUnits = 'cents'): string[] {
   const given = params.get('captions')?.split('|');
-  return DEFAULT_CAPTIONS.map((caption, index) => given?.[index]?.trim() || caption);
+  return defaultCaptions(units).map((caption, index) => given?.[index]?.trim() || caption);
 }
