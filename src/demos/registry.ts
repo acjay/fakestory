@@ -263,7 +263,7 @@ export const DEMOS: Record<string, DemoEntry> = {
         name: 'tune',
         values: 'linus-and-lucy, amazing-grace, taps, joy-to-the-world, comma-separated',
         description:
-          'A button for each, playing an excerpt of a piece in the scale at its own key’s pitch, lighting up its notes on the circle.',
+          'A button for each, playing an excerpt of a piece in the scale at its own key’s pitch, lighting up its notes on the circle. With modes=1 (and no diatonic), it plays in the mode from the note at the top: the same degrees, the mode’s gaps.',
       },
       {
         name: 'turn',
@@ -357,10 +357,10 @@ export const DEMOS: Record<string, DemoEntry> = {
         query: 'size=5&fixed=1&tune=linus-and-lucy,amazing-grace,taps',
       },
       {
-        name: 'The pentatonic scale from any note, at the same pitch',
-        released: '2026-11-29',
+        name: 'The pentatonic scale from any note, at the same pitch, with Amazing Grace in each mode',
+        released: '2026-12-10',
         title: 'Same starting pitch, different scale',
-        query: 'size=5&modes=1&pinned=1',
+        query: 'size=5&modes=1&pinned=1&tune=amazing-grace',
       },
       {
         name: 'The diatonic modes: each note’s scale, at the same pitch',
