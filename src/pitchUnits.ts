@@ -63,19 +63,17 @@ function apply(units: PitchUnits) {
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
+  return () => listeners.delete(listener);
+}
 
-  // A choice made in another tab applies here too.
-  const onStorage = (event: StorageEvent) => {
+// A choice made in another tab, or an embedded demo, applies here too: always listened for, even
+// with no demo on the page, as the story's text follows the mark on <html>, not a subscription.
+if (typeof window !== 'undefined') {
+  addEventListener('storage', (event) => {
     if (event.key === PITCH_UNITS_STORAGE_KEY || event.key === null) {
       apply(event.newValue === 'cents' ? 'cents' : 'octaves');
     }
-  };
-  addEventListener('storage', onStorage);
-
-  return () => {
-    listeners.delete(listener);
-    removeEventListener('storage', onStorage);
-  };
+  });
 }
 
 /** The units pitch distances are shown in, kept up to date. Octaves when drawn ahead of time, as by default. */
