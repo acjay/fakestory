@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
 import { currentStory } from '../src/loadStory.ts';
+import type { Block } from '../src/model.ts';
 import { NOT_FOUND_PATH, previewTitle, renderPages, sitemap } from '../src/prerender.tsx';
+import { isUnreleasedPart } from '../src/unreleased.ts';
+
+const plainText = (block: Block) =>
+  ((block[block.type] as { rich_text?: { plain_text: string }[] })?.rich_text ?? [])
+    .map((run) => run.plain_text)
+    .join('');
 
 describe('prerendered pages', () => {
   const pages = renderPages();
@@ -66,7 +73,19 @@ describe('prerendered pages', () => {
 
     expect(contents?.html).toContain('<h2>Table of contents</h2>');
     expect(contents?.html).toContain('<p class="contents-outline-summary">');
-    expect(contents?.html).toContain('Part 4: Notation</a><span class="contents-outline-tag">Coming soon</span>');
-    expect(contents?.html).not.toContain('Snap back to reality');
+    // An unreleased part, and the first section in it, found in the story so the
+    // check doesn't break when parts are renamed or renumbered.
+    const blocks = currentStory().blocks;
+    const partIndex = blocks.findIndex(isUnreleasedPart);
+    if (partIndex < 0) {
+      return;
+    }
+    const part = plainText(blocks[partIndex]);
+    const section = blocks.slice(partIndex + 1).find((block) => block.type === 'heading_2');
+
+    expect(contents?.html).toContain(`${part}</a><span class="contents-outline-tag">Coming soon</span>`);
+    if (section) {
+      expect(contents?.html).not.toContain(`>${plainText(section)}<`);
+    }
   });
 });
