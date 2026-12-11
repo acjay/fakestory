@@ -58,22 +58,8 @@ else
   summary "Updated pull request #$open_pr with the latest changes in Notion."
 fi
 
-# 6. Demo addresses that aren't at fakestory.music (listed by the import, in
-# demo-urls.md): label the pull request, and list them, each linked to its
-# block in Notion, so they can be fixed there. See scripts/demoUrls.ts.
-label='stale demo URLs'
-if [ -s demo-urls.md ]; then
-  gh label create "$label" --color d93f0b \
-    --description 'The story in Notion has demo addresses that aren’t at fakestory.music' 2>/dev/null || true
-  gh pr edit "$open_pr" --add-label "$label"
-  comment="$comment
-
-**Demo addresses to update in Notion.** These aren't at fakestory.music. Those whose pull request has merged are published at fakestory.music already; the others are published as they are.
-
-$(cat demo-urls.md)"
-  summary "Labeled pull request #$open_pr \"$label\"."
-else
-  gh pr edit "$open_pr" --remove-label "$label" 2>/dev/null || true
-fi
-
-gh pr comment "$open_pr" --body "$comment"
+# 6. Demo addresses (listed by the import, in demo-urls.json): labels, a
+# comment listing them with links to Notion, and the "Demo addresses" status,
+# which fails for a broken one and otherwise waits for main to deploy. A
+# broken one fails this run too. See scripts/demoUrlStatus.ts.
+COMMENT="$comment" node scripts/demoUrlStatus.ts "$open_pr" "$(git rev-parse HEAD)"

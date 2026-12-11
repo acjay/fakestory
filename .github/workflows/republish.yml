@@ -2,8 +2,10 @@
 # request with the new snapshot, so changes can be previewed and published
 # by merging. See docs/publishing.md.
 #
-# Runs from the Actions tab ("Run workflow"), and nightly, so unpublished
-# changes in Notion turn up as a pull request. If nothing changed, it does
+# Runs from the Actions tab ("Run workflow"), nightly, so unpublished
+# changes in Notion turn up as a pull request, and whenever main changes,
+# so a demo embedded from a preview build moves to fakestory.music as soon
+# as its pull request merges (see scripts/demoUrls.ts). If nothing changed, it does
 # nothing; if the import finds problems (e.g. a footnote it can't place), the
 # run fails and its summary lists them.
 #
@@ -13,6 +15,8 @@ name: Create PR to update content
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
   schedule:
     # Nightly, at 08:23 UTC (the small hours in the US).
     - cron: '23 8 * * *'
@@ -20,6 +24,10 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  # Labels on the pull request, its "Demo addresses" status, and main's deploy checks.
+  issues: write
+  statuses: write
+  checks: read
 
 # One import at a time; a second waits rather than racing the first.
 concurrency:
@@ -68,4 +76,5 @@ jobs:
       - name: Open or update the pull request
         env:
           GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: bash scripts/republish-pr.sh

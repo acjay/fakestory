@@ -10,7 +10,10 @@
  * old workers.dev address always gets fakestory.music.
  *
  * Every address that isn't at fakestory.music is reported, settled or not,
- * so it can be fixed in Notion: the content pull request gets a label.
+ * so it can be fixed in Notion: the content pull request gets a label. One
+ * that can't be settled is broken: its code isn't on main, so publishing it
+ * would embed a preview build that will go. That fails the content pull
+ * request's "Demo addresses" status, with why (see scripts/demoUrlStatus.ts).
  */
 import type { Block, RichText } from '../src/model.ts';
 import { withExamples } from '../src/regex.ts';
@@ -47,8 +50,19 @@ export type DemoUrl = {
   /** What became of it in the snapshot. */
   outcome:
     | { kind: 'settled'; why: 'production' | 'merged'; pull?: number }
-    | { kind: 'kept'; why: 'open' | 'not on main' | 'closed' | 'no pull request' | 'unchecked'; pull?: number };
+    | {
+        kind: 'kept';
+        why: 'open' | 'not on main' | 'closed' | 'no pull request' | 'unchecked';
+        pull?: number;
+        /** For one merged into another branch: the first branch down its stack that isn't merged. */
+        waitingOn?: { branch: string; pull?: number };
+      };
 };
+
+/** An address whose code isn't on main, so it would stop working once published. */
+export function isBroken(found: DemoUrl): boolean {
+  return found.outcome.kind === 'kept';
+}
 
 /**
  * The blocks, with each settleable address at fakestory.music, and every
@@ -91,7 +105,12 @@ export function settleDemoUrls(blocks: Block[], pulls: Pull[] | null): { blocks:
     }
 
     const why = !pull ? 'no pull request' : pull.state === 'open' ? 'open' : pull.merged_at ? 'not on main' : 'closed';
-    found.push({ block, where, outcome: { kind: 'kept', why, pull: pull?.number } });
+    const waitingOn = why === 'not on main' && pull ? unmergedBase(pull, pulls) : undefined;
+    found.push({
+      block,
+      where,
+      outcome: { kind: 'kept', why, pull: pull?.number, ...(waitingOn ? { waitingOn } : {}) },
+    });
     return url;
   };
 
@@ -148,10 +167,27 @@ function reachedMain(pull: Pull, pulls: Pull[], depth = 0): boolean {
   if (pull.base.ref === 'main') {
     return true;
   }
-  const base = pulls
-    .filter((other) => other.head.ref === pull.base.ref && other.merged_at)
-    .sort((a, b) => b.number - a.number)[0];
+  const base = mergedPullForRef(pulls, pull.base.ref);
   return base ? reachedMain(base, pulls, depth + 1) : false;
+}
+
+/** The merged pull request's branch for `branch`, if any: the newest. */
+function mergedPullForRef(pulls: Pull[], branch: string): Pull | undefined {
+  return pulls.filter((other) => other.head.ref === branch && other.merged_at).sort((a, b) => b.number - a.number)[0];
+}
+
+/** Down a merged pull request's stack, the first branch that hasn't merged, and its open pull request, if any. */
+function unmergedBase(pull: Pull, pulls: Pull[]): { branch: string; pull?: number } {
+  let current = pull;
+  for (let depth = 0; depth < 20; depth++) {
+    const base = mergedPullForRef(pulls, current.base.ref);
+    if (!base) {
+      break;
+    }
+    current = base;
+  }
+  const open = pulls.find((other) => other.head.ref === current.base.ref && other.state === 'open');
+  return { branch: current.base.ref, ...(open ? { pull: open.number } : {}) };
 }
 
 /** The branch's pull request: an open one, else the newest. */
@@ -189,19 +225,41 @@ export async function fetchPulls(repository: string, token?: string, fetchImpl =
   }
 }
 
-/** What became of an address, and why. */
+/** What became of an address, and why: for a broken one, also what to do about it. */
 export function explainDemoUrl({ outcome }: DemoUrl): string {
   const pull = outcome.pull ? `#${outcome.pull}` : '';
-  const explanations = {
-    production: 'old production address; published at fakestory.music',
-    merged: `${pull} merged; published at fakestory.music`,
-    open: `${pull} still open; published as it is, and works while its preview build lasts`,
-    'not on main': `${pull} merged into a branch that isn’t on main yet; published as it is`,
-    closed: `${pull} closed without merging; published as it is, and may stop working`,
-    'no pull request': 'no pull request for its branch; published as it is, and may stop working',
-    unchecked: 'GitHub didn’t answer; published as it is',
-  };
-  return explanations[outcome.why];
+  switch (outcome.why) {
+    case 'production':
+      return 'the old production address; published at fakestory.music';
+    case 'merged':
+      return `${pull} merged into main; published at fakestory.music`;
+    case 'open':
+      return (
+        `broken: ${pull} isn’t merged yet, so its code isn’t on fakestory.music, and its preview build goes once it ` +
+        'merges. Merge it into main: the import then runs again and moves this address to fakestory.music'
+      );
+    case 'not on main': {
+      const waiting = outcome.kind === 'kept' ? outcome.waitingOn : undefined;
+      const base = waiting ? `\`${waiting.branch}\`${waiting.pull ? ` (#${waiting.pull})` : ''}` : 'another branch';
+      return (
+        `broken: ${pull} was merged into ${base}, not into main, so its code isn’t on fakestory.music and its ` +
+        `preview build is gone. Merge ${waiting?.pull ? `#${waiting.pull}` : 'that branch'} into main (and anything ` +
+        'it’s stacked on), or embed the preview build of a pull request that’s still open'
+      );
+    }
+    case 'closed':
+      return (
+        `broken: ${pull} was closed without merging, so its code will never be on fakestory.music. ` +
+        'Embed a demo that’s on fakestory.music, or reopen the pull request'
+      );
+    case 'no pull request':
+      return (
+        'broken: no pull request has this preview build’s branch, so its code won’t reach fakestory.music. ' +
+        'Open one for the branch, or embed a demo that’s on fakestory.music'
+      );
+    case 'unchecked':
+      return 'broken: GitHub didn’t answer, so it couldn’t be checked. Run the import again';
+  }
 }
 
 /** One line per address, for the import's log. */

@@ -34,7 +34,7 @@ import { renderStoryMarkdown } from './markdown.ts';
 import { isSubpageBlock } from '../src/subpageBlocks.ts';
 import { localizeImages, writeImages } from './images.ts';
 import { blockLink, notionPlaces, withNotionLinks } from './notionLinks.ts';
-import { describeDemoUrl, explainDemoUrl, fetchPulls, settleDemoUrls, type DemoUrl } from './demoUrls.ts';
+import { describeDemoUrl, fetchPulls, settleDemoUrls } from './demoUrls.ts';
 import { publishedStory, serializeStory } from './snapshot.ts';
 import { withExamples } from '../src/regex.ts';
 
@@ -42,9 +42,9 @@ import { withExamples } from '../src/regex.ts';
 const STORY_FILE = join(import.meta.dirname, '..', 'content', 'story.json');
 const MARKDOWN_FILE = join(import.meta.dirname, '..', 'content', 'story.md');
 
-// Demo addresses that aren't at fakestory.music, as Markdown for the content
-// pull request (see scripts/republish-pr.sh). Not committed.
-const DEMO_URLS_FILE = join(import.meta.dirname, '..', 'demo-urls.md');
+// Demo addresses that aren't at fakestory.music, each with a link to its block
+// in Notion, for the content pull request (see scripts/demoUrlStatus.ts). Not committed.
+const DEMO_URLS_FILE = join(import.meta.dirname, '..', 'demo-urls.json');
 
 // Save a snapshot even if it's incomplete (for a look, not for publishing).
 const ALLOW_INCOMPLETE = process.argv.includes('--allow-incomplete');
@@ -160,7 +160,10 @@ async function importNotion() {
       console.warn(`  ${describeDemoUrl(found)}\n    ${blockLink(found.block, places) ?? found.block}`);
     }
   }
-  await writeFile(DEMO_URLS_FILE, demoUrlsMarkdown(demoUrls.found, places));
+  await writeFile(
+    DEMO_URLS_FILE,
+    JSON.stringify(demoUrls.found.map((found) => ({ ...found, link: blockLink(found.block, places) }))),
+  );
 
   // 5. Save, but never pass off a partial snapshot as complete.
   const problems = [
@@ -191,16 +194,6 @@ async function importNotion() {
   console.log(
     'Next: review the diff, commit it on a branch, and open a pull request to preview it. Merging publishes it.',
   );
-}
-
-/** The demo addresses to fix, as a Markdown list with a link to each one's block in Notion. Empty if none. */
-export function demoUrlsMarkdown(found: DemoUrl[], places: Parameters<typeof blockLink>[1]): string {
-  return found
-    .map((each) => {
-      const link = blockLink(each.block, places);
-      return `- ${link ? `[\`${each.where}\`](${link})` : `\`${each.where}\``}: ${explainDemoUrl(each)}`;
-    })
-    .join('\n');
 }
 
 /**

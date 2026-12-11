@@ -1,9 +1,16 @@
 import { describe, expect, it } from 'vitest';
 
 import type { Block } from '../src/model.ts';
-import { branchAlias, describeDemoUrl, fetchPulls, settleDemoUrls, type Pull } from '../scripts/demoUrls.ts';
-import { demoUrlsMarkdown } from '../scripts/import-notion.ts';
-import { notionPlaces } from '../scripts/notionLinks.ts';
+import {
+  branchAlias,
+  describeDemoUrl,
+  explainDemoUrl,
+  fetchPulls,
+  settleDemoUrls,
+  type Pull,
+} from '../scripts/demoUrls.ts';
+import { commentMarkdown, deployState, siteDemoPages, type FoundDemoUrl } from '../scripts/demoUrlStatus.ts';
+import { blockLink, notionPlaces } from '../scripts/notionLinks.ts';
 
 const embed = (id: string, url: string): Block => ({ id, type: 'embed', embed: { url } }) as Block;
 
@@ -81,10 +88,10 @@ describe('demo addresses not at fakestory.music', () => {
   it('never report the query, which can hold captions', () => {
     const { found } = settleDemoUrls([embed('open', preview('pitch-units-demo'))], pulls);
 
-    expect(describeDemoUrl(found[0])).toBe(
-      'pitch-units-demo-fakestory.alanjay1.workers.dev/demos/note-names/ ' +
-        '(#170 still open; published as it is, and works while its preview build lasts)',
+    expect(describeDemoUrl(found[0])).toMatch(
+      /^pitch-units-demo-fakestory\.alanjay1\.workers\.dev\/demos\/note-names\/ \(broken: #170 isn’t merged yet/,
     );
+    expect(describeDemoUrl(found[0])).not.toContain('captions');
   });
 
   it('settle links in text too, and nested blocks', () => {
@@ -123,15 +130,77 @@ describe('demo addresses not at fakestory.music', () => {
     expect(found[0].outcome.why).toBe('unchecked');
   });
 
-  it('list them for the pull request, each linked to its block in Notion', () => {
-    const blocks = [embed('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', preview('adding-sharps'))];
-    const places = notionPlaces('965fc5b8e2dc4c979ee582f68d17c408', blocks, []);
-
-    expect(demoUrlsMarkdown(settleDemoUrls(blocks, pulls).found, places)).toBe(
-      '- [`adding-sharps-fakestory.alanjay1.workers.dev/demos/note-names/`]' +
-        '(https://www.notion.so/965fc5b8e2dc4c979ee582f68d17c408#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa): ' +
-        '#160 merged; published at fakestory.music',
+  it('say why a broken one is broken, down to the stacked pull request to merge', () => {
+    const { found } = settleDemoUrls(
+      [embed('waiting', preview('waiting-top')), embed('open', preview('pitch-units-demo'))],
+      pulls,
     );
-    expect(demoUrlsMarkdown([], places)).toBe('');
+
+    expect(found[0].outcome).toMatchObject({
+      why: 'not on main',
+      pull: 191,
+      waitingOn: { branch: 'waiting-base', pull: 190 },
+    });
+    expect(explainDemoUrl(found[0])).toMatch(
+      /^broken: #191 was merged into `waiting-base` \(#190\), not into main.*Merge #190 into main/,
+    );
+    expect(explainDemoUrl(found[1])).toMatch(/^broken: #170 isn’t merged yet/);
+  });
+
+  it('list them for the pull request, broken ones first, each linked to its block in Notion', () => {
+    const blocks = [
+      embed('aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', preview('adding-sharps')),
+      embed('bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', preview('abandoned')),
+    ];
+    const places = notionPlaces('965fc5b8e2dc4c979ee582f68d17c408', blocks, []);
+    const found: FoundDemoUrl[] = settleDemoUrls(blocks, pulls).found.map((each) => ({
+      ...each,
+      link: blockLink(each.block, places),
+    }));
+
+    const comment = commentMarkdown('Updated.', found);
+    const [lead, broken, stale] = comment.split('\n\n**');
+
+    expect(lead).toBe('Updated.');
+    expect(broken).toMatch(/^❌ Broken demo addresses: don't merge yet/);
+    expect(broken).toContain(
+      '- [`abandoned-fakestory.alanjay1.workers.dev/demos/note-names/`]' +
+        '(https://www.notion.so/965fc5b8e2dc4c979ee582f68d17c408#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb): broken: #150 was closed',
+    );
+    expect(stale).toMatch(/^Demo addresses to update in Notion/);
+    expect(stale).toContain('#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa): #160 merged into main; published at fakestory.music.');
+    expect(commentMarkdown('Updated.', [])).toBe('Updated.');
+  });
+
+  it('read main’s deploy from Cloudflare’s latest check', () => {
+    const run = (id: number, status: string, conclusion: string | null, slug = 'cloudflare-workers-and-pages') => ({
+      id,
+      status,
+      conclusion,
+      app: { slug },
+    });
+
+    expect(deployState([])).toBe('none');
+    expect(deployState([run(1, 'completed', 'success', 'other')])).toBe('none');
+    expect(deployState([run(1, 'completed', 'failure'), run(2, 'in_progress', null)])).toBe('deploying');
+    expect(deployState([run(2, 'completed', 'success'), run(1, 'completed', 'failure')])).toBe('deployed');
+    expect(deployState([run(3, 'completed', 'failure')])).toBe('failed');
+  });
+
+  it('find each demo page the story uses at fakestory.music, once, in subpages too', () => {
+    const story = {
+      blocks: [
+        embed('a', 'https://fakestory.music/demos/clang/?title=x'),
+        embed('b', 'https://fakestory.music/demos/clang/'),
+        embed('c', 'https://www.youtube.com/embed/abc'),
+        embed('d', preview('pitch-units-demo')),
+      ],
+      subpages: [{ blocks: [embed('e', 'https://fakestory.music/demos/pure-tone/')] }],
+    };
+
+    expect(siteDemoPages(story)).toEqual([
+      'https://fakestory.music/demos/clang/',
+      'https://fakestory.music/demos/pure-tone/',
+    ]);
   });
 });
