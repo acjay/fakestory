@@ -13,6 +13,7 @@
 import type { ComponentType } from 'react';
 
 import { BaseToneDemo } from './baseTone/BaseToneDemo';
+import { PitchUnitsDemo } from './pitchUnits/PitchUnitsDemo';
 import { CircleOfFifthsDemo } from './circleOfFifths/CircleOfFifthsDemo';
 import { HarmonicCompatibilityDemo } from './harmonicCompatibility/HarmonicCompatibilityDemo';
 import { ClangDemo } from './clang/ClangDemo';
@@ -221,6 +222,16 @@ export const DEMOS: Record<string, DemoEntry> = {
     parameters: [],
     variants: [],
     Component: BaseToneDemo,
+  },
+
+  'pitch-units': {
+    title: 'Pitch distance',
+    released: '2026-12-11',
+    description:
+      'Choose how the story and every demo measure the distance between pitches: in octaves, or in cents, for readers who know them.',
+    parameters: [],
+    variants: [],
+    Component: PitchUnitsDemo,
   },
 
   'scale-generator': {

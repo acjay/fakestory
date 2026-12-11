@@ -1,0 +1,48 @@
+/* Pitch distance demo. Loaded after the shared base, demo.css. */
+
+.pitch-units-options {
+  display: grid;
+  gap: 10px;
+}
+
+/* Each choice is a row, outlined in the accent when it's the one chosen. */
+.pitch-units-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 14px;
+  border: 1px solid var(--demo-border);
+  border-radius: 10px;
+  background: var(--demo-surface);
+  cursor: pointer;
+}
+
+.pitch-units-option.is-chosen {
+  border-color: var(--demo-accent);
+  box-shadow: inset 0 0 0 1px var(--demo-accent);
+}
+
+.pitch-units-option input[type='radio'] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--demo-accent);
+  cursor: pointer;
+}
+
+/* The choice's name, with the example under it. */
+.pitch-units-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pitch-units-label {
+  font-weight: 600;
+}
+
+.pitch-units-example {
+  color: var(--demo-muted);
+  font-variant-numeric: tabular-nums;
+}
