@@ -11,6 +11,8 @@
 
 import { useState, type KeyboardEvent, type MouseEvent } from 'react';
 
+import { formatDistance, spokenDistance } from '../../music/pitchDistances';
+import { usePitchUnits } from '../../pitchUnits';
 import { DemoError } from '../DemoError';
 import { DemoHeader } from '../DemoHeader';
 import { OCTAVE_SHORTCUTS, frequencyFor, octaveFor } from '../scaleGenerator/model';
@@ -51,6 +53,7 @@ export function CircleOfFifthsDemo({ params, title }: { params: URLSearchParams;
   const markRadius = isCrowded ? CROWDED_MARK_RADIUS : MARK_RADIUS;
   const stepOffset = isCrowded ? CROWDED_STEP_OFFSET : STEP_OFFSET;
   const { tone, playing, error, play } = useNotePlayer();
+  const units = usePitchUnits();
 
   function playNote(note: FifthsNote, event: MouseEvent | KeyboardEvent) {
     const octave = octaveFor(0, { shift: event.shiftKey, down: event.ctrlKey || event.metaKey });
@@ -65,10 +68,10 @@ export function CircleOfFifthsDemo({ params, title }: { params: URLSearchParams;
         className="circle-of-fifths"
         viewBox={`${-PADDING} ${-PADDING} ${SIZE + 2 * PADDING} ${SIZE + 2 * PADDING}`}
         role="group"
-        aria-label={`The ${notes.length} notes in the order the fifths stack them, each step 702 cents but the last.`}
+        aria-label={`The ${notes.length} notes in the order the fifths stack them, each step ${spokenDistance(formatDistance(FIFTH_CENTS, units))} but the last.`}
         aria-description={OCTAVE_SHORTCUTS}
       >
-        {/* The cents from each note to the next, between them, a little outside, clear of the notes. */}
+        {/* The distance from each note to the next, between them, a little outside, clear of the notes. */}
         {steps.map((step, index) => {
           const [x, y] = place(index + 0.5, notes.length, RADIUS + stepOffset);
           const isFifth = Math.abs(step.cents - FIFTH_CENTS) < 1;
@@ -80,7 +83,7 @@ export function CircleOfFifthsDemo({ params, title }: { params: URLSearchParams;
               y={y}
               aria-hidden="true"
             >
-              +{Math.round(step.cents)}¢
+              {formatDistance(step.cents, units, { signed: true })}
             </text>
           );
         })}
@@ -94,7 +97,7 @@ export function CircleOfFifthsDemo({ params, title }: { params: URLSearchParams;
               className={`octave-circle-note${isPlaying ? ' octave-circle-note-playing' : ''}`}
               role="button"
               tabIndex={0}
-              aria-label={`${note.label}, ${Math.round(note.cents)} cents`}
+              aria-label={`${note.label}, ${spokenDistance(formatDistance(note.cents, units))}`}
               aria-pressed={isPlaying}
               onClick={(event) => playNote(note, event)}
               onKeyDown={(event) => {

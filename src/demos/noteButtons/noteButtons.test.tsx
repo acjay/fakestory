@@ -89,7 +89,7 @@ describe('interval grid', () => {
     );
 
     expect(html.match(/class="note-button interval-grid-button/g)).toHaveLength(25);
-    expect(html).toContain('aria-label="Play α1 and β1 together: 702 cents, 3:2"');
+    expect(html).toContain('aria-label="Play α1 and β1 together: 0.585 octaves, 3:2"');
   });
 });
 
@@ -136,9 +136,9 @@ describe('note buttons labeled in cents', () => {
       702, 702, 702, 702, 702, 678, 702, 702, 702, 702, 702, 702,
     ]);
     expect(fifths.map((button) => isOddSpan(button, fifths)).filter(Boolean)).toHaveLength(1);
-    expect(html.match(/>702¢</g)).toHaveLength(11);
-    expect(html).toContain('<span class="note-button-hertz is-odd">678¢</span>');
-    expect(html).toContain('aria-label="Play μ1 and α2 together, 678 cents apart"');
+    expect(html.match(/>0.585 oct</g)).toHaveLength(11);
+    expect(html).toContain('<span class="note-button-hertz is-odd">0.565 oct</span>');
+    expect(html).toContain('aria-label="Play μ1 and α2 together, 0.565 octaves apart"');
   });
 
   it('keeps hertz by default', () => {

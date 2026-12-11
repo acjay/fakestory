@@ -97,11 +97,11 @@ describe('scale generator demo', () => {
     const html = render('size=3');
 
     expect(html.match(/class="octave-circle-note"/g)).toHaveLength(3);
-    expect(html).toContain('role="button" tabindex="0" aria-label="γ, 204 cents"');
+    expect(html).toContain('role="button" tabindex="0" aria-label="γ, 0.170 octaves"');
   });
 
   it('labels the gaps while there is room, and hides them when crowded', () => {
-    expect(render('size=5')).toContain('+294¢');
+    expect(render('size=5')).toContain('+0.245 oct');
     expect(render('size=30')).not.toContain('octave-circle-gap');
   });
 
@@ -421,7 +421,7 @@ describe('the diatonic scale from any chromatic note', () => {
     expect(html).toContain('Diatonic scale starting note');
     expect(html).not.toContain('Chromatic base note');
     expect(html).toContain('<th scope="col">Gap from start</th>');
-    expect(html).toContain('<td class="scale-gap">1200</td>'); // the octave above the start, as in Pythagorean tuning
+    expect(html).toContain('<td class="scale-gap">1</td>'); // the octave above the start, as in Pythagorean tuning
     expect(html).toContain('<th scope="col">Gap from previous</th>');
     expect(html).not.toContain('scale-offset is-off'); // from α, nothing differs
   });
@@ -435,12 +435,12 @@ describe('the diatonic scale from any chromatic note', () => {
         />,
       );
 
-      expect(html).toContain('title="The 4th note is now 23 cents lower than in Pythagorean tuning"');
+      expect(html).toContain('title="The 4th note is now 0.019 octaves lower than in Pythagorean tuning"');
       expect(html).toContain(
-        'title="The gap between the 3rd and 4th note is now 23 cents narrower than in Pythagorean tuning"',
+        'title="The gap between the 3rd and 4th note is now 0.019 octaves narrower than in Pythagorean tuning"',
       );
       expect(html).toContain(
-        'title="The gap between the 4th and 5th note is now 23 cents wider than in Pythagorean tuning"',
+        'title="The gap between the 4th and 5th note is now 0.019 octaves wider than in Pythagorean tuning"',
       );
     }
   });

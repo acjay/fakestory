@@ -12,6 +12,8 @@
 import { useState } from 'react';
 
 import { colorForCents } from '../../music/colors';
+import { formatDistance, spokenDistance } from '../../music/pitchDistances';
+import { usePitchUnits } from '../../pitchUnits';
 import { noteFrequency, noteLabel, type Note } from '../../music/notes';
 import { DemoError } from '../DemoError';
 import { ScrollBox } from '../ScrollBox';
@@ -38,6 +40,7 @@ import './noteButtons.css';
 export function NoteButtonsDemo({ params, title }: { params: URLSearchParams; title: string }) {
   const [buttons] = useState(() => buttonsFromParams(params));
   const [grid] = useState(() => gridFromParams(params));
+  const units = usePitchUnits();
   const [gridAsGiven] = useState(() => gridHasOctaves(params));
   const [gridCells] = useState(() => gridCellsFromParams(params));
   const [labelKind] = useState(() => labelKindFromParams(params));
@@ -93,7 +96,7 @@ export function NoteButtonsDemo({ params, title }: { params: URLSearchParams; ti
                         ? names.length === 1
                           ? `Play ${names[0]}, ${hertzLabel(cell.button, tone.baseFrequency).replace('Hz', 'hertz')}`
                           : `Play ${names.join(' and ')} together, ${hertzLabel(cell.button, tone.baseFrequency).replace(' + ', ' and ').replace('Hz', 'hertz')}`
-                        : `Play ${names.join(' and ')} together: ${Math.round(cell.cents)} cents, ${cell.ratio}`;
+                        : `Play ${names.join(' and ')} together: ${spokenDistance(formatDistance(cell.cents, units))}, ${cell.ratio}`;
 
                     return (
                       <td key={gridKey(second)}>
@@ -109,7 +112,7 @@ export function NoteButtonsDemo({ params, title }: { params: URLSearchParams; ti
                           ) : (
                             <>
                               <span className="interval-grid-ratio">{cell.ratio}</span>
-                              <span className="note-button-hertz">{Math.round(cell.cents)}¢</span>
+                              <span className="note-button-hertz">{formatDistance(cell.cents, units)}</span>
                             </>
                           )}
                         </button>
@@ -131,12 +134,12 @@ export function NoteButtonsDemo({ params, title }: { params: URLSearchParams; ti
 
             // Under the notes: their hertz, or with `label=cents`, how far apart they are.
             const showsCents = labelKind === 'cents' && button.notes.length > 1;
-            const cents = Math.round(centsSpan(button));
+            const span = formatDistance(centsSpan(button), units);
             const spoken =
               names.length === 1
                 ? `Play ${names[0]}, ${hertz.replace('Hz', 'hertz')}`
                 : showsCents
-                  ? `Play ${names.join(' and ')} together, ${cents} cents apart`
+                  ? `Play ${names.join(' and ')} together, ${spokenDistance(span)} apart`
                   : `Play ${names.join(' and ')} together, ${hertz.replace(' + ', ' and ').replace('Hz', 'hertz')}`;
 
             return (
@@ -163,7 +166,7 @@ export function NoteButtonsDemo({ params, title }: { params: URLSearchParams; ti
                   ))}
                 </span>
                 {showsCents ? (
-                  <span className={`note-button-hertz${isOddSpan(button, buttons) ? ' is-odd' : ''}`}>{cents}¢</span>
+                  <span className={`note-button-hertz${isOddSpan(button, buttons) ? ' is-odd' : ''}`}>{span}</span>
                 ) : (
                   <span className="note-button-hertz">{hertz}</span>
                 )}

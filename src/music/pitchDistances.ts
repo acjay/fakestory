@@ -111,15 +111,37 @@ export function formatOctaves(octaves: number, centsDecimals = 0): string {
   return octaves.toFixed(3 + centsDecimals);
 }
 
+/** A demo's label for a distance as it should be read aloud: "+702¢" → "+702 cents", "0.585 oct" → "0.585 octaves", "1 oct" → "1 octave". */
+export function spokenDistance(label: string): string {
+  return label
+    .replace(/(?<![\d.])1¢/g, '1 cent')
+    .replace(/¢/g, ' cents')
+    .replace(/(?<![\d.])1 oct\b/g, '1 octave')
+    .replace(/ oct\b/g, ' octaves');
+}
+
 /**
  * A distance for a demo's labels, from its cents, in the chosen units:
  * "702¢" or "0.585 oct", with a sign if asked, e.g. "+702¢" or "−0.585 oct".
- * Cents are rounded to whole numbers, as the demos show them.
+ * Cents are rounded to whole numbers, as the demos show them. Without the
+ * unit, for labels whose unit is plain from around them: "+204" or "+0.170".
  */
-export function formatDistance(cents: number, units: PitchUnits, { signed = false } = {}): string {
+export function formatDistance(cents: number, units: PitchUnits, { signed = false, withUnit = true } = {}): string {
   const sign = signed ? (cents < 0 ? '−' : '+') : cents < 0 ? '−' : '';
   const size = Math.abs(cents);
-  return units === 'cents'
-    ? `${sign}${Math.round(size)}¢`
-    : `${sign}${formatOctaves(Math.round(size) / CENTS_PER_OCTAVE)} oct`;
+  const number = units === 'cents' ? String(Math.round(size)) : formatOctaves(Math.round(size) / CENTS_PER_OCTAVE);
+  const unit = !withUnit ? '' : units === 'cents' ? '¢' : ' oct';
+  return `${sign}${number}${unit}`;
+}
+
+/** Text with each distance in cents written in the given units: "Add 702 cents" → "Add 0.585 octaves". */
+export function textInUnits(text: string, units: PitchUnits): string {
+  if (units === 'cents') {
+    return text;
+  }
+  // "an octave (1200 cents)" would read "an octave (1 octave)": the gloss only helps in cents.
+  return splitPitchDistances(text)
+    .map((part) => (typeof part === 'string' ? part : part.inOctaves))
+    .join('')
+    .replace(/(?<=\boctave) \(1 octave\)/g, '');
 }

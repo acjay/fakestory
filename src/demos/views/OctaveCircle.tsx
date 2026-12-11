@@ -17,6 +17,8 @@ import { useId, type KeyboardEvent, type MouseEvent } from 'react';
 import type { PitchColor } from '../../music/colors';
 import { NoteLabel, NoteLetterTitle } from './NoteLabel';
 import { CENTS_PER_OCTAVE } from '../../music/pitch';
+import { formatDistance, spokenDistance, type PitchUnits } from '../../music/pitchDistances';
+import { usePitchUnits } from '../../pitchUnits';
 
 // The shared demo styles first, so this view's own come after them.
 import '../demo.css';
@@ -165,7 +167,8 @@ export function OctaveCircle({
     firstOnRing[chosen] ??= note.cents;
   }
 
-  const gapLabels = showGaps ? gapLabelsFor(sorted, markRadius, rotation) : [];
+  const units = usePitchUnits();
+  const gapLabels = showGaps ? gapLabelsFor(sorted, markRadius, rotation, units) : [];
 
   // Only as tall as what's drawn (for these notes and any others it will show),
   // so there's no empty band above or below. The width stays the same, so the
@@ -236,7 +239,7 @@ export function OctaveCircle({
         const [x, y] = at(note.cents, ringRadii[ring]);
         const [ringX, ringY] = at(note.cents, RADIUS);
         const isPlaying = note.id === playingId || playingIds.includes(note.id);
-        const name = `${note.label}, ${Math.round(note.cents)} cents`;
+        const name = `${note.label}, ${spokenDistance(formatDistance(note.cents, units))}`;
 
         return (
           <g
@@ -313,6 +316,7 @@ function gapLabelsFor(
   sorted: CircleNote[],
   markRadius: number,
   rotation = 0,
+  units: PitchUnits = 'cents',
 ): { key: string; x: number; y: number; text: string }[] {
   if (sorted.length < 2 || sorted.length > MAX_GAP_LABELS) {
     return [];
@@ -326,7 +330,7 @@ function gapLabelsFor(
     narrowRun = gap < NARROW_GAP_CENTS ? narrowRun + 1 : 0;
     const ring = RADIUS + markRadius + (narrowRun % 2 === 0 ? 16 : 32);
     const [x, y] = position(note.cents + gap / 2 - rotation, ring);
-    return { key: `gap-${note.id}`, x, y, text: `+${Math.round(gap)}¢` };
+    return { key: `gap-${note.id}`, x, y, text: formatDistance(gap, units, { signed: true }) };
   });
 }
 

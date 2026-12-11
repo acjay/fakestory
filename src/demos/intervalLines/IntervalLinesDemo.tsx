@@ -11,6 +11,8 @@
 import { useState, type MouseEvent } from 'react';
 
 import { noteFrequency } from '../../music/notes';
+import { formatDistance, spokenDistance, type PitchUnits } from '../../music/pitchDistances';
+import { usePitchUnits } from '../../pitchUnits';
 import { DemoError } from '../DemoError';
 import { ScrollBox } from '../ScrollBox';
 import { DemoHeader } from '../DemoHeader';
@@ -27,6 +29,7 @@ export function IntervalLinesDemo({ params, title }: { params: URLSearchParams; 
   const [notes] = useState(() => notesFromParams(params));
   const [pairs] = useState(() => pairsFromParams(params));
   const { tone, playing, error, play } = useNotePlayer();
+  const units = usePitchUnits();
 
   /** Play a pair together, an octave up or down with Shift or Ctrl/⌘ held. */
   function playPair(pair: IntervalPair, event: MouseEvent) {
@@ -47,14 +50,14 @@ export function IntervalLinesDemo({ params, title }: { params: URLSearchParams; 
         <ul className="interval-lines">
           {pairs.map((pair) => {
             const isSounding = playing?.id === pair.label;
-            const cents = Math.round(pair.cents);
+            const size = spokenDistance(formatDistance(pair.cents, units));
 
             return (
               <li key={pair.label} className="interval-line">
                 <button
                   type="button"
                   className="note-button interval-line-play"
-                  aria-label={`Play ${pair.lower.name} and ${pair.upper.name} together, ${cents} cents apart`}
+                  aria-label={`Play ${pair.lower.name} and ${pair.upper.name} together, ${size} apart`}
                   aria-description={OCTAVE_SHORTCUTS}
                   title={OCTAVE_SHORTCUTS}
                   aria-pressed={isSounding}
@@ -72,7 +75,13 @@ export function IntervalLinesDemo({ params, title }: { params: URLSearchParams; 
                     </span>
                   ))}
                 </button>
-                <IntervalLine notes={notes} pair={pair} isOdd={isOddSize(pair, pairs)} isSounding={isSounding} />
+                <IntervalLine
+                  notes={notes}
+                  pair={pair}
+                  isOdd={isOddSize(pair, pairs)}
+                  isSounding={isSounding}
+                  units={units}
+                />
               </li>
             );
           })}
@@ -100,11 +109,13 @@ function IntervalLine({
   pair,
   isOdd,
   isSounding,
+  units,
 }: {
   notes: LineNote[];
   pair: IntervalPair;
   isOdd: boolean;
   isSounding: boolean;
+  units: PitchUnits;
 }) {
   const low = notes[0]?.cents ?? 0;
   const span = (notes[notes.length - 1]?.cents ?? 1) - low || 1;
@@ -121,7 +132,7 @@ function IntervalLine({
       className={`interval-line-view${isOdd ? ' is-odd' : ''}`}
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       role="img"
-      aria-label={`${pair.lower.name} to ${pair.upper.name}: ${Math.round(pair.cents)} cents`}
+      aria-label={`${pair.lower.name} to ${pair.upper.name}: ${spokenDistance(formatDistance(pair.cents, units))}`}
     >
       {/* The line, between the notes rather than through them, since faded notes are see-through:
           heavier across the interval's stretch. */}
@@ -143,7 +154,7 @@ function IntervalLine({
       {/* An arc over the interval, with its size. */}
       <path className="interval-line-arc" d={`M ${x1} ${arcTop} Q ${(x1 + x2) / 2} ${arcTop - 22} ${x2} ${arcTop}`} />
       <text className="interval-line-size" x={(x1 + x2) / 2} y={11}>
-        +{Math.round(pair.cents)}¢
+        {formatDistance(pair.cents, units, { signed: true })}
       </text>
 
       {/* The gaps between neighbors, those inside the interval in full. */}
@@ -157,7 +168,7 @@ function IntervalLine({
             x={(x(previous.cents) + x(n.cents)) / 2}
             y={HEIGHT - 4}
           >
-            +{Math.round(n.cents - previous.cents)}
+            {formatDistance(n.cents - previous.cents, units, { signed: true, withUnit: false })}
           </text>
         );
       })}
