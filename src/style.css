@@ -1748,3 +1748,12 @@ body {
     animation: none;
   }
 }
+
+/* Pitch distances in the story (see PitchDistance.tsx): both units are in the page, and only the
+   reader's choice shows. Octaves by default; cents if <html> is marked so (see pitchUnits.ts). */
+:root:not([data-pitch-units='cents']) .pitch-in-cents,
+[data-pitch-units='cents'] .pitch-in-octaves,
+[data-pitch-units='cents'] .pitch-units-octaves-only,
+:root:not([data-pitch-units='cents']) .pitch-units-cents-only {
+  display: none;
+}

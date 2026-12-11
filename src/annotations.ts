@@ -13,6 +13,9 @@
  * - `Footnote: text` on words: a footnote.
  * - `Dynamic: base tone + octave` on a number: a number that follows the
  *   reader's base tone (src/music/dynamicNumbers.ts).
+ * - `Units: as written`, `Units: cents only` or `Units: octaves only` on
+ *   words: how the reader's choice of pitch units treats them (see
+ *   `RichText.units` in src/model.ts).
  * - `Glossary (use: name; also: other, names; sic): definition` on a term
  *   where the story introduces it (src/glossary.tsx).
  * - `Unreleased:` on a part's or a section's heading: left out until it's
@@ -24,7 +27,16 @@
  * Anything else is kept, and ignored.
  */
 
-import type { Annotation, Block, GlossaryEntry, RichText, Story, StoredStory } from './model.ts';
+import {
+  PITCH_UNITS_MARKS,
+  type Annotation,
+  type Block,
+  type GlossaryEntry,
+  type PitchUnitsMark,
+  type RichText,
+  type Story,
+  type StoredStory,
+} from './model.ts';
 import { dynamicProblem } from './music/dynamicNumbers.ts';
 import { singular } from './plurals.ts';
 
@@ -57,7 +69,7 @@ export function interpretAnnotations(stored: StoredStory): Interpreted {
     const text = runs.map((run) => run.plain_text).join('');
     const label = `${titleCase(annotation.name)} ${id} in block ${annotation.block}`;
 
-    const needsWords = ['footnote', 'dynamic', 'glossary'].includes(annotation.name);
+    const needsWords = ['footnote', 'dynamic', 'glossary', 'units'].includes(annotation.name);
     if (needsWords && runs.length === 0) {
       problems.push(`${label}: no anchored text found in the page Markdown.`);
       continue;
@@ -77,6 +89,17 @@ export function interpretAnnotations(stored: StoredStory): Interpreted {
       case 'dynamic': {
         const expression = plainText(annotation.body).trim();
         const problem = dynamicProblem(text, expression) ?? mark(runs, 'dynamic', expression);
+        if (problem) {
+          problems.push(`${label}: ${problem}`);
+        }
+        break;
+      }
+
+      case 'units': {
+        const choice = plainText(annotation.body).trim().toLowerCase() as PitchUnitsMark;
+        const problem = PITCH_UNITS_MARKS.includes(choice)
+          ? mark(runs, 'units', choice)
+          : `"${choice}" isn't one of ${PITCH_UNITS_MARKS.map((each) => `"${each}"`).join(', ')}.`;
         if (problem) {
           problems.push(`${label}: ${problem}`);
         }
@@ -140,11 +163,16 @@ function textRuns(block: Block): RichText[] {
   return [...(data?.rich_text ?? []), ...(data?.cells?.flat() ?? [])];
 }
 
-/** Set a footnote or dynamic number on its runs, unless one of the same kind is already there. */
-function mark(runs: RichText[], key: 'footnote' | 'dynamic', value: string): string | null {
+/** Set a footnote, dynamic number or units mark on its runs, unless one of the same kind is already there. */
+function mark<Key extends 'footnote' | 'dynamic' | 'units'>(
+  runs: RichText[],
+  key: Key,
+  value: NonNullable<RichText[Key]>,
+): string | null {
   const existing = runs.find((run) => run[key] && run[key] !== value)?.[key];
   if (existing) {
-    return `overlaps ${key === 'footnote' ? 'footnote' : 'dynamic number'} ${existing}; kept the earlier one.`;
+    const kind = { footnote: 'footnote', dynamic: 'dynamic number', units: 'units mark' }[key];
+    return `overlaps ${kind} ${existing}; kept the earlier one.`;
   }
 
   for (const run of runs) {

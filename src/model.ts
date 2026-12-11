@@ -11,6 +11,10 @@
  * directly: a paragraph, heading, quote, etc. carries an array of these under
  * its type key, e.g. `block.paragraph.rich_text`.
  */
+export type PitchUnitsMark = 'as written' | 'cents only' | 'octaves only';
+
+export const PITCH_UNITS_MARKS: PitchUnitsMark[] = ['as written', 'cents only', 'octaves only'];
+
 export type RichText = {
   type: 'text' | 'equation' | 'mention';
   plain_text: string;
@@ -38,6 +42,18 @@ export type RichText = {
    * the importer from "Dynamic: " comments (see src/music/dynamicNumbers.ts).
    */
   dynamic?: string;
+
+  /**
+   * Our extension: how the reader's choice of pitch units (src/pitchUnits.ts)
+   * treats this run, from a "Units: " comment. Pitch distances in the story's
+   * text ("702 cents") are shown in the reader's units unless marked:
+   *
+   * - "as written": as the author wrote them, in either units, e.g. where
+   *   the story defines the cent.
+   * - "cents only" / "octaves only": shown only to readers using those
+   *   units, e.g. a passage written both ways.
+   */
+  units?: PitchUnitsMark;
 
   /**
    * Our extension: the annotations anchored to this run, by ID (see

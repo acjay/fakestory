@@ -265,3 +265,40 @@ describe('header', () => {
     );
   });
 });
+
+describe('pitch distances in the story', () => {
+  const plain = (plain_text: string, extra: Partial<RichText> = {}): RichText => ({
+    type: 'text',
+    plain_text,
+    ...extra,
+  });
+
+  it('carry both units, for the stylesheet to show the reader’s choice', () => {
+    const html = renderParagraph([plain('Add 702 cents to α1.')]);
+
+    expect(html).toContain(
+      '<span class="pitch-distance"><span class="pitch-in-octaves">0.585 octaves</span><span class="pitch-in-cents">702 cents</span></span>',
+    );
+  });
+
+  it('are left as written where the author marks them', () => {
+    const html = renderParagraph([
+      plain('an octave is '),
+      plain('1200 cents', { units: 'as written' }),
+      plain(' wide'),
+    ]);
+
+    expect(html).toContain('1200 cents');
+    expect(html).not.toContain('pitch-distance');
+  });
+
+  it('can be written for one choice of units only', () => {
+    const html = renderParagraph([
+      plain('measured in cents', { units: 'cents only' }),
+      plain('measured in octaves', { units: 'octaves only' }),
+    ]);
+
+    expect(html).toContain('<span class="pitch-units-cents-only">measured in cents</span>');
+    expect(html).toContain('<span class="pitch-units-octaves-only">measured in ');
+  });
+});
