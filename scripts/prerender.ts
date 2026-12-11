@@ -62,8 +62,21 @@ for (const page of pages) {
 // The sitemap, for search engines: every page's own address.
 writeFileSync(join(dist, 'sitemap.xml'), sitemap(pages));
 
+// The build's stamp: which commit the live site was built from, and when, so
+// the content pull request can tell when a demo's code is live (see
+// scripts/demoUrlStatus.ts). Cloudflare's builds name the commit; local
+// builds have none.
+writeFileSync(
+  join(dist, 'build.json'),
+  JSON.stringify({
+    commit: process.env.WORKERS_CI_COMMIT_SHA ?? null,
+    branch: process.env.WORKERS_CI_BRANCH ?? null,
+    builtAt: new Date().toISOString(),
+  }),
+);
+
 rmSync(serverBuild, { recursive: true, force: true });
-console.log('Prerendered the story’s pages, the not-found page and the sitemap');
+console.log('Prerendered the story’s pages, the not-found page, the sitemap and the build stamp');
 
 function escapeHtml(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

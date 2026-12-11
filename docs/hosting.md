@@ -15,6 +15,7 @@ Builds show the story committed in `content/story.json` (or the invented fixture
 
 - `wrangler.jsonc`: the Worker. Its `name` must match the Worker's name in Cloudflare (`fakestory`). Its `routes` attach the custom domain, `fakestory.music`, to production.
 - `public/_headers`: HTTP headers for every page.
+- `/build.json`, written by the build: the commit it was built from (`WORKERS_CI_COMMIT_SHA`, set by Cloudflare's builds), its branch and when. It shows what's live, e.g. to the content pull request's "Demo addresses" status (see docs/publishing.md). Served with `Cache-Control: no-store`.
   - A strict Content Security Policy: only the site's own scripts, styles, fonts and images.
   - `frame-ancestors`: demo pages (`/demos/*`) may be embedded anywhere, which Notion needs; every other page may only be framed by the site itself.
 - `public/robots.txt`: lets every crawler in, search engines included; Cloudflare adds its own rules above it to keep AI training crawlers out. Preview builds get a robots.txt that keeps search engines out instead, but still lets in the link-preview fetchers of chat and social apps (`scripts/robots.ts`). There's deliberately no `X-Robots-Tag: noindex` header: Telegram makes no link preview for a page that sends one.

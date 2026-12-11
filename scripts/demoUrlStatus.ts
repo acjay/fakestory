@@ -12,8 +12,10 @@
  *   listed in the comment with a link to its block, to fix in Notion.
  * - Any broken one (its code isn't on main): label "broken demo URLs", the
  *   status fails, and the comment says why and what to do.
- * - Otherwise the status waits for main's latest production deploy, then
- *   checks that each demo page the story embeds loads on fakestory.music.
+ * - Otherwise the status waits until fakestory.music has the code of each
+ *   address the import moved there: its build stamp (/build.json) names a
+ *   commit that includes the merge. Then it checks that each demo page the
+ *   story embeds loads there.
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -38,7 +40,7 @@ export const LABELS = {
 
 export const STATUS_CONTEXT = 'Demo addresses';
 
-/** How long to wait for main to deploy, and how often to look. */
+/** How long to wait for a deploy, and how often to look. */
 const DEPLOY_TIMEOUT_MS = 20 * 60 * 1000;
 const POLL_MS = 20 * 1000;
 
@@ -84,6 +86,36 @@ export function deployState(checkRuns: CheckRun[]): 'deployed' | 'deploying' | '
     return 'deploying';
   }
   return latest.conclusion === 'success' ? 'deployed' : 'failed';
+}
+
+/** The commits that must be live: each moved address's merge into main, once each. */
+export function commitsToWaitFor(found: DemoUrl[]): string[] {
+  return [
+    ...new Set(
+      found.flatMap((each) =>
+        each.outcome.kind === 'settled' && each.outcome.mainCommit ? [each.outcome.mainCommit] : [],
+      ),
+    ),
+  ];
+}
+
+/** The pull requests behind the moved addresses, e.g. ["#169", "#170"]. */
+function pullsFor(found: DemoUrl[]): string[] {
+  return [
+    ...new Set(
+      found.flatMap((each) => (each.outcome.why === 'merged' && each.outcome.pull ? [`#${each.outcome.pull}`] : [])),
+    ),
+  ];
+}
+
+/** The live site's build stamp (see scripts/prerender.ts), or null if it has none. */
+async function liveStamp(): Promise<{ commit: string | null; builtAt: string } | null> {
+  try {
+    const response = await fetch(`${SITE}/build.json?at=${Date.now()}`, { cache: 'no-store' });
+    return response.ok ? await response.json() : null;
+  } catch {
+    return null;
+  }
 }
 
 /** Every demo page the story embeds or links to at fakestory.music, once each. */
@@ -164,28 +196,55 @@ async function main() {
     return;
   }
 
-  // 3. Wait for main's latest production deploy, whatever main is by then.
-  await setStatus('pending', 'Waiting for main to finish deploying to fakestory.music');
+  // 3. Wait until the live site has each moved address's code: its build
+  //    stamp names a commit that includes the merge that brought it to main.
+  //    Without a stamp to go by, wait for main's latest deploy instead.
+  const needed = commitsToWaitFor(found);
+  const live = new Set<string>();
+  if (needed.length > 0) {
+    await setStatus('pending', `Waiting for fakestory.music to include ${pullsFor(found).join(', ')}`);
+  }
   const deadline = Date.now() + DEPLOY_TIMEOUT_MS;
   for (;;) {
-    const main = await github.call<{ sha: string }>('GET', '/commits/main');
-    const { check_runs: checkRuns } = await github.call<{ check_runs: CheckRun[] }>(
-      'GET',
-      `/commits/${main.sha}/check-runs?per_page=100`,
-    );
-    const state = deployState(checkRuns);
-    console.log(`main (${main.sha.slice(0, 7)}): ${state}`);
+    const stamp = await liveStamp();
+    let ready: boolean;
 
-    if (state === 'deployed') {
+    if (stamp?.commit) {
+      for (const commit of needed.filter((commit) => !live.has(commit))) {
+        const { status } = await github.call<{ status: string }>('GET', `/compare/${commit}...${stamp.commit}`);
+        if (status === 'ahead' || status === 'identical') {
+          live.add(commit);
+        }
+      }
+      ready = needed.every((commit) => live.has(commit));
+      console.log(`fakestory.music is ${stamp.commit.slice(0, 7)}: ${live.size} of ${needed.length} merges live`);
+    } else {
+      const main = await github.call<{ sha: string }>('GET', '/commits/main');
+      const { check_runs: checkRuns } = await github.call<{ check_runs: CheckRun[] }>(
+        'GET',
+        `/commits/${main.sha}/check-runs?per_page=100`,
+      );
+      const state = deployState(checkRuns);
+      console.log(`No build stamp on fakestory.music; main (${main.sha.slice(0, 7)}) is ${state}`);
+      if (state === 'failed') {
+        await setStatus(
+          'failure',
+          `main’s latest deploy (${main.sha.slice(0, 7)}) failed, so its demos may not be live`,
+        );
+        process.exitCode = 1;
+        return;
+      }
+      ready = state === 'deployed';
+    }
+
+    if (ready) {
       break;
     }
-    if (state === 'failed') {
-      await setStatus('failure', `main’s latest deploy (${main.sha.slice(0, 7)}) failed, so its demos may not be live`);
-      process.exitCode = 1;
-      return;
-    }
     if (Date.now() > deadline) {
-      await setStatus('failure', 'main didn’t finish deploying in 20 minutes. Run the import again to recheck');
+      await setStatus(
+        'failure',
+        'fakestory.music didn’t get the demos’ code in 20 minutes. Run the import again to recheck',
+      );
       process.exitCode = 1;
       return;
     }

@@ -39,6 +39,7 @@ export type Pull = {
   number: number;
   state: string;
   merged_at: string | null;
+  merge_commit_sha?: string | null;
   head: { ref: string };
   base: { ref: string };
 };
@@ -49,7 +50,13 @@ export type DemoUrl = {
   where: string;
   /** What became of it in the snapshot. */
   outcome:
-    | { kind: 'settled'; why: 'production' | 'merged'; pull?: number }
+    | {
+        kind: 'settled';
+        why: 'production' | 'merged';
+        pull?: number;
+        /** For a merged one: the commit that brought its code to main. Live once the site's build includes it. */
+        mainCommit?: string;
+      }
     | {
         kind: 'kept';
         why: 'open' | 'not on main' | 'closed' | 'no pull request' | 'unchecked';
@@ -99,8 +106,14 @@ export function settleDemoUrls(blocks: Block[], pulls: Pull[] | null): { blocks:
     }
 
     const pull = pullForBranch(pulls, branch);
-    if (pull && reachedMain(pull, pulls)) {
-      found.push({ block, where, outcome: { kind: 'settled', why: 'merged', pull: pull.number } });
+    const intoMain = pull ? mergeIntoMain(pull, pulls) : null;
+    if (pull && intoMain) {
+      const mainCommit = intoMain.merge_commit_sha ?? undefined;
+      found.push({
+        block,
+        where,
+        outcome: { kind: 'settled', why: 'merged', pull: pull.number, ...(mainCommit ? { mainCommit } : {}) },
+      });
       return atSite;
     }
 
@@ -157,18 +170,19 @@ export function settleDemoUrls(blocks: Block[], pulls: Pull[] | null): { blocks:
 }
 
 /**
- * Whether a pull request's code is on main: it merged into main, or into
- * the branch of a stacked pull request that did, and so on down the stack.
+ * How a pull request's code reached main, if it has: the pull request
+ * itself, merged into main, or the one down its stack that merged its
+ * branch into main. Null if it isn't on main.
  */
-function reachedMain(pull: Pull, pulls: Pull[], depth = 0): boolean {
+function mergeIntoMain(pull: Pull, pulls: Pull[], depth = 0): Pull | null {
   if (!pull.merged_at || depth > 20) {
-    return false;
+    return null;
   }
   if (pull.base.ref === 'main') {
-    return true;
+    return pull;
   }
   const base = mergedPullForRef(pulls, pull.base.ref);
-  return base ? reachedMain(base, pulls, depth + 1) : false;
+  return base ? mergeIntoMain(base, pulls, depth + 1) : null;
 }
 
 /** The merged pull request's branch for `branch`, if any: the newest. */

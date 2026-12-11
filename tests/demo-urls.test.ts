@@ -9,7 +9,13 @@ import {
   settleDemoUrls,
   type Pull,
 } from '../scripts/demoUrls.ts';
-import { commentMarkdown, deployState, siteDemoPages, type FoundDemoUrl } from '../scripts/demoUrlStatus.ts';
+import {
+  commentMarkdown,
+  commitsToWaitFor,
+  deployState,
+  siteDemoPages,
+  type FoundDemoUrl,
+} from '../scripts/demoUrlStatus.ts';
 import { blockLink, notionPlaces } from '../scripts/notionLinks.ts';
 
 const embed = (id: string, url: string): Block => ({ id, type: 'embed', embed: { url } }) as Block;
@@ -18,6 +24,7 @@ const pull = (number: number, ref: string, state: string, merged: boolean, base 
   number,
   state,
   merged_at: merged ? '2026-12-11T00:00:00Z' : null,
+  merge_commit_sha: merged ? `merge-${number}` : null,
   head: { ref },
   base: { ref: base },
 });
@@ -170,6 +177,23 @@ describe('demo addresses not at fakestory.music', () => {
     expect(stale).toMatch(/^Demo addresses to update in Notion/);
     expect(stale).toContain('#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa): #160 merged into main; published at fakestory.music.');
     expect(commentMarkdown('Updated.', [])).toBe('Updated.');
+  });
+
+  it('wait for the commit that brought each moved address’s code to main, once each', () => {
+    const { found } = settleDemoUrls(
+      [
+        embed('a', preview('adding-sharps')),
+        embed('b', preview('adding-sharps')),
+        // Stacked: its code reached main with stack-base's merge.
+        embed('c', preview('stack-top')),
+        embed('d', 'https://fakestory.alanjay1.workers.dev/demos/clang/'),
+        embed('e', preview('pitch-units-demo')),
+      ],
+      pulls,
+    );
+
+    expect(found[2].outcome).toMatchObject({ why: 'merged', pull: 181, mainCommit: 'merge-180' });
+    expect(commitsToWaitFor(found)).toEqual(['merge-160', 'merge-180']);
   });
 
   it('read main’s deploy from Cloudflare’s latest check', () => {
