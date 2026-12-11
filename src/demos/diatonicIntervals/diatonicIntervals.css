@@ -1,0 +1,91 @@
+/* Diatonic interval names (see DiatonicIntervalsDemo.tsx). The pickers' styles come from intervalNames.css. */
+
+/* The circle and the table side by side where there's room; the table below on phones. */
+.diatonic-intervals-body {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px 24px;
+  margin-top: 12px;
+}
+
+.diatonic-intervals-circle {
+  flex: 1 1 320px;
+  max-width: 460px;
+}
+
+.diatonic-intervals-facts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  flex: 0 1 auto;
+}
+
+.diatonic-intervals-table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.diatonic-intervals-table th,
+.diatonic-intervals-table td {
+  padding: 4px 0;
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.diatonic-intervals-table th {
+  padding-right: 16px;
+  color: var(--demo-muted);
+  font-weight: 500;
+}
+
+.diatonic-intervals-table td {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* A little space before each pair of counts, so steps and notes read as pairs. */
+.diatonic-intervals-group th,
+.diatonic-intervals-group td {
+  padding-top: 12px;
+}
+
+/* The sharps: small, pale and unlabeled, just marking where the chromatic notes are. */
+.diatonic-intervals-sharp {
+  fill: var(--demo-border);
+}
+
+/* The diatonic arc outside the ring, and its count. */
+.diatonic-intervals-span {
+  fill: none;
+  stroke: var(--demo-text);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.diatonic-intervals-span-label {
+  fill: var(--demo-text);
+  font-size: 18px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+/* The chromatic hops inside the ring, each numbered. */
+.diatonic-intervals-hop {
+  fill: none;
+  stroke: var(--demo-accent);
+  stroke-width: 2;
+}
+
+.diatonic-intervals-hop-label {
+  fill: var(--demo-accent);
+  font-size: 13px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: central;
+  font-variant-numeric: tabular-nums;
+}

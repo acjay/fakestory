@@ -1,0 +1,62 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+
+import { DiatonicIntervalsDemo } from './DiatonicIntervalsDemo';
+import { lettersFromParams, spanBetween } from './model';
+
+const counts = (first: string, second: string) => {
+  const { interval, diatonic, chromatic } = spanBetween(first, second);
+  return { short: interval.short, diatonic: diatonic.length, chromatic: chromatic.length };
+};
+
+describe('spanBetween', () => {
+  it('counts the notes spanned, both ends included', () => {
+    expect(counts('C', 'E')).toEqual({ short: 'M3', diatonic: 3, chromatic: 5 });
+    expect(counts('E', 'F')).toEqual({ short: 'm2', diatonic: 2, chromatic: 2 });
+    expect(counts('C', 'G')).toEqual({ short: 'P5', diatonic: 5, chromatic: 8 });
+    expect(counts('B', 'F')).toEqual({ short: 'd5', diatonic: 5, chromatic: 7 });
+    expect(counts('F', 'B')).toEqual({ short: 'A4', diatonic: 4, chromatic: 7 });
+  });
+
+  it('goes up past the top of the circle', () => {
+    expect(counts('A', 'D')).toEqual({ short: 'P4', diatonic: 4, chromatic: 6 });
+    expect(counts('D', 'C')).toEqual({ short: 'm7', diatonic: 7, chromatic: 11 });
+  });
+
+  it('counts a unison as one note and no steps', () => {
+    expect(counts('G', 'G')).toEqual({ short: 'P1', diatonic: 1, chromatic: 1 });
+  });
+
+  it('runs from the first note to the second, in order', () => {
+    const places = spanBetween('E', 'A').chromatic.map((place) => place.cents);
+    expect(places).toEqual([...places].sort((a, b) => a - b));
+    expect(places[0]).toBeLessThan(1200);
+    expect(places.at(-1)).toBeGreaterThan(1200);
+  });
+});
+
+describe('the diatonic interval names demo', () => {
+  const render = (query = '') =>
+    renderToStaticMarkup(<DiatonicIntervalsDemo params={new URLSearchParams(query)} title="Test" />);
+
+  it('reads its notes from the URL, ignoring sharps and flats', () => {
+    expect(lettersFromParams(new URLSearchParams('notes=F%23,Bb'))).toEqual(['F', 'B']);
+    expect(lettersFromParams(new URLSearchParams(''))).toEqual(['C', 'E']);
+  });
+
+  it('tabulates C up to E', () => {
+    const html = render();
+    expect(html).toContain('major third (M3)');
+    expect(html).toContain('<th scope="row">Diatonic steps taken</th><td>2</td>');
+    expect(html).toContain('<th scope="row">Diatonic notes spanned</th><td>3</td>');
+    expect(html).toContain('<th scope="row">Chromatic steps taken</th><td>4</td>');
+    expect(html).toContain('<th scope="row">Chromatic notes spanned</th><td>5</td>');
+  });
+
+  it('draws the five sharps unlabeled, and one hop per chromatic step', () => {
+    const html = render('notes=C,G');
+    expect(html.match(/class="diatonic-intervals-sharp"/g)).toHaveLength(5);
+    expect(html.match(/class="diatonic-intervals-hop"/g)).toHaveLength(7);
+    expect(html).not.toContain('♯');
+  });
+});
