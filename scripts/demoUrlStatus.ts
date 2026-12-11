@@ -39,7 +39,8 @@ export type FoundDemoUrl = DemoUrl & { link: string | null };
 /** The comment: its first line, then the broken addresses, then the ones that only need updating in Notion. */
 export function commentMarkdown(lead: string, found: FoundDemoUrl[]): string {
   const item = (each: FoundDemoUrl) =>
-    `- ${each.link ? `[\`${each.where}\`](${each.link})` : `\`${each.where}\``}: ${explainDemoUrl(each)}.`;
+    `- ${each.link ? `[\`${each.where}\`](${each.link})` : `\`${each.where}\``}: ${explainDemoUrl(each)}` +
+    (each.kind === 'stale' ? `:\n  \`${each.siteUrl}\`` : '.');
 
   const broken = found.filter(isBroken);
   const stale = found.filter((each) => !isBroken(each));
@@ -55,7 +56,7 @@ export function commentMarkdown(lead: string, found: FoundDemoUrl[]): string {
   if (stale.length > 0) {
     sections.push(
       '**Demo addresses to update in Notion.** The site draws these, but Notion’s own embeds load the address, ' +
-        'so change them in Notion to `https://fakestory.music/…` to clear the label:\n\n' +
+        'so change each one in Notion to the address given, to clear the label:\n\n' +
         stale.map(item).join('\n'),
     );
   }

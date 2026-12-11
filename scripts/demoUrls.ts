@@ -57,6 +57,12 @@ export type DemoUrl = {
       /** Works on the site, but not at fakestory.music: the old production address, or a merged pull request's preview build. */
       why: 'production' | 'merged';
       pull?: number;
+      /**
+       * The same address at fakestory.music, query and all, to paste into
+       * Notion. For the pull request's comment only: the query can hold
+       * captions, so the import's log leaves it out.
+       */
+      siteUrl: string;
     }
   | {
       kind: 'broken';
@@ -103,6 +109,7 @@ export function checkDemoUrls(blocks: Block[], pulls: Pull[] | null, demos: Set<
     }
 
     const where = `${parsed.host}${parsed.pathname}`;
+    const siteUrl = `https://${SITE_HOST}${parsed.pathname}${parsed.search}${parsed.hash}`;
     const branch = previewBranch(parsed.host);
 
     // A preview build: its pull request's code must be on main.
@@ -137,7 +144,7 @@ export function checkDemoUrls(blocks: Block[], pulls: Pull[] | null, demos: Set<
         found.push({ block, where, kind: 'broken', why: 'no demo', slug });
         return;
       }
-      found.push({ block, where, kind: 'stale', why: 'merged', pull: pull.number });
+      found.push({ block, where, kind: 'stale', why: 'merged', pull: pull.number, siteUrl });
       return;
     }
 
@@ -145,7 +152,7 @@ export function checkDemoUrls(blocks: Block[], pulls: Pull[] | null, demos: Set<
     if (!demos.has(slug)) {
       found.push({ block, where, kind: 'broken', why: 'no demo', slug });
     } else if (parsed.host !== SITE_HOST) {
-      found.push({ block, where, kind: 'stale', why: 'production' });
+      found.push({ block, where, kind: 'stale', why: 'production', siteUrl });
     }
   };
 
@@ -240,9 +247,9 @@ export function explainDemoUrl(found: DemoUrl): string {
   const pull = found.pull ? `#${found.pull}` : '';
   if (found.kind === 'stale') {
     return found.why === 'production'
-      ? 'the old production address. The site draws it, but change it in Notion to fakestory.music'
+      ? 'the old production address. The site draws it, but change it in Notion to the same address at fakestory.music'
       : `${pull} is on main, so the site draws it, but Notion’s embed loads this preview build, which goes away. ` +
-          'Change it in Notion to fakestory.music';
+          'Change it in Notion to the same address at fakestory.music';
   }
 
   switch (found.why) {

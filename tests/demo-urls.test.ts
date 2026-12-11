@@ -120,6 +120,9 @@ describe('demo addresses in the story', () => {
       /^pitch-units-demo-fakestory\.alanjay1\.workers\.dev\/demos\/note-names\/ \(broken: /,
     );
     expect(describeDemoUrl(open)).not.toContain('captions');
+
+    const [stale] = checkDemoUrls([embed('merged', preview('adding-sharps'))], pulls, demos);
+    expect(describeDemoUrl(stale)).not.toContain('captions');
   });
 
   it('check links in text and nested blocks too', () => {
@@ -175,6 +178,8 @@ describe('the content pull request’s demo addresses', () => {
     );
     expect(stale).toMatch(/^Demo addresses to update in Notion/);
     expect(stale).toContain('#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa): #160 is on main, so the site draws it');
+    // The address to paste into Notion, query and all.
+    expect(stale).toContain('fakestory.music:\n  `https://fakestory.music/demos/note-names/?captions=a%7Cb`');
     expect(commentMarkdown('Updated.', [])).toBe('Updated.');
   });
 
