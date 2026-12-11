@@ -15,7 +15,8 @@ import type { ComponentType } from 'react';
 import { BaseToneDemo } from './baseTone/BaseToneDemo';
 import { CircleOfFifthsDemo } from './circleOfFifths/CircleOfFifthsDemo';
 import { DiatonicNamesDemo } from './diatonicNames/DiatonicNamesDemo';
-import { AddingSharpsDemo, SharpsBeyond12Demo } from './sharps/SharpsDemo';
+import { AddingFlatsDemo, AddingSharpsDemo, SharpsBeyond12Demo } from './sharps/SharpsDemo';
+import { TwoChromaticScalesDemo } from './sharps/TwoChromaticScalesDemo';
 import { HarmonicCompatibilityDemo } from './harmonicCompatibility/HarmonicCompatibilityDemo';
 import { ClangDemo } from './clang/ClangDemo';
 import { HarmonicToneDemo } from './harmonicTone/HarmonicToneDemo';
@@ -721,6 +722,41 @@ export const DEMOS: Record<string, DemoEntry> = {
     ],
     variants: [],
     Component: SharpsBeyond12Demo,
+  },
+
+  'adding-flats': {
+    title: 'Adding the flats',
+    released: '2026-12-08',
+    description:
+      'From the seven diatonic notes, named, on the octave circle: a fifth down from F, a new note, β⁻, then named B♭; then the next four flats, E♭ to G♭, each named as it lands. Click a note to hear it.',
+    parameters: [
+      {
+        name: 'captions',
+        values: 'four captions, separated by |',
+        description: 'What each step says, instead of the default captions.',
+      },
+    ],
+    variants: [],
+    Component: AddingFlatsDemo,
+  },
+
+  'two-chromatic-scales': {
+    title: 'Two chromatic scales',
+    released: '2026-12-08',
+    description:
+      'The seven diatonic notes on the octave circle, named, with a switch to fill them out to 12 with the five sharps or the five flats, to compare the two 12-note scales. Play the scale, or click a note to hear it.',
+    parameters: [
+      {
+        name: 'show',
+        values: 'sharps, flats',
+        description: 'Start with the sharps or the flats on the circle. Default: the seven diatonic notes alone.',
+      },
+    ],
+    variants: [
+      { name: 'With the sharps', released: '2026-12-08', query: 'show=sharps' },
+      { name: 'With the flats', released: '2026-12-08', query: 'show=flats' },
+    ],
+    Component: TwoChromaticScalesDemo,
   },
 };
 
