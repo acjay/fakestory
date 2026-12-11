@@ -42,17 +42,17 @@ function FifthsNamesDemo({ params, title, plan }: Props & { plan: FifthsPlan }) 
   const { tone, playing, error, play } = useNotePlayer();
   const [step, setStep] = useState(0);
 
-  // A single note grown a fifth down (β⁻ from α, in adding the flats) sounds a real fifth below the
-  // note it comes from, not back up in the home octave, so subtracting a fifth sounds like going
-  // down. Several at once (the other flats) sound in the home octave, like the rest.
-  const downward = useRef<{ id: string; cents: number } | null>(null);
+  // A note added on its own sounds a real fifth from the note it grows from (F♯ above B,
+  // β⁻ below α), not back in the home octave, so the step is heard as one fifth up or down.
+  // Several at once sound in the home octave, like the rest.
+  const single = useRef<{ id: string; cents: number } | null>(null);
 
   const { notes } = plan;
   const growing = useGrowingFifths({
     notes,
     startCount: plan.counts[0],
     slideMs: SLIDE_MS,
-    onLand: (note) => playNote(note, downward.current?.id === note.id ? downward.current.cents : note.cents),
+    onLand: (note) => playNote(note, single.current?.id === note.id ? single.current.cents : note.cents),
     sourceOf: (index) => sourceIn(notes, index),
   });
 
@@ -66,11 +66,10 @@ function FifthsNamesDemo({ params, title, plan }: Props & { plan: FifthsPlan }) 
   /** Forward a step, the new notes slide in one after another; back, they're simply gone. */
   function goToStep(next: number) {
     const [from, to] = [plan.counts[step], plan.counts[next]];
-    const source = to - from === 1 ? sourceIn(notes, from) : null;
-    downward.current =
-      next > step && source?.direction === -1
-        ? { id: notes[from].id, cents: notes[source.index].cents - FIFTH_CENTS }
-        : null;
+    const source = next > step && to - from === 1 ? sourceIn(notes, from) : null;
+    single.current = source
+      ? { id: notes[from].id, cents: notes[source.index].cents + source.direction * FIFTH_CENTS }
+      : null;
     setStep(next);
     if (next > step) {
       growing.grow(from, to, to - from === 1 ? SLIDE_MS : QUICK_SLIDE_MS);
