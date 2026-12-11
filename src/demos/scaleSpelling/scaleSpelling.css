@@ -1,0 +1,63 @@
+/* The scale spelling demo (see ScaleSpellingDemo.tsx). */
+
+.scale-spelling-toolbar {
+  align-items: flex-start;
+}
+
+/* The 12 start notes: in a row, or two rows of six on a phone, under their label. */
+@media (max-width: 600px) {
+  .scale-spelling-starts {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    width: 100%;
+  }
+
+  .scale-spelling-starts .demo-segmented-label {
+    grid-column: 1 / -1;
+  }
+
+  .scale-spelling-starts button {
+    min-width: 0;
+    padding: 0;
+  }
+}
+
+/* The scale, spelled: one chip per note, its letter colored like its note on the circle. */
+.scale-spelling-notes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scale-spelling-notes li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 48px;
+  padding: 6px 8px;
+  border: 2px solid var(--note-color);
+  border-radius: 8px;
+}
+
+.scale-spelling-notes li.is-playing {
+  background: var(--note-color);
+  color: #000;
+}
+
+.scale-spelling-name {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.scale-spelling-using {
+  font-size: 13px;
+  color: var(--demo-muted);
+}
+
+.scale-spelling-notes li.is-playing .scale-spelling-using {
+  color: inherit;
+}

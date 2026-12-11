@@ -22,6 +22,7 @@ import { ClangDemo } from './clang/ClangDemo';
 import { HarmonicToneDemo } from './harmonicTone/HarmonicToneDemo';
 import { IntervalLinesDemo } from './intervalLines/IntervalLinesDemo';
 import { IntervalNamesDemo } from './intervalNames/IntervalNamesDemo';
+import { ScaleSpellingDemo } from './scaleSpelling/ScaleSpellingDemo';
 import { KeyboardDemo } from './keyboard/KeyboardDemo';
 import { ModeExcerptsDemo } from './modeExcerpts/ModeExcerptsDemo';
 import { NoteButtonsDemo } from './noteButtons/NoteButtonsDemo';
@@ -779,6 +780,21 @@ export const DEMOS: Record<string, DemoEntry> = {
       { name: 'Something wacky', released: '2026-12-08', query: 'notes=Fb,Bx' },
     ],
     Component: IntervalNamesDemo,
+  },
+  'scale-spelling': {
+    title: 'Spelling the scale',
+    released: '2026-12-11',
+    description:
+      'The 12 chromatic notes on the octave circle, named with sharps. Pick the note our diatonic scale starts on: its seven notes are ringed, and spelled below, each letter once. Past A♯, a name is for a note beyond the 12, so the note played for it is given too, e.g. E♯ (using F).',
+    parameters: [
+      {
+        name: 'start',
+        values: 'one of the 12 notes, e.g. C#',
+        description: 'The note the scale starts on, with # or ♯ for a sharp. Default F.',
+      },
+    ],
+    variants: [{ name: 'From C♯, with notes beyond the 12', released: '2026-12-11', query: 'start=C%23' }],
+    Component: ScaleSpellingDemo,
   },
 };
 
