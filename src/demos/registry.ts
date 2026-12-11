@@ -15,7 +15,7 @@ import type { ComponentType } from 'react';
 import { BaseToneDemo } from './baseTone/BaseToneDemo';
 import { CircleOfFifthsDemo } from './circleOfFifths/CircleOfFifthsDemo';
 import { DiatonicNamesDemo } from './diatonicNames/DiatonicNamesDemo';
-import { AddingSharpsDemo } from './sharps/SharpsDemo';
+import { AddingSharpsDemo, SharpsBeyond12Demo } from './sharps/SharpsDemo';
 import { HarmonicCompatibilityDemo } from './harmonicCompatibility/HarmonicCompatibilityDemo';
 import { ClangDemo } from './clang/ClangDemo';
 import { HarmonicToneDemo } from './harmonicTone/HarmonicToneDemo';
@@ -705,6 +705,22 @@ export const DEMOS: Record<string, DemoEntry> = {
     ],
     variants: [],
     Component: AddingSharpsDemo,
+  },
+
+  'sharps-beyond-12': {
+    title: 'Sharps beyond 12 notes',
+    released: '2026-12-08',
+    description:
+      'From the 12 chromatic notes, named, on the octave circle: E♯ and B♯, a comma above F and C; F𝄪, the first double sharp; the rest of the double sharps; then F♯𝄪, a triple sharp. Click a note to hear it.',
+    parameters: [
+      {
+        name: 'captions',
+        values: 'five captions, separated by |',
+        description: 'What each step says, instead of the default captions.',
+      },
+    ],
+    variants: [],
+    Component: SharpsBeyond12Demo,
   },
 };
 
