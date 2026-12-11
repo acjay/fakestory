@@ -91,12 +91,16 @@ type Props = {
   /**
    * Names drawn outside the ring, each at a place on the circle (in cents),
    * apart from the notes, so a demo can float them from one note to
-   * another, e.g. letter names finding their notes.
+   * another, e.g. letter names finding their notes. A name too close to
+   * the one before it (e.g. a comma apart) goes on a row farther out.
    */
   names?: { key: string; text: string; cents: number }[];
 
-  /** Whether to leave room for names outside the ring, even while there are none, so the view keeps its height. */
-  hasNames?: boolean;
+  /**
+   * How many rows of names to leave room for outside the ring, even while
+   * there are fewer, so the view keeps its height. Default: one if there are names.
+   */
+  nameRows?: number;
 };
 
 const SIZE = 400;
@@ -131,7 +135,7 @@ export function OctaveCircle({
   rotation = 0,
   rotates = false,
   names = [],
-  hasNames = names.length > 0,
+  nameRows = names.length > 0 ? 1 : 0,
 }: Props) {
   // Where a pitch sits on the circle as it's turned now.
   const at = (cents: number, radius: number) => position(cents - rotation, radius);
@@ -182,8 +186,8 @@ export function OctaveCircle({
   // Only as tall as what's drawn (for these notes and any others it will show),
   // so there's no empty band above or below. The width stays the same, so the
   // circle is drawn at the same scale in every demo.
-  const [top, bottom] = verticalExtent([notes, ...extents], showGaps, rotates, hasNames);
-  const nameRadius = RADIUS + markRadius + NAME_OFFSET;
+  const [top, bottom] = verticalExtent([notes, ...extents], showGaps, rotates, nameRows);
+  const nameRowOf = nameRowsFor(names, RADIUS + markRadius + NAME_OFFSET);
 
   return (
     // Padded sideways so the outer ring of gap labels never clips.
@@ -228,7 +232,7 @@ export function OctaveCircle({
 
       {/* Names outside the ring, wherever they are on their way round it. */}
       {names.map((name) => {
-        const [x, y] = at(name.cents, nameRadius);
+        const [x, y] = at(name.cents, RADIUS + markRadius + NAME_OFFSET + NAME_ROW_SPACING * nameRowOf(name.key));
         return (
           <text key={name.key} className="octave-circle-name" x={x} y={y} aria-hidden="true">
             {name.text}
@@ -365,6 +369,42 @@ const NAME_OFFSET = 18;
 /** Half the height of a name, at its 20px text. */
 const NAME_HALF_HEIGHT = 12;
 
+/** How far apart rows of names are, from one row's middle to the next. */
+const NAME_ROW_SPACING = 24;
+
+/** Names closer than this along their row, in pixels, would run into each other. */
+const NAME_MIN_ARC = 44;
+
+/**
+ * Which row each name goes on, by its key: going round from α, the first
+ * row, from the inside out, where it clears the last name placed there (and
+ * the first, an octave round, where the circle closes).
+ */
+function nameRowsFor(names: { key: string; cents: number }[], innerRadius: number): (key: string) => number {
+  const rowOf = new Map<string, number>();
+  const last: number[] = [];
+  const first: number[] = [];
+
+  for (const name of [...names].sort((a, b) => a.cents - b.cents)) {
+    const arc = (cents: number, row: number) =>
+      (cents / CENTS_PER_OCTAVE) * 2 * Math.PI * (innerRadius + NAME_ROW_SPACING * row);
+    const clears = (row: number) =>
+      last[row] === undefined ||
+      (arc(name.cents - last[row], row) >= NAME_MIN_ARC &&
+        arc(first[row] + CENTS_PER_OCTAVE - name.cents, row) >= NAME_MIN_ARC);
+
+    let row = 0;
+    while (!clears(row)) {
+      row++;
+    }
+    rowOf.set(name.key, row);
+    last[row] = name.cents;
+    first[row] ??= name.cents;
+  }
+
+  return (key) => rowOf.get(key) ?? 0;
+}
+
 /**
  * The top and bottom of everything the circle draws for any of these sets of
  * notes: the ring itself, each note's mark, the gap labels, and room for
@@ -375,7 +415,7 @@ function verticalExtent(
   noteSets: CircleNote[][],
   showGaps: boolean,
   rotates: boolean,
-  hasNames: boolean,
+  nameRows: number,
 ): [number, number] {
   let top = CENTER - RADIUS;
   let bottom = CENTER + RADIUS;
@@ -390,8 +430,8 @@ function verticalExtent(
       top = Math.min(top, y - markRadius);
       bottom = Math.max(bottom, y + markRadius);
     }
-    if (hasNames) {
-      const nameRadius = RADIUS + markRadius + NAME_OFFSET;
+    if (nameRows > 0) {
+      const nameRadius = RADIUS + markRadius + NAME_OFFSET + NAME_ROW_SPACING * (nameRows - 1);
       top = Math.min(top, CENTER - nameRadius - NAME_HALF_HEIGHT);
       bottom = Math.max(bottom, CENTER + nameRadius + NAME_HALF_HEIGHT);
     }
