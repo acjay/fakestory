@@ -20,7 +20,7 @@ import { useTimers } from './useTimers';
 import type { CircleNote } from './views/OctaveCircle';
 
 /** A perfect fifth, about 702 cents: how far each new note slides. */
-const FIFTH_CENTS = ratioToCents(PERFECT_FIFTH);
+export const FIFTH_CENTS = ratioToCents(PERFECT_FIFTH);
 
 export function useGrowingFifths({
   notes,

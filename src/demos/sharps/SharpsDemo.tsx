@@ -6,12 +6,12 @@
  * Stepping back simply takes them away.
  */
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { DemoError } from '../DemoError';
 import { DemoHeader } from '../DemoHeader';
 import { StepControls } from '../StepControls';
-import { useGrowingFifths } from '../useGrowingFifths';
+import { FIFTH_CENTS, useGrowingFifths } from '../useGrowingFifths';
 import { useNotePlayer } from '../useNotePlayer';
 import { OctaveCircle, type CircleNote } from '../views/OctaveCircle';
 import {
@@ -42,25 +42,35 @@ function FifthsNamesDemo({ params, title, plan }: Props & { plan: FifthsPlan }) 
   const { tone, playing, error, play } = useNotePlayer();
   const [step, setStep] = useState(0);
 
+  // A single note grown a fifth down (β⁻ from α, in adding the flats) sounds a real fifth below the
+  // note it comes from, not back up in the home octave, so subtracting a fifth sounds like going
+  // down. Several at once (the other flats) sound in the home octave, like the rest.
+  const downward = useRef<{ id: string; cents: number } | null>(null);
+
   const { notes } = plan;
   const growing = useGrowingFifths({
     notes,
     startCount: plan.counts[0],
     slideMs: SLIDE_MS,
-    onLand: playNote,
+    onLand: (note) => playNote(note, downward.current?.id === note.id ? downward.current.cents : note.cents),
     sourceOf: (index) => sourceIn(notes, index),
   });
 
   // A note's name, by its place in the fifths (clicked notes may be copies, so by id).
   const nameOf = (note: CircleNote) => letterName(notes.find((each) => each.id === note.id)?.fifths ?? 0);
 
-  function playNote(note: CircleNote) {
-    void play(tone.baseFrequency * 2 ** (note.cents / 1200), { id: note.id, text: `Playing ${nameOf(note)}` });
+  function playNote(note: CircleNote, cents = note.cents) {
+    void play(tone.baseFrequency * 2 ** (cents / 1200), { id: note.id, text: `Playing ${nameOf(note)}` });
   }
 
   /** Forward a step, the new notes slide in one after another; back, they're simply gone. */
   function goToStep(next: number) {
     const [from, to] = [plan.counts[step], plan.counts[next]];
+    const source = to - from === 1 ? sourceIn(notes, from) : null;
+    downward.current =
+      next > step && source?.direction === -1
+        ? { id: notes[from].id, cents: notes[source.index].cents - FIFTH_CENTS }
+        : null;
     setStep(next);
     if (next > step) {
       growing.grow(from, to, to - from === 1 ? SLIDE_MS : QUICK_SLIDE_MS);
@@ -95,7 +105,7 @@ function FifthsNamesDemo({ params, title, plan }: Props & { plan: FifthsPlan }) 
           names={names}
           nameRows={nameRows}
           playingId={playing?.id}
-          onActivate={playNote}
+          onActivate={(note) => playNote(note)}
           label={`Octave circle with ${growing.count} notes, each a fifth from another: ${notes
             .slice(0, growing.count)
             .map((note, index) => (index < namedCount ? `${note.label} is ${letterName(note.fifths)}` : note.label))
