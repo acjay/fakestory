@@ -508,6 +508,22 @@ export const DEMOS: Record<string, DemoEntry> = {
         query: 'fifths=5&gaps=1',
       },
       { name: 'More evenness: 12 notes', released: '2026-11-27', title: 'More evenness', query: 'fifths=12&gaps=1' },
+      {
+        name: 'Our base note, then our “happy interval”, by hertz (step-through)',
+        released: '2026-12-11',
+        title: 'Our “happy interval”',
+        query:
+          'notes=α1|β1&scale=hertz&captions=' +
+          ['Start with our base note, α1.', 'Add β1, our “happy interval” above α1.'].join('|'),
+      },
+      {
+        name: 'The happy interval above α2, by hertz (step-through)',
+        released: '2026-12-11',
+        title: 'The happy interval, an octave up',
+        query:
+          'notes=α1,β1,α2|β2&scale=hertz&captions=' +
+          ['Start with α1, β1 and α2.', 'Add β2, our happy interval above α2.'].join('|'),
+      },
     ],
     Component: NumberLineDemo,
   },
@@ -582,7 +598,13 @@ export const DEMOS: Record<string, DemoEntry> = {
         name: 'grid',
         values: 'notes, e.g. α,γ,ε,β,δ',
         description:
-          'Instead of buttons, a table of every pair of these notes: the first down the side, the second across the top. Each cell plays the pair, with the interval up from the first to the second in cents and as a ratio.',
+          'Instead of buttons, a table of every pair of these notes: the first down the side, the second across the top. Each cell plays the pair, with the interval up from the first to the second in cents and as a ratio. Name the notes with their octaves (α0,β0,α1) to play them where they are, each heading with its hertz.',
+      },
+      {
+        name: 'cells',
+        values: 'play',
+        description:
+          'In the grid, just a play button in each cell, without the interval: the headings say what it plays.',
       },
     ],
     // The four CodePen pens this demo replaces (see legacy-demos/README.md).
@@ -615,6 +637,12 @@ export const DEMOS: Record<string, DemoEntry> = {
         released: '2026-11-30',
         title: 'Almost the same note',
         query: 'buttons=α1|ν1',
+      },
+      {
+        name: 'Every pair of α0 to α3 and β0 to β2, by hertz',
+        released: '2026-12-11',
+        title: 'Alphas and betas together',
+        query: 'cells=play&grid=α0,β0,α1,β1,α2,β2,α3',
       },
       {
         name: 'Every pair in the pentatonic scale',

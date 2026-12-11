@@ -7,6 +7,7 @@ import {
   frequenciesOf,
   gridCell,
   gridFromParams,
+  gridHasOctaves,
   hertzLabel,
   isOddSpan,
   labelKindFromParams,
@@ -89,6 +90,36 @@ describe('interval grid', () => {
 
     expect(html.match(/class="note-button interval-grid-button/g)).toHaveLength(25);
     expect(html).toContain('aria-label="Play α1 and β1 together: 702 cents, 3:2"');
+  });
+});
+
+describe('grid of notes where they are', () => {
+  const QUERY = 'cells=play&grid=α0,β0,α1,β1,α2,β2,α3';
+  const notes = gridFromParams(new URLSearchParams(QUERY))!;
+  const [α0, β0, α1, β1] = notes;
+
+  it('keeps the octaves the URL gives', () => {
+    expect(gridHasOctaves(new URLSearchParams(QUERY))).toBe(true);
+    expect(gridHasOctaves(new URLSearchParams('grid=α,β'))).toBe(false);
+    expect(notes.map((n) => `${n.pitchClass.name}${n.octave}`)).toEqual(['α0', 'β0', 'α1', 'β1', 'α2', 'β2', 'α3']);
+  });
+
+  it('plays each pair where it is, lower first, and a note with itself alone', () => {
+    expect(gridCell(α0, β1, { asGiven: true })).toMatchObject({ ratio: '3:1', button: { label: 'α0 & β1' } });
+    expect(gridCell(β1, α0, { asGiven: true })).toMatchObject({ ratio: '3:1', button: { label: 'α0 & β1' } });
+    expect(gridCell(β0, α1, { asGiven: true }).button.label).toBe('β0 & α1');
+    expect(gridCell(α1, α1, { asGiven: true }).button.label).toBe('α1');
+  });
+
+  it('heads each row and column with its note and hertz, each cell just a play button', () => {
+    const html = renderToStaticMarkup(<NoteButtonsDemo params={new URLSearchParams(QUERY)} title="Alphas and betas" />);
+
+    expect(html.match(/class="note-button interval-grid-button is-play-only/g)).toHaveLength(49);
+    expect(html).toContain('100 Hz');
+    expect(html).toContain('800 Hz');
+    expect(html).toContain('aria-label="Play α0 and β1 together, 100 and 300 hertz"');
+    expect(html).toContain('aria-label="Play α1, 200 hertz"');
+    expect(html).not.toContain('interval-grid-ratio');
   });
 });
 
