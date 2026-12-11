@@ -181,6 +181,7 @@ export function NumberLineDemo({ params, title }: { params: URLSearchParams; tit
         reserveMoveSpace={isStepped}
         band={homeOctave}
         allPositions={positions}
+        fits={config.fits}
         playingId={playing?.id}
         ringed={config.ringed}
         onActivate={playMark}

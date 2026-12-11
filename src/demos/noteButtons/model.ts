@@ -92,18 +92,42 @@ export function hertzLabel(button: NoteButton, baseFrequency = DEFAULT_BASE_FREQ
  * is in the home octave and the second the next one up from it, so every
  * interval goes up, less than an octave; a note paired with itself plays its
  * octave. Null without `grid`.
+ *
+ * Notes named with their octaves, `?grid=α0,β0,α1,β1`, stay where they are
+ * instead (see `gridHasOctaves`): each cell plays its two notes as they are,
+ * and a note with itself plays alone.
  */
 export function gridFromParams(params: URLSearchParams): Note[] | null {
   if (!params.has('grid')) {
     return null;
   }
 
-  const notes = (params.get('grid') ?? '')
-    .split(',')
-    .map((name) => parseNote(`${name.trim()}1`))
+  const notes = gridNames(params)
+    .map((name) => parseNote(OCTAVE_GIVEN.test(name) ? name : `${name}1`))
     .filter((parsed): parsed is Note => parsed !== null);
   return notes.length > 0 ? notes : null;
 }
+
+/** Whether the grid's notes are named with their octaves, `?grid=α0,β0,α1`, and so stay where they are. */
+export function gridHasOctaves(params: URLSearchParams): boolean {
+  const names = gridNames(params);
+  return names.length > 0 && names.every((name) => OCTAVE_GIVEN.test(name));
+}
+
+/** What each cell of the grid shows, from `?cells=play`: the interval (default), or just a play button. */
+export function gridCellsFromParams(params: URLSearchParams): 'interval' | 'play' {
+  return params.get('cells') === 'play' ? 'play' : 'interval';
+}
+
+function gridNames(params: URLSearchParams): string[] {
+  return (params.get('grid') ?? '')
+    .split(',')
+    .map((name) => name.trim())
+    .filter(Boolean);
+}
+
+/** A note name that ends in its octave, e.g. "α0" or "β-1", not "α". */
+const OCTAVE_GIVEN = /\d$/;
 
 export type GridCell = {
   button: NoteButton;
@@ -115,16 +139,26 @@ export type GridCell = {
   ratio: string;
 };
 
-/** The cell for a pair: the second note above the first, within an octave (or an octave, for a note with itself). */
-export function gridCell(first: Note, second: Note): GridCell {
+/**
+ * The cell for a pair: the second note above the first, within an octave (or
+ * an octave, for a note with itself). With `asGiven`, the two notes where
+ * they are, lower first, or one note alone with itself.
+ */
+export function gridCell(first: Note, second: Note, { asGiven = false } = {}): GridCell {
   const above = second.pitchClass.cents > first.pitchClass.cents ? second : { ...second, octave: second.octave + 1 };
-  const notes = [first, above].map((parsed) => ({
+  const pair = !asGiven
+    ? [first, above]
+    : noteLabel(first) === noteLabel(second)
+      ? [first]
+      : [first, second].sort((a, b) => noteRatio(a) - noteRatio(b));
+
+  const notes = pair.map((parsed) => ({
     name: noteLabel(parsed),
     note: parsed,
     color: colorForCents(parsed.pitchClass.cents),
   }));
 
-  const ratio = noteRatio(above) / noteRatio(first);
+  const ratio = noteRatio(pair[pair.length - 1]) / noteRatio(pair[0]);
   return {
     button: { label: notes.map((n) => n.name).join(' & '), notes },
     cents: ratioToCents(ratio),

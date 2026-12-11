@@ -21,7 +21,7 @@ import {
   statisticsTable,
 } from './model';
 import { ScaleGeneratorDemo } from './ScaleGeneratorDemo';
-import { tunesFromParams, tuneNote, tuneNoteInScale } from './tunes';
+import { tunesFromParams, tuneNote, tuneNoteInMode, tuneNoteInScale } from './tunes';
 
 describe('scale generator model', () => {
   it('starts at 12 notes, or the size in the embed URL', () => {
@@ -261,6 +261,31 @@ describe('scale generator tunes', () => {
 
     expect(names).toHaveLength(24);
     expect([...letters].sort()).toEqual(['α', 'β', 'ε']);
+  });
+
+  it('moves a tune into a mode: same degree, the mode’s gaps', () => {
+    const pentatonic = [...circleNotes(5)].sort((a, b) => a.cents - b.cents);
+    const fromEpsilon = scaleFrom(
+      pentatonic,
+      pentatonic.findIndex((note) => note.label === 'ε'),
+    );
+    const cents = (name: string, options = {}) =>
+      Math.round(tuneNoteInMode(name, pentatonic, fromEpsilon, options)!.cents);
+
+    // From α, a tune plays as written.
+    const fromAlpha = scaleFrom(pentatonic, 0);
+    expect(Math.round(tuneNoteInMode('β1', pentatonic, fromAlpha)!.cents)).toBe(702);
+
+    // From ε, α's degrees land on ε, β, δ, α and γ: 0, 294, 498, 792 and 996 cents above ε.
+    expect(tuneNoteInMode('α1', pentatonic, fromEpsilon)).toMatchObject({ note: { label: 'ε' }, cents: 0 });
+    expect(tuneNoteInMode('γ1', pentatonic, fromEpsilon)!.note.label).toBe('β');
+    expect(cents('γ1')).toBe(294);
+    expect(cents('ε1')).toBe(498);
+    expect(cents('β1')).toBe(792);
+    expect(cents('δ1')).toBe(996);
+    expect(cents('α2')).toBe(1200);
+    expect(cents('α2', { transposedFrom: 408 })).toBe(1608);
+    expect(tuneNoteInMode('ζ1', pentatonic, fromEpsilon)).toBeNull();
   });
 
   it('offers a button for each tune in the URL', () => {

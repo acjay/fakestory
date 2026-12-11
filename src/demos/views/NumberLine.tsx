@@ -95,6 +95,9 @@ type Props = {
    */
   allPositions: number[];
 
+  /** Fit the container's width, even if the closest marks overlap, instead of scrolling. */
+  fits?: boolean;
+
   /** The note currently sounding, if any, drawn highlighted. */
   playingId?: string | null;
 
@@ -145,6 +148,7 @@ export function NumberLine({
   reserveMoveSpace = false,
   band,
   allPositions,
+  fits = false,
   playingId = null,
   ringed = [],
   onActivate,
@@ -154,11 +158,13 @@ export function NumberLine({
   const arrowId = `number-line-arrow-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
 
   // Drawn at the container's real width, so text stays full size on any
-  // screen, but never so narrow that the closest marks overlap.
+  // screen, but never so narrow that the closest marks overlap, unless told to fit.
   const [containerRef, containerWidth] = useWidth();
   const [low, high] = domain;
   const span = high - low || 1;
-  const width = Math.max(containerWidth, 2 * MARGIN + (span / closestGap(allPositions, span)) * MIN_SPACING);
+  const width = fits
+    ? containerWidth
+    : Math.max(containerWidth, 2 * MARGIN + (span / closestGap(allPositions, span)) * MIN_SPACING);
   const x = (position: number) => MARGIN + ((position - low) / span) * (width - 2 * MARGIN);
 
   // Value labels that would run into the previous one drop to a second row.
@@ -175,7 +181,7 @@ export function NumberLine({
       )
     : [];
 
-  const valuesBottom = LINE_Y + 20 + (valueRows.includes(1) ? STAGGER : 0);
+  const valuesBottom = LINE_Y + 20 + Math.max(0, ...valueRows) * STAGGER;
   const arcTop = valuesBottom + 12;
 
   // Bare, the arcs rise into the line's space, just under the notes, and the
@@ -184,7 +190,7 @@ export function NumberLine({
   const hasArcs = Boolean(gaps) || moves.length > 0 || reserveMoveSpace;
   const twoLineGaps = gaps?.some((gap) => gap.includes('\n')) ?? false;
   const height = hasArcs
-    ? arcTop + 46 + (gapRows.includes(1) ? STAGGER : 0) + (twoLineGaps ? GAP_LINE_HEIGHT : 0)
+    ? arcTop + 46 + Math.max(0, ...gapRows) * STAGGER + (twoLineGaps ? GAP_LINE_HEIGHT : 0)
     : valuesBottom + 16;
 
   const activate = (mark: LineMark, event: MouseEvent | KeyboardEvent) => {
@@ -371,22 +377,23 @@ function closestGap(positions: number[], span: number): number {
 }
 
 /**
- * Rows for a run of labels, left to right: 0 normally, 1 for a label that
- * would overlap the one before it on row 0.
+ * Rows for a run of labels, left to right: 0 normally, or else the first row
+ * down where it wouldn't overlap the last label on that row, e.g. 1 for one
+ * that would overlap the one before it, 2 where notes crowd closer still.
  */
 function staggered(labels: { x: number; width: number }[]): number[] {
-  const rows: number[] = [];
-  let lastOnTop: { x: number; width: number } | null = null;
+  const lastOnRow: { x: number; width: number }[] = [];
+  const overlaps = (a: { x: number; width: number }, b: { x: number; width: number }) =>
+    a.x - b.x < (a.width + b.width) / 2 + 4;
 
-  for (const current of labels) {
-    const overlaps = lastOnTop !== null && current.x - lastOnTop.x < (current.width + lastOnTop.width) / 2 + 4;
-    rows.push(overlaps ? 1 : 0);
-    if (!overlaps) {
-      lastOnTop = current;
+  return labels.map((current) => {
+    let row = 0;
+    while (lastOnRow[row] && overlaps(current, lastOnRow[row])) {
+      row++;
     }
-  }
-
-  return rows;
+    lastOnRow[row] = current;
+    return row;
+  });
 }
 
 /** The width of an element, kept up to date as it resizes. */
