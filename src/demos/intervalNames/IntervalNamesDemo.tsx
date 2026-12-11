@@ -194,7 +194,7 @@ function AccidentalDial({
         onClick={() => onChange(next)}
       >
         {direction < 0 && <span aria-hidden="true">←</span>}
-        {available && <span className="accidental-dial-sign">{accidentalSign(next)}</span>}
+        {available && <AccidentalSign accidentals={next} />}
         {direction > 0 && <span aria-hidden="true">→</span>}
       </button>
     );
@@ -204,16 +204,24 @@ function AccidentalDial({
     <div className="step-dial accidental-dial" role="group" aria-label={label}>
       {side(-1)}
       <output className="accidental-dial-current" aria-live="polite" aria-label={accidentalName(accidentals)}>
-        {accidentalSign(accidentals)}
+        <AccidentalSign accidentals={accidentals} />
       </output>
       {side(1)}
     </div>
   );
 }
 
-/** A sign for the dial: ♮, ♯, ♭, or a count for more than one (2×♯, 3×♭), clearer than 𝄪 and 𝄫. */
-function accidentalSign(accidentals: number): string {
-  const sign = accidentals > 0 ? '♯' : '♭';
+/**
+ * A sign for the dial: ♮, ♯, ♭, or a count for more than one (2×♯, 3×♭), clearer than 𝄪 and 𝄫.
+ * The sign is what matters, so it's drawn large and the count small beside it.
+ */
+function AccidentalSign({ accidentals }: { accidentals: number }) {
   const count = Math.abs(accidentals);
-  return count === 0 ? '♮' : count === 1 ? sign : `${count}×${sign}`;
+  const sign = count === 0 ? '♮' : accidentals > 0 ? '♯' : '♭';
+  return (
+    <span className="accidental-sign">
+      {count > 1 && <span className="accidental-sign-count">{count}×</span>}
+      <span className="accidental-sign-symbol">{sign}</span>
+    </span>
+  );
 }
