@@ -50,4 +50,41 @@ describe('interval lines', () => {
     expect(html).toContain('aria-label="Play η1 and α2 together, 588 cents apart"');
     expect(html.match(/interval-line-view is-odd/g)).toHaveLength(1);
   });
+
+  it('shows the standard letter names with names=standard, keeping each note’s identity', () => {
+    const params = new URLSearchParams('names=standard');
+    expect(notesFromParams(params).map((n) => n.shown)).toEqual([
+      'F',
+      'G',
+      'A',
+      'B',
+      'C',
+      'D',
+      'E',
+      'F',
+      'G',
+      'A',
+      'B',
+    ]);
+
+    const pairs = pairsFromParams(params);
+    expect(pairs.map((pair) => `${pair.lower.shown} & ${pair.upper.shown}`)).toEqual([
+      'F & C',
+      'G & D',
+      'A & E',
+      'B & F',
+      'C & G',
+      'D & A',
+      'E & B',
+    ]);
+    expect(pairs[3].label).toBe('η1 & α2');
+
+    const html = renderToStaticMarkup(<IntervalLinesDemo params={params} title="Diatonic fifths, standard naming" />);
+    expect(html).toContain('aria-label="Play B and F together, 588 cents apart"');
+  });
+
+  it('keeps Greek names for notes beyond the seven, even with standard names', () => {
+    const notes = notesFromParams(new URLSearchParams('names=standard&notes=α1,θ1'));
+    expect(notes.map((n) => n.shown)).toEqual(['F', 'θ1']);
+  });
 });
