@@ -13,6 +13,7 @@
  *   &captions=Start with α1.|…  what each step says, `|` between steps
  *   &scale=hertz                space by frequency instead of cents
  *   &gaps=1                     label the gap between neighboring notes
+ *   &fit=1                      fit the line to the page, even if close notes crowd together
  */
 
 import { colorForCents, type PitchColor } from '../../music/colors';
@@ -62,6 +63,9 @@ export type LineConfig = {
 
   /** Notes to ring, by name, e.g. the one a demo adds. */
   ringed: string[];
+
+  /** Fit the line to the page instead of scrolling, even if close notes crowd together. */
+  fits: boolean;
 };
 
 export const MIN_FIFTHS = 1;
@@ -97,7 +101,9 @@ export function configFromParams(params: URLSearchParams): LineConfig {
     .map((name) => name.trim())
     .filter(Boolean);
 
-  return { notes, stepCount, captions, homeStep, scale, showGaps, ringed };
+  const fits = params.get('fit') === '1';
+
+  return { notes, stepCount, captions, homeStep, scale, showGaps, ringed, fits };
 }
 
 /**

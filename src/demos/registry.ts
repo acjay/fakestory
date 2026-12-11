@@ -455,6 +455,11 @@ export const DEMOS: Record<string, DemoEntry> = {
       },
       { name: 'gaps', values: '1', description: 'Label the gap between neighboring notes.' },
       {
+        name: 'fit',
+        values: '1',
+        description: 'Fit the line to the page instead of scrolling sideways, even if close notes crowd together.',
+      },
+      {
         name: 'ring',
         values: 'notes, e.g. α2',
         description: 'A ring around these notes, in their color, e.g. to point out the one added.',
@@ -488,17 +493,17 @@ export const DEMOS: Record<string, DemoEntry> = {
         query: 'notes=α0,β0,γ0,α1,β1,γ1,α2,β2,γ2,α3,home',
       },
       {
-        name: '3’s a crowd (step-through)',
-        released: '2026-11-27',
+        name: '3’s a crowd, by hertz (step-through)',
+        released: '2026-12-11',
         title: '3’s a crowd',
         query:
-          'notes=α1|α2,home|β1|γ2|γ1&captions=' +
+          'notes=α1|α2,home|β1|γ2|γ1&scale=hertz&fit=1&captions=' +
           [
             'Start with α1.',
-            'Add α2 an octave (1200 cents) above α1 to define our home octave.',
-            'Add β1 702 cents above α1.',
-            'Add γ 702 cents above β1. Name it γ2, because it is above α2.',
-            'Add γ1 an octave (1200 cents) below γ2.',
+            'Add α2 an octave above α1 to define our home octave.',
+            'Add β1, our happy interval above α1.',
+            'Add γ, our happy interval above β1. Name it γ2, because it is above α2.',
+            'Add γ1 an octave below γ2.',
           ].join('|'),
       },
       {
@@ -508,6 +513,28 @@ export const DEMOS: Record<string, DemoEntry> = {
         query: 'fifths=5&gaps=1',
       },
       { name: 'More evenness: 12 notes', released: '2026-11-27', title: 'More evenness', query: 'fifths=12&gaps=1' },
+      {
+        name: 'α0 to α5, by hertz: each octave twice as wide as the last',
+        released: '2026-12-11',
+        title: 'Octaves by hertz',
+        query: 'notes=α0,α1,α2,α3,α4,α5&scale=hertz&fit=1',
+      },
+      {
+        name: 'Our base note, then our “happy interval”, by hertz (step-through)',
+        released: '2026-12-11',
+        title: 'Our “happy interval”',
+        query:
+          'notes=α1|β1&scale=hertz&captions=' +
+          ['Start with our base note, α1.', 'Add β1, our “happy interval” above α1.'].join('|'),
+      },
+      {
+        name: 'The happy interval above α2, by hertz (step-through)',
+        released: '2026-12-11',
+        title: 'The happy interval, an octave up',
+        query:
+          'notes=α1,β1,α2|β2&scale=hertz&captions=' +
+          ['Start with α1, β1 and α2.', 'Add β2, our happy interval above α2.'].join('|'),
+      },
     ],
     Component: NumberLineDemo,
   },
@@ -582,7 +609,13 @@ export const DEMOS: Record<string, DemoEntry> = {
         name: 'grid',
         values: 'notes, e.g. α,γ,ε,β,δ',
         description:
-          'Instead of buttons, a table of every pair of these notes: the first down the side, the second across the top. Each cell plays the pair, with the interval up from the first to the second in cents and as a ratio.',
+          'Instead of buttons, a table of every pair of these notes: the first down the side, the second across the top. Each cell plays the pair, with the interval up from the first to the second in cents and as a ratio. Name the notes with their octaves (α0,β0,α1) to play them where they are, each heading with its hertz.',
+      },
+      {
+        name: 'cells',
+        values: 'play',
+        description:
+          'In the grid, just a play button in each cell, without the interval: the headings say what it plays.',
       },
     ],
     // The four CodePen pens this demo replaces (see legacy-demos/README.md).
@@ -615,6 +648,12 @@ export const DEMOS: Record<string, DemoEntry> = {
         released: '2026-11-30',
         title: 'Almost the same note',
         query: 'buttons=α1|ν1',
+      },
+      {
+        name: 'Every pair of α0 to α3 and β0 to β2, by hertz',
+        released: '2026-12-11',
+        title: 'Alphas and betas together',
+        query: 'cells=play&grid=α0,β0,α1,β1,α2,β2,α3',
       },
       {
         name: 'Every pair in the pentatonic scale',
