@@ -4,14 +4,19 @@
   align-items: flex-end;
 }
 
-/* The scale, spelled: one chip per note, its letter colored like its note on the circle. */
+/*
+ * The scale, spelled: one panel holding the seven names as a series, not as separate
+ * chips that look clickable. Every name has the same width and room for a "(using …)"
+ * line, whether it has one or not, so changing the start never shifts the names.
+ */
 .scale-spelling-notes {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin: 12px 0 0;
-  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  max-width: 560px;
+  margin: 12px auto 0;
+  padding: 8px 4px;
+  border-radius: 12px;
+  background: var(--demo-panel);
   list-style: none;
 }
 
@@ -19,12 +24,12 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 48px;
-  padding: 6px 8px;
-  border: 2px solid var(--note-color);
+  padding: 4px 0;
   border-radius: 8px;
+  text-align: center;
 }
 
+/* The name being played lights up in its note's color, as on the circle. */
 .scale-spelling-notes li.is-playing {
   background: var(--note-color);
   color: #000;
@@ -36,8 +41,19 @@
 }
 
 .scale-spelling-using {
+  min-height: 1.25em;
   font-size: 13px;
+  line-height: 1.25;
   color: var(--demo-muted);
+}
+
+/* Too narrow for "(using F)" on one line: always break it after "using", with room for two lines. */
+@media (max-width: 520px) {
+  .scale-spelling-using {
+    width: min-content;
+    min-height: 2.5em;
+    font-size: 12px;
+  }
 }
 
 .scale-spelling-notes li.is-playing .scale-spelling-using {

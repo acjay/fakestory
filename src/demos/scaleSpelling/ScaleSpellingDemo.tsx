@@ -128,7 +128,7 @@ export function ScaleSpellingDemo({ params, title }: { params: URLSearchParams; 
             style={{ '--note-color': note.played.color.css } as CSSProperties}
           >
             <span className="scale-spelling-name">{note.name}</span>
-            {note.standsIn && <span className="scale-spelling-using">(using {letterName(note.played.fifths)})</span>}
+            <span className="scale-spelling-using">{note.standsIn && `(using ${letterName(note.played.fifths)})`}</span>
           </li>
         ))}
       </ol>
