@@ -33,13 +33,18 @@ import { anchorAnnotations, selectAnnotations, type BlockComment } from './annot
 import { renderStoryMarkdown } from './markdown.ts';
 import { isSubpageBlock } from '../src/subpageBlocks.ts';
 import { localizeImages, writeImages } from './images.ts';
-import { notionPlaces, withNotionLinks } from './notionLinks.ts';
+import { blockLink, notionPlaces, withNotionLinks } from './notionLinks.ts';
+import { checkDemoUrls, demosOnMain, describeDemoUrl, fetchPulls, isBroken } from './demoUrls.ts';
 import { publishedStory, serializeStory } from './snapshot.ts';
 import { withExamples } from '../src/regex.ts';
 
 /** The published story, committed to the repository and built into the site. */
 const STORY_FILE = join(import.meta.dirname, '..', 'content', 'story.json');
 const MARKDOWN_FILE = join(import.meta.dirname, '..', 'content', 'story.md');
+
+// Demo addresses that are broken or stale, each with a link to its block
+// in Notion, for the content pull request (see scripts/demoUrlStatus.ts). Not committed.
+const DEMO_URLS_FILE = join(import.meta.dirname, '..', 'demo-urls.json');
 
 // Save a snapshot even if it's incomplete (for a look, not for publishing).
 const ALLOW_INCOMPLETE = process.argv.includes('--allow-incomplete');
@@ -116,6 +121,14 @@ async function importNotion() {
   );
   status.done(`Downloaded ${plural(images.files.length, 'image')}`);
 
+  // Whether main has every demo the story uses (see scripts/demoUrls.ts).
+  // GitHub is asked only if there are addresses on preview builds.
+  const needsPulls = JSON.stringify(images.blocks).includes('-fakestory.alanjay1.workers.dev');
+  const pulls = needsPulls
+    ? await fetchPulls(process.env.GITHUB_REPOSITORY ?? 'acjay/fakestory', process.env.GITHUB_TOKEN)
+    : [];
+  const demoUrls = checkDemoUrls(images.blocks, pulls, demosOnMain());
+
   // What the site will make of the annotations, to check them now.
   const stored: StoredStory = { title, blocks: images.blocks, annotations };
   const { story, problems: annotationProblems } = interpretAnnotations(stored);
@@ -136,6 +149,21 @@ async function importNotion() {
       ),
     );
   }
+
+  if (demoUrls.length > 0) {
+    const broken = demoUrls.filter(isBroken).length;
+    console.warn(
+      `Note: ${demoUrls.length} demo ${demoUrls.length === 1 ? 'address needs' : 'addresses need'} updating, ` +
+        `${broken} of them broken (main doesn't have the demo they use). The content pull request lists them:`,
+    );
+    for (const found of demoUrls) {
+      console.warn(`  ${describeDemoUrl(found)}\n    ${blockLink(found.block, places) ?? found.block}`);
+    }
+  }
+  await writeFile(
+    DEMO_URLS_FILE,
+    JSON.stringify(demoUrls.map((found) => ({ ...found, link: blockLink(found.block, places) }))),
+  );
 
   // 5. Save, but never pass off a partial snapshot as complete.
   const problems = [

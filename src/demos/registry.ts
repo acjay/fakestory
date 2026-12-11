@@ -12,6 +12,8 @@
 
 import type { ComponentType } from 'react';
 
+import { isDemoHost } from './demoHosts';
+
 import { BaseToneDemo } from './baseTone/BaseToneDemo';
 import { PitchUnitsDemo } from './pitchUnits/PitchUnitsDemo';
 import { CircleOfFifthsDemo } from './circleOfFifths/CircleOfFifthsDemo';
@@ -724,15 +726,6 @@ export const DEMOS: Record<string, DemoEntry> = {
   },
 };
 
-/**
- * Hosts whose /demos/ URLs are ours: production, at its custom domain and at
- * its workers.dev address, where the story's earlier embeds point. The page's
- * own host also counts, for local development and preview builds. Embeds in
- * the story should point at production, e.g.
- * https://fakestory.music/demos/harmonic-tone/.
- */
-export const DEMO_HOSTS = ['fakestory.music', 'fakestory.alanjay1.workers.dev'];
-
 /** A demo's page, by its slug, with or without the closing slash. */
 const DEMO_PATH = withExamples(/^\/demos\/(?<slug>[a-z0-9-]+)\/?$/, {
   matches: { '/demos/harmonic-tone/': { slug: 'harmonic-tone' }, '/demos/clang': { slug: 'clang' } },
@@ -763,7 +756,7 @@ export function demoFromUrl(
     return null;
   }
 
-  const isOurs = DEMO_HOSTS.includes(parsed.host) || (currentHost !== undefined && parsed.host === currentHost);
+  const isOurs = isDemoHost(parsed.host) || (currentHost !== undefined && parsed.host === currentHost);
   if (!isOurs || (parsed.protocol !== 'https:' && parsed.protocol !== 'http:')) {
     return null;
   }

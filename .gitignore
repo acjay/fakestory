@@ -6,3 +6,4 @@ dist/
 private/
 *.tsbuildinfo
 .wrangler/
+demo-urls.json

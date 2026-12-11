@@ -49,9 +49,17 @@ BODY
 open_pr="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
 if [ -z "$open_pr" ]; then
   gh pr create --base main --head "$BRANCH" --title 'Update content from Notion' --body "$body"
+  open_pr="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')"
+  comment="Opened with the story in Notion as of $(date -u '+%Y-%m-%d %H:%M UTC')."
   summary "Opened a pull request for the changes in Notion."
 else
   gh pr edit "$open_pr" --body "$body"
-  gh pr comment "$open_pr" --body "Updated with the story in Notion as of $(date -u '+%Y-%m-%d %H:%M UTC')."
+  comment="Updated with the story in Notion as of $(date -u '+%Y-%m-%d %H:%M UTC')."
   summary "Updated pull request #$open_pr with the latest changes in Notion."
 fi
+
+# 6. Demo addresses (checked by the import, in demo-urls.json): labels, a
+# comment listing them with links to Notion, and the "Demo addresses" status,
+# which fails, and fails this run, while the story uses a demo main doesn't
+# have. See scripts/demoUrlStatus.ts.
+COMMENT="$comment" node scripts/demoUrlStatus.ts "$open_pr" "$(git rev-parse HEAD)"
