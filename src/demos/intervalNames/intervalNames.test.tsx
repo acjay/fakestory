@@ -26,10 +26,12 @@ describe('the interval names demo', () => {
     // F♯: the flat side takes the sharp away (♮), the sharp side adds one (2×♯).
     expect(html).toContain('aria-label="Make it natural"');
     expect(html).toContain('aria-label="Make it double sharp"');
-    expect(html).toMatch(/aria-label="sharp"[^>]*>♯</);
+    const sign = (count: string, symbol: string) =>
+      `<span class="accidental-sign">${count && `<span class="accidental-sign-count">${count}</span>`}<span class="accidental-sign-symbol">${symbol}</span></span>`;
+    expect(html).toContain(`aria-label="sharp">${sign('', '♯')}`);
     // B𝄪 reads 2×♯, not 𝄪, with ♯ and 3×♯ either side.
-    expect(html).toMatch(/aria-label="double sharp"[^>]*>2×♯</);
-    expect(html).toContain('>3×♯<');
+    expect(html).toContain(`aria-label="double sharp">${sign('2×', '♯')}`);
+    expect(html).toContain(sign('3×', '♯'));
   });
 
   it('says when the second note comes out lower', () => {

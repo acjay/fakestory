@@ -40,9 +40,22 @@
   min-width: 84px;
 }
 
-.accidental-dial-sign {
+/* A sign with its count: the sign large, the count small before it (2×♯). */
+.accidental-sign {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
   min-width: 2.2em;
+}
+
+.accidental-sign-count {
+  font-size: 0.6em;
   font-variant-numeric: tabular-nums;
+}
+
+.accidental-sign-symbol {
+  font-size: 1.4em;
+  line-height: 1;
 }
 
 .accidental-dial-current {
