@@ -1,25 +1,7 @@
 /* The scale spelling demo (see ScaleSpellingDemo.tsx). */
 
 .scale-spelling-toolbar {
-  align-items: flex-start;
-}
-
-/* The 12 start notes: in a row, or two rows of six on a phone, under their label. */
-@media (max-width: 600px) {
-  .scale-spelling-starts {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    width: 100%;
-  }
-
-  .scale-spelling-starts .demo-segmented-label {
-    grid-column: 1 / -1;
-  }
-
-  .scale-spelling-starts button {
-    min-width: 0;
-    padding: 0;
-  }
+  align-items: flex-end;
 }
 
 /* The scale, spelled: one chip per note, its letter colored like its note on the circle. */

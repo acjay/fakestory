@@ -37,12 +37,16 @@ describe('spelling the scale', () => {
     expect(startFromParams(new URLSearchParams())).toBe(0);
   });
 
-  it('shows the start notes, the circle and the spelled scale', () => {
+  it('shows the stepper, the circle and the spelled scale', () => {
     const html = renderToStaticMarkup(
       <ScaleSpellingDemo params={new URLSearchParams('start=C%23')} title="Spelling the scale" />,
     );
 
-    expect(html).toContain('aria-pressed="true">C♯</button>');
+    // The stepper, on C♯ between C and D, and the play button saying where it starts.
+    expect(html).toContain('Starting note');
+    expect(html).toContain('aria-label="Start on C"');
+    expect(html).toContain('aria-label="Start on D"');
+    expect(html).toMatch(/Play the scale from <span aria-live="polite">C♯<\/span>/);
     expect(html).toContain('the scale from C♯ ringed');
     expect(html).toContain(
       '<span class="scale-spelling-name">E♯</span><span class="scale-spelling-using">(using F)</span>',

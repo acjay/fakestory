@@ -1,17 +1,21 @@
 /**
  * Spelling the scale: the 12 chromatic notes on the octave circle, named
- * with sharps, and a choice of the note our diatonic scale starts on. The
- * scale's seven notes are ringed on the circle, and spelled below it, each
+ * with sharps, and a stepper for the note our diatonic scale starts on. The
+ * scale's seven notes are ringed on the circle, the first solid and the
+ * rest dashed, the rings sliding round as the start moves (as in "Shifting
+ * the diatonic scale", whose stepper and rings this shares), and spelled below it, each
  * letter once, in order going up. Where a name is for a note beyond the 12
  * (E♯, B♯, F𝄪, …), the chromatic note played for it is given too: "E♯
  * (using F)". See model.ts.
  */
 
-import { useState, type CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 
 import { DemoError } from '../DemoError';
 import { DemoHeader } from '../DemoHeader';
-import { letterName } from '../sharps/model';
+import { NoteStepper } from '../NoteStepper';
+import { useCircleTurns } from '../scaleGenerator/useCircleTurns';
+import { letterName, type FifthsNote } from '../sharps/model';
 import { useNotePlayer } from '../useNotePlayer';
 import { useTimers } from '../useTimers';
 import { OctaveCircle } from '../views/OctaveCircle';
@@ -26,13 +30,23 @@ const SCALE_NOTE_MS = 400;
 
 const NAMES = CHROMATIC.map((note) => ({ key: note.id, text: letterName(note.fifths), cents: note.cents }));
 
+/** A chromatic note as the stepper draws it: its colored circle, with its letter name. */
+const stepperNote = (note: FifthsNote) => ({ label: letterName(note.fifths), color: note.color });
+
 export function ScaleSpellingDemo({ params, title }: { params: URLSearchParams; title: string }) {
-  const [start, setStart] = useState(() => startFromParams(params));
+  // The scale's first note, moving round the still circle, its rings sliding after it (as in
+  // "Shifting the diatonic scale": see useCircleTurns). Indexes there are in order of pitch.
+  const circle = useCircleTurns({
+    aroundOctave: CHROMATIC_BY_PITCH,
+    startFrom: () => CHROMATIC_BY_PITCH.indexOf(CHROMATIC[startFromParams(params)]),
+    turns: false,
+    hasDiatonic: true,
+  });
   const { tone, playing, error, play } = useNotePlayer();
   const sequence = useTimers();
 
-  const scale = spelledScale(start);
-  const startNote = CHROMATIC[start];
+  const startNote = CHROMATIC_BY_PITCH[circle.startIndex];
+  const scale = spelledScale(startNote.fifths);
   const startName = letterName(startNote.fifths);
 
   /** A note of the scale, at its pitch going up from the start: `octave` puts it an octave higher. */
@@ -53,9 +67,9 @@ export function ScaleSpellingDemo({ params, title }: { params: URLSearchParams; 
     );
   }
 
-  function choose(next: number) {
+  function shift(direction: -1 | 1) {
     sequence.clear();
-    setStart(next);
+    circle.shiftStart(direction);
   }
 
   return (
@@ -63,21 +77,17 @@ export function ScaleSpellingDemo({ params, title }: { params: URLSearchParams; 
       <DemoHeader title={title} />
 
       <div className="demo-toolbar scale-spelling-toolbar">
-        <div className="demo-segmented scale-spelling-starts" role="group" aria-label="The note the scale starts on">
-          <span className="demo-segmented-label" aria-hidden="true">
-            Start on
-          </span>
-          {CHROMATIC_BY_PITCH.map((note) => {
-            const index = CHROMATIC.indexOf(note);
-            return (
-              <button key={note.id} type="button" aria-pressed={start === index} onClick={() => choose(index)}>
-                {letterName(note.fifths)}
-              </button>
-            );
-          })}
-        </div>
+        <NoteStepper
+          label="Starting note"
+          previous={stepperNote(circle.noteAt(-1))}
+          current={stepperNote(startNote)}
+          next={stepperNote(circle.noteAt(1))}
+          onStep={shift}
+          describe={(note) => `Start on ${note.label}`}
+        />
         <button type="button" onClick={playScale}>
-          ▶ Play the scale
+          {/* Says which note it starts on, and announces it when that changes. */}▶ Play the scale from{' '}
+          <span aria-live="polite">{startName}</span>
         </button>
       </div>
 
@@ -89,7 +99,12 @@ export function ScaleSpellingDemo({ params, title }: { params: URLSearchParams; 
           showGaps={false}
           names={NAMES}
           nameRows={1}
-          ringedIds={scale.map((note) => note.played.id)}
+          rings={circle.ringPlaces.map((cents, k) => ({
+            key: `degree-${k}`,
+            cents,
+            color: scale[k].played.color.css,
+            isDashed: k > 0,
+          }))}
           playingId={playing?.id}
           onActivate={(note) => {
             const spelled = scale.find((each) => each.played.id === note.id);
