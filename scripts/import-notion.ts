@@ -33,6 +33,7 @@ import { anchorAnnotations, selectAnnotations, type BlockComment } from './annot
 import { renderStoryMarkdown } from './markdown.ts';
 import { isSubpageBlock } from '../src/subpageBlocks.ts';
 import { localizeImages, writeImages } from './images.ts';
+import { notionPlaces, withNotionLinks } from './notionLinks.ts';
 import { publishedStory, serializeStory } from './snapshot.ts';
 import { withExamples } from '../src/regex.ts';
 
@@ -119,7 +120,8 @@ async function importNotion() {
   const stored: StoredStory = { title, blocks: images.blocks, annotations };
   const { story, problems: annotationProblems } = interpretAnnotations(stored);
 
-  // 4. Report. Counts and IDs only, never story text, so the output is safe to share.
+  // 4. Report. Counts, IDs and links only, never story text, so the output is safe to share.
+  const places = notionPlaces(pageId, blocks, comments);
   console.log('');
   console.log('Block counts:', countBlockTypes(blocks));
   console.log('Annotations:', countAnnotations(annotations));
@@ -127,8 +129,11 @@ async function importNotion() {
   console.log(`Glossary entries: ${Object.keys(story.glossary).length}.`);
   if (images.uncaptioned.length > 0) {
     console.warn(
-      `Note: ${plural(images.uncaptioned.length, 'image')} without a caption. Captions are also the images' text ` +
-        `for screen readers, so consider adding them in Notion: ${images.uncaptioned.join(', ')}`,
+      withNotionLinks(
+        `Note: ${plural(images.uncaptioned.length, 'image')} without a caption. Captions are also the images' text ` +
+          `for screen readers, so consider adding them in Notion: ${images.uncaptioned.join(', ')}`,
+        places,
+      ),
     );
   }
 
@@ -140,7 +145,7 @@ async function importNotion() {
     ...images.problems,
   ];
   for (const problem of problems) {
-    console.warn(`Problem: ${problem}`);
+    console.warn(withNotionLinks(`Problem: ${problem}`, places));
   }
 
   if (problems.length > 0 && !ALLOW_INCOMPLETE) {
