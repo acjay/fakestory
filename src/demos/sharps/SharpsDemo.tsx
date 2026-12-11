@@ -5,12 +5,12 @@
  * lands. Stepping back simply takes them away.
  */
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { DemoError } from '../DemoError';
 import { DemoHeader } from '../DemoHeader';
 import { StepControls } from '../StepControls';
-import { useGrowingFifths } from '../useGrowingFifths';
+import { FIFTH_CENTS, useGrowingFifths } from '../useGrowingFifths';
 import { useNotePlayer } from '../useNotePlayer';
 import { OctaveCircle, type CircleNote } from '../views/OctaveCircle';
 import { ADDING_SHARPS, captionsFromParams, NOTES, sharpName, type SharpsPlan } from './model';
@@ -32,13 +32,21 @@ function SharpsDemo({ params, title, plan }: { params: URLSearchParams; title: s
   const [step, setStep] = useState(0);
 
   const notes = NOTES.slice(0, plan.counts.at(-1));
-  const growing = useGrowingFifths({ notes, startCount: plan.counts[0], slideMs: SLIDE_MS, onLand: playNote });
+  // A note added on its own sounds a real fifth from the note it grew from,
+  // not back in the home octave, so the step is heard as one fifth.
+  const single = useRef<{ id: string; cents: number } | null>(null);
+  const growing = useGrowingFifths({
+    notes,
+    startCount: plan.counts[0],
+    slideMs: SLIDE_MS,
+    onLand: (note) => playNote(note, single.current?.id === note.id ? single.current.cents : note.cents),
+  });
 
   // A note's name, by its place in the fifths (clicked notes may be copies, so by id).
   const nameOf = (note: CircleNote) => sharpName(notes.findIndex((each) => each.id === note.id));
 
-  function playNote(note: CircleNote) {
-    void play(tone.baseFrequency * 2 ** (note.cents / 1200), {
+  function playNote(note: CircleNote, cents = note.cents) {
+    void play(tone.baseFrequency * 2 ** (cents / 1200), {
       id: note.id,
       text: `Playing ${nameOf(note)}`,
     });
@@ -48,6 +56,8 @@ function SharpsDemo({ params, title, plan }: { params: URLSearchParams; title: s
   function goToStep(next: number) {
     const [from, to] = [plan.counts[step], plan.counts[next]];
     setStep(next);
+    single.current =
+      next > step && to - from === 1 ? { id: notes[from].id, cents: notes[from - 1].cents + FIFTH_CENTS } : null;
     if (next > step) {
       growing.grow(from, to, to - from === 1 ? SLIDE_MS : QUICK_SLIDE_MS);
     } else {
@@ -81,7 +91,7 @@ function SharpsDemo({ params, title, plan }: { params: URLSearchParams; title: s
           names={names}
           nameRows={nameRows}
           playingId={playing?.id}
-          onActivate={playNote}
+          onActivate={(note) => playNote(note)}
           label={`Octave circle with ${growing.count} notes, each a fifth above the last: ${notes
             .slice(0, growing.count)
             .map((note, index) => `${note.label} is ${sharpName(index)}`)
