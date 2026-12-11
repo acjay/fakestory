@@ -139,8 +139,6 @@ function NotePicker({
   note: SpelledNote;
   onChange: (note: SpelledNote) => void;
 }) {
-  const shift = (by: number) => onChange({ ...note, accidentals: note.accidentals + by });
-
   return (
     <fieldset className="interval-names-picker" style={{ '--picker-color': color } as CSSProperties}>
       <legend>
@@ -160,25 +158,62 @@ function NotePicker({
         ))}
       </div>
 
-      <div className="demo-stepper" role="group" aria-label={`${label} sharps and flats`}>
-        <button
-          type="button"
-          aria-label="One flat more"
-          disabled={note.accidentals <= -MAX_ACCIDENTALS}
-          onClick={() => shift(-1)}
-        >
-          ♭
-        </button>
-        <output aria-live="polite">{accidentalName(note.accidentals)}</output>
-        <button
-          type="button"
-          aria-label="One sharp more"
-          disabled={note.accidentals >= MAX_ACCIDENTALS}
-          onClick={() => shift(1)}
-        >
-          ♯
-        </button>
-      </div>
+      <AccidentalDial
+        label={`${label} sharps and flats`}
+        accidentals={note.accidentals}
+        onChange={(accidentals) => onChange({ ...note, accidentals })}
+      />
     </fieldset>
   );
+}
+
+/**
+ * A dial through the sharps and flats, styled like the step dial: the note's
+ * accidentals now in the middle (♮, ♯, 2×♯, …), and either side what one step
+ * flatter or sharper gives. So from a sharp, the flat side reads ♮: a step
+ * towards flat takes a sharp away rather than adding a flat.
+ */
+function AccidentalDial({
+  label,
+  accidentals,
+  onChange,
+}: {
+  label: string;
+  accidentals: number;
+  onChange: (accidentals: number) => void;
+}) {
+  const side = (direction: -1 | 1) => {
+    const next = accidentals + direction;
+    const available = Math.abs(next) <= MAX_ACCIDENTALS;
+    return (
+      <button
+        type="button"
+        className="step-dial-shift"
+        aria-label={available ? `Make it ${accidentalName(next)}` : undefined}
+        disabled={!available}
+        onClick={() => onChange(next)}
+      >
+        {direction < 0 && <span aria-hidden="true">←</span>}
+        {available && <span className="accidental-dial-sign">{accidentalSign(next)}</span>}
+        {direction > 0 && <span aria-hidden="true">→</span>}
+      </button>
+    );
+  };
+
+  return (
+    <div className="step-dial accidental-dial" role="group" aria-label={label}>
+      {side(-1)}
+      <output className="accidental-dial-current" aria-live="polite" aria-label={accidentalName(accidentals)}>
+        {accidentalSign(accidentals)}
+      </output>
+      {side(1)}
+    </div>
+  );
+}
+
+/** A sign for the dial: ♮, ♯, ♭, or a count for more than one (2×♯, 3×♭), clearer than 𝄪 and 𝄫. */
+function accidentalSign(accidentals: number): string {
+  const sign = accidentals > 0 ? '♯' : '♭';
+  const count = Math.abs(accidentals);
+  return count === 0 ? '♮' : count === 1 ? sign : `${count}×${sign}`;
 }
