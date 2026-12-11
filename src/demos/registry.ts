@@ -14,6 +14,7 @@ import type { ComponentType } from 'react';
 
 import { BaseToneDemo } from './baseTone/BaseToneDemo';
 import { CircleOfFifthsDemo } from './circleOfFifths/CircleOfFifthsDemo';
+import { DiatonicNamesDemo } from './diatonicNames/DiatonicNamesDemo';
 import { HarmonicCompatibilityDemo } from './harmonicCompatibility/HarmonicCompatibilityDemo';
 import { ClangDemo } from './clang/ClangDemo';
 import { HarmonicToneDemo } from './harmonicTone/HarmonicToneDemo';
@@ -710,6 +711,22 @@ export const DEMOS: Record<string, DemoEntry> = {
     ],
     variants: [],
     Component: LineToCircleDemo,
+  },
+
+  'diatonic-names': {
+    title: 'Naming the diatonic notes',
+    released: '2026-12-08',
+    description:
+      'How the diatonic notes get their letters, on the octave circle: α; the six notes after it, a fifth at a time; a hypothetical naming, A to G from α; then the real one, the letters floating two notes up, so A is ε and α is F. Click a note to hear it.',
+    parameters: [
+      {
+        name: 'captions',
+        values: 'four captions, separated by |',
+        description: 'What each step says, instead of the default captions.',
+      },
+    ],
+    variants: [],
+    Component: DiatonicNamesDemo,
   },
 };
 

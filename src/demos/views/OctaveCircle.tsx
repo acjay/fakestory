@@ -87,6 +87,16 @@ type Props = {
 
   /** Whether the circle turns, so the view is sized for notes at any angle. */
   rotates?: boolean;
+
+  /**
+   * Names drawn outside the ring, each at a place on the circle (in cents),
+   * apart from the notes, so a demo can float them from one note to
+   * another, e.g. letter names finding their notes.
+   */
+  names?: { key: string; text: string; cents: number }[];
+
+  /** Whether to leave room for names outside the ring, even while there are none, so the view keeps its height. */
+  hasNames?: boolean;
 };
 
 const SIZE = 400;
@@ -120,6 +130,8 @@ export function OctaveCircle({
   extents = [],
   rotation = 0,
   rotates = false,
+  names = [],
+  hasNames = names.length > 0,
 }: Props) {
   // Where a pitch sits on the circle as it's turned now.
   const at = (cents: number, radius: number) => position(cents - rotation, radius);
@@ -170,7 +182,8 @@ export function OctaveCircle({
   // Only as tall as what's drawn (for these notes and any others it will show),
   // so there's no empty band above or below. The width stays the same, so the
   // circle is drawn at the same scale in every demo.
-  const [top, bottom] = verticalExtent([notes, ...extents], showGaps, rotates);
+  const [top, bottom] = verticalExtent([notes, ...extents], showGaps, rotates, hasNames);
+  const nameRadius = RADIUS + markRadius + NAME_OFFSET;
 
   return (
     // Padded sideways so the outer ring of gap labels never clips.
@@ -212,6 +225,16 @@ export function OctaveCircle({
           {gapLabel.text}
         </text>
       ))}
+
+      {/* Names outside the ring, wherever they are on their way round it. */}
+      {names.map((name) => {
+        const [x, y] = at(name.cents, nameRadius);
+        return (
+          <text key={name.key} className="octave-circle-name" x={x} y={y} aria-hidden="true">
+            {name.text}
+          </text>
+        );
+      })}
 
       {/* Free rings, under the notes, which they surround. */}
       {rings.map((ring) => {
@@ -336,12 +359,24 @@ const MARGIN = 10;
 /** Half the height of a gap label, at its 12px text. */
 const GAP_LABEL_HALF_HEIGHT = 8;
 
+/** How far names sit outside the notes' marks, to their middles. */
+const NAME_OFFSET = 18;
+
+/** Half the height of a name, at its 20px text. */
+const NAME_HALF_HEIGHT = 12;
+
 /**
  * The top and bottom of everything the circle draws for any of these sets of
- * notes: the ring itself, each note's mark, and the gap labels. A circle
- * that turns is measured at every angle it can pass through.
+ * notes: the ring itself, each note's mark, the gap labels, and room for
+ * names anywhere around it. A circle that turns is measured at every angle
+ * it can pass through.
  */
-function verticalExtent(noteSets: CircleNote[][], showGaps: boolean, rotates: boolean): [number, number] {
+function verticalExtent(
+  noteSets: CircleNote[][],
+  showGaps: boolean,
+  rotates: boolean,
+  hasNames: boolean,
+): [number, number] {
   let top = CENTER - RADIUS;
   let bottom = CENTER + RADIUS;
 
@@ -354,6 +389,11 @@ function verticalExtent(noteSets: CircleNote[][], showGaps: boolean, rotates: bo
       const [, y] = position(note.cents - rotation, RADIUS);
       top = Math.min(top, y - markRadius);
       bottom = Math.max(bottom, y + markRadius);
+    }
+    if (hasNames) {
+      const nameRadius = RADIUS + markRadius + NAME_OFFSET;
+      top = Math.min(top, CENTER - nameRadius - NAME_HALF_HEIGHT);
+      bottom = Math.max(bottom, CENTER + nameRadius + NAME_HALF_HEIGHT);
     }
     for (const gapLabel of showGaps ? gapLabelsFor(sorted, markRadius, rotation) : []) {
       top = Math.min(top, gapLabel.y - GAP_LABEL_HALF_HEIGHT);
