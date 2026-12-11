@@ -4,8 +4,8 @@
 #
 # Runs from the Actions tab ("Run workflow"), nightly, so unpublished
 # changes in Notion turn up as a pull request, and whenever main changes,
-# so a demo embedded from a preview build moves to fakestory.music as soon
-# as its pull request merges (see scripts/demoUrls.ts). If nothing changed, it does
+# so the check that main has every demo the story uses is current: merging
+# a demo's pull request clears its flag (see scripts/demoUrls.ts). If nothing changed, it does
 # nothing; if the import finds problems (e.g. a footnote it can't place), the
 # run fails and its summary lists them.
 #
@@ -24,10 +24,9 @@ on:
 permissions:
   contents: write
   pull-requests: write
-  # Labels on the pull request, its "Demo addresses" status, and main's deploy checks.
+  # Labels on the pull request, and its "Demo addresses" status.
   issues: write
   statuses: write
-  checks: read
 
 # One import at a time; a second waits rather than racing the first.
 concurrency:
@@ -57,7 +56,7 @@ jobs:
       - name: Import the story
         env:
           NOTION_API_TOKEN: ${{ secrets.NOTION_TOKEN }}
-          # To ask which demo addresses' pull requests have merged (scripts/demoUrls.ts).
+          # To ask whether demo addresses' pull requests are on main (scripts/demoUrls.ts).
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail

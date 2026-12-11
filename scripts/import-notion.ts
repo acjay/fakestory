@@ -34,7 +34,7 @@ import { renderStoryMarkdown } from './markdown.ts';
 import { isSubpageBlock } from '../src/subpageBlocks.ts';
 import { localizeImages, writeImages } from './images.ts';
 import { blockLink, notionPlaces, withNotionLinks } from './notionLinks.ts';
-import { describeDemoUrl, fetchPulls, settleDemoUrls } from './demoUrls.ts';
+import { checkDemoUrls, demosOnMain, describeDemoUrl, fetchPulls, isBroken } from './demoUrls.ts';
 import { publishedStory, serializeStory } from './snapshot.ts';
 import { withExamples } from '../src/regex.ts';
 
@@ -42,7 +42,7 @@ import { withExamples } from '../src/regex.ts';
 const STORY_FILE = join(import.meta.dirname, '..', 'content', 'story.json');
 const MARKDOWN_FILE = join(import.meta.dirname, '..', 'content', 'story.md');
 
-// Demo addresses that aren't at fakestory.music, each with a link to its block
+// Demo addresses that are broken or stale, each with a link to its block
 // in Notion, for the content pull request (see scripts/demoUrlStatus.ts). Not committed.
 const DEMO_URLS_FILE = join(import.meta.dirname, '..', 'demo-urls.json');
 
@@ -121,17 +121,16 @@ async function importNotion() {
   );
   status.done(`Downloaded ${plural(images.files.length, 'image')}`);
 
-  // Demo addresses on preview builds whose pull request has merged now point
-  // at fakestory.music (see scripts/demoUrls.ts). GitHub is asked only if
-  // there are any.
+  // Whether main has every demo the story uses (see scripts/demoUrls.ts).
+  // GitHub is asked only if there are addresses on preview builds.
   const needsPulls = JSON.stringify(images.blocks).includes('-fakestory.alanjay1.workers.dev');
   const pulls = needsPulls
     ? await fetchPulls(process.env.GITHUB_REPOSITORY ?? 'acjay/fakestory', process.env.GITHUB_TOKEN)
     : [];
-  const demoUrls = settleDemoUrls(images.blocks, pulls);
+  const demoUrls = checkDemoUrls(images.blocks, pulls, demosOnMain());
 
   // What the site will make of the annotations, to check them now.
-  const stored: StoredStory = { title, blocks: demoUrls.blocks, annotations };
+  const stored: StoredStory = { title, blocks: images.blocks, annotations };
   const { story, problems: annotationProblems } = interpretAnnotations(stored);
 
   // 4. Report. Counts, IDs and links only, never story text, so the output is safe to share.
@@ -151,18 +150,19 @@ async function importNotion() {
     );
   }
 
-  if (demoUrls.found.length > 0) {
+  if (demoUrls.length > 0) {
+    const broken = demoUrls.filter(isBroken).length;
     console.warn(
-      `Note: ${demoUrls.found.length} demo ${demoUrls.found.length === 1 ? 'address' : 'addresses'} in Notion ` +
-        "aren't at fakestory.music. Consider updating them in Notion:",
+      `Note: ${demoUrls.length} demo ${demoUrls.length === 1 ? 'address needs' : 'addresses need'} updating, ` +
+        `${broken} of them broken (main doesn't have the demo they use). The content pull request lists them:`,
     );
-    for (const found of demoUrls.found) {
+    for (const found of demoUrls) {
       console.warn(`  ${describeDemoUrl(found)}\n    ${blockLink(found.block, places) ?? found.block}`);
     }
   }
   await writeFile(
     DEMO_URLS_FILE,
-    JSON.stringify(demoUrls.found.map((found) => ({ ...found, link: blockLink(found.block, places) }))),
+    JSON.stringify(demoUrls.map((found) => ({ ...found, link: blockLink(found.block, places) }))),
   );
 
   // 5. Save, but never pass off a partial snapshot as complete.

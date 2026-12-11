@@ -1,33 +1,37 @@
 /**
- * Demo addresses in the story that aren't at fakestory.music.
+ * Whether every demo the story uses is on main.
  *
- * A new demo can be tried in the story before its code merges: embed its
- * preview build's address (e.g. https://adding-sharps-fakestory.alanjay1.workers.dev/demos/…).
- * That address stops working once the preview build goes, usually after the
- * pull request merges. So the import settles such addresses: once their
- * pull request has merged, the snapshot gets the same address at
- * fakestory.music, where the merged code now is. The production build's
- * old workers.dev address always gets fakestory.music.
+ * The site never loads an embed's address: it reads the demo's name and
+ * settings from it and draws that demo with its own code (see
+ * src/demos/registry.ts), at any of our hosts, preview builds included (see
+ * src/demos/demoHosts.ts). Content and code deploy together, as one build
+ * of main. So what matters is whether main has each demo:
  *
- * Every address that isn't at fakestory.music is reported, settled or not,
- * so it can be fixed in Notion: the content pull request gets a label. One
- * that can't be settled is broken: its code isn't on main, so publishing it
- * would embed a preview build that will go. That fails the content pull
- * request's "Demo addresses" status, with why (see scripts/demoUrlStatus.ts).
+ * - An address on a preview build: its pull request must be on main. Until
+ *   then, the site would draw main's older version of the demo, or none.
+ * - Any of our addresses: main must have a demo by that name.
+ *
+ * An address that fails either is broken, and holds up the content pull
+ * request (see scripts/demoUrlStatus.ts), with why. One that works on the
+ * site but not at fakestory.music is stale: Notion's own embeds do load the
+ * address, and a preview build's goes once its pull request merges. Stale
+ * ones are flagged, to fix in Notion.
+ *
+ * The import runs this, on main's code, and the content pull request then
+ * shows the result. It runs again whenever main changes, so merging a
+ * demo's pull request clears its flag.
  */
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { BUILD_HOST, previewBranch, SITE_HOST } from '../src/demos/demoHosts.ts';
 import type { Block, RichText } from '../src/model.ts';
 import { withExamples } from '../src/regex.ts';
 
-export const SITE = 'https://fakestory.music';
-
-// Our builds on workers.dev: production (no branch), or a branch's preview build.
-const BUILD_HOST = withExamples(/^(?:(?<branch>[a-z0-9-]+)-)?fakestory\.alanjay1\.workers\.dev$/, {
-  matches: {
-    'fakestory.alanjay1.workers.dev': { branch: undefined },
-    'adding-sharps-fakestory.alanjay1.workers.dev': { branch: 'adding-sharps' },
-    'content-notion-fakestory.alanjay1.workers.dev': { branch: 'content-notion' },
-  },
-  rejects: ['fakestory.music', 'fakestory.alanjay1.workers.dev.evil.com', 'other.alanjay1.workers.dev'],
+// A demo's page, by its slug, with or without the closing slash.
+const DEMO_PATH = withExamples(/^\/demos\/(?<slug>[a-z0-9-]+)\/?$/, {
+  matches: { '/demos/harmonic-tone/': { slug: 'harmonic-tone' }, '/demos/clang': { slug: 'clang' } },
+  rejects: ['/demos/', '/demos/clang/extra/', '/intro/'],
 });
 
 /** A branch's name as its preview build's address has it: lowercase, with anything but letters and digits as `-`. */
@@ -39,7 +43,6 @@ export type Pull = {
   number: number;
   state: string;
   merged_at: string | null;
-  merge_commit_sha?: string | null;
   head: { ref: string };
   base: { ref: string };
 };
@@ -48,144 +51,137 @@ export type DemoUrl = {
   block: string;
   /** Host and path only: the query can hold captions, and the import's report never shows story text. */
   where: string;
-  /** What became of it in the snapshot. */
-  outcome:
-    | {
-        kind: 'settled';
-        why: 'production' | 'merged';
-        pull?: number;
-        /** For a merged one: the commit that brought its code to main. Live once the site's build includes it. */
-        mainCommit?: string;
-      }
-    | {
-        kind: 'kept';
-        why: 'open' | 'not on main' | 'closed' | 'no pull request' | 'unchecked';
-        pull?: number;
-        /** For one merged into another branch: the first branch down its stack that isn't merged. */
-        waitingOn?: { branch: string; pull?: number };
-      };
-};
+} & (
+  | {
+      kind: 'stale';
+      /** Works on the site, but not at fakestory.music: the old production address, or a merged pull request's preview build. */
+      why: 'production' | 'merged';
+      pull?: number;
+    }
+  | {
+      kind: 'broken';
+      why: 'no demo' | 'open' | 'not on main' | 'closed' | 'no pull request' | 'unchecked';
+      slug: string;
+      pull?: number;
+      /** For one merged into another branch: the first branch down its stack that isn't merged. */
+      waitingOn?: { branch: string; pull?: number };
+    }
+);
 
-/** An address whose code isn't on main, so it would stop working once published. */
 export function isBroken(found: DemoUrl): boolean {
-  return found.outcome.kind === 'kept';
+  return found.kind === 'broken';
+}
+
+/** The demos main has: each has a page of its own, at demos/<slug>/ (src/demos/demos.test.tsx keeps them in step). */
+export function demosOnMain(root = join(import.meta.dirname, '..')): Set<string> {
+  return new Set(
+    readdirSync(join(root, 'demos'), { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name),
+  );
 }
 
 /**
- * The blocks, with each settleable address at fakestory.music, and every
- * address on our workers.dev builds that was found. `pulls` is null when
- * GitHub couldn't be asked: preview addresses are then kept as they are.
+ * Every demo address in the story that's broken or stale, from embeds and
+ * links. `pulls` is null when GitHub couldn't be asked.
  */
-export function settleDemoUrls(blocks: Block[], pulls: Pull[] | null): { blocks: Block[]; found: DemoUrl[] } {
+export function checkDemoUrls(blocks: Block[], pulls: Pull[] | null, demos: Set<string>): DemoUrl[] {
   const found: DemoUrl[] = [];
 
-  const settle = (url: string, block: string): string => {
+  const check = (url: string, block: string) => {
     let parsed: URL;
     try {
       parsed = new URL(url);
     } catch {
-      return url;
+      return;
     }
 
-    const host = parsed.host.match(BUILD_HOST);
-    if (!host) {
-      return url;
+    const slug = parsed.pathname.match(DEMO_PATH)?.groups?.slug;
+    const ours = parsed.host === SITE_HOST || BUILD_HOST.test(parsed.host);
+    if (!slug || !ours) {
+      return;
     }
 
     const where = `${parsed.host}${parsed.pathname}`;
-    const atSite = `${SITE}${parsed.pathname}${parsed.search}${parsed.hash}`;
-    const branch = host.groups?.branch;
+    const branch = previewBranch(parsed.host);
 
-    if (!branch || branch === 'main') {
-      found.push({ block, where, outcome: { kind: 'settled', why: 'production' } });
-      return atSite;
-    }
-    if (!pulls) {
-      found.push({ block, where, outcome: { kind: 'kept', why: 'unchecked' } });
-      return url;
+    // A preview build: its pull request's code must be on main.
+    if (branch) {
+      if (!pulls) {
+        found.push({ block, where, kind: 'broken', why: 'unchecked', slug });
+        return;
+      }
+
+      const pull = pullForBranch(pulls, branch);
+      if (!pull || !isOnMain(pull, pulls)) {
+        const why = !pull
+          ? 'no pull request'
+          : pull.state === 'open'
+            ? 'open'
+            : pull.merged_at
+              ? 'not on main'
+              : 'closed';
+        const waitingOn = why === 'not on main' && pull ? unmergedBase(pull, pulls) : undefined;
+        found.push({
+          block,
+          where,
+          kind: 'broken',
+          why,
+          slug,
+          pull: pull?.number,
+          ...(waitingOn ? { waitingOn } : {}),
+        });
+        return;
+      }
+      if (!demos.has(slug)) {
+        found.push({ block, where, kind: 'broken', why: 'no demo', slug });
+        return;
+      }
+      found.push({ block, where, kind: 'stale', why: 'merged', pull: pull.number });
+      return;
     }
 
-    const pull = pullForBranch(pulls, branch);
-    const intoMain = pull ? mergeIntoMain(pull, pulls) : null;
-    if (pull && intoMain) {
-      const mainCommit = intoMain.merge_commit_sha ?? undefined;
-      found.push({
-        block,
-        where,
-        outcome: { kind: 'settled', why: 'merged', pull: pull.number, ...(mainCommit ? { mainCommit } : {}) },
-      });
-      return atSite;
+    // Production, at either address: main must have the demo.
+    if (!demos.has(slug)) {
+      found.push({ block, where, kind: 'broken', why: 'no demo', slug });
+    } else if (parsed.host !== SITE_HOST) {
+      found.push({ block, where, kind: 'stale', why: 'production' });
     }
-
-    const why = !pull ? 'no pull request' : pull.state === 'open' ? 'open' : pull.merged_at ? 'not on main' : 'closed';
-    const waitingOn = why === 'not on main' && pull ? unmergedBase(pull, pulls) : undefined;
-    found.push({
-      block,
-      where,
-      outcome: { kind: 'kept', why, pull: pull?.number, ...(waitingOn ? { waitingOn } : {}) },
-    });
-    return url;
   };
 
-  const settleText = (runs: RichText[], block: string): RichText[] =>
-    runs.map((run) => {
-      const url = run.text?.link?.url ?? run.href;
-      if (!url) {
-        return run;
-      }
-      const settled = settle(url, block);
-      if (settled === url) {
-        return run;
-      }
-      return {
-        ...run,
-        ...(run.href ? { href: settled } : {}),
-        ...(run.text?.link ? { text: { ...run.text, link: { url: settled } } } : {}),
-      };
-    });
-
-  const visit = (tree: Block[]): Block[] =>
-    tree.map((block) => {
-      let next: Block = block;
-
+  const visit = (tree: Block[]) => {
+    for (const block of tree) {
       const content = block[block.type] as { url?: string; rich_text?: RichText[]; caption?: RichText[] } | undefined;
-      if (content) {
-        const updated = { ...content };
-        if (block.type === 'embed' && typeof content.url === 'string') {
-          updated.url = settle(content.url, block.id);
-        }
-        if (content.rich_text) {
-          updated.rich_text = settleText(content.rich_text, block.id);
-        }
-        if (content.caption) {
-          updated.caption = settleText(content.caption, block.id);
-        }
-        next = { ...block, [block.type]: updated };
+      if (block.type === 'embed' && typeof content?.url === 'string') {
+        check(content.url, block.id);
       }
+      for (const run of [...(content?.rich_text ?? []), ...(content?.caption ?? [])]) {
+        const url = run.text?.link?.url ?? run.href;
+        if (url) {
+          check(url, block.id);
+        }
+      }
+      visit(block.children ?? []);
+    }
+  };
+  visit(blocks);
 
-      return block.children ? { ...next, children: visit(block.children) } : next;
-    });
-
-  return { blocks: visit(blocks), found };
+  return found;
 }
 
-/**
- * How a pull request's code reached main, if it has: the pull request
- * itself, merged into main, or the one down its stack that merged its
- * branch into main. Null if it isn't on main.
- */
-function mergeIntoMain(pull: Pull, pulls: Pull[], depth = 0): Pull | null {
+/** Whether a pull request's code is on main: it merged into main, or into a stacked pull request's branch that did, and so on. */
+function isOnMain(pull: Pull, pulls: Pull[], depth = 0): boolean {
   if (!pull.merged_at || depth > 20) {
-    return null;
+    return false;
   }
   if (pull.base.ref === 'main') {
-    return pull;
+    return true;
   }
   const base = mergedPullForRef(pulls, pull.base.ref);
-  return base ? mergeIntoMain(base, pulls, depth + 1) : null;
+  return base ? isOnMain(base, pulls, depth + 1) : false;
 }
 
-/** The merged pull request's branch for `branch`, if any: the newest. */
+/** The newest merged pull request from a branch, if any. */
 function mergedPullForRef(pulls: Pull[], branch: string): Pull | undefined {
   return pulls.filter((other) => other.head.ref === branch && other.merged_at).sort((a, b) => b.number - a.number)[0];
 }
@@ -239,44 +235,51 @@ export async function fetchPulls(repository: string, token?: string, fetchImpl =
   }
 }
 
-/** What became of an address, and why: for a broken one, also what to do about it. */
-export function explainDemoUrl({ outcome }: DemoUrl): string {
-  const pull = outcome.pull ? `#${outcome.pull}` : '';
-  switch (outcome.why) {
-    case 'production':
-      return 'the old production address; published at fakestory.music';
-    case 'merged':
-      return `${pull} merged into main; published at fakestory.music`;
+/** Why an address is flagged, and what to do about it. */
+export function explainDemoUrl(found: DemoUrl): string {
+  const pull = found.pull ? `#${found.pull}` : '';
+  if (found.kind === 'stale') {
+    return found.why === 'production'
+      ? 'the old production address. The site draws it, but change it in Notion to fakestory.music'
+      : `${pull} is on main, so the site draws it, but Notion’s embed loads this preview build, which goes away. ` +
+          'Change it in Notion to fakestory.music';
+  }
+
+  switch (found.why) {
+    case 'no demo':
+      return (
+        `main has no \`${found.slug}\` demo, so the site would show a placeholder. ` +
+        'Check the address, or merge the pull request that adds the demo'
+      );
     case 'open':
       return (
-        `broken: ${pull} isn’t merged yet, so its code isn’t on fakestory.music, and its preview build goes once it ` +
-        'merges. Merge it into main: the import then runs again and moves this address to fakestory.music'
+        `${pull} isn’t merged yet, so main doesn’t have its version of \`${found.slug}\`, and the site would draw ` +
+        'main’s, or none. Merge it into main: the import then runs again, and this clears'
       );
     case 'not on main': {
-      const waiting = outcome.kind === 'kept' ? outcome.waitingOn : undefined;
+      const waiting = found.waitingOn;
       const base = waiting ? `\`${waiting.branch}\`${waiting.pull ? ` (#${waiting.pull})` : ''}` : 'another branch';
       return (
-        `broken: ${pull} was merged into ${base}, not into main, so its code isn’t on fakestory.music and its ` +
-        `preview build is gone. Merge ${waiting?.pull ? `#${waiting.pull}` : 'that branch'} into main (and anything ` +
-        'it’s stacked on), or embed the preview build of a pull request that’s still open'
+        `${pull} was merged into ${base}, not into main, so main doesn’t have its version of \`${found.slug}\`. ` +
+        `Merge ${waiting?.pull ? `#${waiting.pull}` : 'that branch'} into main (and anything it’s stacked on)`
       );
     }
     case 'closed':
       return (
-        `broken: ${pull} was closed without merging, so its code will never be on fakestory.music. ` +
-        'Embed a demo that’s on fakestory.music, or reopen the pull request'
+        `${pull} was closed without merging, so its version of \`${found.slug}\` will never be on main. ` +
+        'Embed the demo at fakestory.music, or reopen the pull request'
       );
     case 'no pull request':
       return (
-        'broken: no pull request has this preview build’s branch, so its code won’t reach fakestory.music. ' +
-        'Open one for the branch, or embed a demo that’s on fakestory.music'
+        `no pull request has this preview build’s branch, so its version of \`${found.slug}\` won’t reach main. ` +
+        'Open one for the branch, or embed the demo at fakestory.music'
       );
     case 'unchecked':
-      return 'broken: GitHub didn’t answer, so it couldn’t be checked. Run the import again';
+      return 'GitHub didn’t answer, so it couldn’t be checked. Run the import again';
   }
 }
 
 /** One line per address, for the import's log. */
 export function describeDemoUrl(found: DemoUrl): string {
-  return `${found.where} (${explainDemoUrl(found)})`;
+  return `${found.where} (${found.kind}: ${explainDemoUrl(found)})`;
 }

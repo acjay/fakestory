@@ -58,8 +58,8 @@ else
   summary "Updated pull request #$open_pr with the latest changes in Notion."
 fi
 
-# 6. Demo addresses (listed by the import, in demo-urls.json): labels, a
+# 6. Demo addresses (checked by the import, in demo-urls.json): labels, a
 # comment listing them with links to Notion, and the "Demo addresses" status,
-# which fails for a broken one and otherwise waits for main to deploy. A
-# broken one fails this run too. See scripts/demoUrlStatus.ts.
+# which fails, and fails this run, while the story uses a demo main doesn't
+# have. See scripts/demoUrlStatus.ts.
 COMMENT="$comment" node scripts/demoUrlStatus.ts "$open_pr" "$(git rev-parse HEAD)"
