@@ -30,8 +30,33 @@
   font-size: 1.15em;
 }
 
-.interval-names-picker .demo-stepper output {
-  min-width: 8em;
+/* The sharps-and-flats dial: the current sign larger and ringed in the note's color, each
+   side wide enough for "3×♯", so the dial keeps its size as you turn it. */
+.demo .accidental-dial button.step-dial-shift {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 84px;
+}
+
+.accidental-dial-sign {
+  min-width: 2.2em;
+  font-variant-numeric: tabular-nums;
+}
+
+.accidental-dial-current {
+  display: grid;
+  place-items: center;
+  min-width: 64px;
+  height: 44px;
+  padding: 0 8px;
+  border: 2px solid var(--picker-color);
+  border-radius: 999px;
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 /* The interval's name and size, and the play button. */

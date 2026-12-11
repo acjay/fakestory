@@ -21,6 +21,17 @@ describe('the interval names demo', () => {
     expect(html.match(/octave-circle-ring-sounding/g)).toHaveLength(2);
   });
 
+  it('dials sharps and flats from the current state: one step either side', () => {
+    const html = render('notes=F%23,B%F0%9D%84%AA');
+    // F♯: the flat side takes the sharp away (♮), the sharp side adds one (2×♯).
+    expect(html).toContain('aria-label="Make it natural"');
+    expect(html).toContain('aria-label="Make it double sharp"');
+    expect(html).toMatch(/aria-label="sharp"[^>]*>♯</);
+    // B𝄪 reads 2×♯, not 𝄪, with ♯ and 3×♯ either side.
+    expect(html).toMatch(/aria-label="double sharp"[^>]*>2×♯</);
+    expect(html).toContain('>3×♯<');
+  });
+
   it('says when the second note comes out lower', () => {
     expect(render('notes=C,Cb')).toContain('−114¢, so the second note is a little lower');
   });
