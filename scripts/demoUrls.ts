@@ -1,0 +1,210 @@
+/**
+ * Demo addresses in the story that aren't at fakestory.music.
+ *
+ * A new demo can be tried in the story before its code merges: embed its
+ * preview build's address (e.g. https://adding-sharps-fakestory.alanjay1.workers.dev/demos/…).
+ * That address stops working once the preview build goes, usually after the
+ * pull request merges. So the import settles such addresses: once their
+ * pull request has merged, the snapshot gets the same address at
+ * fakestory.music, where the merged code now is. The production build's
+ * old workers.dev address always gets fakestory.music.
+ *
+ * Every address that isn't at fakestory.music is reported, settled or not,
+ * so it can be fixed in Notion: the content pull request gets a label.
+ */
+import type { Block, RichText } from '../src/model.ts';
+import { withExamples } from '../src/regex.ts';
+
+export const SITE = 'https://fakestory.music';
+
+// Our builds on workers.dev: production (no branch), or a branch's preview build.
+const BUILD_HOST = withExamples(/^(?:(?<branch>[a-z0-9-]+)-)?fakestory\.alanjay1\.workers\.dev$/, {
+  matches: {
+    'fakestory.alanjay1.workers.dev': { branch: undefined },
+    'adding-sharps-fakestory.alanjay1.workers.dev': { branch: 'adding-sharps' },
+    'content-notion-fakestory.alanjay1.workers.dev': { branch: 'content-notion' },
+  },
+  rejects: ['fakestory.music', 'fakestory.alanjay1.workers.dev.evil.com', 'other.alanjay1.workers.dev'],
+});
+
+/** A branch's name as its preview build's address has it: lowercase, with anything but letters and digits as `-`. */
+export function branchAlias(branch: string): string {
+  return branch.toLowerCase().replace(/[^a-z0-9]/g, '-');
+}
+
+export type Pull = {
+  number: number;
+  state: string;
+  merged_at: string | null;
+  head: { ref: string };
+  base: { ref: string };
+};
+
+export type DemoUrl = {
+  block: string;
+  /** Host and path only: the query can hold captions, and the import's report never shows story text. */
+  where: string;
+  /** What became of it in the snapshot. */
+  outcome:
+    | { kind: 'settled'; why: 'production' | 'merged'; pull?: number }
+    | { kind: 'kept'; why: 'open' | 'not on main' | 'closed' | 'no pull request' | 'unchecked'; pull?: number };
+};
+
+/**
+ * The blocks, with each settleable address at fakestory.music, and every
+ * address on our workers.dev builds that was found. `pulls` is null when
+ * GitHub couldn't be asked: preview addresses are then kept as they are.
+ */
+export function settleDemoUrls(blocks: Block[], pulls: Pull[] | null): { blocks: Block[]; found: DemoUrl[] } {
+  const found: DemoUrl[] = [];
+
+  const settle = (url: string, block: string): string => {
+    let parsed: URL;
+    try {
+      parsed = new URL(url);
+    } catch {
+      return url;
+    }
+
+    const host = parsed.host.match(BUILD_HOST);
+    if (!host) {
+      return url;
+    }
+
+    const where = `${parsed.host}${parsed.pathname}`;
+    const atSite = `${SITE}${parsed.pathname}${parsed.search}${parsed.hash}`;
+    const branch = host.groups?.branch;
+
+    if (!branch || branch === 'main') {
+      found.push({ block, where, outcome: { kind: 'settled', why: 'production' } });
+      return atSite;
+    }
+    if (!pulls) {
+      found.push({ block, where, outcome: { kind: 'kept', why: 'unchecked' } });
+      return url;
+    }
+
+    const pull = pullForBranch(pulls, branch);
+    if (pull && reachedMain(pull, pulls)) {
+      found.push({ block, where, outcome: { kind: 'settled', why: 'merged', pull: pull.number } });
+      return atSite;
+    }
+
+    const why = !pull ? 'no pull request' : pull.state === 'open' ? 'open' : pull.merged_at ? 'not on main' : 'closed';
+    found.push({ block, where, outcome: { kind: 'kept', why, pull: pull?.number } });
+    return url;
+  };
+
+  const settleText = (runs: RichText[], block: string): RichText[] =>
+    runs.map((run) => {
+      const url = run.text?.link?.url ?? run.href;
+      if (!url) {
+        return run;
+      }
+      const settled = settle(url, block);
+      if (settled === url) {
+        return run;
+      }
+      return {
+        ...run,
+        ...(run.href ? { href: settled } : {}),
+        ...(run.text?.link ? { text: { ...run.text, link: { url: settled } } } : {}),
+      };
+    });
+
+  const visit = (tree: Block[]): Block[] =>
+    tree.map((block) => {
+      let next: Block = block;
+
+      const content = block[block.type] as { url?: string; rich_text?: RichText[]; caption?: RichText[] } | undefined;
+      if (content) {
+        const updated = { ...content };
+        if (block.type === 'embed' && typeof content.url === 'string') {
+          updated.url = settle(content.url, block.id);
+        }
+        if (content.rich_text) {
+          updated.rich_text = settleText(content.rich_text, block.id);
+        }
+        if (content.caption) {
+          updated.caption = settleText(content.caption, block.id);
+        }
+        next = { ...block, [block.type]: updated };
+      }
+
+      return block.children ? { ...next, children: visit(block.children) } : next;
+    });
+
+  return { blocks: visit(blocks), found };
+}
+
+/**
+ * Whether a pull request's code is on main: it merged into main, or into
+ * the branch of a stacked pull request that did, and so on down the stack.
+ */
+function reachedMain(pull: Pull, pulls: Pull[], depth = 0): boolean {
+  if (!pull.merged_at || depth > 20) {
+    return false;
+  }
+  if (pull.base.ref === 'main') {
+    return true;
+  }
+  const base = pulls
+    .filter((other) => other.head.ref === pull.base.ref && other.merged_at)
+    .sort((a, b) => b.number - a.number)[0];
+  return base ? reachedMain(base, pulls, depth + 1) : false;
+}
+
+/** The branch's pull request: an open one, else the newest. */
+function pullForBranch(pulls: Pull[], alias: string): Pull | undefined {
+  const matching = pulls.filter((pull) => branchAlias(pull.head.ref) === alias).sort((a, b) => b.number - a.number);
+  return matching.find((pull) => pull.state === 'open') ?? matching[0];
+}
+
+/** Every pull request in the repository, or null if GitHub doesn't answer. A token is optional for a public one. */
+export async function fetchPulls(repository: string, token?: string, fetchImpl = fetch): Promise<Pull[] | null> {
+  const pulls: Pull[] = [];
+  try {
+    for (let page = 1; ; page++) {
+      const response = await fetchImpl(
+        `https://api.github.com/repos/${repository}/pulls?state=all&per_page=100&page=${page}`,
+        {
+          headers: {
+            accept: 'application/vnd.github+json',
+            'user-agent': 'fakestory-import',
+            ...(token ? { authorization: `Bearer ${token}` } : {}),
+          },
+        },
+      );
+      if (!response.ok) {
+        return null;
+      }
+      const batch = (await response.json()) as Pull[];
+      pulls.push(...batch);
+      if (batch.length < 100) {
+        return pulls;
+      }
+    }
+  } catch {
+    return null;
+  }
+}
+
+/** What became of an address, and why. */
+export function explainDemoUrl({ outcome }: DemoUrl): string {
+  const pull = outcome.pull ? `#${outcome.pull}` : '';
+  const explanations = {
+    production: 'old production address; published at fakestory.music',
+    merged: `${pull} merged; published at fakestory.music`,
+    open: `${pull} still open; published as it is, and works while its preview build lasts`,
+    'not on main': `${pull} merged into a branch that isn’t on main yet; published as it is`,
+    closed: `${pull} closed without merging; published as it is, and may stop working`,
+    'no pull request': 'no pull request for its branch; published as it is, and may stop working',
+    unchecked: 'GitHub didn’t answer; published as it is',
+  };
+  return explanations[outcome.why];
+}
+
+/** One line per address, for the import's log. */
+export function describeDemoUrl(found: DemoUrl): string {
+  return `${found.where} (${explainDemoUrl(found)})`;
+}

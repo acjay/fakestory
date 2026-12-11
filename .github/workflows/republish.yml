@@ -49,6 +49,8 @@ jobs:
       - name: Import the story
         env:
           NOTION_API_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          # To ask which demo addresses' pull requests have merged (scripts/demoUrls.ts).
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
           npm run --silent import:notion 2>&1 | tee import.log

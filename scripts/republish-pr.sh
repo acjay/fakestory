@@ -49,9 +49,31 @@ BODY
 open_pr="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
 if [ -z "$open_pr" ]; then
   gh pr create --base main --head "$BRANCH" --title 'Update content from Notion' --body "$body"
+  open_pr="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')"
+  comment="Opened with the story in Notion as of $(date -u '+%Y-%m-%d %H:%M UTC')."
   summary "Opened a pull request for the changes in Notion."
 else
   gh pr edit "$open_pr" --body "$body"
-  gh pr comment "$open_pr" --body "Updated with the story in Notion as of $(date -u '+%Y-%m-%d %H:%M UTC')."
+  comment="Updated with the story in Notion as of $(date -u '+%Y-%m-%d %H:%M UTC')."
   summary "Updated pull request #$open_pr with the latest changes in Notion."
 fi
+
+# 6. Demo addresses that aren't at fakestory.music (listed by the import, in
+# demo-urls.md): label the pull request, and list them, each linked to its
+# block in Notion, so they can be fixed there. See scripts/demoUrls.ts.
+label='stale demo URLs'
+if [ -s demo-urls.md ]; then
+  gh label create "$label" --color d93f0b \
+    --description 'The story in Notion has demo addresses that aren’t at fakestory.music' 2>/dev/null || true
+  gh pr edit "$open_pr" --add-label "$label"
+  comment="$comment
+
+**Demo addresses to update in Notion.** These aren't at fakestory.music. Those whose pull request has merged are published at fakestory.music already; the others are published as they are.
+
+$(cat demo-urls.md)"
+  summary "Labeled pull request #$open_pr \"$label\"."
+else
+  gh pr edit "$open_pr" --remove-label "$label" 2>/dev/null || true
+fi
+
+gh pr comment "$open_pr" --body "$comment"

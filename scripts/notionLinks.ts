@@ -73,3 +73,10 @@ export function withNotionLinks(message: string, places: NotionPlaces): string {
 
   return [message, ...links.map((link) => `  ${link}`)].join('\n');
 }
+
+/** A link to a block in Notion, or null if it isn't in the story. */
+export function blockLink(blockId: string, places: NotionPlaces): string | null {
+  const id = normalizeId(blockId);
+  const page = places.pageOfBlock.get(id);
+  return page ? `https://www.notion.so/${page}#${id}` : null;
+}
