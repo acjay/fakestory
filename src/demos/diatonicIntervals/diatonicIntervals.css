@@ -110,3 +110,224 @@
   dominant-baseline: central;
   font-variant-numeric: tabular-nums;
 }
+
+/*
+ * The two-way dial (see IntervalDial.tsx), styled like the step dial: note 2's letters
+ * across the top and note 1's down the side, each in a rounded track with arrows at its
+ * ends and the current letter ringed in its note's color; the intervals between them in
+ * the body, the current one ringed and the rest faint. The tracks' letters line up with
+ * the body's rows and columns.
+ */
+.interval-dial {
+  --cell-width: 60px;
+  --cell-height: 40px;
+  --arrow: 36px;
+  --gap: 6px;
+  display: grid;
+  grid-template-areas:
+    '. . top-name'
+    '. swap top'
+    'left-name left body';
+  grid-template-columns: auto auto auto;
+  gap: 2px var(--gap);
+  justify-content: center;
+  align-items: center;
+  width: max-content;
+  margin: 18px auto 0;
+}
+
+/* With an axis expanded to all seven letters, the dial may be wider than a phone: it scrolls in its own box. */
+.interval-dial-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 520px) {
+  .interval-dial {
+    --cell-width: 44px;
+  }
+
+  .demo .interval-dial .interval-dial-cell:not(.is-current) {
+    font-size: 13px;
+  }
+
+  .interval-dial-cell.is-current {
+    width: 46px;
+    font-size: 17px;
+  }
+}
+
+/* The axes' captions: "Top note" along the top dial, "Bottom note" up the side of the left one. */
+.interval-dial-axis-name {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.interval-dial-axis-name.is-note2 {
+  grid-area: top-name;
+  color: var(--note2-color);
+}
+
+.interval-dial-axis-name.is-note1 {
+  grid-area: left-name;
+  color: var(--note1-color);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* The swap button, in the corner between the two axes: round, outlined like their tracks. */
+.demo .interval-dial button.interval-dial-swap {
+  grid-area: swap;
+  justify-self: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--demo-border);
+  border-radius: 999px;
+  color: var(--demo-text);
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* Its arrows turned to point ↗ at the top note's track and ↙ at the bottom note's. */
+.interval-dial-swap > span {
+  display: inline-block;
+  transform: rotate(45deg);
+}
+
+/*
+ * Each axis with its expand toggle just past its end: to the right of the top one, below
+ * the left one. Both start where the body does, so their letters keep lining up with it.
+ */
+.interval-dial-axis-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.interval-dial-axis-wrap.is-note2 {
+  grid-area: top;
+  justify-self: start;
+}
+
+.interval-dial-axis-wrap.is-note1 {
+  grid-area: left;
+  flex-direction: column;
+  align-self: start;
+}
+
+.demo .interval-dial button.interval-dial-expand {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--demo-border);
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--demo-border) 40%, var(--demo-text));
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* An axis: a rounded track, like the step dial's. */
+.interval-dial-axis {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  padding: 3px;
+  border: 1px solid var(--demo-border);
+  border-radius: 999px;
+}
+
+.interval-dial-axis.is-note2 {
+  grid-template-columns: var(--arrow) repeat(var(--columns), var(--cell-width)) var(--arrow);
+  --axis-color: var(--note2-color);
+}
+
+.interval-dial-axis.is-note1 {
+  grid-template-rows: var(--arrow) repeat(var(--rows), var(--cell-height)) var(--arrow);
+  --axis-color: var(--note1-color);
+}
+
+.interval-dial-body {
+  grid-area: body;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), var(--cell-width));
+  grid-template-rows: repeat(var(--rows), var(--cell-height));
+  justify-self: start;
+  align-self: start;
+  place-items: center;
+  /* Room matching the tracks' arrows and padding, so their letters line up with the rows and columns. */
+  padding: calc(var(--arrow) + 4px);
+}
+
+.demo .interval-dial button {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo .interval-dial .interval-dial-arrow {
+  width: var(--arrow);
+  height: var(--arrow);
+  border-radius: 999px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.demo .interval-dial .interval-dial-letter {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  color: var(--axis-color);
+  font-size: 16px;
+  font-weight: 600;
+  opacity: 0.45;
+}
+
+.interval-dial-letter.is-current,
+.interval-dial-cell.is-current {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 36px;
+  border: 2px solid var(--axis-color);
+  border-radius: 999px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.demo .interval-dial .interval-dial-letter.is-current {
+  width: 48px;
+  height: 36px;
+  opacity: 1;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.interval-dial-cell.is-current {
+  width: 56px;
+  border: 2px solid var(--demo-text);
+  color: var(--demo-text);
+}
+
+/* The other intervals: faint, there to show what's next to the current pair. */
+.demo .interval-dial .interval-dial-cell:not(.is-current) {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  color: var(--demo-text);
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.28;
+}
+
+@media (hover: hover) {
+  .demo .interval-dial button:hover {
+    background: var(--demo-panel);
+    opacity: 1;
+  }
+}

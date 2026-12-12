@@ -60,4 +60,33 @@ describe('the diatonic interval names demo', () => {
     expect(html.match(/class="diatonic-intervals-hop"/g)).toHaveLength(7);
     expect(html).not.toContain('♯');
   });
+
+  it('offers a two-way dial: note 1 down the side, note 2 across the top, intervals in the body', () => {
+    const html = render('notes=C,E&picker=dial');
+    expect(html).not.toContain('interval-names-pickers');
+    // Rows B, C, D for note 1; columns D, E, F for note 2; the middle is C up to E.
+    expect(html).toContain('aria-label="Make the bottom note B"');
+    expect(html).toContain('aria-label="Make the bottom note D"');
+    expect(html).toContain('aria-label="Make the top note D"');
+    expect(html).toContain('aria-label="Make the top note F"');
+    expect(html).toContain('aria-label="C up to E: M3">M3</output>');
+    expect(html).toContain('aria-label="B up to F: d5"');
+    expect(html).toContain('aria-label="D up to D: P1"');
+  });
+
+  it('offers to swap the notes, inverting the interval', () => {
+    expect(render('notes=C,E&picker=dial')).toContain('aria-label="Swap the notes, to invert the interval: E up to C"');
+  });
+
+  it('offers to expand each axis to all seven notes', () => {
+    const html = render('notes=C,E&picker=dial');
+    expect(html).toContain('aria-expanded="false" aria-label="Show all seven top notes"');
+    expect(html).toContain('aria-expanded="false" aria-label="Show all seven bottom notes"');
+  });
+
+  it('wraps the dial round from G to A', () => {
+    const html = render('notes=A,G&picker=dial');
+    expect(html).toContain('aria-label="Make the bottom note G"');
+    expect(html).toContain('aria-label="Make the top note A"');
+  });
 });

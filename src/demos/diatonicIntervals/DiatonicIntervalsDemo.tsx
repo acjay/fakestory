@@ -16,6 +16,7 @@ import { useNotePlayer } from '../useNotePlayer';
 import { useTimers } from '../useTimers';
 import { NoteLabel, NoteLetterTitle } from '../views/NoteLabel';
 import { LETTERS } from '../intervalNames/model';
+import { IntervalDial } from './IntervalDial';
 import { letterName, type FifthsNote } from '../sharps/model';
 import { CHROMATIC, isNatural, lettersFromParams, noteFor, spanBetween, type Place } from './model';
 
@@ -79,6 +80,11 @@ export function DiatonicIntervalsDemo({ params, title }: { params: URLSearchPara
     setLetters((current) => current.map((each, i) => (i === index ? letter : each)) as [string, string]);
   }
 
+  function chooseBoth(next: [string, string]) {
+    sequence.clear();
+    setLetters(next);
+  }
+
   const frequencyOf = (cents: number) => tone.baseFrequency * 2 ** (cents / 1200);
 
   function playNote(note: FifthsNote) {
@@ -131,30 +137,39 @@ export function DiatonicIntervalsDemo({ params, title }: { params: URLSearchPara
       {/* Four quadrants: the notes' picker and the circle on top; the interval and its counts below. */}
       <div className="diatonic-intervals-quadrants">
         <div className="diatonic-intervals-explorer">
-          <div className="interval-names-pickers">
-            {letters.map((letter, index) => (
-              <fieldset
-                key={index}
-                className="interval-names-picker"
-                style={{ '--picker-color': COLORS[index] } as CSSProperties}
-              >
-                <legend>
-                  {NOTE_NAMES[index]}: <strong>{letter}</strong>
-                </legend>
-                <div
-                  className="demo-segmented demo-segmented-compact"
-                  role="group"
-                  aria-label={`${NOTE_NAMES[index]} letter`}
+          {params.get('picker') === 'dial' ? (
+            <IntervalDial letters={letters} colors={COLORS} onChange={chooseBoth} />
+          ) : (
+            <div className="interval-names-pickers">
+              {letters.map((letter, index) => (
+                <fieldset
+                  key={index}
+                  className="interval-names-picker"
+                  style={{ '--picker-color': COLORS[index] } as CSSProperties}
                 >
-                  {LETTERS.map((each) => (
-                    <button key={each} type="button" aria-pressed={letter === each} onClick={() => choose(index, each)}>
-                      {each}
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-            ))}
-          </div>
+                  <legend>
+                    {NOTE_NAMES[index]}: <strong>{letter}</strong>
+                  </legend>
+                  <div
+                    className="demo-segmented demo-segmented-compact"
+                    role="group"
+                    aria-label={`${NOTE_NAMES[index]} letter`}
+                  >
+                    {LETTERS.map((each) => (
+                      <button
+                        key={each}
+                        type="button"
+                        aria-pressed={letter === each}
+                        onClick={() => choose(index, each)}
+                      >
+                        {each}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+              ))}
+            </div>
+          )}
         </div>
 
         <div className="diatonic-intervals-circle">
