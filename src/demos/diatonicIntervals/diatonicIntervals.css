@@ -147,6 +147,12 @@
   line-height: 1;
 }
 
+/* Its arrows turned to point ↗ at the top note's track and ↙ at the bottom note's. */
+.interval-dial-swap > span {
+  display: inline-block;
+  transform: rotate(45deg);
+}
+
 /* An axis: a rounded track, like the step dial's. */
 .interval-dial-axis {
   display: grid;
