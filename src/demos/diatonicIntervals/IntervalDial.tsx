@@ -7,7 +7,8 @@
  * chosen now. Each axis is a dial of its own, styled like the step dial;
  * the other intervals are faint, there to show what's next to the current
  * pair. Clicking a cell, an axis letter or an arrow moves there, as do the
- * arrow keys.
+ * arrow keys. A button in the corner swaps the two notes, inverting the
+ * interval.
  */
 
 import { type CSSProperties, type KeyboardEvent } from 'react';
@@ -104,6 +105,15 @@ export function IntervalDial({
       onKeyDown={onKeyDown}
       style={{ '--note1-color': colors[0], '--note2-color': colors[1] } as CSSProperties}
     >
+      <button
+        type="button"
+        className="interval-dial-swap"
+        aria-label={`Swap the notes, to invert the interval: ${second} up to ${first}`}
+        title="Swap the notes (invert the interval)"
+        onClick={() => onChange([second, first])}
+      >
+        <span aria-hidden="true">⇅</span>
+      </button>
       <span className="interval-dial-axis-name is-note2" aria-hidden="true">
         Top note
       </span>

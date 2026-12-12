@@ -73,6 +73,10 @@ describe('the diatonic interval names demo', () => {
     expect(html).toContain('aria-label="D up to D: P1"');
   });
 
+  it('offers to swap the notes, inverting the interval', () => {
+    expect(render('notes=C,E&picker=dial')).toContain('aria-label="Swap the notes, to invert the interval: E up to C"');
+  });
+
   it('wraps the dial round from G to A', () => {
     const html = render('notes=A,G&picker=dial');
     expect(html).toContain('aria-label="Make the bottom note G"');
