@@ -21,6 +21,7 @@ import { HarmonicCompatibilityDemo } from './harmonicCompatibility/HarmonicCompa
 import { ClangDemo } from './clang/ClangDemo';
 import { HarmonicToneDemo } from './harmonicTone/HarmonicToneDemo';
 import { IntervalLinesDemo } from './intervalLines/IntervalLinesDemo';
+import { DiatonicIntervalsDemo } from './diatonicIntervals/DiatonicIntervalsDemo';
 import { IntervalNamesDemo } from './intervalNames/IntervalNamesDemo';
 import { KeyboardDemo } from './keyboard/KeyboardDemo';
 import { ModeExcerptsDemo } from './modeExcerpts/ModeExcerptsDemo';
@@ -761,8 +762,8 @@ export const DEMOS: Record<string, DemoEntry> = {
   },
 
   'interval-names': {
-    title: 'Interval names',
-    released: '2026-12-08',
+    title: 'All possible interval names',
+    released: '2026-12-11',
     description:
       'Pick two notes, each a letter with any number of sharps or flats, and see the interval from the first up to the second named, from a perfect fifth to a quadruply augmented fourth, with its size in cents. The octave circle rings both notes; play them one after the other, then together.',
     parameters: [
@@ -779,6 +780,24 @@ export const DEMOS: Record<string, DemoEntry> = {
       { name: 'Something wacky', released: '2026-12-08', query: 'notes=Fb,Bx' },
     ],
     Component: IntervalNamesDemo,
+  },
+  'diatonic-interval-names': {
+    title: 'Diatonic interval names',
+    released: '2026-12-11',
+    description:
+      'Pick two natural notes and see the interval from the first up to the second named, with its size counted two ways: an arc outside the octave circle spans the natural notes it covers, and hops inside count its chromatic steps. A table beside it gives the steps taken and the notes spanned, diatonic and chromatic.',
+    parameters: [
+      {
+        name: 'notes',
+        values: 'two letters, e.g. C,E',
+        description: 'The two natural notes to start with. Default C,E.',
+      },
+    ],
+    variants: [
+      { name: 'A perfect fifth', released: '2026-12-11', query: 'notes=C,G' },
+      { name: 'Past the top of the circle: E up to A', released: '2026-12-11', query: 'notes=E,A' },
+    ],
+    Component: DiatonicIntervalsDemo,
   },
 };
 
