@@ -100,7 +100,7 @@
 .interval-dial {
   --cell-width: 60px;
   --cell-height: 40px;
-  --arrow: 26px;
+  --arrow: 22px;
   --gap: 6px;
   display: grid;
   grid-template-areas:
