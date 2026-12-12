@@ -64,10 +64,10 @@ describe('the diatonic interval names demo', () => {
     const html = render('notes=C,E&picker=dial');
     expect(html).not.toContain('interval-names-pickers');
     // Rows B, C, D for note 1; columns D, E, F for note 2; the middle is C up to E.
-    expect(html).toContain('aria-label="Make note 1 B"');
-    expect(html).toContain('aria-label="Make note 1 D"');
-    expect(html).toContain('aria-label="Make note 2 D"');
-    expect(html).toContain('aria-label="Make note 2 F"');
+    expect(html).toContain('aria-label="Make the bottom note B"');
+    expect(html).toContain('aria-label="Make the bottom note D"');
+    expect(html).toContain('aria-label="Make the top note D"');
+    expect(html).toContain('aria-label="Make the top note F"');
     expect(html).toContain('aria-label="C up to E: M3">M3</output>');
     expect(html).toContain('aria-label="B up to F: d5"');
     expect(html).toContain('aria-label="D up to D: P1"');
@@ -75,7 +75,7 @@ describe('the diatonic interval names demo', () => {
 
   it('wraps the dial round from G to A', () => {
     const html = render('notes=A,G&picker=dial');
-    expect(html).toContain('aria-label="Make note 1 G"');
-    expect(html).toContain('aria-label="Make note 2 A"');
+    expect(html).toContain('aria-label="Make the bottom note G"');
+    expect(html).toContain('aria-label="Make the top note A"');
   });
 });

@@ -1,7 +1,7 @@
 /**
  * A two-way dial for picking two notes at once: a 3×3 window onto the table
- * of intervals between the seven natural notes. Note 1 runs down the left
- * axis and note 2 across the top, each showing the current letter with its
+ * of intervals between the seven natural notes. The bottom note (note 1)
+ * runs down the left axis and the top note (note 2) across the top, each showing the current letter with its
  * neighbors (wrapping from G round to A). Each cell names the interval from
  * its row's note up to its column's, and the middle one, ringed, is the pair
  * chosen now. Each axis is a dial of its own, styled like the step dial;
@@ -48,18 +48,26 @@ export function IntervalDial({
     const shift = (by: number) => (note === 1 ? move(by, 0) : move(0, by));
     const [back, on] = note === 1 ? ['↑', '↓'] : ['←', '→'];
     return (
-      <div className={`interval-dial-axis is-note${note}`} role="group" aria-label={`Note ${note}`}>
+      <div
+        className={`interval-dial-axis is-note${note}`}
+        role="group"
+        aria-label={note === 1 ? 'Bottom note' : 'Top note'}
+      >
         <button
           type="button"
           className="interval-dial-arrow"
-          aria-label={`Make note ${note} ${shifted(letter, -1)}`}
+          aria-label={`Make the ${note === 1 ? 'bottom' : 'top'} note ${shifted(letter, -1)}`}
           onClick={() => shift(-1)}
         >
           {back}
         </button>
         {OFFSETS.map((by) =>
           by === 0 ? (
-            <output key={by} className="interval-dial-letter is-current" aria-label={`Note ${note} is ${letter}`}>
+            <output
+              key={by}
+              className="interval-dial-letter is-current"
+              aria-label={`The ${note === 1 ? 'bottom' : 'top'} note is ${letter}`}
+            >
               {letter}
             </output>
           ) : (
@@ -78,7 +86,7 @@ export function IntervalDial({
         <button
           type="button"
           className="interval-dial-arrow"
-          aria-label={`Make note ${note} ${shifted(letter, 1)}`}
+          aria-label={`Make the ${note === 1 ? 'bottom' : 'top'} note ${shifted(letter, 1)}`}
           onClick={() => shift(1)}
         >
           {on}
@@ -91,13 +99,15 @@ export function IntervalDial({
     <div
       className="interval-dial"
       role="group"
-      aria-label={`Notes: ${first} up to ${second}. Arrow keys change note 1 (up and down) and note 2 (left and right).`}
+      aria-label={`Notes: ${first} up to ${second}. Arrow keys change the bottom note (up and down) and the top note (left and right).`}
       onKeyDown={onKeyDown}
       style={{ '--note1-color': colors[0], '--note2-color': colors[1] } as CSSProperties}
     >
-      <span className="interval-dial-corner" aria-hidden="true">
-        <span className="interval-dial-axis-name is-note2">Note 2</span>
-        <span className="interval-dial-axis-name is-note1">Note 1</span>
+      <span className="interval-dial-axis-name is-note2" aria-hidden="true">
+        Top note
+      </span>
+      <span className="interval-dial-axis-name is-note1" aria-hidden="true">
+        Bottom note
       </span>
       {axis(2)}
       {axis(1)}

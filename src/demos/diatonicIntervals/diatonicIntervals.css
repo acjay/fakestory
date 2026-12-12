@@ -104,32 +104,34 @@
   --gap: 6px;
   display: grid;
   grid-template-areas:
-    'corner top'
-    'left body';
-  grid-template-columns: auto auto;
-  gap: var(--gap);
+    '. . top-name'
+    '. . top'
+    'left-name left body';
+  grid-template-columns: auto auto auto;
+  gap: 2px var(--gap);
   justify-content: center;
   align-items: center;
   margin: 18px auto 0;
 }
 
-.interval-dial-corner {
-  grid-area: corner;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 2px;
+/* The axes' captions: "Top note" along the top dial, "Bottom note" up the side of the left one. */
+.interval-dial-axis-name {
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
-}
-
-.interval-dial-axis-name.is-note1 {
-  color: var(--note1-color);
+  text-align: center;
 }
 
 .interval-dial-axis-name.is-note2 {
+  grid-area: top-name;
   color: var(--note2-color);
+}
+
+.interval-dial-axis-name.is-note1 {
+  grid-area: left-name;
+  color: var(--note1-color);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
 }
 
 /* An axis: a rounded track, like the step dial's. */
