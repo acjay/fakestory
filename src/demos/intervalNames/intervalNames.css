@@ -1,0 +1,93 @@
+/* Interval names (see IntervalNamesDemo.tsx). */
+
+/* The two notes' pickers, side by side where there's room, each edged in its note's color. */
+.interval-names-pickers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.interval-names-picker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 12px 12px;
+  border: 2px solid var(--picker-color);
+  border-radius: 10px;
+}
+
+.interval-names-picker legend {
+  padding: 0 6px;
+  color: var(--picker-color);
+  font-weight: 600;
+}
+
+.interval-names-picker legend strong {
+  font-size: 1.15em;
+}
+
+/* The sharps-and-flats dial: the current sign larger and ringed in the note's color, each
+   side wide enough for "3×♯", so the dial keeps its size as you turn it. */
+.demo .accidental-dial button.step-dial-shift {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 84px;
+}
+
+/* A sign with its count: the sign large, the count small before it (2×♯). */
+.accidental-sign {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  min-width: 2.2em;
+}
+
+.accidental-sign-count {
+  font-size: 0.6em;
+  font-variant-numeric: tabular-nums;
+}
+
+.accidental-sign-symbol {
+  font-size: 1.4em;
+  line-height: 1;
+}
+
+.accidental-dial-current {
+  display: grid;
+  place-items: center;
+  min-width: 64px;
+  height: 44px;
+  padding: 0 8px;
+  border: 2px solid var(--picker-color);
+  border-radius: 999px;
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The interval's name and size, and the play button. */
+.interval-names-result {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin-top: 16px;
+  text-align: center;
+}
+
+.interval-names-name {
+  font-size: 18px;
+}
+
+.interval-names-size {
+  color: var(--demo-muted);
+  font-variant-numeric: tabular-nums;
+}

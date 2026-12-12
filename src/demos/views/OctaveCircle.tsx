@@ -53,9 +53,11 @@ type Props = {
    * Rings drawn on their own, not tied to a note: at any place on the circle
    * (in cents, before the circle's turn), so a demo can slide them, e.g. a
    * scale's notes moving around the chromatic notes. Each in a color, solid
-   * or dashed.
+   * or dashed. With `noteId`, a ring goes around that note wherever it's
+   * drawn instead (on an inner ring, if it's crowded there), and `outset`
+   * draws it wider, so two rings on one note both show.
    */
-  rings?: { key: string; cents: number; color: string; isDashed?: boolean }[];
+  rings?: { key: string; cents: number; color: string; isDashed?: boolean; noteId?: string; outset?: number }[];
 
   /**
    * A note sliding into place: drawn on the outer ring, on top of the notes
@@ -243,14 +245,15 @@ export function OctaveCircle({
 
       {/* Free rings, under the notes, which they surround. */}
       {rings.map((ring) => {
-        const [x, y] = at(ring.cents, RADIUS);
+        const note = ring.noteId ? notes.find((each) => each.id === ring.noteId) : undefined;
+        const [x, y] = note ? at(note.cents, ringRadii[ringOf.get(note.id) ?? 0]) : at(ring.cents, RADIUS);
         return (
           <circle
             key={ring.key}
             className={`octave-circle-ring-sounding${ring.isDashed ? ' is-dashed' : ''}`}
             cx={x}
             cy={y}
-            r={markRadius + 7}
+            r={markRadius + 7 + (ring.outset ?? 0)}
             stroke={ring.color}
             aria-hidden="true"
           />

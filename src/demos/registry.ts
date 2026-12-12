@@ -21,6 +21,7 @@ import { HarmonicCompatibilityDemo } from './harmonicCompatibility/HarmonicCompa
 import { ClangDemo } from './clang/ClangDemo';
 import { HarmonicToneDemo } from './harmonicTone/HarmonicToneDemo';
 import { IntervalLinesDemo } from './intervalLines/IntervalLinesDemo';
+import { IntervalNamesDemo } from './intervalNames/IntervalNamesDemo';
 import { KeyboardDemo } from './keyboard/KeyboardDemo';
 import { ModeExcerptsDemo } from './modeExcerpts/ModeExcerptsDemo';
 import { NoteButtonsDemo } from './noteButtons/NoteButtonsDemo';
@@ -757,6 +758,27 @@ export const DEMOS: Record<string, DemoEntry> = {
       { name: 'With the flats', released: '2026-12-08', query: 'show=flats' },
     ],
     Component: TwoChromaticScalesDemo,
+  },
+
+  'interval-names': {
+    title: 'Interval names',
+    released: '2026-12-08',
+    description:
+      'Pick two notes, each a letter with any number of sharps or flats, and see the interval from the first up to the second named, from a perfect fifth to a quadruply augmented fourth, with its size in cents. The octave circle rings both notes; play them one after the other, then together.',
+    parameters: [
+      {
+        name: 'notes',
+        values: 'two notes, e.g. C,Eb',
+        description:
+          'The two notes to start with: a letter, then # or ♯, x or 𝄪, b or ♭, 𝄫, as many as five sharps or flats in all. Default C,E.',
+      },
+    ],
+    variants: [
+      { name: 'A perfect fifth', released: '2026-12-08', query: 'notes=C,G' },
+      { name: 'The diminished fifth, B to F', released: '2026-12-08', query: 'notes=B,F' },
+      { name: 'Something wacky', released: '2026-12-08', query: 'notes=Fb,Bx' },
+    ],
+    Component: IntervalNamesDemo,
   },
 };
 
