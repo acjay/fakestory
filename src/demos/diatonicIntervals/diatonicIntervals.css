@@ -105,7 +105,7 @@
   display: grid;
   grid-template-areas:
     '. . top-name'
-    '. . top'
+    '. swap top'
     'left-name left body';
   grid-template-columns: auto auto auto;
   gap: 2px var(--gap);
@@ -132,6 +132,19 @@
   color: var(--note1-color);
   writing-mode: vertical-rl;
   transform: rotate(180deg);
+}
+
+/* The swap button, in the corner between the two axes: round, outlined like their tracks. */
+.demo .interval-dial button.interval-dial-swap {
+  grid-area: swap;
+  justify-self: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--demo-border);
+  border-radius: 999px;
+  color: var(--demo-text);
+  font-size: 18px;
+  line-height: 1;
 }
 
 /* An axis: a rounded track, like the step dial's. */
