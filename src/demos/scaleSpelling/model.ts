@@ -11,7 +11,7 @@
  */
 
 import { CENTS_PER_OCTAVE } from '../../music/pitch';
-import { fifthsNotes, letterName, type FifthsNote } from '../sharps/model';
+import { fifthsNotes, LETTERS_BY_FIFTHS, letterName, type FifthsNote } from '../sharps/model';
 
 /** The 12 chromatic notes, fifths 0 (F) to 11 (A♯). */
 export const CHROMATIC: FifthsNote[] = fifthsNotes(Array.from({ length: 12 }, (_, fifths) => fifths));
@@ -23,6 +23,8 @@ export const CHROMATIC_BY_PITCH: FifthsNote[] = [...CHROMATIC].sort((a, b) => a.
 export type SpelledNote = {
   /** The name it gets in the scale, e.g. "E♯". */
   name: string;
+  /** The name's place in the stack of fifths from F: 0 for F, 12 for E♯, 14 for F𝄪. */
+  fifths: number;
   /** The chromatic note played for it, e.g. F for E♯; the same note when it's one of the 12. */
   played: FifthsNote;
   /** Whether the name is for a note beyond the 12, so the played note only stands in for it. */
@@ -36,7 +38,7 @@ export type SpelledNote = {
 export function spelledScale(start: number): SpelledNote[] {
   const notes = Array.from({ length: 7 }, (_, step) => {
     const fifths = start + step;
-    return { name: letterName(fifths), played: CHROMATIC[fifths % 12], standsIn: fifths >= 12 };
+    return { name: letterName(fifths), fifths, played: CHROMATIC[fifths % 12], standsIn: fifths >= 12 };
   });
 
   // Going up from the start: each note's distance above it, round the octave.
@@ -51,4 +53,34 @@ export function startFromParams(params: URLSearchParams): number {
   const wanted = params.get('start')?.trim().replace('#', '♯');
   const found = CHROMATIC.findIndex((note) => letterName(note.fifths) === wanted);
   return found >= 0 ? found : 0;
+}
+
+/** A note of the scale as the treble staff writes it. */
+export type StaffNote = {
+  /** Its letter, e.g. "E" for E♯. */
+  letter: string;
+  /** Its sharps: 1 for ♯, 2 for 𝄪. */
+  sharps: number;
+  /** Its height on the staff, in steps up from the bottom line (E4): 0 on that line, 1 in the space above, 8 on the top line. */
+  step: number;
+};
+
+const LETTERS_UP = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+
+/**
+ * The scale on a treble staff, in a natural key signature, each note with its own sharps.
+ * Starting from F, the first note goes between F4 and E5, so a scale that's played higher
+ * is written higher; each note after it is the next letter up.
+ */
+export function staffNotes(scale: SpelledNote[]): StaffNote[] {
+  const letterOf = (note: SpelledNote) => LETTERS_BY_FIFTHS[note.fifths % LETTERS_BY_FIFTHS.length];
+  const first = LETTERS_UP.indexOf(letterOf(scale[0]));
+
+  // Steps up from E4: C4 is −2, F4 is 1. Letters C to E start in octave 5, a step past B4.
+  const firstStep = first - 2 + (first < LETTERS_UP.indexOf('F') ? 7 : 0);
+  return scale.map((note, index) => ({
+    letter: letterOf(note),
+    sharps: Math.floor(note.fifths / LETTERS_BY_FIFTHS.length),
+    step: firstStep + index,
+  }));
 }

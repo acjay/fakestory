@@ -6,7 +6,9 @@
  * the diatonic scale", whose stepper and rings this shares), and spelled below it, each
  * letter once, in order going up. Where a name is for a note beyond the 12
  * (E♯, B♯, F𝄪, …), the chromatic note played for it is given too: "E♯
- * (using F)". See model.ts.
+ * (using F)". Above the names, the scale is written on a treble staff, with
+ * no key signature and a sharp or double sharp on each note that needs one.
+ * See model.ts.
  */
 
 import type { CSSProperties } from 'react';
@@ -19,7 +21,8 @@ import { letterName, type FifthsNote } from '../sharps/model';
 import { useNotePlayer } from '../useNotePlayer';
 import { useTimers } from '../useTimers';
 import { OctaveCircle } from '../views/OctaveCircle';
-import { CHROMATIC, CHROMATIC_BY_PITCH, spelledScale, startFromParams, type SpelledNote } from './model';
+import { CHROMATIC, CHROMATIC_BY_PITCH, spelledScale, staffNotes, startFromParams, type SpelledNote } from './model';
+import { TrebleStaff } from './TrebleStaff';
 
 import '../demo.css';
 import '../diatonicNames/diatonicNames.css';
@@ -48,6 +51,7 @@ export function ScaleSpellingDemo({ params, title }: { params: URLSearchParams; 
   const startNote = CHROMATIC_BY_PITCH[circle.startIndex];
   const scale = spelledScale(startNote.fifths);
   const startName = letterName(startNote.fifths);
+  const playingIndex = scale.findIndex((note) => note.played.id === playing?.id);
 
   /** A note of the scale, at its pitch going up from the start: `octave` puts it an octave higher. */
   function playSpelled(note: SpelledNote, octave = 0) {
@@ -120,18 +124,29 @@ export function ScaleSpellingDemo({ params, title }: { params: URLSearchParams; 
         />
       </div>
 
-      <ol className="scale-spelling-notes" aria-label={`The scale from ${startName}, spelled`}>
-        {scale.map((note) => (
-          <li
-            key={note.name}
-            className={playing?.id === note.played.id ? 'is-playing' : undefined}
-            style={{ '--note-color': note.played.color.css } as CSSProperties}
-          >
-            <span className="scale-spelling-name">{note.name}</span>
-            <span className="scale-spelling-using">{note.standsIn && `(using ${letterName(note.played.fifths)})`}</span>
-          </li>
-        ))}
-      </ol>
+      {/* The scale written on a treble staff, each note over its name. */}
+      <div className="scale-spelling-score">
+        <TrebleStaff
+          notes={staffNotes(scale)}
+          colors={scale.map((note) => note.played.color.css)}
+          playing={playingIndex >= 0 ? playingIndex : undefined}
+          label={`The scale from ${startName} on a treble staff, with no key signature: ${scale.map((note) => note.name).join(', ')}.`}
+        />
+        <ol className="scale-spelling-notes" aria-label={`The scale from ${startName}, spelled`}>
+          {scale.map((note, index) => (
+            <li
+              key={note.name}
+              className={index === playingIndex ? 'is-playing' : undefined}
+              style={{ '--note-color': note.played.color.css } as CSSProperties}
+            >
+              <span className="scale-spelling-name">{note.name}</span>
+              <span className="scale-spelling-using">
+                {note.standsIn && `(using ${letterName(note.played.fifths)})`}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   );
 }
