@@ -9,6 +9,7 @@ import { useId, type CSSProperties } from 'react';
 
 import type { PitchColor } from '../music/colors';
 import { MathText } from './MathText';
+import { Chevron } from './Chevron';
 
 export type StepperNote = { label: string; color: PitchColor };
 
@@ -42,7 +43,7 @@ export function NoteStepper({
       </span>
       <div className="note-stepper-track">
         <button type="button" className="note-stepper-shift" aria-label={describe(previous)} onClick={() => onStep(-1)}>
-          <span aria-hidden="true">←</span>
+          <Chevron direction="left" />
           <NoteDot note={previous} />
         </button>
         <output className="note-stepper-current" aria-live="polite">
@@ -50,7 +51,7 @@ export function NoteStepper({
         </output>
         <button type="button" className="note-stepper-shift" aria-label={describe(next)} onClick={() => onStep(1)}>
           <NoteDot note={next} />
-          <span aria-hidden="true">→</span>
+          <Chevron direction="right" />
         </button>
       </div>
     </div>

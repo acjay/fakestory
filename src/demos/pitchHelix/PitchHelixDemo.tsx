@@ -32,6 +32,7 @@ import {
 
 import '../demo.css';
 import './pitchHelix.css';
+import { Chevron } from '../Chevron';
 
 /** How long the helix takes to turn from one note to the next. */
 const TURN_MS = 450;
@@ -112,7 +113,7 @@ export function PitchHelixDemo({ params, title }: { params: URLSearchParams; tit
             }
             onClick={() => step(-1)}
           >
-            <span aria-hidden="true">↓</span>
+            <Chevron direction="down" />
             {below && <NoteDot note={below} />}
           </button>
           <output className="pitch-helix-front" aria-live="polite">
@@ -129,7 +130,7 @@ export function PitchHelixDemo({ params, title }: { params: URLSearchParams; tit
             onClick={() => step(1)}
           >
             {above && <NoteDot note={above} />}
-            <span aria-hidden="true">↑</span>
+            <Chevron direction="up" />
           </button>
         </div>
       </div>

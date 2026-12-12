@@ -1,11 +1,12 @@
 /**
  * The controls for a step-through, in the note stepper's style: one rounded
- * track with ← and → either side of where you are, "2 of 4", then what the
+ * track with chevrons either side of where you are, "2 of 4", then what the
  * current step does beside it, e.g. "Add 702 cents to α to get β". Shared by
  * the number line and the scale generator, so steps look and work the same.
  */
 
 import { MathText } from './MathText';
+import { Chevron } from './Chevron';
 
 export function StepControls({
   step,
@@ -33,7 +34,7 @@ export function StepControls({
           disabled={step === 0}
           onClick={() => onStep(step - 1)}
         >
-          ←
+          <Chevron direction="left" />
         </button>
         <span className="step-dial-current" aria-hidden="true">
           {step + 1} of {stepCount}
@@ -45,7 +46,7 @@ export function StepControls({
           disabled={step === stepCount - 1}
           onClick={() => onStep(step + 1)}
         >
-          →
+          <Chevron direction="right" />
         </button>
       </div>
 

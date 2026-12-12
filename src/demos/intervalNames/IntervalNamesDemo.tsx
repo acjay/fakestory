@@ -29,6 +29,7 @@ import {
 import '../demo.css';
 import '../diatonicNames/diatonicNames.css';
 import './intervalNames.css';
+import { Chevron } from '../Chevron';
 
 /** What the two notes are called: the interval goes from the bottom one up to the top one. */
 const NOTE_NAMES = ['Bottom note', 'Top note'];
@@ -196,9 +197,9 @@ function AccidentalDial({
         disabled={!available}
         onClick={() => onChange(next)}
       >
-        {direction < 0 && <span aria-hidden="true">←</span>}
+        {direction < 0 && <Chevron direction="left" />}
         {available && <AccidentalSign accidentals={next} />}
-        {direction > 0 && <span aria-hidden="true">→</span>}
+        {direction > 0 && <Chevron direction="right" />}
       </button>
     );
   };

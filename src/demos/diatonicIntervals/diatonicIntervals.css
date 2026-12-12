@@ -121,7 +121,7 @@
 .interval-dial {
   --cell-width: 60px;
   --cell-height: 40px;
-  --arrow: 36px;
+  --arrow: 22px;
   --gap: 6px;
   display: grid;
   grid-template-areas:
@@ -271,11 +271,11 @@
 }
 
 .demo .interval-dial .interval-dial-arrow {
+  display: grid;
+  place-items: center;
   width: var(--arrow);
   height: var(--arrow);
   border-radius: 999px;
-  font-size: 18px;
-  line-height: 1;
 }
 
 .demo .interval-dial .interval-dial-letter {
