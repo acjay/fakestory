@@ -4,8 +4,10 @@
  * axis and note 2 across the top, each showing the current letter with its
  * neighbors (wrapping from G round to A). Each cell names the interval from
  * its row's note up to its column's, and the middle one, ringed, is the pair
- * chosen now. Clicking a cell or an axis letter moves there, as do the arrow
- * keys.
+ * chosen now. Each axis is a dial of its own, styled like the step dial;
+ * the other intervals are faint, there to show what's next to the current
+ * pair. Clicking a cell, an axis letter or an arrow moves there, as do the
+ * arrow keys.
  */
 
 import { type CSSProperties, type KeyboardEvent } from 'react';
@@ -40,6 +42,51 @@ export function IntervalDial({
     }
   };
 
+  /** One axis as a dial of its own: an arrow, the letters either side of the current one (ringed), an arrow. */
+  const axis = (note: 1 | 2) => {
+    const letter = note === 1 ? first : second;
+    const shift = (by: number) => (note === 1 ? move(by, 0) : move(0, by));
+    const [back, on] = note === 1 ? ['↑', '↓'] : ['←', '→'];
+    return (
+      <div className={`interval-dial-axis is-note${note}`} role="group" aria-label={`Note ${note}`}>
+        <button
+          type="button"
+          className="interval-dial-arrow"
+          aria-label={`Make note ${note} ${shifted(letter, -1)}`}
+          onClick={() => shift(-1)}
+        >
+          {back}
+        </button>
+        {OFFSETS.map((by) =>
+          by === 0 ? (
+            <output key={by} className="interval-dial-letter is-current" aria-label={`Note ${note} is ${letter}`}>
+              {letter}
+            </output>
+          ) : (
+            <button
+              key={by}
+              type="button"
+              className="interval-dial-letter"
+              tabIndex={-1}
+              aria-hidden="true"
+              onClick={() => shift(by)}
+            >
+              {shifted(letter, by)}
+            </button>
+          ),
+        )}
+        <button
+          type="button"
+          className="interval-dial-arrow"
+          aria-label={`Make note ${note} ${shifted(letter, 1)}`}
+          onClick={() => shift(1)}
+        >
+          {on}
+        </button>
+      </div>
+    );
+  };
+
   return (
     <div
       className="interval-dial"
@@ -49,55 +96,40 @@ export function IntervalDial({
       style={{ '--note1-color': colors[0], '--note2-color': colors[1] } as CSSProperties}
     >
       <span className="interval-dial-corner" aria-hidden="true">
-        <span className="interval-dial-axis-name is-note2">Note 2 →</span>
-        <span className="interval-dial-axis-name is-note1">Note 1 ↓</span>
+        <span className="interval-dial-axis-name is-note2">Note 2</span>
+        <span className="interval-dial-axis-name is-note1">Note 1</span>
       </span>
+      {axis(2)}
+      {axis(1)}
 
-      {OFFSETS.map((columns) => {
-        const letter = shifted(second, columns);
-        return (
-          <button
-            key={`top${columns}`}
-            type="button"
-            className={`interval-dial-axis is-note2${columns === 0 ? ' is-current' : ''}`}
-            aria-label={columns === 0 ? `Note 2 is ${letter}` : `Make note 2 ${letter}`}
-            onClick={() => move(0, columns)}
-          >
-            {letter}
-          </button>
-        );
-      })}
-
-      {OFFSETS.map((rows) => {
-        const rowLetter = shifted(first, rows);
-        return [
-          <button
-            key={`left${rows}`}
-            type="button"
-            className={`interval-dial-axis is-note1${rows === 0 ? ' is-current' : ''}`}
-            aria-label={rows === 0 ? `Note 1 is ${rowLetter}` : `Make note 1 ${rowLetter}`}
-            onClick={() => move(rows, 0)}
-          >
-            {rowLetter}
-          </button>,
-          ...OFFSETS.map((columns) => {
+      <div className="interval-dial-body">
+        {OFFSETS.flatMap((rows) =>
+          OFFSETS.map((columns) => {
+            const rowLetter = shifted(first, rows);
             const columnLetter = shifted(second, columns);
-            const isCurrent = rows === 0 && columns === 0;
-            return (
+            const name = short(rowLetter, columnLetter);
+            return rows === 0 && columns === 0 ? (
+              <output
+                key="current"
+                className="interval-dial-cell is-current"
+                aria-label={`${first} up to ${second}: ${name}`}
+              >
+                {name}
+              </output>
+            ) : (
               <button
                 key={`${rows},${columns}`}
                 type="button"
-                className={`interval-dial-cell${isCurrent ? ' is-current' : ''}`}
-                aria-label={`${rowLetter} up to ${columnLetter}: ${short(rowLetter, columnLetter)}`}
-                aria-current={isCurrent || undefined}
+                className="interval-dial-cell"
+                aria-label={`${rowLetter} up to ${columnLetter}: ${name}`}
                 onClick={() => move(rows, columns)}
               >
-                {short(rowLetter, columnLetter)}
+                {name}
               </button>
             );
           }),
-        ];
-      })}
+        )}
+      </div>
     </div>
   );
 }

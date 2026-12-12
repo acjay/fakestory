@@ -68,7 +68,7 @@ describe('the diatonic interval names demo', () => {
     expect(html).toContain('aria-label="Make note 1 D"');
     expect(html).toContain('aria-label="Make note 2 D"');
     expect(html).toContain('aria-label="Make note 2 F"');
-    expect(html).toMatch(/aria-label="C up to E: M3" aria-current="true">M3</);
+    expect(html).toContain('aria-label="C up to E: M3">M3</output>');
     expect(html).toContain('aria-label="B up to F: d5"');
     expect(html).toContain('aria-label="D up to D: P1"');
   });
