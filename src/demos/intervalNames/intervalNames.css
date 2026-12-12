@@ -36,8 +36,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-width: 84px;
+  gap: 4px;
+  min-width: 68px;
 }
 
 /* A sign with its count: the sign large, the count small before it (2×♯). */

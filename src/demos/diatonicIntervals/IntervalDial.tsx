@@ -13,6 +13,7 @@
 import { type CSSProperties, type KeyboardEvent } from 'react';
 
 import { intervalBetween, LETTERS } from '../intervalNames/model';
+import { Chevron } from '../Chevron';
 
 /** The letter `by` places from this one, wrapping round. */
 const shifted = (letter: string, by: number) => LETTERS[(LETTERS.indexOf(letter) + by + 7) % 7];
@@ -46,7 +47,7 @@ export function IntervalDial({
   const axis = (note: 1 | 2) => {
     const letter = note === 1 ? first : second;
     const shift = (by: number) => (note === 1 ? move(by, 0) : move(0, by));
-    const [back, on] = note === 1 ? ['↑', '↓'] : ['←', '→'];
+    const [back, on] = note === 1 ? (['up', 'down'] as const) : (['left', 'right'] as const);
     return (
       <div
         className={`interval-dial-axis is-note${note}`}
@@ -59,7 +60,7 @@ export function IntervalDial({
           aria-label={`Make the ${note === 1 ? 'bottom' : 'top'} note ${shifted(letter, -1)}`}
           onClick={() => shift(-1)}
         >
-          {back}
+          <Chevron direction={back} />
         </button>
         {OFFSETS.map((by) =>
           by === 0 ? (
@@ -89,7 +90,7 @@ export function IntervalDial({
           aria-label={`Make the ${note === 1 ? 'bottom' : 'top'} note ${shifted(letter, 1)}`}
           onClick={() => shift(1)}
         >
-          {on}
+          <Chevron direction={on} />
         </button>
       </div>
     );

@@ -200,9 +200,9 @@
 }
 
 .demo button.step-dial-shift {
-  min-width: 44px;
+  min-width: 32px;
   min-height: 44px;
-  padding: 0 10px;
+  padding: 0 6px;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -226,6 +226,19 @@
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+
+/* The single chevron at a dial's ends (see Chevron.tsx): slim, in the text's color. */
+.dial-chevron {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
 }
 
 /* Read by screen readers, but not shown. */
@@ -658,9 +671,9 @@
 .demo button.note-stepper-shift {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   min-height: 44px;
-  padding: 0 10px;
+  padding: 0 6px;
   border: 0;
   border-radius: 999px;
   background: transparent;

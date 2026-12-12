@@ -29,6 +29,7 @@ import {
 import '../demo.css';
 import '../diatonicNames/diatonicNames.css';
 import './intervalNames.css';
+import { Chevron } from '../Chevron';
 
 /** Each note's color: its picker's edge, and its ring on the circle. */
 const COLORS = ['#e8590c', '#1c7ed6'];
@@ -193,9 +194,9 @@ function AccidentalDial({
         disabled={!available}
         onClick={() => onChange(next)}
       >
-        {direction < 0 && <span aria-hidden="true">←</span>}
+        {direction < 0 && <Chevron direction="left" />}
         {available && <AccidentalSign accidentals={next} />}
-        {direction > 0 && <span aria-hidden="true">→</span>}
+        {direction > 0 && <Chevron direction="right" />}
       </button>
     );
   };
