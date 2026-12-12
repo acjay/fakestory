@@ -1664,7 +1664,7 @@
           {
             "type": "text",
             "text": {
-              "content": "diatonic - Greek",
+              "content": "diatonic - Greek for “through the tones”",
               "link": null
             },
             "annotations": {
@@ -1675,7 +1675,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "diatonic - Greek",
+            "plain_text": "diatonic - Greek for “through the tones”",
             "href": null
           }
         ],
@@ -1691,7 +1691,7 @@
           {
             "type": "text",
             "text": {
-              "content": "ficta - Latin",
+              "content": "minor - Latin for “small”",
               "link": null
             },
             "annotations": {
@@ -1702,7 +1702,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "ficta - Latin",
+            "plain_text": "minor - Latin for “small”",
             "href": null
           }
         ],
@@ -1718,7 +1718,7 @@
           {
             "type": "text",
             "text": {
-              "content": "forte - Italian",
+              "content": "forte - Italian for “strong”",
               "link": null
             },
             "annotations": {
@@ -1729,7 +1729,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "forte - Italian",
+            "plain_text": "forte - Italian for “strong”",
             "href": null
           }
         ],
@@ -1745,7 +1745,7 @@
           {
             "type": "text",
             "text": {
-              "content": "clef - French",
+              "content": "clef - French for “key”",
               "link": null
             },
             "annotations": {
@@ -1756,7 +1756,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "clef - French",
+            "plain_text": "clef - French for “key”",
             "href": null
           }
         ],
@@ -1799,7 +1799,7 @@
           {
             "type": "text",
             "text": {
-              "content": "leitmotif - German",
+              "content": "leitmotif - German for “leading motive”",
               "link": null
             },
             "annotations": {
@@ -1810,7 +1810,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "leitmotif - German",
+            "plain_text": "leitmotif - German for “leading motive”",
             "href": null
           }
         ],
@@ -2318,7 +2318,7 @@
       "has_children": false,
       "embed": {
         "caption": [],
-        "url": "https://fakestory.alanjay1.workers.dev/demos/pure-tone/"
+        "url": "https://fakestory.music/demos/pure-tone/"
       }
     },
     {
@@ -2727,7 +2727,7 @@
       "has_children": false,
       "embed": {
         "caption": [],
-        "url": "https://fakestory.alanjay1.workers.dev/demos/harmonic-tone/"
+        "url": "https://fakestory.music/demos/harmonic-tone/"
       }
     },
     {
@@ -2866,7 +2866,7 @@
       "has_children": false,
       "embed": {
         "caption": [],
-        "url": "https://fakestory.alanjay1.workers.dev/demos/clang/"
+        "url": "https://fakestory.music/demos/clang/"
       }
     },
     {
@@ -3033,7 +3033,7 @@
       "has_children": false,
       "embed": {
         "caption": [],
-        "url": "https://fakestory.alanjay1.workers.dev/demos/harmonic-compatibility"
+        "url": "https://fakestory.music/demos/harmonic-compatibility"
       }
     },
     {
@@ -3363,7 +3363,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Starting note, we can build scales by adding new notes that are complementary to our starting note. I want to call out a guiding principle we’ll be going for as we build our scales. We want scales that give opportunities for creating melodies and harmonies, and there’s a duality between melodic and harmonic concerns:",
+              "content": "Starting from a base note, we can build scales by adding new notes that are complementary to our starting note. I want to call out a guiding principle we’ll be going for as we build our scales. We want scales that give opportunities for creating melodies and harmonies, and there’s a duality between melodic and harmonic concerns:",
               "link": null
             },
             "annotations": {
@@ -3374,7 +3374,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Starting note, we can build scales by adding new notes that are complementary to our starting note. I want to call out a guiding principle we’ll be going for as we build our scales. We want scales that give opportunities for creating melodies and harmonies, and there’s a duality between melodic and harmonic concerns:",
+            "plain_text": "Starting from a base note, we can build scales by adding new notes that are complementary to our starting note. I want to call out a guiding principle we’ll be going for as we build our scales. We want scales that give opportunities for creating melodies and harmonies, and there’s a duality between melodic and harmonic concerns:",
             "href": null
           }
         ],
@@ -3549,1060 +3549,1089 @@
       }
     },
     {
-      "id": "4335fa8f-f6f5-8077-b257-c3452f35b7a3",
-      "type": "numbered_list_item",
-      "has_children": false,
-      "numbered_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "α",
-              "link": null
-            },
-            "annotations": {
-              "bold": true,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "α",
-            "href": null
+      "id": "4335fa8f-f6f5-805d-b53f-ffe914e2d235",
+      "type": "column_list",
+      "has_children": true,
+      "column_list": {},
+      "children": [
+        {
+          "id": "4335fa8f-f6f5-80c0-9598-dd798c5690f1",
+          "type": "column",
+          "has_children": true,
+          "column": {
+            "width_ratio": 0.5
           },
-          {
-            "type": "text",
-            "text": {
-              "content": " – Alpha",
-              "link": null
+          "children": [
+            {
+              "id": "4335fa8f-f6f5-8077-b257-c3452f35b7a3",
+              "type": "numbered_list_item",
+              "has_children": false,
+              "numbered_list_item": {
+                "rich_text": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "α",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": true,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "α",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": " – Alpha",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": " – Alpha",
+                    "href": null
+                  }
+                ],
+                "color": "default"
+              }
             },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
+            {
+              "id": "4335fa8f-f6f5-800b-961c-e917bc9a8f7c",
+              "type": "numbered_list_item",
+              "has_children": false,
+              "numbered_list_item": {
+                "rich_text": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "β",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": true,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "β",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": " – Beta",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": " – Beta",
+                    "href": null
+                  }
+                ],
+                "color": "default"
+              }
             },
-            "plain_text": " – Alpha",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "4335fa8f-f6f5-800b-961c-e917bc9a8f7c",
-      "type": "numbered_list_item",
-      "has_children": false,
-      "numbered_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "β",
-              "link": null
+            {
+              "id": "4335fa8f-f6f5-80cc-bf4d-c4211ef38efa",
+              "type": "numbered_list_item",
+              "has_children": false,
+              "numbered_list_item": {
+                "rich_text": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "γ",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": true,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "γ",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": " – Gamma",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": " – Gamma",
+                    "href": null
+                  }
+                ],
+                "color": "default"
+              }
             },
-            "annotations": {
-              "bold": true,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
+            {
+              "id": "4335fa8f-f6f5-80a5-b5c2-e978fb46e5b7",
+              "type": "numbered_list_item",
+              "has_children": false,
+              "numbered_list_item": {
+                "rich_text": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "δ",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": true,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "δ",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": " – Delta",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": " – Delta",
+                    "href": null
+                  }
+                ],
+                "color": "default"
+              }
             },
-            "plain_text": "β",
-            "href": null
+            {
+              "id": "4335fa8f-f6f5-80af-a89a-df8194d23f5c",
+              "type": "numbered_list_item",
+              "has_children": false,
+              "numbered_list_item": {
+                "rich_text": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "ε",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": true,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "ε",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": " – Epsilon",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": " – Epsilon",
+                    "href": null
+                  }
+                ],
+                "color": "default"
+              }
+            },
+            {
+              "id": "4335fa8f-f6f5-8028-a45a-e62ab177b326",
+              "type": "numbered_list_item",
+              "has_children": false,
+              "numbered_list_item": {
+                "rich_text": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "ζ",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": true,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "ζ",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": " – Zeta",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": " – Zeta",
+                    "href": null
+                  }
+                ],
+                "color": "default"
+              }
+            },
+            {
+              "id": "4335fa8f-f6f5-804f-9349-ecc1e7dd17a7",
+              "type": "numbered_list_item",
+              "has_children": false,
+              "numbered_list_item": {
+                "rich_text": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "η",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": true,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "η",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": " – Eta",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": " – Eta",
+                    "href": null
+                  }
+                ],
+                "color": "default"
+              }
+            },
+            {
+              "id": "4335fa8f-f6f5-800b-ac51-dec4b2af521f",
+              "type": "numbered_list_item",
+              "has_children": false,
+              "numbered_list_item": {
+                "rich_text": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "θ",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": true,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "θ",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": " – Theta",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": " – Theta",
+                    "href": null
+                  }
+                ],
+                "color": "default"
+              }
+            },
+            {
+              "id": "4335fa8f-f6f5-8069-a8f6-d2d13e50f8e6",
+              "type": "numbered_list_item",
+              "has_children": false,
+              "numbered_list_item": {
+                "rich_text": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "ι",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": true,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "ι",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": " – Iota",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": " – Iota",
+                    "href": null
+                  }
+                ],
+                "color": "default"
+              }
+            },
+            {
+              "id": "4335fa8f-f6f5-80e8-aceb-c3b7cddd16c0",
+              "type": "numbered_list_item",
+              "has_children": false,
+              "numbered_list_item": {
+                "rich_text": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "κ",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": true,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "κ",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": " – Kappa",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": " – Kappa",
+                    "href": null
+                  }
+                ],
+                "color": "default"
+              }
+            },
+            {
+              "id": "4335fa8f-f6f5-8089-a958-eb08f24a1d6b",
+              "type": "numbered_list_item",
+              "has_children": false,
+              "numbered_list_item": {
+                "rich_text": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "λ",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": true,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "λ",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": " – Lambda",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": " – Lambda",
+                    "href": null
+                  }
+                ],
+                "color": "default"
+              }
+            },
+            {
+              "id": "4335fa8f-f6f5-80ad-afb3-d0faac39b08e",
+              "type": "numbered_list_item",
+              "has_children": false,
+              "numbered_list_item": {
+                "rich_text": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "μ",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": true,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "μ",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": " – Mu",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": " – Mu",
+                    "href": null
+                  }
+                ],
+                "color": "default"
+              }
+            }
+          ]
+        },
+        {
+          "id": "4335fa8f-f6f5-8055-8b84-f721be1fe379",
+          "type": "column",
+          "has_children": true,
+          "column": {
+            "width_ratio": 0.5
           },
-          {
-            "type": "text",
-            "text": {
-              "content": " – Beta",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " – Beta",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "4335fa8f-f6f5-80cc-bf4d-c4211ef38efa",
-      "type": "numbered_list_item",
-      "has_children": false,
-      "numbered_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "γ",
-              "link": null
-            },
-            "annotations": {
-              "bold": true,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "γ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " – Gamma",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " – Gamma",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "4335fa8f-f6f5-80a5-b5c2-e978fb46e5b7",
-      "type": "numbered_list_item",
-      "has_children": false,
-      "numbered_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "δ",
-              "link": null
-            },
-            "annotations": {
-              "bold": true,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "δ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " – Delta",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " – Delta",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "4335fa8f-f6f5-80af-a89a-df8194d23f5c",
-      "type": "numbered_list_item",
-      "has_children": false,
-      "numbered_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "ε",
-              "link": null
-            },
-            "annotations": {
-              "bold": true,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "ε",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " – Epsilon",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " – Epsilon",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "4335fa8f-f6f5-8028-a45a-e62ab177b326",
-      "type": "numbered_list_item",
-      "has_children": false,
-      "numbered_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "ζ",
-              "link": null
-            },
-            "annotations": {
-              "bold": true,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "ζ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " – Zeta",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " – Zeta",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "4335fa8f-f6f5-804f-9349-ecc1e7dd17a7",
-      "type": "numbered_list_item",
-      "has_children": false,
-      "numbered_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "η",
-              "link": null
-            },
-            "annotations": {
-              "bold": true,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "η",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " – Eta",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " – Eta",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "4335fa8f-f6f5-800b-ac51-dec4b2af521f",
-      "type": "numbered_list_item",
-      "has_children": false,
-      "numbered_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "θ",
-              "link": null
-            },
-            "annotations": {
-              "bold": true,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "θ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " – Theta",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " – Theta",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "4335fa8f-f6f5-8069-a8f6-d2d13e50f8e6",
-      "type": "numbered_list_item",
-      "has_children": false,
-      "numbered_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "ι",
-              "link": null
-            },
-            "annotations": {
-              "bold": true,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "ι",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " – Iota",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " – Iota",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "4335fa8f-f6f5-80e8-aceb-c3b7cddd16c0",
-      "type": "numbered_list_item",
-      "has_children": false,
-      "numbered_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "κ",
-              "link": null
-            },
-            "annotations": {
-              "bold": true,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "κ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " – Kappa",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " – Kappa",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "4335fa8f-f6f5-8089-a958-eb08f24a1d6b",
-      "type": "numbered_list_item",
-      "has_children": false,
-      "numbered_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "λ",
-              "link": null
-            },
-            "annotations": {
-              "bold": true,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "λ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " – Lambda",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " – Lambda",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "4335fa8f-f6f5-80ad-afb3-d0faac39b08e",
-      "type": "numbered_list_item",
-      "has_children": false,
-      "numbered_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "μ",
-              "link": null
-            },
-            "annotations": {
-              "bold": true,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "μ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " – Mu",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " – Mu",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "4335fa8f-f6f5-80be-8451-f7105c87c1e0",
-      "type": "numbered_list_item",
-      "has_children": false,
-      "numbered_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "ν",
-              "link": null
-            },
-            "annotations": {
-              "bold": true,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "ν",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " – Nu",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " – Nu",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "4335fa8f-f6f5-80fb-b28e-d5331c23dd18",
-      "type": "numbered_list_item",
-      "has_children": false,
-      "numbered_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "ξ",
-              "link": null
-            },
-            "annotations": {
-              "bold": true,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "ξ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " – Xi",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " – Xi",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "4335fa8f-f6f5-80ee-842e-f8f0647e44a9",
-      "type": "numbered_list_item",
-      "has_children": false,
-      "numbered_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "ο",
-              "link": null
-            },
-            "annotations": {
-              "bold": true,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "ο",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " – Omicron",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " – Omicron",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "4335fa8f-f6f5-80d5-9c21-e2c6e717396b",
-      "type": "numbered_list_item",
-      "has_children": false,
-      "numbered_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "π",
-              "link": null
-            },
-            "annotations": {
-              "bold": true,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "π",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " – Pi",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " – Pi",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "4335fa8f-f6f5-80ab-b8d7-d685a6e0f121",
-      "type": "numbered_list_item",
-      "has_children": false,
-      "numbered_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "ρ",
-              "link": null
-            },
-            "annotations": {
-              "bold": true,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "ρ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " – Rho",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " – Rho",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "4335fa8f-f6f5-8034-9b3e-f47fa18123c4",
-      "type": "numbered_list_item",
-      "has_children": false,
-      "numbered_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "σ",
-              "link": null
-            },
-            "annotations": {
-              "bold": true,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "σ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " – Sigma",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " – Sigma",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "4335fa8f-f6f5-80e6-8fdf-e9ffef145c3d",
-      "type": "numbered_list_item",
-      "has_children": false,
-      "numbered_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "τ",
-              "link": null
-            },
-            "annotations": {
-              "bold": true,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "τ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " – Tau",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " – Tau",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "4335fa8f-f6f5-805c-a71f-d66351f4f022",
-      "type": "numbered_list_item",
-      "has_children": false,
-      "numbered_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "υ",
-              "link": null
-            },
-            "annotations": {
-              "bold": true,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "υ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " – Upsilon",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " – Upsilon",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "4335fa8f-f6f5-8049-9bf9-dc0f2b046a61",
-      "type": "numbered_list_item",
-      "has_children": false,
-      "numbered_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "φ",
-              "link": null
-            },
-            "annotations": {
-              "bold": true,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "φ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " – Phi",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " – Phi",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "4335fa8f-f6f5-80fa-b37d-f5446ee07f15",
-      "type": "numbered_list_item",
-      "has_children": false,
-      "numbered_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "χ",
-              "link": null
-            },
-            "annotations": {
-              "bold": true,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "χ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " – Chi",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " – Chi",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "4335fa8f-f6f5-8030-ad95-e0b295137689",
-      "type": "numbered_list_item",
-      "has_children": false,
-      "numbered_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "ψ",
-              "link": null
-            },
-            "annotations": {
-              "bold": true,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "ψ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " – Psi",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " – Psi",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
-    },
-    {
-      "id": "4335fa8f-f6f5-808e-a703-e17a101ffba5",
-      "type": "numbered_list_item",
-      "has_children": false,
-      "numbered_list_item": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "ω",
-              "link": null
-            },
-            "annotations": {
-              "bold": true,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "ω",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " – Omega",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " – Omega",
-            "href": null
-          }
-        ],
-        "color": "default"
-      }
+          "children": [
+            {
+              "id": "4335fa8f-f6f5-80be-8451-f7105c87c1e0",
+              "type": "numbered_list_item",
+              "has_children": false,
+              "numbered_list_item": {
+                "rich_text": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "ν",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": true,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "ν",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": " – Nu",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": " – Nu",
+                    "href": null
+                  }
+                ],
+                "color": "default",
+                "list_start_index": 13
+              }
+            },
+            {
+              "id": "4335fa8f-f6f5-80fb-b28e-d5331c23dd18",
+              "type": "numbered_list_item",
+              "has_children": false,
+              "numbered_list_item": {
+                "rich_text": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "ξ",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": true,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "ξ",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": " – Xi",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": " – Xi",
+                    "href": null
+                  }
+                ],
+                "color": "default"
+              }
+            },
+            {
+              "id": "4335fa8f-f6f5-80ee-842e-f8f0647e44a9",
+              "type": "numbered_list_item",
+              "has_children": false,
+              "numbered_list_item": {
+                "rich_text": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "ο",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": true,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "ο",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": " – Omicron",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": " – Omicron",
+                    "href": null
+                  }
+                ],
+                "color": "default"
+              }
+            },
+            {
+              "id": "4335fa8f-f6f5-80d5-9c21-e2c6e717396b",
+              "type": "numbered_list_item",
+              "has_children": false,
+              "numbered_list_item": {
+                "rich_text": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "π",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": true,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "π",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": " – Pi",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": " – Pi",
+                    "href": null
+                  }
+                ],
+                "color": "default"
+              }
+            },
+            {
+              "id": "4335fa8f-f6f5-80ab-b8d7-d685a6e0f121",
+              "type": "numbered_list_item",
+              "has_children": false,
+              "numbered_list_item": {
+                "rich_text": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "ρ",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": true,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "ρ",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": " – Rho",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": " – Rho",
+                    "href": null
+                  }
+                ],
+                "color": "default"
+              }
+            },
+            {
+              "id": "4335fa8f-f6f5-8034-9b3e-f47fa18123c4",
+              "type": "numbered_list_item",
+              "has_children": false,
+              "numbered_list_item": {
+                "rich_text": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "σ",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": true,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "σ",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": " – Sigma",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": " – Sigma",
+                    "href": null
+                  }
+                ],
+                "color": "default"
+              }
+            },
+            {
+              "id": "4335fa8f-f6f5-80e6-8fdf-e9ffef145c3d",
+              "type": "numbered_list_item",
+              "has_children": false,
+              "numbered_list_item": {
+                "rich_text": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "τ",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": true,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "τ",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": " – Tau",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": " – Tau",
+                    "href": null
+                  }
+                ],
+                "color": "default"
+              }
+            },
+            {
+              "id": "4335fa8f-f6f5-805c-a71f-d66351f4f022",
+              "type": "numbered_list_item",
+              "has_children": false,
+              "numbered_list_item": {
+                "rich_text": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "υ",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": true,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "υ",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": " – Upsilon",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": " – Upsilon",
+                    "href": null
+                  }
+                ],
+                "color": "default"
+              }
+            },
+            {
+              "id": "4335fa8f-f6f5-8049-9bf9-dc0f2b046a61",
+              "type": "numbered_list_item",
+              "has_children": false,
+              "numbered_list_item": {
+                "rich_text": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "φ",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": true,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "φ",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": " – Phi",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": " – Phi",
+                    "href": null
+                  }
+                ],
+                "color": "default"
+              }
+            },
+            {
+              "id": "4335fa8f-f6f5-80fa-b37d-f5446ee07f15",
+              "type": "numbered_list_item",
+              "has_children": false,
+              "numbered_list_item": {
+                "rich_text": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "χ",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": true,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "χ",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": " – Chi",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": " – Chi",
+                    "href": null
+                  }
+                ],
+                "color": "default"
+              }
+            },
+            {
+              "id": "4335fa8f-f6f5-8030-ad95-e0b295137689",
+              "type": "numbered_list_item",
+              "has_children": false,
+              "numbered_list_item": {
+                "rich_text": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "ψ",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": true,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "ψ",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": " – Psi",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": " – Psi",
+                    "href": null
+                  }
+                ],
+                "color": "default"
+              }
+            },
+            {
+              "id": "4335fa8f-f6f5-808e-a703-e17a101ffba5",
+              "type": "numbered_list_item",
+              "has_children": false,
+              "numbered_list_item": {
+                "rich_text": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "ω",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": true,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "ω",
+                    "href": null
+                  },
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": " – Omega",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": " – Omega",
+                    "href": null
+                  }
+                ],
+                "color": "default"
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "1055fa8f-f6f5-8006-b3c6-c18eba806164",
@@ -4798,7 +4827,7 @@
       "has_children": false,
       "embed": {
         "caption": [],
-        "url": "https://fakestory.alanjay1.workers.dev/demos/note-buttons/?buttons=%CE%B11&title=Our%20base%20tone"
+        "url": "https://fakestory.music/demos/note-buttons/?buttons=%CE%B11&title=Our%20base%20tone"
       }
     },
     {
@@ -4978,7 +5007,7 @@
       "has_children": false,
       "embed": {
         "caption": [],
-        "url": "https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B11,%CE%B12&scale=hertz&ring=%CE%B12&title=An%20octave%20up"
+        "url": "https://fakestory.music/demos/number-line/?notes=%CE%B11,%CE%B12&scale=hertz&ring=%CE%B12&title=An%20octave%20up"
       }
     },
     {
@@ -5085,7 +5114,7 @@
       "has_children": false,
       "embed": {
         "caption": [],
-        "url": "https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B10,%CE%B11,%CE%B12&scale=hertz&ring=%CE%B10&title=An%20octave%20down"
+        "url": "https://fakestory.music/demos/number-line/?notes=%CE%B10,%CE%B11,%CE%B12&scale=hertz&ring=%CE%B10&title=An%20octave%20down"
       }
     },
     {
@@ -6800,6 +6829,15 @@
         ],
         "icon": null,
         "color": "default"
+      }
+    },
+    {
+      "id": "4335fa8f-f6f5-80c6-9428-f7165904ae65",
+      "type": "embed",
+      "has_children": false,
+      "embed": {
+        "caption": [],
+        "url": "https://fakestory.music/demos/pitch-units/"
       }
     },
     {
@@ -12811,7 +12849,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Transposition and modulation",
+              "content": "Transposition",
               "link": null
             },
             "annotations": {
@@ -12822,7 +12860,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Transposition and modulation",
+            "plain_text": "Transposition",
             "href": null
           }
         ],
@@ -13668,6 +13706,15 @@
       }
     },
     {
+      "id": "4335fa8f-f6f5-801f-a62c-c7e578ad31f3",
+      "type": "embed",
+      "has_children": false,
+      "embed": {
+        "caption": [],
+        "url": "https://diatonic-names-fakestory.alanjay1.workers.dev/demos/diatonic-names/"
+      }
+    },
+    {
       "id": "4305fa8f-f6f5-80d3-977c-f4f40161d5d5",
       "type": "paragraph",
       "has_children": false,
@@ -13696,42 +13743,88 @@
       }
     },
     {
-      "id": "1075fa8f-f6f5-8030-8c0b-d06c9bbaba94",
-      "type": "image",
-      "has_children": false,
-      "image": {
-        "type": "local",
-        "path": "images/1075fa8ff6f580308c0bd06c9bbaba94.png",
-        "caption": [
-          {
-            "type": "text",
-            "text": {
-              "content": "A keyboard with an octave of notes labeled from one A to the A one octave higher",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "A keyboard with an octave of notes labeled from one A to the A one octave higher",
-            "href": null
-          }
-        ]
-      }
-    },
-    {
-      "id": "16a5fa8f-f6f5-8077-a7e0-ce262d59d5e0",
-      "type": "image",
-      "has_children": false,
-      "image": {
-        "type": "local",
-        "path": "images/16a5fa8ff6f58077a7e0ce262d59d5e0.png",
-        "caption": []
-      }
+      "id": "4335fa8f-f6f5-808c-9971-fbd11c48e7ae",
+      "type": "column_list",
+      "has_children": true,
+      "column_list": {},
+      "children": [
+        {
+          "id": "4335fa8f-f6f5-801a-83b8-cbd9aa25cb7f",
+          "type": "column",
+          "has_children": true,
+          "column": {
+            "width_ratio": 0.5
+          },
+          "children": [
+            {
+              "id": "1075fa8f-f6f5-8030-8c0b-d06c9bbaba94",
+              "type": "image",
+              "has_children": false,
+              "image": {
+                "type": "local",
+                "path": "images/1075fa8ff6f580308c0bd06c9bbaba94.png",
+                "caption": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "A keyboard with an octave of notes labeled from one A to the A one octave higher",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "A keyboard with an octave of notes labeled from one A to the A one octave higher",
+                    "href": null
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "4335fa8f-f6f5-804f-8be2-df7b0a755344",
+          "type": "column",
+          "has_children": true,
+          "column": {
+            "width_ratio": 0.5
+          },
+          "children": [
+            {
+              "id": "16a5fa8f-f6f5-8077-a7e0-ce262d59d5e0",
+              "type": "image",
+              "has_children": false,
+              "image": {
+                "type": "local",
+                "path": "images/16a5fa8ff6f58077a7e0ce262d59d5e0.png",
+                "caption": [
+                  {
+                    "type": "text",
+                    "text": {
+                      "content": "The note names map to the lines and spaces on a musical staff. In the bass clef, this lays out particularly nicely, with A as the bottom space and G as the top space.",
+                      "link": null
+                    },
+                    "annotations": {
+                      "bold": false,
+                      "italic": false,
+                      "strikethrough": false,
+                      "underline": false,
+                      "code": false,
+                      "color": "default"
+                    },
+                    "plain_text": "The note names map to the lines and spaces on a musical staff. In the bass clef, this lays out particularly nicely, with A as the bottom space and G as the top space.",
+                    "href": null
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "4295fa8f-f6f5-8068-ac98-da2254df4035",
@@ -14182,6 +14275,15 @@
       }
     },
     {
+      "id": "4335fa8f-f6f5-8056-ba9f-e5977c0f21fb",
+      "type": "embed",
+      "has_children": false,
+      "embed": {
+        "caption": [],
+        "url": "https://diatonic-fifths-standard-names-fakestory.alanjay1.workers.dev/demos/interval-lines/?names=standard&title=Diatonic%20fifths%2C%20standard%20naming"
+      }
+    },
+    {
       "id": "4305fa8f-f6f5-8040-8c53-f779f1c24e56",
       "type": "paragraph",
       "has_children": false,
@@ -14322,7 +14424,7 @@
           {
             "type": "text",
             "text": {
-              "content": " gets a perfect fifth, which sits past ",
+              "content": " gets an actual perfect fifth, which sits 114 cents past ",
               "link": null
             },
             "annotations": {
@@ -14333,7 +14435,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": " gets a perfect fifth, which sits past ",
+            "plain_text": " gets an actual perfect fifth, which sits 114 cents past ",
             "href": null
           },
           {
@@ -14474,6 +14576,175 @@
       }
     },
     {
+      "id": "4335fa8f-f6f5-808f-81df-c5e29f76ae75",
+      "type": "embed",
+      "has_children": false,
+      "embed": {
+        "caption": [],
+        "url": "https://adding-sharps-fakestory.alanjay1.workers.dev/demos/adding-sharps/"
+      }
+    },
+    {
+      "id": "4335fa8f-f6f5-804f-abfb-ce2422c9b8a2",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "When we say ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "When we say ",
+            "href": null
+          },
+          {
+            "type": "equation",
+            "equation": {
+              "expression": "F"
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "F",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ", it’s usually clear that we’re talking about our original ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ", it’s usually clear that we’re talking about our original ",
+            "href": null
+          },
+          {
+            "type": "equation",
+            "equation": {
+              "expression": "F"
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "F",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ", but when we need to be specific, we call it ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ", but when we need to be specific, we call it ",
+            "href": null
+          },
+          {
+            "type": "equation",
+            "equation": {
+              "expression": "F"
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "F",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "-natural (",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "-natural (",
+            "href": null
+          },
+          {
+            "type": "equation",
+            "equation": {
+              "expression": "F\\natural"
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "F\\natural",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ").",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ").",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
       "id": "4305fa8f-f6f5-8052-aad3-c138df69cb61",
       "type": "heading_2",
       "has_children": false,
@@ -14510,7 +14781,7 @@
           {
             "type": "text",
             "text": {
-              "content": "We can continue our naming scheme beyond 12 notes. Notes 13 and 14 are E# and B#. On instruments limited to 12 notes in an octave, we typically equate these notes to F and C.",
+              "content": "We can continue our naming scheme beyond 12 notes. Our 12th note was A#. Notes 13 and 14 are E# and B#. On instruments limited to 12 notes in an octave, we typically equate E# to F and B# to C.",
               "link": null
             },
             "annotations": {
@@ -14521,7 +14792,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "We can continue our naming scheme beyond 12 notes. Notes 13 and 14 are E# and B#. On instruments limited to 12 notes in an octave, we typically equate these notes to F and C.",
+            "plain_text": "We can continue our naming scheme beyond 12 notes. Our 12th note was A#. Notes 13 and 14 are E# and B#. On instruments limited to 12 notes in an octave, we typically equate E# to F and B# to C.",
             "href": null
           }
         ],
@@ -14538,7 +14809,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Note 15 is F-double sharp, or F##. Hypothetically, we can keep going forever, increasing the numbers of sharps every time we wrap our note names back around to ",
+              "content": "Now, we’re out of note names to create sharp versions of. The solution is double sharps. The perfect fifth above B# needs to be four note letter ahead, which is F. This note It lands above F# (and in fact, above G). Note 15 is called F-double sharp, or F##. Hypothetically, we can keep going forever, increasing the numbers of sharps every time we wrap our note names back around to ",
               "link": null
             },
             "annotations": {
@@ -14549,7 +14820,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Note 15 is F-double sharp, or F##. Hypothetically, we can keep going forever, increasing the numbers of sharps every time we wrap our note names back around to ",
+            "plain_text": "Now, we’re out of note names to create sharp versions of. The solution is double sharps. The perfect fifth above B# needs to be four note letter ahead, which is F. This note It lands above F# (and in fact, above G). Note 15 is called F-double sharp, or F##. Hypothetically, we can keep going forever, increasing the numbers of sharps every time we wrap our note names back around to ",
             "href": null
           },
           {
@@ -14591,7 +14862,44 @@
       }
     },
     {
-      "id": "4305fa8f-f6f5-8037-8ac3-f84c7784ecba",
+      "id": "4335fa8f-f6f5-80ed-97c1-e2d62b52738a",
+      "type": "embed",
+      "has_children": false,
+      "embed": {
+        "caption": [],
+        "url": "https://sharps-beyond-12-fakestory.alanjay1.workers.dev/demos/sharps-beyond-12/"
+      }
+    },
+    {
+      "id": "4335fa8f-f6f5-805a-9316-e537a58177b0",
+      "type": "heading_2",
+      "has_children": false,
+      "heading_2": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Spelling scales",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Spelling scales",
+            "href": null
+          }
+        ],
+        "is_toggleable": false,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4335fa8f-f6f5-8052-a5c6-f6c4cdf925b8",
       "type": "paragraph",
       "has_children": false,
       "paragraph": {
@@ -14599,7 +14907,7 @@
           {
             "type": "text",
             "text": {
-              "content": "In Pythagorean tuning, our 7th tone is ",
+              "content": "By convention, whenever we spell out a diatonic scale, it is standard practice to use each letter name exactly once. Let's take the scale that runs from F to E and see how we name that scale as we shift it to start on other notes.",
               "link": null
             },
             "annotations": {
@@ -14610,73 +14918,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "In Pythagorean tuning, our 7th tone is ",
-            "href": null
-          },
-          {
-            "type": "equation",
-            "equation": {
-              "expression": "\\eta"
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "\\eta",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": ", which we now call ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": ", which we now call ",
-            "href": null
-          },
-          {
-            "type": "equation",
-            "equation": {
-              "expression": "B"
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "B",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": ". The next",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": ". The next",
+            "plain_text": "By convention, whenever we spell out a diatonic scale, it is standard practice to use each letter name exactly once. Let's take the scale that runs from F to E and see how we name that scale as we shift it to start on other notes.",
             "href": null
           }
         ],
@@ -14685,7 +14927,7 @@
       }
     },
     {
-      "id": "1695fa8f-f6f5-8043-b398-d1aabfd296b9",
+      "id": "4335fa8f-f6f5-8030-ac8a-d7340ccef774",
       "type": "paragraph",
       "has_children": false,
       "paragraph": {
@@ -14693,7 +14935,7 @@
           {
             "type": "text",
             "text": {
-              "content": "We generate these notes using Pythagorean tuning to create notes by perfect fifth, so when we name the notes beyond our diatonic scale, we have to follow ",
+              "content": "Double sharps often strike people as silly, but they exist so that we can preserve the “exactly seven letters” naming convention. Because each line and space on a musical staff corresponds to exactly one letter name, a diatonic scale will always step up by one line/space per note.",
               "link": null
             },
             "annotations": {
@@ -14704,74 +14946,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "We generate these notes using Pythagorean tuning to create notes by perfect fifth, so when we name the notes beyond our diatonic scale, we have to follow ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": "the rules for intervals",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "the rules for intervals",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": ". The name of the next note must be 4 letters ahead of the previous note. B, what we originally called ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": ". The name of the next note must be 4 letters ahead of the previous note. B, what we originally called ",
-            "href": null
-          },
-          {
-            "type": "equation",
-            "equation": {
-              "expression": "\\eta_1"
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "\\eta_1",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": ", was the final note in our diatonic scale. The next note must be called “F”, but it is 114 cents above F. So we modify that F to F-sharp (F#). When we need to be specific, our original F is F-natural.",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": ", was the final note in our diatonic scale. The next note must be called “F”, but it is 114 cents above F. So we modify that F to F-sharp (F#). When we need to be specific, our original F is F-natural.",
+            "plain_text": "Double sharps often strike people as silly, but they exist so that we can preserve the “exactly seven letters” naming convention. Because each line and space on a musical staff corresponds to exactly one letter name, a diatonic scale will always step up by one line/space per note.",
             "href": null
           }
         ],
@@ -14780,7 +14955,7 @@
       }
     },
     {
-      "id": "1685fa8f-f6f5-80f5-8e00-ec420e25399a",
+      "id": "4335fa8f-f6f5-801d-852c-f6997fa25f1b",
       "type": "paragraph",
       "has_children": false,
       "paragraph": {
@@ -14788,7 +14963,7 @@
           {
             "type": "text",
             "text": {
-              "content": "A: ",
+              "content": "You can see that our double sharp notes are being mapped to their enharmonic equivalents, and so the scale we’re playing is in some sense not truly the same scale. But remember that when we shift the scale to start on a different note, we are already using slightly different gap sizes, so this is nothing new.",
               "link": null
             },
             "annotations": {
@@ -14799,902 +14974,10 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "A: ",
-            "href": null
-          },
-          {
-            "type": "equation",
-            "equation": {
-              "expression": "\\epsilon_1"
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "\\epsilon_1",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " at 0 cents ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " at 0 cents ",
+            "plain_text": "You can see that our double sharp notes are being mapped to their enharmonic equivalents, and so the scale we’re playing is in some sense not truly the same scale. But remember that when we shift the scale to start on a different note, we are already using slightly different gap sizes, so this is nothing new.",
             "href": null
           }
         ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "1685fa8f-f6f5-8003-beb5-c2298d6b4cf8",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "A#: ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "A#: ",
-            "href": null
-          },
-          {
-            "type": "equation",
-            "equation": {
-              "expression": "\\mu_1"
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "\\mu_1",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": "  at 114 cents (114 cent gap)",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "  at 114 cents (114 cent gap)",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "1685fa8f-f6f5-80cc-8926-c721531f7f75",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "B: ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "B: ",
-            "href": null
-          },
-          {
-            "type": "equation",
-            "equation": {
-              "expression": "\\eta_1"
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "\\eta_1",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " at 204 cents (90 cent gap)",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " at 204 cents (90 cent gap)",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "1685fa8f-f6f5-8074-880a-c41bce16d4af",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "C: ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "C: ",
-            "href": null
-          },
-          {
-            "type": "equation",
-            "equation": {
-              "expression": "\\beta_1"
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "\\beta_1",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " at 294 cents (90 cent gap)",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " at 294 cents (90 cent gap)",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "1685fa8f-f6f5-800d-a722-e8f6d041206a",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "C#: ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "C#: ",
-            "href": null
-          },
-          {
-            "type": "equation",
-            "equation": {
-              "expression": "\\iota_1"
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "\\iota_1",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " at 408 cents (114 cent gap)",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " at 408 cents (114 cent gap)",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "1685fa8f-f6f5-80c2-8737-d52820ee9b0b",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "D: ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "D: ",
-            "href": null
-          },
-          {
-            "type": "equation",
-            "equation": {
-              "expression": "\\delta_1"
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "\\delta_1",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " at 498 cents (90 cent gap)",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " at 498 cents (90 cent gap)",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "1695fa8f-f6f5-806a-a77f-f89d5a571b13",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "D#: ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "D#: ",
-            "href": null
-          },
-          {
-            "type": "equation",
-            "equation": {
-              "expression": "\\lambda_1"
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "\\lambda_1",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " at 612 cents (114 cent gap)",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " at 612 cents (114 cent gap)",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "1685fa8f-f6f5-80ce-b92f-f01979dbcaec",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "E: ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "E: ",
-            "href": null
-          },
-          {
-            "type": "equation",
-            "equation": {
-              "expression": "\\zeta_1"
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "\\zeta_1",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " at 702 cents (90 cent gap)",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " at 702 cents (90 cent gap)",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "1685fa8f-f6f5-80c5-9e2b-f80ab3aec390",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "F: ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "F: ",
-            "href": null
-          },
-          {
-            "type": "equation",
-            "equation": {
-              "expression": "\\alpha_2"
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "\\alpha_2",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " at 792 cents (90 cent gap).",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " at 792 cents (90 cent gap).",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "1695fa8f-f6f5-8086-8e6a-f256a434252d",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "F#: ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "F#: ",
-            "href": null
-          },
-          {
-            "type": "equation",
-            "equation": {
-              "expression": "\\theta_2"
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "\\theta_2",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " at 906 cents (114 cent gap)",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " at 906 cents (114 cent gap)",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "1685fa8f-f6f5-805f-a46a-eac26867fa51",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "G: ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "G: ",
-            "href": null
-          },
-          {
-            "type": "equation",
-            "equation": {
-              "expression": "\\gamma_2"
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "\\gamma_2",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " at 996 cents (90 cent gap)",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " at 996 cents (90 cent gap)",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "1695fa8f-f6f5-80b8-b18c-c1323cd66fb8",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "G#: ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "G#: ",
-            "href": null
-          },
-          {
-            "type": "equation",
-            "equation": {
-              "expression": "\\kappa_1"
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "\\kappa_1",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " at 1110 cents (114 cent gap)",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " at 1110 cents (114 cent gap)",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "1685fa8f-f6f5-809e-bb8a-c458d0bf5440",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "A: ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "A: ",
-            "href": null
-          },
-          {
-            "type": "equation",
-            "equation": {
-              "expression": "\\epsilon_2"
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "\\epsilon_2",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " at 1200 cents (90 cent gap)",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " at 1200 cents (90 cent gap)",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "4295fa8f-f6f5-80c3-9c57-fb0b1bff59fd",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "This system has an interesting property: as we proceed through the chromatic circle of fifths, we are always moving four diatonic note names forward, even when we get into the sharps. In other words, a perfect fifth can be said to span 5 diatonic note names and 8 chromatic steps. Having the sharp symbol as a modifier gives us the ability to keep these scales in sync. Let’s look at this starting from our original base note, α, which is better known as F:",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "This system has an interesting property: as we proceed through the chromatic circle of fifths, we are always moving four diatonic note names forward, even when we get into the sharps. In other words, a perfect fifth can be said to span 5 diatonic note names and 8 chromatic steps. Having the sharp symbol as a modifier gives us the ability to keep these scales in sync. Let’s look at this starting from our original base note, α, which is better known as F:",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "4295fa8f-f6f5-80be-910e-ef55093567a8",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "4295fa8f-f6f5-80e2-89ab-e806b2951a9f",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [
-          {
-            "type": "text",
-            "text": {
-              "content": "You can see that everything is pretty straightforward ",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "You can see that everything is pretty straightforward ",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": "until you move the final diatonic note, B",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "until you move the final diatonic note, B",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": ".",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": ".",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": " From here, the diatonic count takes us to the letter F, but the chromatic count takes us one half step above F. Calling this note F# reconciles these two facts.",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": " From here, the diatonic count takes us to the letter F, but the chromatic count takes us one half step above F. Calling this note F# reconciles these two facts.",
-            "href": null
-          }
-        ],
-        "icon": null,
-        "color": "default"
-      }
-    },
-    {
-      "id": "4295fa8f-f6f5-8043-9024-dbc96bc2bb38",
-      "type": "paragraph",
-      "has_children": false,
-      "paragraph": {
-        "rich_text": [],
         "icon": null,
         "color": "default"
       }
@@ -15736,7 +15019,7 @@
           {
             "type": "text",
             "text": {
-              "content": "The other modifier is the flat, but if you’re under the impression that it is just another name for the sharp, that is not quite correct! Up to this point, we have been using the Pythagorean method to generate new notes by adding perfect fifths, but we can subtract, too.",
+              "content": "As you surely know, the other modifier is the flat, but if you’re under the impression that it is just another name for the sharp, that is not quite correct! Up to this point, we have been using the Pythagorean method to generate new notes by adding perfect fifths, but we can subtract, too.",
               "link": null
             },
             "annotations": {
@@ -15747,7 +15030,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "The other modifier is the flat, but if you’re under the impression that it is just another name for the sharp, that is not quite correct! Up to this point, we have been using the Pythagorean method to generate new notes by adding perfect fifths, but we can subtract, too.",
+            "plain_text": "As you surely know, the other modifier is the flat, but if you’re under the impression that it is just another name for the sharp, that is not quite correct! Up to this point, we have been using the Pythagorean method to generate new notes by adding perfect fifths, but we can subtract, too.",
             "href": null
           }
         ],
@@ -15921,7 +15204,7 @@
           {
             "type": "text",
             "text": {
-              "content": " must be some kind of B. The flat sign tells us we’re looking at a note below a natural note. So we’ll call our new note B-flat (Bb). ",
+              "content": " must be some kind of B. The flat sign tells us we’re looking at a note below a natural note. So we’ll call our new note B-flat (Bb), and the interval from Bb to F is a perfect fifth.",
               "link": null
             },
             "annotations": {
@@ -15932,7 +15215,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": " must be some kind of B. The flat sign tells us we’re looking at a note below a natural note. So we’ll call our new note B-flat (Bb). ",
+            "plain_text": " must be some kind of B. The flat sign tells us we’re looking at a note below a natural note. So we’ll call our new note B-flat (Bb), and the interval from Bb to F is a perfect fifth.",
             "href": null
           }
         ],
@@ -18187,6 +17470,20 @@
               ]
             ]
           }
+        },
+        {
+          "id": "4335fa8f-f6f5-801f-8371-fd200de56ca3",
+          "type": "table_row",
+          "has_children": false,
+          "table_row": {
+            "cells": [
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          }
         }
       ]
     },
@@ -18199,7 +17496,7 @@
           {
             "type": "text",
             "text": {
-              "content": "By convention, the perfect quality is used for unison, 4th, 5th, and octave intervals, which do not use major and minor qualities. The major and minor qualities are used by 2nd, 3rd, 6th, and 7th intervals. With multiple flats and sharps, it is theoretically possible to go beyond diminished and augmented qualities, but much like high numbers of flats and sharps, this more of a curiosity than something that genuinely happens in music.",
+              "content": "By convention, the perfect quality is used for unison, 4th, 5th, and octave intervals, which do not use ",
               "link": null
             },
             "annotations": {
@@ -18210,10 +17507,1439 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "By convention, the perfect quality is used for unison, 4th, 5th, and octave intervals, which do not use major and minor qualities. The major and minor qualities are used by 2nd, 3rd, 6th, and 7th intervals. With multiple flats and sharps, it is theoretically possible to go beyond diminished and augmented qualities, but much like high numbers of flats and sharps, this more of a curiosity than something that genuinely happens in music.",
+            "plain_text": "By convention, the perfect quality is used for unison, 4th, 5th, and octave intervals, which do not use ",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": "major and minor",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "major and minor",
+            "href": null,
+            "annotation_ids": [
+              "4335fa8ff6f580d8aa24001c47494acf"
+            ]
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": " qualities. The major and minor qualities are used by 2nd, 3rd, 6th, and 7th intervals. With multiple flats and sharps, it is theoretically possible to go beyond diminished and augmented qualities, but much like high numbers of flats and sharps, this more of a curiosity than something that genuinely happens in music.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": " qualities. The major and minor qualities are used by 2nd, 3rd, 6th, and 7th intervals. With multiple flats and sharps, it is theoretically possible to go beyond diminished and augmented qualities, but much like high numbers of flats and sharps, this more of a curiosity than something that genuinely happens in music.",
             "href": null
           }
         ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4335fa8f-f6f5-8073-baa5-fbed4f97ce85",
+      "type": "embed",
+      "has_children": false,
+      "embed": {
+        "caption": [],
+        "url": "https://interval-names-fakestory.alanjay1.workers.dev/demos/interval-names/"
+      }
+    },
+    {
+      "id": "4335fa8f-f6f5-8065-86c0-d05b9dcaa539",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Or, if you want to see all of the intervals that are possible in the diatonic scale, here you go.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Or, if you want to see all of the intervals that are possible in the diatonic scale, here you go.",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4335fa8f-f6f5-80f4-9f79-f7a023b01193",
+      "type": "table",
+      "has_children": true,
+      "table": {
+        "table_width": 9,
+        "has_column_header": false,
+        "has_row_header": false,
+        "merged_cells": []
+      },
+      "children": [
+        {
+          "id": "4335fa8f-f6f5-808a-8d83-c38be55cbbd0",
+          "type": "table_row",
+          "has_children": false,
+          "table_row": {
+            "cells": [
+              [],
+              [],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Upper note name",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Upper note name",
+                  "href": null
+                }
+              ],
+              [],
+              [],
+              [],
+              [],
+              [],
+              []
+            ]
+          }
+        },
+        {
+          "id": "4335fa8f-f6f5-8071-9b3d-fda144068110",
+          "type": "table_row",
+          "has_children": false,
+          "table_row": {
+            "cells": [
+              [],
+              [],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "A",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": true,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "A",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "B",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": true,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "B",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "C",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": true,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "C",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "D",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": true,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "D",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "E",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": true,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "E",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "F",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": true,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "F",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "G",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": true,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "G",
+                  "href": null
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "id": "4335fa8f-f6f5-80e8-99b7-f89c7f5256d0",
+          "type": "table_row",
+          "has_children": false,
+          "table_row": {
+            "cells": [
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Base note name",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Base note name",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "A",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": true,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "A",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Unison",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Unison",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Major 2nd",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Major 2nd",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Minor 3rd",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Minor 3rd",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Perfect 4th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Perfect 4th",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Perfect 5th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Perfect 5th",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Minor 6th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Minor 6th",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Minor 7th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Minor 7th",
+                  "href": null
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "id": "4335fa8f-f6f5-8008-b611-d4b038db3bc8",
+          "type": "table_row",
+          "has_children": false,
+          "table_row": {
+            "cells": [
+              [],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "B",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": true,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "B",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Minor 7th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Minor 7th",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Unison",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Unison",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Minor 2nd",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Minor 2nd",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Minor 3rd",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Minor 3rd",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Perfect 4th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Perfect 4th",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Diminished 5th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Diminished 5th",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Minor 6th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Minor 6th",
+                  "href": null
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "id": "4335fa8f-f6f5-8095-86d8-f6c3d445fbe3",
+          "type": "table_row",
+          "has_children": false,
+          "table_row": {
+            "cells": [
+              [],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "C",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": true,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "C",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Minor 6th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Minor 6th",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Major 7th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Major 7th",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Unison",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Unison",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Major2nd",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Major2nd",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Major 3rd",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Major 3rd",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Perfect 4th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Perfect 4th",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Perfect 5th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Perfect 5th",
+                  "href": null
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "id": "4335fa8f-f6f5-8059-85b9-f952875d7345",
+          "type": "table_row",
+          "has_children": false,
+          "table_row": {
+            "cells": [
+              [],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "D",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": true,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "D",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Perfect 5th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Perfect 5th",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Major 6th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Major 6th",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Minor 7th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Minor 7th",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Unison",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Unison",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Major 2nd",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Major 2nd",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Minor 3rd",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Minor 3rd",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Perfect4th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Perfect4th",
+                  "href": null
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "id": "4335fa8f-f6f5-8002-93c4-d4e0a22cb666",
+          "type": "table_row",
+          "has_children": false,
+          "table_row": {
+            "cells": [
+              [],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "E",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": true,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "E",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Perfect 4th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Perfect 4th",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Perfect 5th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Perfect 5th",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Major 6th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Major 6th",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Minor 7th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Minor 7th",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Unison",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Unison",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Minor 2nd",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Minor 2nd",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Minor 3rd",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Minor 3rd",
+                  "href": null
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "id": "4335fa8f-f6f5-80e6-8195-d8402342d539",
+          "type": "table_row",
+          "has_children": false,
+          "table_row": {
+            "cells": [
+              [],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "F",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": true,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "F",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Major 3rd",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Major 3rd",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Augmented 4th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Augmented 4th",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Perfect5th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Perfect5th",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Major 6th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Major 6th",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Major 7th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Major 7th",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Unison",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Unison",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Major 2nd",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Major 2nd",
+                  "href": null
+                }
+              ]
+            ]
+          }
+        },
+        {
+          "id": "4335fa8f-f6f5-80bc-bfae-d0ac77db80f6",
+          "type": "table_row",
+          "has_children": false,
+          "table_row": {
+            "cells": [
+              [],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "G",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": true,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "G",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Major 2nd",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Major 2nd",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Major 3rd",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Major 3rd",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Perfect 4th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Perfect 4th",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Perfect 5th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Perfect 5th",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Minor 6th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Minor 6th",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Minor 7th",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Minor 7th",
+                  "href": null
+                }
+              ],
+              [
+                {
+                  "type": "text",
+                  "text": {
+                    "content": "Unison",
+                    "link": null
+                  },
+                  "annotations": {
+                    "bold": false,
+                    "italic": false,
+                    "strikethrough": false,
+                    "underline": false,
+                    "code": false,
+                    "color": "default"
+                  },
+                  "plain_text": "Unison",
+                  "href": null
+                }
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "4335fa8f-f6f5-8039-bd1a-c49b0bd3cc9a",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [],
         "icon": null,
         "color": "default"
       }
@@ -43532,6 +44258,29 @@
         }
       ],
       "block": "4295fa8ff6f5804d88edd8336d7dd662"
+    },
+    "4335fa8ff6f580d8aa24001c47494acf": {
+      "name": "footnote",
+      "body": [
+        {
+          "type": "text",
+          "text": {
+            "content": "This is our first encounter with “major” and “minor” terminology, and at this point, these terms are disconnected with the sense in which they are used to describe tonality.\n\nIn Latin, major means “big” and minor means “small”, and I think this is the correct sense in which to understand the usage in intervals. For the fourth and the fifth, only one version sounds consonant, so it gets the label “perfect”. For seconds, thirds, sixths, and sevenths, the diatonic scale has two equally valid sizes, one small and one big.",
+            "link": null
+          },
+          "annotations": {
+            "bold": false,
+            "italic": false,
+            "strikethrough": false,
+            "underline": false,
+            "code": false,
+            "color": "default"
+          },
+          "plain_text": "This is our first encounter with “major” and “minor” terminology, and at this point, these terms are disconnected with the sense in which they are used to describe tonality.\n\nIn Latin, major means “big” and minor means “small”, and I think this is the correct sense in which to understand the usage in intervals. For the fourth and the fifth, only one version sounds consonant, so it gets the label “perfect”. For seconds, thirds, sixths, and sevenths, the diatonic scale has two equally valid sizes, one small and one big.",
+          "href": null
+        }
+      ],
+      "block": "4305fa8ff6f580ca9a1dda1bbefe63c9"
     },
     "4335fa8ff6f58160b58d001c7de2afe3": {
       "name": "proofreading",

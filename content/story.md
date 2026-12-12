@@ -82,12 +82,12 @@ Before we begin, my biggest suggestion for approaching this topic is to be able 
 
 E.g.
 
-- diatonic - Greek
-- ficta - Latin
-- forte - Italian
-- clef - French
+- diatonic - Greek for “through the tones”
+- minor - Latin for “small”
+- forte - Italian for “strong”
+- clef - French for “key”
 - scale - English
-- leitmotif - German
+- leitmotif - German for “leading motive”
 
 As music changes, so do definitions of concepts. Because of this, the meaning of a term may depend on the context in which it is being used, and it is important to understand all of the meanings
 
@@ -113,7 +113,7 @@ A tone is a sound that has an identifiable *pitch*, which is its sense of relati
 
 The most basic tone is a pure tone, which can be modeled by a sine function with a single frequency. Sound is created by variations in sound pressure and the *frequency* of a pure tone is how many times per second the sound pressure drops and rises around its average level. Frequency is the main determinant of the quality of sound we hear as pitch. The size of those variations is called the *amplitude* of the wave, and determines how loud the sound is.
 
-**Demo:** [pure-tone](https://fakestory.alanjay1.workers.dev/demos/pure-tone/) (pure-tone)
+**Demo:** [pure-tone](https://fakestory.music/demos/pure-tone/) (pure-tone)
 
 ### Anatomy of a tone
 
@@ -129,7 +129,7 @@ For instance, a harmonic tone with a fundamental frequency of 100Hz will have ov
 
 The particular mix of partials is one of the main things that differentiates the sound qualities of instruments playing the same note, which is known as *timbre*. Use the demo to experiment with using various numbers of partials. Try keeping the fundamental frequency fixed while adding more partials. In the context of this demo, you may be able to hear the partials separately as you add and subtract them, but generally, our brains tend to fuse all of the partials into one tone.
 
-**Demo:** [harmonic-tone](https://fakestory.alanjay1.workers.dev/demos/harmonic-tone/) (harmonic-tone)
+**Demo:** [harmonic-tone](https://fakestory.music/demos/harmonic-tone/) (harmonic-tone)
 
 In this series, there are a bunch of interactive demos designed to let you hear and play with the concepts we cover. The tones in these demos are created by this exact same method. Given a fundamental frequency, I make a partial at that frequency and partials at the overtone frequencies. By giving those partials different amplitudes relative to each other and fading them all in and out, I can simulate something that sounds enough like a natural tone[^d335bbac] to demonstrate the concepts.
 
@@ -139,13 +139,13 @@ Woodwind, brass, and string instruments naturally produce harmonic tones, as doe
 
 [^77972d32]: Saying “sounds metallic” actually gets the causality backwards. As it turns out, most objects in the world are not very resonant. Things like metal plates and solid blocks are some of the few things we normally encounter that are resonant and nonharmonic, so in our minds we think nonharmonic sounds are metallic, rather than metallic things sounding nonharmonic.
 
-**Demo:** [clang](https://fakestory.alanjay1.workers.dev/demos/clang/) (clang)
+**Demo:** [clang](https://fakestory.music/demos/clang/) (clang)
 
 ### Sonic compatibility
 
 The basis of harmony is that some combinations of tones sound better than other combinations, and there are principles that determine compatibility. Tones that sound good together are called *consonant*, and those that don’t are *dissonant*. Generally, consonant combinations of tones tend to have strong overlap of their partials. For harmonic tones, the overlap is greatest when the fundamental frequencies of the tones are close to ratios with small, whole numbers. This is because the partials of each tone are related to their fundamental frequencies by whole numbers.
 
-**Demo:** [harmonic-compatibility](https://fakestory.alanjay1.workers.dev/demos/harmonic-compatibility) (harmonic-compatibility)
+**Demo:** [harmonic-compatibility](https://fakestory.music/demos/harmonic-compatibility) (harmonic-compatibility)
 
 ### Harmonic instruments
 
@@ -168,7 +168,7 @@ This part will introduce concepts and tools that differ from standard terminolog
 
 ### Building a scale
 
-Starting note, we can build scales by adding new notes that are complementary to our starting note. I want to call out a guiding principle we’ll be going for as we build our scales. We want scales that give opportunities for creating melodies and harmonies, and there’s a duality between melodic and harmonic concerns:
+Starting from a base note, we can build scales by adding new notes that are complementary to our starting note. I want to call out a guiding principle we’ll be going for as we build our scales. We want scales that give opportunities for creating melodies and harmonies, and there’s a duality between melodic and harmonic concerns:
 
 ***People like melodies that mostly move in small steps, but people like harmonies where there are bigger gaps between tones***.
 
@@ -190,18 +190,19 @@ When the time comes, we'll see how to get from this system to the familiar note 
 10. **κ** – Kappa
 11. **λ** – Lambda
 12. **μ** – Mu
-13. **ν** – Nu
-14. **ξ** – Xi
-15. **ο** – Omicron
-16. **π** – Pi
-17. **ρ** – Rho
-18. **σ** – Sigma
-19. **τ** – Tau
-20. **υ** – Upsilon
-21. **φ** – Phi
-22. **χ** – Chi
-23. **ψ** – Psi
-24. **ω** – Omega
+
+1. **ν** – Nu
+2. **ξ** – Xi
+3. **ο** – Omicron
+4. **π** – Pi
+5. **ρ** – Rho
+6. **σ** – Sigma
+7. **τ** – Tau
+8. **υ** – Upsilon
+9. **φ** – Phi
+10. **χ** – Chi
+11. **ψ** – Psi
+12. **ω** – Omega
 
 ### The octave
 
@@ -209,15 +210,15 @@ For the purpose of this project, all of the scales we will consider fit within t
 
 Every note has a fundamental frequency. We’re going to start our journey with a single note at <dynamic-content expr="base tone">200Hz</dynamic-content>, which I’m going to call $\alpha_1$.
 
-**Demo:** [Our base tone](https://fakestory.alanjay1.workers.dev/demos/note-buttons/?buttons=%CE%B11&title=Our%20base%20tone) (note-buttons: `buttons=α1`)
+**Demo:** [Our base tone](https://fakestory.music/demos/note-buttons/?buttons=%CE%B11&title=Our%20base%20tone) (note-buttons: `buttons=α1`)
 
 If you double α1’s frequency to <dynamic-content expr="base tone + octave">400Hz</dynamic-content>, you get a new note that sounds almost exactly the same, just “higher”. We say the new note is an [*octave*](https://fakestory.music/terminology/octave) above the first one. We’ll call it $\alpha_2$.
 
-**Demo:** [An octave up](https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B11,%CE%B12&scale=hertz&ring=%CE%B12&title=An%20octave%20up) (number-line: `notes=α1,α2`, `scale=hertz`, `ring=α2`)
+**Demo:** [An octave up](https://fakestory.music/demos/number-line/?notes=%CE%B11,%CE%B12&scale=hertz&ring=%CE%B12&title=An%20octave%20up) (number-line: `notes=α1,α2`, `scale=hertz`, `ring=α2`)
 
 If you divide its frequency in half, you get a new note at <dynamic-content expr="base tone - octave">100Hz</dynamic-content>, an octave below. We’ll call it $\alpha_0$. 
 
-**Demo:** [An octave down](https://fakestory.alanjay1.workers.dev/demos/number-line/?notes=%CE%B10,%CE%B11,%CE%B12&scale=hertz&ring=%CE%B10&title=An%20octave%20down) (number-line: `notes=α0,α1,α2`, `scale=hertz`, `ring=α0`)
+**Demo:** [An octave down](https://fakestory.music/demos/number-line/?notes=%CE%B10,%CE%B11,%CE%B12&scale=hertz&ring=%CE%B10&title=An%20octave%20down) (number-line: `notes=α0,α1,α2`, `scale=hertz`, `ring=α0`)
 
 In music, we consider notes an octave apart to be basically interchangeable, especially from the standpoint of harmony. This idea is called *octave equivalence*.
 
@@ -267,6 +268,8 @@ On the pitch line, adding a happy interval to some note means adding 0.585 octav
 If you’re interested where that number comes from, read the rest of this section. If you want to skip the math for now, that is fine, too, we’re not going to build on it.
 
 Also, if you are familiar with thinking about pitch distance in cents, that is the same as multiplying octave units by 1200. We will introduce this later, but if you prefer thinking about intervals in cents, you can change switch to those units now.
+
+**Demo:** [pitch-units](https://fakestory.music/demos/pitch-units/) (pitch-units)
 
 #### The math
 
@@ -552,7 +555,7 @@ Finally, for full freedom, you can play with both types of shift in this demo.
 
 We have redefined the diatonic scale as a specific way of dividing an octave into half and whole steps, where the exact sizes of those steps are determined separately—in this case, by the chromatic scale that is produced by 12 steps of Pythagorean tuning. Later on, we will look at other tunings of the chromatic scale, which can similarly be liberated from Pythagorean tuning.
 
-### Transposition and modulation
+### Transposition
 
 The ability to produce variants of the diatonic scale on any of the chromatic scale notes unlocks *transposition*, which is the shifting of a song to a different starting note than it was originally written in. Maybe this is to move it to a better range for a vocalist, or to be easier to play on a particular instrument.
 
@@ -605,13 +608,17 @@ Our notation system uses 7 letters, to match the number of notes in the diatonic
 
 [^8451828f]: The reasons for this are very obscure, but if you really want to know, check out [this video](https://www.youtube.com/watch?v=5B_5N2M7SXQ).
 
+**Demo:** [diatonic-names](https://diatonic-names-fakestory.alanjay1.workers.dev/demos/diatonic-names/) (diatonic-names)
+
 This gives us our familiar naming that we see on a keyboard or staff.
 
 ![A keyboard with an octave of notes labeled from one A to the A one octave higher](images/1075fa8ff6f580308c0bd06c9bbaba94.png)
 
 *A keyboard with an octave of notes labeled from one A to the A one octave higher*
 
-![](images/16a5fa8ff6f58077a7e0ce262d59d5e0.png)
+![The note names map to the lines and spaces on a musical staff. In the bass clef, this lays out particularly nicely, with A as the bottom space and G as the top space.](images/16a5fa8ff6f58077a7e0ce262d59d5e0.png)
+
+*The note names map to the lines and spaces on a musical staff. In the bass clef, this lays out particularly nicely, with A as the bottom space and G as the top space.*
 
 ### Standard tuning
 
@@ -637,57 +644,39 @@ When we extend our diatonic scale to the chromatic scale, we need names for the 
 
 Let’s review our diatonic fifths, but this time, we’ll label them with standard note names. 
 
-Notice that every fifth counts upward by 4 letter names. As we extend our collection of notes, we are going to keep this convention. In the diatonic scale, our 7th note is $B$ and the fifth from $B$ back to $F$ is a diminished fifth. When we extend our collection to an 8th note, $B$ gets a perfect fifth, which sits past $F$, but before $G$. We are going to keep the letter $F$ for this new note, but add a sharp symbol to denote that the note is above the original $F$. Following this convention to 12 notes, we end up with a total of 5 sharp notes.
+**Demo:** [Diatonic fifths, standard naming](https://diatonic-fifths-standard-names-fakestory.alanjay1.workers.dev/demos/interval-lines/?names=standard&title=Diatonic%20fifths%2C%20standard%20naming) (interval-lines: `names=standard`)
+
+Notice that every fifth counts upward by 4 letter names. As we extend our collection of notes, we are going to keep this convention. In the diatonic scale, our 7th note is $B$ and the fifth from $B$ back to $F$ is a diminished fifth. When we extend our collection to an 8th note, $B$ gets an actual perfect fifth, which sits 114 cents past $F$, but before $G$. We are going to keep the letter $F$ for this new note, but add a sharp symbol to denote that the note is above the original $F$. Following this convention to 12 notes, we end up with a total of 5 sharp notes.
+
+**Demo:** [adding-sharps](https://adding-sharps-fakestory.alanjay1.workers.dev/demos/adding-sharps/) (adding-sharps)
+
+When we say $F$, it’s usually clear that we’re talking about our original $F$, but when we need to be specific, we call it $F$-natural ($F\natural$).
 
 ### Super sharp
 
-We can continue our naming scheme beyond 12 notes. Notes 13 and 14 are E# and B#. On instruments limited to 12 notes in an octave, we typically equate these notes to F and C.
+We can continue our naming scheme beyond 12 notes. Our 12th note was A#. Notes 13 and 14 are E# and B#. On instruments limited to 12 notes in an octave, we typically equate E# to F and B# to C.
 
-Note 15 is F-double sharp, or F##. Hypothetically, we can keep going forever, increasing the numbers of sharps every time we wrap our note names back around to $F$.
+Now, we’re out of note names to create sharp versions of. The solution is double sharps. The perfect fifth above B# needs to be four note letter ahead, which is F. This note It lands above F# (and in fact, above G). Note 15 is called F-double sharp, or F##. Hypothetically, we can keep going forever, increasing the numbers of sharps every time we wrap our note names back around to $F$.
 
-In Pythagorean tuning, our 7th tone is $\eta$, which we now call $B$. The next
+**Demo:** [sharps-beyond-12](https://sharps-beyond-12-fakestory.alanjay1.workers.dev/demos/sharps-beyond-12/) (sharps-beyond-12)
 
-We generate these notes using Pythagorean tuning to create notes by perfect fifth, so when we name the notes beyond our diatonic scale, we have to follow the rules for intervals. The name of the next note must be 4 letters ahead of the previous note. B, what we originally called $\eta_1$, was the final note in our diatonic scale. The next note must be called “F”, but it is 114 cents above F. So we modify that F to F-sharp (F#). When we need to be specific, our original F is F-natural.
+### Spelling scales
 
-A: $\epsilon_1$ at 0 cents 
+By convention, whenever we spell out a diatonic scale, it is standard practice to use each letter name exactly once. Let's take the scale that runs from F to E and see how we name that scale as we shift it to start on other notes.
 
-A#: $\mu_1$  at 114 cents (114 cent gap)
+Double sharps often strike people as silly, but they exist so that we can preserve the “exactly seven letters” naming convention. Because each line and space on a musical staff corresponds to exactly one letter name, a diatonic scale will always step up by one line/space per note.
 
-B: $\eta_1$ at 204 cents (90 cent gap)
-
-C: $\beta_1$ at 294 cents (90 cent gap)
-
-C#: $\iota_1$ at 408 cents (114 cent gap)
-
-D: $\delta_1$ at 498 cents (90 cent gap)
-
-D#: $\lambda_1$ at 612 cents (114 cent gap)
-
-E: $\zeta_1$ at 702 cents (90 cent gap)
-
-F: $\alpha_2$ at 792 cents (90 cent gap).
-
-F#: $\theta_2$ at 906 cents (114 cent gap)
-
-G: $\gamma_2$ at 996 cents (90 cent gap)
-
-G#: $\kappa_1$ at 1110 cents (114 cent gap)
-
-A: $\epsilon_2$ at 1200 cents (90 cent gap)
-
-This system has an interesting property: as we proceed through the chromatic circle of fifths, we are always moving four diatonic note names forward, even when we get into the sharps. In other words, a perfect fifth can be said to span 5 diatonic note names and 8 chromatic steps. Having the sharp symbol as a modifier gives us the ability to keep these scales in sync. Let’s look at this starting from our original base note, α, which is better known as F:
-
-You can see that everything is pretty straightforward until you move the final diatonic note, B. From here, the diatonic count takes us to the letter F, but the chromatic count takes us one half step above F. Calling this note F# reconciles these two facts.
+You can see that our double sharp notes are being mapped to their enharmonic equivalents, and so the scale we’re playing is in some sense not truly the same scale. But remember that when we shift the scale to start on a different note, we are already using slightly different gap sizes, so this is nothing new.
 
 ### The flats
 
-The other modifier is the flat, but if you’re under the impression that it is just another name for the sharp, that is not quite correct! Up to this point, we have been using the Pythagorean method to generate new notes by adding perfect fifths, but we can subtract, too.
+As you surely know, the other modifier is the flat, but if you’re under the impression that it is just another name for the sharp, that is not quite correct! Up to this point, we have been using the Pythagorean method to generate new notes by adding perfect fifths, but we can subtract, too.
 
 We have established that C is the perfect fifth of F. But what is F the perfect fifth of? In other words, what comes before our base note?
 
 If we *subtract* 702 cents from F we get a note that falls between A and B, 90 cents above A and 114 cents below B. For the sake of giving it a name in our Greek naming scheme, let’s call it $\beta^-$, since we’ll be moving in the opposite direction from α. 
 
-Let’s define this note in standard notation. Taking 4 letters away from F, we can that its diatonic name must be some kind of B. The flat sign tells us we’re looking at a note below a natural note. So we’ll call our new note B-flat (Bb). 
+Let’s define this note in standard notation. Taking 4 letters away from F, we can that its diatonic name must be some kind of B. The flat sign tells us we’re looking at a note below a natural note. So we’ll call our new note B-flat (Bb), and the interval from Bb to F is a perfect fifth.
 
 Note that using this tuning method, Bb is a distinct note from A#, 24 cents apart. That distance shouldn’t be surprising, because it’s the same distance by which the circle of fifths fails to close when you add a 13th step. 
 
@@ -754,8 +743,27 @@ This is what differentiates the intervals between notes that have the same name.
 | Base note | Ab | 3 chromatic steps<br>**minor 3rd** | 4 chromatic steps<br>**major 3rd** | 5 chromatic steps<br>**augmented 3rd** |
 |  | A | 2 chromatic steps<br>**diminished 3rd** | 3 chromatic steps<br>**minor 3rd** | 4 chromatic steps<br>**major 3rd** |
 |  | A# | 1 chromatic step<br>**double diminished 3rd** | 2 chromatic steps<br>**diminished 3rd** | 3 chromatic steps<br>**minor 3rd** |
+|  |  |  |  |  |
 
-By convention, the perfect quality is used for unison, 4th, 5th, and octave intervals, which do not use major and minor qualities. The major and minor qualities are used by 2nd, 3rd, 6th, and 7th intervals. With multiple flats and sharps, it is theoretically possible to go beyond diminished and augmented qualities, but much like high numbers of flats and sharps, this more of a curiosity than something that genuinely happens in music.
+By convention, the perfect quality is used for unison, 4th, 5th, and octave intervals, which do not use major and minor[^47494acf] qualities. The major and minor qualities are used by 2nd, 3rd, 6th, and 7th intervals. With multiple flats and sharps, it is theoretically possible to go beyond diminished and augmented qualities, but much like high numbers of flats and sharps, this more of a curiosity than something that genuinely happens in music.
+
+[^47494acf]: This is our first encounter with “major” and “minor” terminology, and at this point, these terms are disconnected with the sense in which they are used to describe tonality.<br><br>In Latin, major means “big” and minor means “small”, and I think this is the correct sense in which to understand the usage in intervals. For the fourth and the fifth, only one version sounds consonant, so it gets the label “perfect”. For seconds, thirds, sixths, and sevenths, the diatonic scale has two equally valid sizes, one small and one big.
+
+**Demo:** [interval-names](https://interval-names-fakestory.alanjay1.workers.dev/demos/interval-names/) (interval-names)
+
+Or, if you want to see all of the intervals that are possible in the diatonic scale, here you go.
+
+|   |   |   |   |   |   |   |   |   |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+|  |  | Upper note name |  |  |  |  |  |  |
+|  |  | **A** | **B** | **C** | **D** | **E** | **F** | **G** |
+| Base note name | **A** | Unison | Major 2nd | Minor 3rd | Perfect 4th | Perfect 5th | Minor 6th | Minor 7th |
+|  | **B** | Minor 7th | Unison | Minor 2nd | Minor 3rd | Perfect 4th | Diminished 5th | Minor 6th |
+|  | **C** | Minor 6th | Major 7th | Unison | Major2nd | Major 3rd | Perfect 4th | Perfect 5th |
+|  | **D** | Perfect 5th | Major 6th | Minor 7th | Unison | Major 2nd | Minor 3rd | Perfect4th |
+|  | **E** | Perfect 4th | Perfect 5th | Major 6th | Minor 7th | Unison | Minor 2nd | Minor 3rd |
+|  | **F** | Major 3rd | Augmented 4th | Perfect5th | Major 6th | Major 7th | Unison | Major 2nd |
+|  | **G** | Major 2nd | Major 3rd | Perfect 4th | Perfect 5th | Minor 6th | Minor 7th | Unison |
 
 ### Putting it all together
 
