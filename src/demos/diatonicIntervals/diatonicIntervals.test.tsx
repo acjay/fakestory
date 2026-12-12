@@ -46,7 +46,8 @@ describe('the diatonic interval names demo', () => {
 
   it('tabulates C up to E', () => {
     const html = render();
-    expect(html).toContain('major third (M3)');
+    expect(html).toContain('C up to E: <strong>major third</strong> (M3)');
+    expect(html).not.toContain('<th scope="row">Interval</th>');
     expect(html).toContain('<th scope="row">Diatonic steps taken</th><td>2</td>');
     expect(html).toContain('<th scope="row">Diatonic notes spanned</th><td>3</td>');
     expect(html).toContain('<th scope="row">Chromatic steps taken</th><td>4</td>');

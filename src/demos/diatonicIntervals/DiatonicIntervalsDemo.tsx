@@ -128,32 +128,35 @@ export function DiatonicIntervalsDemo({ params, title }: { params: URLSearchPara
     <div className="demo diatonic-intervals-demo">
       <DemoHeader title={title} />
 
-      <div className="interval-names-pickers">
-        {letters.map((letter, index) => (
-          <fieldset
-            key={index}
-            className="interval-names-picker"
-            style={{ '--picker-color': COLORS[index] } as CSSProperties}
-          >
-            <legend>
-              {NOTE_NAMES[index]}: <strong>{letter}</strong>
-            </legend>
-            <div
-              className="demo-segmented demo-segmented-compact"
-              role="group"
-              aria-label={`${NOTE_NAMES[index]} letter`}
-            >
-              {LETTERS.map((each) => (
-                <button key={each} type="button" aria-pressed={letter === each} onClick={() => choose(index, each)}>
-                  {each}
-                </button>
-              ))}
-            </div>
-          </fieldset>
-        ))}
-      </div>
+      {/* Four quadrants: the notes' picker and the circle on top; the interval and its counts below. */}
+      <div className="diatonic-intervals-quadrants">
+        <div className="diatonic-intervals-explorer">
+          <div className="interval-names-pickers">
+            {letters.map((letter, index) => (
+              <fieldset
+                key={index}
+                className="interval-names-picker"
+                style={{ '--picker-color': COLORS[index] } as CSSProperties}
+              >
+                <legend>
+                  {NOTE_NAMES[index]}: <strong>{letter}</strong>
+                </legend>
+                <div
+                  className="demo-segmented demo-segmented-compact"
+                  role="group"
+                  aria-label={`${NOTE_NAMES[index]} letter`}
+                >
+                  {LETTERS.map((each) => (
+                    <button key={each} type="button" aria-pressed={letter === each} onClick={() => choose(index, each)}>
+                      {each}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+            ))}
+          </div>
+        </div>
 
-      <div className="diatonic-intervals-body">
         <div className="diatonic-intervals-circle">
           <SpanCircle
             first={first}
@@ -166,48 +169,35 @@ export function DiatonicIntervalsDemo({ params, title }: { params: URLSearchPara
           />
         </div>
 
-        <div className="diatonic-intervals-facts">
-          <table className="diatonic-intervals-table">
-            <tbody>
-              <tr>
-                <th scope="row">Bottom note</th>
-                <td style={{ color: COLORS[0] }}>{letters[0]}</td>
-              </tr>
-              <tr>
-                <th scope="row">Top note</th>
-                <td style={{ color: COLORS[1] }}>{letters[1]}</td>
-              </tr>
-              <tr>
-                <th scope="row">Interval</th>
-                <td>
-                  <output aria-live="polite">
-                    {interval.name} ({interval.short})
-                  </output>
-                </td>
-              </tr>
-              <tr className="diatonic-intervals-group">
-                <th scope="row">Diatonic steps taken</th>
-                <td>{diatonic.length - 1}</td>
-              </tr>
-              <tr>
-                <th scope="row">Diatonic notes spanned</th>
-                <td>{diatonic.length}</td>
-              </tr>
-              <tr className="diatonic-intervals-group">
-                <th scope="row">Chromatic steps taken</th>
-                <td>{chromatic.length - 1}</td>
-              </tr>
-              <tr>
-                <th scope="row">Chromatic notes spanned</th>
-                <td>{chromatic.length}</td>
-              </tr>
-            </tbody>
-          </table>
-
+        <div className="diatonic-intervals-result">
+          <output className="diatonic-intervals-name" aria-live="polite">
+            {letters[0]} up to {letters[1]}: <strong>{interval.name}</strong> ({interval.short})
+          </output>
           <button type="button" onClick={playInterval}>
             ▶ Play the interval
           </button>
         </div>
+
+        <table className="diatonic-intervals-table">
+          <tbody>
+            <tr>
+              <th scope="row">Diatonic steps taken</th>
+              <td>{diatonic.length - 1}</td>
+            </tr>
+            <tr>
+              <th scope="row">Diatonic notes spanned</th>
+              <td>{diatonic.length}</td>
+            </tr>
+            <tr className="diatonic-intervals-group">
+              <th scope="row">Chromatic steps taken</th>
+              <td>{chromatic.length - 1}</td>
+            </tr>
+            <tr>
+              <th scope="row">Chromatic notes spanned</th>
+              <td>{chromatic.length}</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
 
       <DemoError error={error} />
