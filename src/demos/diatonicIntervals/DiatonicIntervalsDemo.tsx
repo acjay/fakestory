@@ -25,6 +25,9 @@ import '../views/OctaveCircle.css';
 import '../intervalNames/intervalNames.css';
 import './diatonicIntervals.css';
 
+/** What the two notes are called: the interval goes from the bottom one up to the top one. */
+const NOTE_NAMES = ['Bottom note', 'Top note'];
+
 /** Each note's color: its picker's edge, and its ring on the circle. */
 const COLORS = ['#e8590c', '#1c7ed6'];
 
@@ -36,7 +39,7 @@ const CENTER = 200;
 const RADIUS = 140;
 const NOTE_RADIUS = 20;
 const SHARP_RADIUS = 7;
-/** Names sit clear of the wider (dashed) ring around note 2. */
+/** Names sit clear of the wider (dashed) ring around the top note. */
 const NAME_RADIUS = RADIUS + 50;
 
 /** The diatonic arc: outside the names, from just before the first note to just past the second. */
@@ -112,12 +115,12 @@ export function DiatonicIntervalsDemo({ params, title }: { params: URLSearchPara
               style={{ '--picker-color': COLORS[index] } as CSSProperties}
             >
               <legend>
-                Note {index + 1}: <strong>{letter}</strong>
+                {NOTE_NAMES[index]}: <strong>{letter}</strong>
               </legend>
               <div
                 className="demo-segmented demo-segmented-compact"
                 role="group"
-                aria-label={`Note ${index + 1} letter`}
+                aria-label={`${NOTE_NAMES[index]} letter`}
               >
                 {LETTERS.map((each) => (
                   <button key={each} type="button" aria-pressed={letter === each} onClick={() => choose(index, each)}>
@@ -139,7 +142,7 @@ export function DiatonicIntervalsDemo({ params, title }: { params: URLSearchPara
             diatonicCount={diatonic.length}
             playingIds={playingIds}
             onActivate={playNote}
-            label={`Octave circle with the natural notes and the sharps between them. ${letters[0]} is ringed as note 1 and ${letters[1]} as note 2: ${interval.name}, spanning ${notes(diatonic.length, 'natural')} and ${steps(chromatic.length - 1, 'chromatic')}.`}
+            label={`Octave circle with the natural notes and the sharps between them. ${letters[0]} is ringed as the bottom note and ${letters[1]} as the top note: ${interval.name}, spanning ${notes(diatonic.length, 'natural')} and ${steps(chromatic.length - 1, 'chromatic')}.`}
           />
         </div>
 
@@ -147,11 +150,11 @@ export function DiatonicIntervalsDemo({ params, title }: { params: URLSearchPara
           <table className="diatonic-intervals-table">
             <tbody>
               <tr>
-                <th scope="row">Note 1</th>
+                <th scope="row">Bottom note</th>
                 <td style={{ color: COLORS[0] }}>{letters[0]}</td>
               </tr>
               <tr>
-                <th scope="row">Note 2</th>
+                <th scope="row">Top note</th>
                 <td style={{ color: COLORS[1] }}>{letters[1]}</td>
               </tr>
               <tr>

@@ -34,7 +34,7 @@ describe('the interval names demo', () => {
     expect(html).toContain(sign('3×', '♯'));
   });
 
-  it('says when the second note comes out lower', () => {
-    expect(render('notes=C,Cb')).toContain('−114¢, so the second note is a little lower');
+  it('says when the top note comes out lower', () => {
+    expect(render('notes=C,Cb')).toContain('−114¢, so the top note is a little lower');
   });
 });
