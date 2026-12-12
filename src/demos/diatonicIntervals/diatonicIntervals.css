@@ -89,3 +89,87 @@
   dominant-baseline: central;
   font-variant-numeric: tabular-nums;
 }
+
+/*
+ * The two-way dial (see IntervalDial.tsx): note 2's letters across the top, note 1's down
+ * the left, and the intervals between them in the body, the current pair ringed in the middle.
+ */
+.interval-dial {
+  display: grid;
+  grid-template-columns: auto repeat(3, 64px);
+  grid-auto-rows: 48px;
+  gap: 4px;
+  justify-content: center;
+  align-items: stretch;
+  margin: 18px auto 0;
+}
+
+.interval-dial-corner {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2px 8px 2px 0;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.interval-dial-axis-name.is-note2 {
+  color: var(--note2-color);
+  text-align: right;
+}
+
+.interval-dial-axis-name.is-note1 {
+  color: var(--note1-color);
+}
+
+.demo .interval-dial button {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font-variant-numeric: tabular-nums;
+}
+
+.demo .interval-dial button.interval-dial-axis {
+  font-size: 18px;
+  font-weight: 700;
+  opacity: 0.55;
+}
+
+.demo .interval-dial button.interval-dial-axis.is-note1 {
+  color: var(--note1-color);
+}
+
+.demo .interval-dial button.interval-dial-axis.is-note2 {
+  color: var(--note2-color);
+}
+
+.demo .interval-dial button.interval-dial-axis.is-current {
+  opacity: 1;
+  font-size: 22px;
+}
+
+.demo .interval-dial button.interval-dial-cell {
+  background: var(--demo-panel);
+  color: var(--demo-muted);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.demo .interval-dial button.interval-dial-cell.is-current {
+  outline: 2px solid var(--demo-text);
+  outline-offset: -2px;
+  background: var(--demo-surface);
+  color: var(--demo-text);
+  font-size: 20px;
+}
+
+@media (hover: hover) {
+  .demo .interval-dial button:hover:not(.is-current) {
+    background: var(--demo-border);
+    opacity: 1;
+  }
+}

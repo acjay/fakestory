@@ -792,10 +792,17 @@ export const DEMOS: Record<string, DemoEntry> = {
         values: 'two letters, e.g. C,E',
         description: 'The two natural notes to start with. Default C,E.',
       },
+      {
+        name: 'picker',
+        values: 'dial',
+        description:
+          'Pick both notes on one two-way dial, a 3×3 window onto the table of intervals (note 1 down the side, note 2 across the top), instead of two rows of letters.',
+      },
     ],
     variants: [
       { name: 'A perfect fifth', released: '2026-12-11', query: 'notes=C,G' },
       { name: 'Past the top of the circle: E up to A', released: '2026-12-11', query: 'notes=E,A' },
+      { name: 'With a two-way dial', released: '2026-12-12', query: 'picker=dial' },
     ],
     Component: DiatonicIntervalsDemo,
   },

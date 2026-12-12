@@ -59,4 +59,23 @@ describe('the diatonic interval names demo', () => {
     expect(html.match(/class="diatonic-intervals-hop"/g)).toHaveLength(7);
     expect(html).not.toContain('♯');
   });
+
+  it('offers a two-way dial: note 1 down the side, note 2 across the top, intervals in the body', () => {
+    const html = render('notes=C,E&picker=dial');
+    expect(html).not.toContain('interval-names-pickers');
+    // Rows B, C, D for note 1; columns D, E, F for note 2; the middle is C up to E.
+    expect(html).toContain('aria-label="Make note 1 B"');
+    expect(html).toContain('aria-label="Make note 1 D"');
+    expect(html).toContain('aria-label="Make note 2 D"');
+    expect(html).toContain('aria-label="Make note 2 F"');
+    expect(html).toMatch(/aria-label="C up to E: M3" aria-current="true">M3</);
+    expect(html).toContain('aria-label="B up to F: d5"');
+    expect(html).toContain('aria-label="D up to D: P1"');
+  });
+
+  it('wraps the dial round from G to A', () => {
+    const html = render('notes=A,G&picker=dial');
+    expect(html).toContain('aria-label="Make note 1 G"');
+    expect(html).toContain('aria-label="Make note 2 A"');
+  });
 });
