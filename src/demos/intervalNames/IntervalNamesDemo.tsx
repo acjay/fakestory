@@ -30,6 +30,9 @@ import '../demo.css';
 import '../diatonicNames/diatonicNames.css';
 import './intervalNames.css';
 
+/** What the two notes are called: the interval goes from the bottom one up to the top one. */
+const NOTE_NAMES = ['Bottom note', 'Top note'];
+
 /** Each note's color: its picker's edge, and its ring on the circle. */
 const COLORS = ['#e8590c', '#1c7ed6'];
 
@@ -83,7 +86,7 @@ export function IntervalNamesDemo({ params, title }: { params: URLSearchParams; 
         {chosen.map((note, index) => (
           <NotePicker
             key={index}
-            label={`Note ${index + 1}`}
+            label={NOTE_NAMES[index]}
             color={COLORS[index]}
             note={note}
             onChange={(next) => choose(index, next)}
@@ -97,7 +100,7 @@ export function IntervalNamesDemo({ params, title }: { params: URLSearchParams; 
         </output>
         <span className="interval-names-size">
           {cents < 0 ? '−' : '+'}
-          {Math.abs(cents)}¢{cents < 0 ? ', so the second note is a little lower' : ''}
+          {Math.abs(cents)}¢{cents < 0 ? ', so the top note is a little lower' : ''}
         </span>
         <button type="button" onClick={playInterval}>
           ▶ Play the interval
@@ -120,7 +123,7 @@ export function IntervalNamesDemo({ params, title }: { params: URLSearchParams; 
           playingId={playing?.id}
           playingIds={playing?.ids}
           onActivate={playNote}
-          label={`Octave circle with the natural notes, ${spell(chosen[0])} ringed as note 1 and ${spell(chosen[1])} as note 2, a ${interval.name} apart.`}
+          label={`Octave circle with the natural notes, ${spell(chosen[0])} ringed as the bottom note and ${spell(chosen[1])} as the top note, a ${interval.name} apart.`}
         />
       </div>
     </div>
