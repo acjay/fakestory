@@ -30,8 +30,15 @@ const NOTE_NAMES = ['Bottom note', 'Top note'];
 /** Each note's color: its picker's edge, and its ring on the circle. */
 const COLORS = ['#e8590c', '#1c7ed6'];
 
-/** The time between the notes when the interval plays, then together. */
-const NOTE_MS = 700;
+/**
+ * How the interval plays: the bottom note held (and the next note following straight on), each
+ * natural note between short and detached, the top note held, a breath, then both together.
+ */
+const HELD_MS = 700;
+const SHORT_MS = 110;
+const SHORT_STEP_MS = 220;
+const TOP_MS = 1000;
+const PAUSE_MS = 250;
 
 // The circle's geometry, matching the shared octave circle's.
 const CENTER = 200;
@@ -78,16 +85,39 @@ export function DiatonicIntervalsDemo({ params, title }: { params: URLSearchPara
     void play(frequencyOf(note.cents), { id: note.id, text: `Playing ${letterName(note.fifths)}` });
   }
 
-  /** The first note, the second the interval above it, then both together. */
+  /**
+   * The bottom note held, the natural notes on the way up short and detached,
+   * the top note held, then both together: a walk up the span, then the interval.
+   */
   function playInterval() {
     sequence.clear();
     const low = frequencyOf(first.cents);
+    const frequencyAt = (place: Place) => low * 2 ** ((place.cents - diatonic[0].cents) / 1200);
     const high = low * 2 ** (interval.cents / 1200);
-    const text = `Playing ${letters[0]} and ${letters[1]}`;
+    const text = `Playing ${letters[0]} up to ${letters[1]}`;
+    const middle = diatonic.slice(1, -1);
+    const topAt = HELD_MS + middle.length * SHORT_STEP_MS;
 
-    sequence.at(0, () => void play(low, { id: first.id, text }));
-    sequence.at(NOTE_MS, () => void play(high, { id: second.id, text }));
-    sequence.at(2 * NOTE_MS, () => void play([low, high], { id: 'both', ids: [first.id, second.id], text }));
+    sequence.at(0, () => void play(low, { id: first.id, text }, { articulation: 'sustain', duration: HELD_MS / 1000 }));
+    middle.forEach((place, index) =>
+      sequence.at(
+        HELD_MS + index * SHORT_STEP_MS,
+        () =>
+          void play(
+            frequencyAt(place),
+            { id: place.note.id, text },
+            { articulation: 'sustain', duration: SHORT_MS / 1000 },
+          ),
+      ),
+    );
+    sequence.at(
+      topAt,
+      () => void play(high, { id: second.id, text }, { articulation: 'sustain', duration: TOP_MS / 1000 }),
+    );
+    sequence.at(
+      topAt + TOP_MS + PAUSE_MS,
+      () => void play([low, high], { id: 'both', ids: [first.id, second.id], text }),
+    );
   }
 
   const playingIds = playing?.ids ?? (playing?.id ? [playing.id] : []);
