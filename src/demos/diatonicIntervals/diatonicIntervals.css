@@ -111,7 +111,29 @@
   gap: 2px var(--gap);
   justify-content: center;
   align-items: center;
+  width: max-content;
   margin: 18px auto 0;
+}
+
+/* With an axis expanded to all seven letters, the dial may be wider than a phone: it scrolls in its own box. */
+.interval-dial-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+@media (max-width: 520px) {
+  .interval-dial {
+    --cell-width: 44px;
+  }
+
+  .demo .interval-dial .interval-dial-cell:not(.is-current) {
+    font-size: 13px;
+  }
+
+  .interval-dial-cell.is-current {
+    width: 46px;
+    font-size: 17px;
+  }
 }
 
 /* The axes' captions: "Top note" along the top dial, "Bottom note" up the side of the left one. */
@@ -153,6 +175,39 @@
   transform: rotate(45deg);
 }
 
+/*
+ * Each axis with its expand toggle just past its end: to the right of the top one, below
+ * the left one. Both start where the body does, so their letters keep lining up with it.
+ */
+.interval-dial-axis-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.interval-dial-axis-wrap.is-note2 {
+  grid-area: top;
+  justify-self: start;
+}
+
+.interval-dial-axis-wrap.is-note1 {
+  grid-area: left;
+  flex-direction: column;
+  align-self: start;
+}
+
+.demo .interval-dial button.interval-dial-expand {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--demo-border);
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--demo-border) 40%, var(--demo-text));
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+}
+
 /* An axis: a rounded track, like the step dial's. */
 .interval-dial-axis {
   display: grid;
@@ -164,22 +219,22 @@
 }
 
 .interval-dial-axis.is-note2 {
-  grid-area: top;
-  grid-template-columns: var(--arrow) repeat(3, var(--cell-width)) var(--arrow);
+  grid-template-columns: var(--arrow) repeat(var(--columns), var(--cell-width)) var(--arrow);
   --axis-color: var(--note2-color);
 }
 
 .interval-dial-axis.is-note1 {
-  grid-area: left;
-  grid-template-rows: var(--arrow) repeat(3, var(--cell-height)) var(--arrow);
+  grid-template-rows: var(--arrow) repeat(var(--rows), var(--cell-height)) var(--arrow);
   --axis-color: var(--note1-color);
 }
 
 .interval-dial-body {
   grid-area: body;
   display: grid;
-  grid-template-columns: repeat(3, var(--cell-width));
-  grid-template-rows: repeat(3, var(--cell-height));
+  grid-template-columns: repeat(var(--columns), var(--cell-width));
+  grid-template-rows: repeat(var(--rows), var(--cell-height));
+  justify-self: start;
+  align-self: start;
   place-items: center;
   /* Room matching the tracks' arrows and padding, so their letters line up with the rows and columns. */
   padding: calc(var(--arrow) + 4px);
