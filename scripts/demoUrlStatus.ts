@@ -39,7 +39,9 @@ export type FoundDemoUrl = DemoUrl & { link: string | null };
 /** The comment: its first line, then the broken addresses, then the ones that only need updating in Notion. */
 export function commentMarkdown(lead: string, found: FoundDemoUrl[]): string {
   const item = (each: FoundDemoUrl) =>
-    `- ${each.link ? `[\`${each.where}\`](${each.link})` : `\`${each.where}\``}: ${explainDemoUrl(each)}` +
+    // The address as plain text, and the link to its block in Notion said outright: on the
+    // address, it looked like a link to the demo.
+    `- \`${each.where}\`${each.link ? ` (**[open its block in Notion](${each.link})**)` : ''}: ${explainDemoUrl(each)}` +
     (each.kind === 'stale' ? `:\n  \`${each.siteUrl}\`` : '.');
 
   const broken = found.filter(isBroken);
