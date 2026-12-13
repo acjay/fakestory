@@ -6,6 +6,8 @@ import { GlossaryTerm, useTermFinder, WithoutTerms } from './glossary';
 import { safeHref } from './links';
 import { MathExpression } from './MathExpression';
 import { withAccidentals } from './music/accidentals';
+import { splitPitchDistances } from './music/pitchDistances';
+import { PitchDistance } from './PitchDistance';
 import { noteFromLatex, noteToLatex, ratioNoteFromLatex, splitNotes } from './music/noteMath';
 import { NoteMention } from './NoteMention';
 import { withGreekLetterTitles } from './greekLetters';
@@ -97,22 +99,30 @@ function RichTextRun({ run }: { run: RichText }) {
     // A number that follows the reader's base tone.
     content = <DynamicNumber text={run.plain_text} expression={run.dynamic} />;
   } else if (canPlay && !run.annotations?.code) {
-    // Glossary terms open their definitions. Around them, plain-text notes ("α1")
-    // become KaTeX, like the ones written that way, and playable; other Greek
-    // letters get their names as tooltips, and sharps and flats their symbols.
-    content = findTerms(run.plain_text).map((part, index) =>
-      typeof part === 'string' ? (
-        <Fragment key={index}>{withNotes(part)}</Fragment>
-      ) : (
-        <GlossaryTerm key={index} termId={part.termId}>
-          {withGreekLetterTitles(withAccidentals(part.text))}
-        </GlossaryTerm>
+    // Pitch distances ("702 cents") read in the reader's units, unless the author marked the
+    // words otherwise. Glossary terms open their definitions. Around them, plain-text notes
+    // ("α1") become KaTeX, like the ones written that way, and playable; other Greek letters
+    // get their names as tooltips, and sharps and flats their symbols.
+    content = withPitchDistances(run, (text) =>
+      findTerms(text).map((part, index) =>
+        typeof part === 'string' ? (
+          <Fragment key={index}>{withNotes(part)}</Fragment>
+        ) : (
+          <GlossaryTerm key={index} termId={part.termId}>
+            {withGreekLetterTitles(withAccidentals(part.text))}
+          </GlossaryTerm>
+        ),
       ),
     );
   } else if (!run.annotations?.code) {
-    content = withGreekLetterTitles(withAccidentals(run.plain_text));
+    content = withPitchDistances(run, (text) => withGreekLetterTitles(withAccidentals(text)));
   } else {
     content = run.plain_text;
+  }
+
+  // Words for only one choice of pitch units are hidden from readers using the other.
+  if (run.units === 'cents only' || run.units === 'octaves only') {
+    content = <span className={`pitch-units-${run.units.replace(' ', '-')}`}>{content}</span>;
   }
 
   // Wrap in formatting tags, innermost first.
@@ -131,6 +141,25 @@ function RichTextRun({ run }: { run: RichText }) {
   }
 
   return content;
+}
+
+/**
+ * A run's text with its pitch distances ("702 cents") in the reader's units
+ * (see PitchDistance.tsx), and the rest as `render` makes it. Text the author
+ * marked with a "Units:" comment is left as written.
+ */
+function withPitchDistances(run: RichText, render: (text: string) => ReactNode): ReactNode {
+  if (run.units) {
+    return render(run.plain_text);
+  }
+
+  return splitPitchDistances(run.plain_text).map((part, index) =>
+    typeof part === 'string' ? (
+      <Fragment key={index}>{render(part)}</Fragment>
+    ) : (
+      <PitchDistance key={index} inCents={part.inCents} inOctaves={part.inOctaves} />
+    ),
+  );
 }
 
 /** Text with its notes ("α1") as playable KaTeX, and the rest with Greek letters' names and accidentals. */

@@ -21,7 +21,7 @@ import {
   statisticsTable,
 } from './model';
 import { ScaleGeneratorDemo } from './ScaleGeneratorDemo';
-import { tunesFromParams, tuneNote, tuneNoteInScale } from './tunes';
+import { tunesFromParams, tuneNote, tuneNoteInMode, tuneNoteInScale } from './tunes';
 
 describe('scale generator model', () => {
   it('starts at 12 notes, or the size in the embed URL', () => {
@@ -97,11 +97,11 @@ describe('scale generator demo', () => {
     const html = render('size=3');
 
     expect(html.match(/class="octave-circle-note"/g)).toHaveLength(3);
-    expect(html).toContain('role="button" tabindex="0" aria-label="γ, 204 cents"');
+    expect(html).toContain('role="button" tabindex="0" aria-label="γ, 0.170 octaves"');
   });
 
   it('labels the gaps while there is room, and hides them when crowded', () => {
-    expect(render('size=5')).toContain('+294¢');
+    expect(render('size=5')).toContain('+0.245 oct');
     expect(render('size=30')).not.toContain('octave-circle-gap');
   });
 
@@ -263,6 +263,31 @@ describe('scale generator tunes', () => {
     expect([...letters].sort()).toEqual(['α', 'β', 'ε']);
   });
 
+  it('moves a tune into a mode: same degree, the mode’s gaps', () => {
+    const pentatonic = [...circleNotes(5)].sort((a, b) => a.cents - b.cents);
+    const fromEpsilon = scaleFrom(
+      pentatonic,
+      pentatonic.findIndex((note) => note.label === 'ε'),
+    );
+    const cents = (name: string, options = {}) =>
+      Math.round(tuneNoteInMode(name, pentatonic, fromEpsilon, options)!.cents);
+
+    // From α, a tune plays as written.
+    const fromAlpha = scaleFrom(pentatonic, 0);
+    expect(Math.round(tuneNoteInMode('β1', pentatonic, fromAlpha)!.cents)).toBe(702);
+
+    // From ε, α's degrees land on ε, β, δ, α and γ: 0, 294, 498, 792 and 996 cents above ε.
+    expect(tuneNoteInMode('α1', pentatonic, fromEpsilon)).toMatchObject({ note: { label: 'ε' }, cents: 0 });
+    expect(tuneNoteInMode('γ1', pentatonic, fromEpsilon)!.note.label).toBe('β');
+    expect(cents('γ1')).toBe(294);
+    expect(cents('ε1')).toBe(498);
+    expect(cents('β1')).toBe(792);
+    expect(cents('δ1')).toBe(996);
+    expect(cents('α2')).toBe(1200);
+    expect(cents('α2', { transposedFrom: 408 })).toBe(1608);
+    expect(tuneNoteInMode('ζ1', pentatonic, fromEpsilon)).toBeNull();
+  });
+
   it('offers a button for each tune in the URL', () => {
     const html = renderToStaticMarkup(
       <ScaleGeneratorDemo
@@ -396,7 +421,7 @@ describe('the diatonic scale from any chromatic note', () => {
     expect(html).toContain('Diatonic scale starting note');
     expect(html).not.toContain('Chromatic base note');
     expect(html).toContain('<th scope="col">Gap from start</th>');
-    expect(html).toContain('<td class="scale-gap">1200</td>'); // the octave above the start, as in Pythagorean tuning
+    expect(html).toContain('<td class="scale-gap">1</td>'); // the octave above the start, as in Pythagorean tuning
     expect(html).toContain('<th scope="col">Gap from previous</th>');
     expect(html).not.toContain('scale-offset is-off'); // from α, nothing differs
   });
@@ -410,12 +435,12 @@ describe('the diatonic scale from any chromatic note', () => {
         />,
       );
 
-      expect(html).toContain('title="The 4th note is now 23 cents lower than in Pythagorean tuning"');
+      expect(html).toContain('title="The 4th note is now 0.019 octaves lower than in Pythagorean tuning"');
       expect(html).toContain(
-        'title="The gap between the 3rd and 4th note is now 23 cents narrower than in Pythagorean tuning"',
+        'title="The gap between the 3rd and 4th note is now 0.019 octaves narrower than in Pythagorean tuning"',
       );
       expect(html).toContain(
-        'title="The gap between the 4th and 5th note is now 23 cents wider than in Pythagorean tuning"',
+        'title="The gap between the 4th and 5th note is now 0.019 octaves wider than in Pythagorean tuning"',
       );
     }
   });

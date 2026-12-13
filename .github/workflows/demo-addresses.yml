@@ -1,0 +1,28 @@
+# Passes the "Demo addresses" status on every pull request that isn't a
+# content update. The status is required to merge into main, and only the
+# content pull request's has anything to check: scripts/demoUrlStatus.ts
+# sets that one, from the import (see .github/workflows/republish.yml).
+#
+# The content pull request's pushes come from the workflow's own token,
+# which never starts workflows, so this doesn't run for it; the condition
+# below is a second guard.
+name: Demo addresses
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  statuses: write
+
+jobs:
+  pass:
+    if: github.head_ref != 'content/notion'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pass "Demo addresses"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/statuses/${{ github.event.pull_request.head.sha }}" \
+            -f state=success -f context='Demo addresses' -f description='Not a content update: no demo addresses to check'

@@ -24,6 +24,21 @@ describe('dynamic number expressions', () => {
     expect(expressionRatio('base tone − perfect fourth')).toBe(0.75);
   });
 
+  it('name intervals in a tuning: Pythagorean, just or 12-TET', () => {
+    expect(expressionRatio('base tone + Pythagorean major second')).toBeCloseTo(9 / 8, 12);
+    expect(expressionRatio('base tone + Pythagorean major third')).toBeCloseTo(81 / 64, 12);
+    expect(expressionRatio('base tone + Pythagorean minor third')).toBeCloseTo(32 / 27, 12);
+    expect(expressionRatio('base tone + Pythagorean minor seventh')).toBeCloseTo(16 / 9, 12);
+    expect(expressionRatio('base tone + Pythagorean augmented fourth')).toBeCloseTo(729 / 512, 12);
+    expect(expressionRatio('base tone + just major third')).toBe(5 / 4);
+    expect(expressionRatio('base tone + pure minor third')).toBe(6 / 5);
+    expect(expressionRatio('base tone + just minor seventh')).toBe(9 / 5);
+    expect(expressionRatio('base tone + 12tet major third')).toBeCloseTo(2 ** (4 / 12), 12);
+    expect(expressionRatio('base tone + 12-TET perfect fifth')).toBeCloseTo(2 ** (7 / 12), 12);
+    expect(expressionRatio('base tone - 12-tet perfect fifth')).toBeCloseTo(2 ** (-7 / 12), 12);
+    expect(expressionRatio('base tone + octave + 2 just major thirds')).toBeCloseTo(2 * (5 / 4) ** 2, 12);
+  });
+
   it('reject anything else', () => {
     expect(expressionRatio('base tone + major third')).toBeNull();
     expect(expressionRatio('octave')).toBeNull();
@@ -44,6 +59,13 @@ describe('dynamic number expressions', () => {
     );
     expect(dynamicProblem('Hz', 'base tone')).toBe('the marked text has no number.');
     expect(dynamicProblem('200Hz', 'base tone + tritone')).toMatch(/isn't an expression we understand/);
+    expect(dynamicProblem('225Hz', 'base tone + Pythagorean major second')).toBeNull();
+    expect(dynamicProblem('250Hz', 'base tone + just major third')).toBeNull();
+    expect(dynamicProblem('252Hz', 'base tone + 12tet major third')).toBeNull(); // 251.98, to one decimal 252
+    expect(dynamicProblem('250Hz', 'base tone + major third')).toBe(
+      '"major third" in "base tone + major third" needs a tuning: ' +
+        'e.g. "Pythagorean major third", "just major third" or "12tet major third".',
+    );
   });
 });
 
