@@ -131,7 +131,7 @@ export function IntervalNamesDemo({ params, title }: { params: URLSearchParams; 
   );
 }
 
-/** One note's picker: its letter, and a stepper for its sharps or flats, edged in the note's color. */
+/** One note's picker: a dial for its letter, and one for its sharps or flats, edged in the note's color. */
 function NotePicker({
   label,
   color,
@@ -149,18 +149,7 @@ function NotePicker({
         {label}: <strong>{spell(note)}</strong>
       </legend>
 
-      <div className="demo-segmented demo-segmented-compact" role="group" aria-label={`${label} letter`}>
-        {LETTERS.map((letter) => (
-          <button
-            key={letter}
-            type="button"
-            aria-pressed={note.letter === letter}
-            onClick={() => onChange({ ...note, letter })}
-          >
-            {letter}
-          </button>
-        ))}
-      </div>
+      <LetterDial label={`${label} letter`} letter={note.letter} onChange={(letter) => onChange({ ...note, letter })} />
 
       <AccidentalDial
         label={`${label} sharps and flats`}
@@ -168,6 +157,45 @@ function NotePicker({
         onChange={(accidentals) => onChange({ ...note, accidentals })}
       />
     </fieldset>
+  );
+}
+
+/**
+ * A dial through the letters, like the sharps-and-flats dial below it: the
+ * note's letter in the middle, and the letters either side, wrapping from G
+ * round to A.
+ */
+function LetterDial({
+  label,
+  letter,
+  onChange,
+}: {
+  label: string;
+  letter: string;
+  onChange: (letter: string) => void;
+}) {
+  const shifted = (by: number) => LETTERS[(LETTERS.indexOf(letter) + by + LETTERS.length) % LETTERS.length];
+  const side = (direction: -1 | 1) => (
+    <button
+      type="button"
+      className="step-dial-shift"
+      aria-label={`Make it ${shifted(direction)}`}
+      onClick={() => onChange(shifted(direction))}
+    >
+      {direction < 0 && <span aria-hidden="true">←</span>}
+      <span className="letter-dial-neighbor">{shifted(direction)}</span>
+      {direction > 0 && <span aria-hidden="true">→</span>}
+    </button>
+  );
+
+  return (
+    <div className="step-dial accidental-dial letter-dial" role="group" aria-label={label}>
+      {side(-1)}
+      <output className="accidental-dial-current" aria-live="polite">
+        {letter}
+      </output>
+      {side(1)}
+    </div>
   );
 }
 
