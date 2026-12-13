@@ -36,8 +36,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-width: 84px;
+  gap: 2px;
+  min-width: 60px;
 }
 
 /* A sign with its count: the sign large, the count small before it (2×♯). */
@@ -94,7 +94,7 @@
 
 /* The letter dial: the same, with letters either side, which need less room than "3×♯". */
 .demo .letter-dial button.step-dial-shift {
-  min-width: 64px;
+  min-width: 48px;
 }
 
 .letter-dial-neighbor {

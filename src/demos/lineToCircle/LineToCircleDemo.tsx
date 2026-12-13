@@ -34,6 +34,7 @@ import {
 import '../demo.css';
 import '../pitchHelix/pitchHelix.css';
 import './lineToCircle.css';
+import { Chevron } from '../Chevron';
 
 /** How long a change of shape takes, from one step to the next. */
 const STEP_MS = 1600;
@@ -153,7 +154,7 @@ export function LineToCircleDemo({ params, title }: { params: URLSearchParams; t
             aria-label={below ? `Down to ${below.label}` : 'Lowest note'}
             onClick={() => choose(below)}
           >
-            <span aria-hidden="true">↓</span>
+            <Chevron direction="down" />
             {below && <NoteDot note={below} />}
           </button>
           <output className="pitch-helix-front" aria-live="polite">
@@ -167,7 +168,7 @@ export function LineToCircleDemo({ params, title }: { params: URLSearchParams; t
             onClick={() => choose(above)}
           >
             {above && <NoteDot note={above} />}
-            <span aria-hidden="true">↑</span>
+            <Chevron direction="up" />
           </button>
         </div>
       </div>

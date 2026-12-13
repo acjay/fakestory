@@ -21,6 +21,7 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 
 import { prefersReducedMotion } from '../../motion';
+import { Chevron } from '../Chevron';
 import { intervalBetween, LETTERS } from '../intervalNames/model';
 
 /** The letter `by` places from this one, wrapping round. */
@@ -142,7 +143,7 @@ export function IntervalDial({
     const letter = note === 1 ? first : second;
     const which = note === 1 ? 'bottom' : 'top';
     const shift = (by: number) => (note === 1 ? move(by, 0) : move(0, by));
-    const [back, on] = note === 1 ? ['↑', '↓'] : ['←', '→'];
+    const [back, on] = note === 1 ? (['up', 'down'] as const) : (['left', 'right'] as const);
     const isExpanded = expanded[note];
     return (
       <div className={`interval-dial-axis-wrap is-note${note}`}>
@@ -157,7 +158,7 @@ export function IntervalDial({
             aria-label={`Make the ${which} note ${shifted(letter, -1)}`}
             onClick={() => shift(-1)}
           >
-            {back}
+            <Chevron direction={back} />
           </button>
           {/* The letters in view, through a window: the ring over the current one, the strip sliding under it. */}
           <div className="interval-dial-window">
@@ -200,7 +201,7 @@ export function IntervalDial({
             aria-label={`Make the ${which} note ${shifted(letter, 1)}`}
             onClick={() => shift(1)}
           >
-            {on}
+            <Chevron direction={on} />
           </button>
         </div>
         <button
