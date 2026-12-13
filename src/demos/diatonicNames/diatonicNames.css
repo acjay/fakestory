@@ -1,23 +1,6 @@
-/* The diatonic names demo (see DiatonicNamesDemo.tsx). */
+/* The diatonic names demo (see DiatonicNamesDemo.tsx); the sharps demos use it too. */
 
 .diatonic-names-circle {
   max-width: 420px;
   margin: 0 auto;
-}
-
-/* The hypothetical names fade in as they appear. */
-.diatonic-names-demo .octave-circle-name {
-  animation: diatonic-names-appear 400ms ease-out;
-}
-
-@keyframes diatonic-names-appear {
-  from {
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .diatonic-names-demo .octave-circle-name {
-    animation: none;
-  }
 }

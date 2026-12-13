@@ -7,16 +7,12 @@
 
 import { useState } from 'react';
 
-import { ratioToCents } from '../../music/pitch';
-import { PERFECT_FIFTH } from '../../music/pitchClasses';
-import { prefersReducedMotion } from '../../motion';
 import { DemoError } from '../DemoError';
 import { DemoHeader } from '../DemoHeader';
 import { StepControls } from '../StepControls';
 import { useEased } from '../useEased';
+import { useGrowingFifths } from '../useGrowingFifths';
 import { useNotePlayer } from '../useNotePlayer';
-import { useSlide } from '../useSlide';
-import { useTimers } from '../useTimers';
 import { OctaveCircle, type CircleNote } from '../views/OctaveCircle';
 import {
   captionsFromParams,
@@ -33,9 +29,6 @@ import {
 import '../demo.css';
 import './diatonicNames.css';
 
-/** A perfect fifth, about 702 cents: how far each new note slides. */
-const FIFTH_CENTS = ratioToCents(PERFECT_FIFTH);
-
 /** How long each new note takes to slide a fifth: quicker than in the scale generator, as it's familiar by now. */
 const SLIDE_MS = 450;
 
@@ -48,13 +41,8 @@ export function DiatonicNamesDemo({ params, title }: { params: URLSearchParams; 
 
   const [step, setStep] = useState(0);
 
-  // How many notes are on the circle, and while they're being added, which
-  // addition it is (restarting the slide) and whether it's still going.
-  const [grown, setGrown] = useState(1);
-  const [growth, setGrowth] = useState(0);
-  const [isGrowing, setIsGrowing] = useState(false);
-  const progress = useSlide(growth, growth > 0, SLIDE_MS);
-  const landings = useTimers();
+  // The six notes after α, sliding in a fifth at a time (see useGrowingFifths).
+  const growing = useGrowingFifths({ notes: NOTES, startCount: 1, slideMs: SLIDE_MS, onLand: playNote });
 
   // How far the letters have floated, from the hypothetical scheme (0) to the real one (1).
   const floated = useEased(step === REAL_STEP ? 1 : 0, FLOAT_MS);
@@ -65,52 +53,17 @@ export function DiatonicNamesDemo({ params, title }: { params: URLSearchParams; 
 
   /**
    * Into the second step from the first, the six notes slide in one after
-   * another, a fifth each, each sounding as it lands; α sounds at once, from
-   * the click, so browsers allow the sound. Any other way, the notes are
-   * simply there.
+   * another, each sounding as it lands, after α sounds. Any other way, the
+   * notes are simply there.
    */
   function goToStep(next: number) {
-    landings.clear();
     setStep(next);
-
-    if (next === GROW_STEP && step < GROW_STEP && !prefersReducedMotion()) {
-      setGrown(2);
-      setGrowth((count) => count + 1);
-      setIsGrowing(true);
-      playNote(NOTES[0]);
-
-      for (let added = 2; added <= NOTES.length; added++) {
-        landings.at((added - 1) * SLIDE_MS, () => {
-          playNote(NOTES[added - 1]);
-          if (added < NOTES.length) {
-            setGrown(added + 1);
-            setGrowth((count) => count + 1);
-          } else {
-            setIsGrowing(false);
-          }
-        });
-      }
-      return;
+    if (next === GROW_STEP && step < GROW_STEP) {
+      growing.grow(1, NOTES.length);
+    } else {
+      growing.show(next === 0 ? 1 : NOTES.length);
     }
-
-    setIsGrowing(false);
-    setGrown(next === 0 ? 1 : NOTES.length);
   }
-
-  // The newest note, sliding a fifth clockwise from the one before, with an
-  // arc behind it counting up to +702¢.
-  const newest = isGrowing ? NOTES[grown - 1] : null;
-  const previous = newest ? NOTES[grown - 2] : null;
-  const sliding = newest !== null && progress < 1;
-  const slidCents = previous ? previous.cents + FIFTH_CENTS * progress : 0;
-
-  const notes = NOTES.slice(0, grown).map((note) =>
-    sliding && note === newest ? { ...note, cents: slidCents } : note,
-  );
-  const move =
-    previous && newest
-      ? { from: previous.cents, to: slidCents, label: `+${Math.round(FIFTH_CENTS * progress)}¢` }
-      : null;
 
   // The letters, from the third step on, wherever they've floated to.
   const names =
@@ -128,13 +81,13 @@ export function DiatonicNamesDemo({ params, title }: { params: URLSearchParams; 
 
       <div className="diatonic-names-circle">
         <OctaveCircle
-          notes={notes}
+          notes={growing.shown}
           showGaps={false}
-          movingId={sliding ? newest?.id : null}
-          move={move}
+          movingId={growing.movingId}
+          move={growing.move}
           extents={[NOTES]}
           names={names}
-          hasNames
+          nameRows={1}
           playingId={playing?.id}
           onActivate={playNote}
           label={labelFor(step)}

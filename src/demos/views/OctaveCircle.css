@@ -103,4 +103,18 @@
   text-anchor: middle;
   dominant-baseline: central;
   pointer-events: none;
+  /* Fading in as it appears, e.g. as its note lands. */
+  animation: octave-circle-name-appear 400ms ease-out;
+}
+
+@keyframes octave-circle-name-appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .octave-circle-name {
+    animation: none;
+  }
 }
