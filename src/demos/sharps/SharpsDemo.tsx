@@ -1,5 +1,5 @@
 /**
- * Adding the sharps (see model.ts): the notes
+ * Adding the sharps, and the sharps beyond 12 notes (see model.ts): the notes
  * on the octave circle with their letter names outside it. Each step adds
  * notes a fifth at a time, as in the scale generator, each named as it
  * lands. Stepping back simply takes them away.
@@ -13,7 +13,7 @@ import { StepControls } from '../StepControls';
 import { FIFTH_CENTS, useGrowingFifths } from '../useGrowingFifths';
 import { useNotePlayer } from '../useNotePlayer';
 import { OctaveCircle, type CircleNote } from '../views/OctaveCircle';
-import { ADDING_SHARPS, captionsFromParams, NOTES, sharpName, type SharpsPlan } from './model';
+import { ADDING_SHARPS, captionsFromParams, NOTES, sharpName, SHARPS_BEYOND_12, type SharpsPlan } from './model';
 
 import '../demo.css';
 import '../diatonicNames/diatonicNames.css';
@@ -24,6 +24,10 @@ const QUICK_SLIDE_MS = 450;
 
 export function AddingSharpsDemo(props: { params: URLSearchParams; title: string }) {
   return <SharpsDemo {...props} plan={ADDING_SHARPS} />;
+}
+
+export function SharpsBeyond12Demo(props: { params: URLSearchParams; title: string }) {
+  return <SharpsDemo {...props} plan={SHARPS_BEYOND_12} />;
 }
 
 function SharpsDemo({ params, title, plan }: { params: URLSearchParams; title: string; plan: SharpsPlan }) {

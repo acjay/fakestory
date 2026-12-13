@@ -1,8 +1,8 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import { AddingSharpsDemo } from './SharpsDemo';
-import { ADDING_SHARPS, captionsFromParams, NOTES, sharpName } from './model';
+import { AddingSharpsDemo, SharpsBeyond12Demo } from './SharpsDemo';
+import { ADDING_SHARPS, captionsFromParams, NOTES, sharpName, SHARPS_BEYOND_12 } from './model';
 
 const named = (from: number, to: number) =>
   NOTES.slice(from, to).map((note, i) => `${note.label} ${sharpName(from + i)}`);
@@ -17,13 +17,22 @@ describe('naming the sharps', () => {
     expect(NOTES[7].cents).toBeCloseTo(113.7, 1);
   });
 
-  it('adds a sharp each time round the letters', () => {
-    expect([12, 13, 14, 21].map(sharpName)).toEqual(['E♯', 'B♯', 'F𝄪', 'F♯𝄪']);
+  it('goes on to E♯ and B♯, then the double sharps from F𝄪, then F♯𝄪', () => {
+    expect(named(12, 15).map((each) => each.split(' ')[1])).toEqual(['E♯', 'B♯', 'F𝄪']);
+    expect(named(15, 21).map((each) => each.split(' ')[1])).toEqual(['C𝄪', 'G𝄪', 'D𝄪', 'A𝄪', 'E𝄪', 'B𝄪']);
+    expect(sharpName(21)).toBe('F♯𝄪');
   });
 
-  it('steps from 7 notes to 8, then 12, with a caption each', () => {
+  it('puts E♯ a comma (about 24 cents) above F', () => {
+    expect(NOTES[12].cents - NOTES[0].cents).toBeCloseTo(23.5, 1);
+  });
+
+  it('steps through the counts each demo asks for, with a caption each', () => {
     expect(ADDING_SHARPS.counts).toEqual([7, 8, 12]);
-    expect(ADDING_SHARPS.captions).toHaveLength(3);
+    expect(SHARPS_BEYOND_12.counts).toEqual([12, 14, 15, 21, 22]);
+    for (const plan of [ADDING_SHARPS, SHARPS_BEYOND_12]) {
+      expect(plan.captions).toHaveLength(plan.counts.length);
+    }
     expect(captionsFromParams(new URLSearchParams('captions=|Second'), ADDING_SHARPS)).toEqual([
       ADDING_SHARPS.captions[0],
       'Second',
@@ -31,9 +40,13 @@ describe('naming the sharps', () => {
     ]);
   });
 
-  it('starts with the seven notes, all named', () => {
+  it('starts with each demo’s first notes, all named', () => {
     const adding = renderToStaticMarkup(<AddingSharpsDemo params={new URLSearchParams()} title="Test" />);
     expect(adding.match(/class="octave-circle-note"/g)).toHaveLength(7);
     expect(adding.match(/class="octave-circle-name"/g)).toHaveLength(7);
+
+    const beyond = renderToStaticMarkup(<SharpsBeyond12Demo params={new URLSearchParams()} title="Test" />);
+    expect(beyond.match(/class="octave-circle-note"/g)).toHaveLength(12);
+    expect(beyond).toContain('μ is A♯');
   });
 });
