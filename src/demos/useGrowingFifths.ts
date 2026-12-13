@@ -3,9 +3,11 @@
  * from the one before, with an arc behind it counting up to +702¢, then
  * sounding as it lands. Shared by the demos that grow a scale in steps.
  *
- * `notes` are every note the demo will show, in the order the fifths add
- * them; `count` of them are on the circle. `grow` adds notes, one after
- * another; `show` puts a number of them there at once.
+ * `notes` are every note the demo will show, in the order they're added;
+ * `count` of them are on the circle. Each grows a fifth up from the one
+ * before it, unless `sourceOf` says otherwise, e.g. a fifth down from α for
+ * the flats. `grow` adds notes, one after another; `show` puts a number of
+ * them there at once.
  */
 
 import { useState } from 'react';
@@ -25,12 +27,16 @@ export function useGrowingFifths({
   startCount,
   slideMs,
   onLand,
+  sourceOf = (index) => ({ index: index - 1, direction: 1 }),
 }: {
   notes: CircleNote[];
   startCount: number;
   slideMs: number;
 
-  /** Called for the last note already there as the first slides (from the click, so browsers allow sound), then for each note as it lands. */
+  /** Which note the note at `index` grows from, and whether a fifth up (1) or down (-1). */
+  sourceOf?: (index: number) => { index: number; direction: 1 | -1 };
+
+  /** Called for the note the first grows from as it slides (from the click, so browsers allow sound), then for each note as it lands. */
   onLand: (note: CircleNote) => void;
 }) {
   // How many notes are on the circle, and while they're being added, which
@@ -64,7 +70,7 @@ export function useGrowingFifths({
     setCount(from + 1);
     setGrowth((additions) => additions + 1);
     setIsGrowing(true);
-    onLand(notes[from - 1]);
+    onLand(notes[sourceOf(from).index]);
 
     for (let added = from + 1; added <= to; added++) {
       landings.at((added - from) * duration, () => {
@@ -79,11 +85,13 @@ export function useGrowingFifths({
     }
   }
 
-  // The newest note, sliding a fifth clockwise from the one before.
+  // The newest note, sliding a fifth from the one it grows from: clockwise up, counterclockwise down.
   const newest = isGrowing ? notes[count - 1] : null;
-  const previous = newest ? notes[count - 2] : null;
+  const source = newest ? sourceOf(count - 1) : null;
+  const previous = source ? notes[source.index] : null;
+  const fifth = FIFTH_CENTS * (source?.direction ?? 1);
   const sliding = newest !== null && progress < 1;
-  const slidCents = previous ? previous.cents + FIFTH_CENTS * progress : 0;
+  const slidCents = previous ? previous.cents + fifth * progress : 0;
 
   return {
     count,
@@ -99,7 +107,11 @@ export function useGrowingFifths({
     /** The arc from the note before to the newest, for OctaveCircle's `move`, while notes are being added. */
     move:
       previous && newest
-        ? { from: previous.cents, to: slidCents, label: `+${Math.round(FIFTH_CENTS * progress)}¢` }
+        ? {
+            from: previous.cents,
+            to: slidCents,
+            label: `${fifth < 0 ? '−' : '+'}${Math.round(FIFTH_CENTS * progress)}¢`,
+          }
         : null,
 
     grow,

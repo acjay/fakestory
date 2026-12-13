@@ -13,10 +13,19 @@ import { withExamples } from '../../regex';
 // KaTeX's fonts, for pages that show no other math.
 import 'katex/dist/katex.min.css';
 
-/** A note's name, split into its letter and its octave, if it has one. */
-const NOTE_NAME = withExamples(/^(?<letter>\p{Script=Greek})(?<octave>(?:-?\d+)?)$/u, {
-  matches: { β2: { letter: 'β', octave: '2' }, γ: { letter: 'γ', octave: '' }, 'δ-1': { letter: 'δ', octave: '-1' } },
-  rejects: ['7', 'β-', 'β1x'],
+/**
+ * A note's name, split into its letter, a superscript minus if it's counted
+ * in fifths down from α (e.g. β⁻), and its octave, if it has one.
+ */
+const NOTE_NAME = withExamples(/^(?<letter>\p{Script=Greek})(?<down>⁻?)(?<octave>(?:-?\d+)?)$/u, {
+  matches: {
+    β2: { letter: 'β', down: '', octave: '2' },
+    γ: { letter: 'γ', down: '', octave: '' },
+    'δ-1': { letter: 'δ', down: '', octave: '-1' },
+    'β⁻': { letter: 'β', down: '⁻', octave: '' },
+    'γ⁻1': { letter: 'γ', down: '⁻', octave: '1' },
+  },
+  rejects: ['7', 'β-', 'β1x', 'β⁻⁻'],
 });
 
 export function NoteLabel({ name, ...text }: { name: string } & SVGProps<SVGTextElement>) {
@@ -26,14 +35,20 @@ export function NoteLabel({ name, ...text }: { name: string } & SVGProps<SVGText
   if (!groups) {
     return <text {...text}>{name}</text>;
   }
-  const { letter, octave } = groups;
+  const { letter, down, octave } = groups;
 
   return (
     <text {...text}>
       <tspan className="note-label-letter">{letter}</tspan>
+      {down && (
+        // Raised like a superscript, as a true minus sign.
+        <tspan className="note-label-octave" dy="-0.4em">
+          −
+        </tspan>
+      )}
       {octave && (
-        // Lowered like a subscript, then the baseline restored for what follows.
-        <tspan className="note-label-octave" dy="0.3em">
+        // Lowered like a subscript (from the superscript, if any), then the baseline restored for what follows.
+        <tspan className="note-label-octave" dy={down ? '0.7em' : '0.3em'}>
           {/* Below octave 0, with a true minus sign. */}
           {octave.replace('-', '−')}
         </tspan>
