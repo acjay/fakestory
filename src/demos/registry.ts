@@ -12,7 +12,10 @@
 
 import type { ComponentType } from 'react';
 
+import { isDemoHost } from './demoHosts';
+
 import { BaseToneDemo } from './baseTone/BaseToneDemo';
+import { PitchUnitsDemo } from './pitchUnits/PitchUnitsDemo';
 import { CircleOfFifthsDemo } from './circleOfFifths/CircleOfFifthsDemo';
 import { DiatonicNamesDemo } from './diatonicNames/DiatonicNamesDemo';
 import { AddingFlatsDemo, AddingSharpsDemo, SharpsBeyond12Demo } from './sharps/SharpsDemo';
@@ -23,6 +26,7 @@ import { HarmonicToneDemo } from './harmonicTone/HarmonicToneDemo';
 import { IntervalLinesDemo } from './intervalLines/IntervalLinesDemo';
 import { DiatonicIntervalsDemo } from './diatonicIntervals/DiatonicIntervalsDemo';
 import { IntervalNamesDemo } from './intervalNames/IntervalNamesDemo';
+import { ScaleSpellingDemo } from './scaleSpelling/ScaleSpellingDemo';
 import { KeyboardDemo } from './keyboard/KeyboardDemo';
 import { ModeExcerptsDemo } from './modeExcerpts/ModeExcerptsDemo';
 import { NoteButtonsDemo } from './noteButtons/NoteButtonsDemo';
@@ -228,6 +232,16 @@ export const DEMOS: Record<string, DemoEntry> = {
     Component: BaseToneDemo,
   },
 
+  'pitch-units': {
+    title: 'Pitch distance',
+    released: '2026-12-11',
+    description:
+      'Choose how the story and every demo measure the distance between pitches: in octaves, or in cents, for readers who know them.',
+    parameters: [],
+    variants: [],
+    Component: PitchUnitsDemo,
+  },
+
   'scale-generator': {
     title: 'Scale generator',
     released: '2026-11-21',
@@ -268,7 +282,7 @@ export const DEMOS: Record<string, DemoEntry> = {
         name: 'tune',
         values: 'linus-and-lucy, amazing-grace, taps, joy-to-the-world, comma-separated',
         description:
-          'A button for each, playing an excerpt of a piece in the scale at its own key’s pitch, lighting up its notes on the circle.',
+          'A button for each, playing an excerpt of a piece in the scale at its own key’s pitch, lighting up its notes on the circle. With modes=1 (and no diatonic), it plays in the mode from the note at the top: the same degrees, the mode’s gaps.',
       },
       {
         name: 'turn',
@@ -362,10 +376,10 @@ export const DEMOS: Record<string, DemoEntry> = {
         query: 'size=5&fixed=1&tune=linus-and-lucy,amazing-grace,taps',
       },
       {
-        name: 'The pentatonic scale from any note, at the same pitch',
-        released: '2026-11-29',
+        name: 'The pentatonic scale from any note, at the same pitch, with Amazing Grace in each mode',
+        released: '2026-12-10',
         title: 'Same starting pitch, different scale',
-        query: 'size=5&modes=1&pinned=1',
+        query: 'size=5&modes=1&pinned=1&tune=amazing-grace',
       },
       {
         name: 'The diatonic modes: each note’s scale, at the same pitch',
@@ -460,6 +474,11 @@ export const DEMOS: Record<string, DemoEntry> = {
       },
       { name: 'gaps', values: '1', description: 'Label the gap between neighboring notes.' },
       {
+        name: 'fit',
+        values: '1',
+        description: 'Fit the line to the page instead of scrolling sideways, even if close notes crowd together.',
+      },
+      {
         name: 'ring',
         values: 'notes, e.g. α2',
         description: 'A ring around these notes, in their color, e.g. to point out the one added.',
@@ -493,17 +512,17 @@ export const DEMOS: Record<string, DemoEntry> = {
         query: 'notes=α0,β0,γ0,α1,β1,γ1,α2,β2,γ2,α3,home',
       },
       {
-        name: '3’s a crowd (step-through)',
-        released: '2026-11-27',
+        name: '3’s a crowd, by hertz (step-through)',
+        released: '2026-12-11',
         title: '3’s a crowd',
         query:
-          'notes=α1|α2,home|β1|γ2|γ1&captions=' +
+          'notes=α1|α2,home|β1|γ2|γ1&scale=hertz&fit=1&captions=' +
           [
             'Start with α1.',
-            'Add α2 an octave (1200 cents) above α1 to define our home octave.',
-            'Add β1 702 cents above α1.',
-            'Add γ 702 cents above β1. Name it γ2, because it is above α2.',
-            'Add γ1 an octave (1200 cents) below γ2.',
+            'Add α2 an octave above α1 to define our home octave.',
+            'Add β1, our happy interval above α1.',
+            'Add γ, our happy interval above β1. Name it γ2, because it is above α2.',
+            'Add γ1 an octave below γ2.',
           ].join('|'),
       },
       {
@@ -513,6 +532,28 @@ export const DEMOS: Record<string, DemoEntry> = {
         query: 'fifths=5&gaps=1',
       },
       { name: 'More evenness: 12 notes', released: '2026-11-27', title: 'More evenness', query: 'fifths=12&gaps=1' },
+      {
+        name: 'α0 to α5, by hertz: each octave twice as wide as the last',
+        released: '2026-12-11',
+        title: 'Octaves by hertz',
+        query: 'notes=α0,α1,α2,α3,α4,α5&scale=hertz&fit=1',
+      },
+      {
+        name: 'Our base note, then our “happy interval”, by hertz (step-through)',
+        released: '2026-12-11',
+        title: 'Our “happy interval”',
+        query:
+          'notes=α1|β1&scale=hertz&captions=' +
+          ['Start with our base note, α1.', 'Add β1, our “happy interval” above α1.'].join('|'),
+      },
+      {
+        name: 'The happy interval above α2, by hertz (step-through)',
+        released: '2026-12-11',
+        title: 'The happy interval, an octave up',
+        query:
+          'notes=α1,β1,α2|β2&scale=hertz&captions=' +
+          ['Start with α1, β1 and α2.', 'Add β2, our happy interval above α2.'].join('|'),
+      },
     ],
     Component: NumberLineDemo,
   },
@@ -554,6 +595,12 @@ export const DEMOS: Record<string, DemoEntry> = {
         description:
           'One line per pair, in this order, e.g. α1,β1|β1,γ2. Default: the ascending fifth from each note of the home octave. A pair whose interval differs from most is shown in red.',
       },
+      {
+        name: 'names',
+        values: 'standard',
+        description:
+          'Show the notes by their standard letter names (α is F, β is C, and so on) instead of Greek letters. Notes beyond the seven diatonic ones keep their Greek names.',
+      },
     ],
     variants: [
       {
@@ -561,6 +608,12 @@ export const DEMOS: Record<string, DemoEntry> = {
         released: '2026-11-30',
         title: 'One of these things is not like the other',
         query: '',
+      },
+      {
+        name: 'Diatonic fifths, standard naming',
+        released: '2026-12-08',
+        title: 'Diatonic fifths, standard naming',
+        query: 'names=standard',
       },
     ],
     Component: IntervalLinesDemo,
@@ -587,7 +640,13 @@ export const DEMOS: Record<string, DemoEntry> = {
         name: 'grid',
         values: 'notes, e.g. α,γ,ε,β,δ',
         description:
-          'Instead of buttons, a table of every pair of these notes: the first down the side, the second across the top. Each cell plays the pair, with the interval up from the first to the second in cents and as a ratio.',
+          'Instead of buttons, a table of every pair of these notes: the first down the side, the second across the top. Each cell plays the pair, with the interval up from the first to the second in cents and as a ratio. Name the notes with their octaves (α0,β0,α1) to play them where they are, each heading with its hertz.',
+      },
+      {
+        name: 'cells',
+        values: 'play',
+        description:
+          'In the grid, just a play button in each cell, without the interval: the headings say what it plays.',
       },
     ],
     // The four CodePen pens this demo replaces (see legacy-demos/README.md).
@@ -620,6 +679,12 @@ export const DEMOS: Record<string, DemoEntry> = {
         released: '2026-11-30',
         title: 'Almost the same note',
         query: 'buttons=α1|ν1',
+      },
+      {
+        name: 'Every pair of α0 to α3 and β0 to β2, by hertz',
+        released: '2026-12-11',
+        title: 'Alphas and betas together',
+        query: 'cells=play&grid=α0,β0,α1,β1,α2,β2,α3',
       },
       {
         name: 'Every pair in the pentatonic scale',
@@ -799,16 +864,22 @@ export const DEMOS: Record<string, DemoEntry> = {
     ],
     Component: DiatonicIntervalsDemo,
   },
+  'scale-spelling': {
+    title: 'Spelling the scale',
+    released: '2026-12-11',
+    description:
+      'The 12 chromatic notes on the octave circle, named with sharps. Pick the note our diatonic scale starts on: its seven notes are ringed, and spelled below, each letter once. Past A♯, a name is for a note beyond the 12, so the note played for it is given too, e.g. E♯ (using F).',
+    parameters: [
+      {
+        name: 'start',
+        values: 'one of the 12 notes, e.g. C#',
+        description: 'The note the scale starts on, with # or ♯ for a sharp. Default F.',
+      },
+    ],
+    variants: [{ name: 'From C♯, with notes beyond the 12', released: '2026-12-11', query: 'start=C%23' }],
+    Component: ScaleSpellingDemo,
+  },
 };
-
-/**
- * Hosts whose /demos/ URLs are ours: production, at its custom domain and at
- * its workers.dev address, where the story's earlier embeds point. The page's
- * own host also counts, for local development and preview builds. Embeds in
- * the story should point at production, e.g.
- * https://fakestory.music/demos/harmonic-tone/.
- */
-export const DEMO_HOSTS = ['fakestory.music', 'fakestory.alanjay1.workers.dev'];
 
 /** A demo's page, by its slug, with or without the closing slash. */
 const DEMO_PATH = withExamples(/^\/demos\/(?<slug>[a-z0-9-]+)\/?$/, {
@@ -840,7 +911,7 @@ export function demoFromUrl(
     return null;
   }
 
-  const isOurs = DEMO_HOSTS.includes(parsed.host) || (currentHost !== undefined && parsed.host === currentHost);
+  const isOurs = isDemoHost(parsed.host) || (currentHost !== undefined && parsed.host === currentHost);
   if (!isOurs || (parsed.protocol !== 'https:' && parsed.protocol !== 'http:')) {
     return null;
   }

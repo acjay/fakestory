@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
+import { configDefaults } from 'vitest/config';
 
 import { themeChoice } from './scripts/postcss-theme-choice';
 import { previewLink } from './scripts/previewLink';
@@ -18,6 +19,9 @@ export default defineConfig(async () => ({
 
   // Dark mode follows the reader's choice in the controls menu, as well as the system's.
   css: { postcss: { plugins: [themeChoice()] } },
+
+  // Not the shared skills' templates in .claude/, which are tests for a new project, not this one.
+  test: { exclude: [...configDefaults.exclude, '.claude/**'] },
 
   build: {
     rollupOptions: {

@@ -12,6 +12,9 @@
 import { useState } from 'react';
 
 import { colorForCents } from '../../music/colors';
+import { formatDistance, spokenDistance } from '../../music/pitchDistances';
+import { usePitchUnits } from '../../pitchUnits';
+import { noteFrequency, noteLabel, type Note } from '../../music/notes';
 import { DemoError } from '../DemoError';
 import { ScrollBox } from '../ScrollBox';
 import { DemoHeader } from '../DemoHeader';
@@ -22,7 +25,9 @@ import {
   centsSpan,
   frequenciesOf,
   gridCell,
+  gridCellsFromParams,
   gridFromParams,
+  gridHasOctaves,
   hertzLabel,
   isOddSpan,
   labelKindFromParams,
@@ -35,6 +40,9 @@ import './noteButtons.css';
 export function NoteButtonsDemo({ params, title }: { params: URLSearchParams; title: string }) {
   const [buttons] = useState(() => buttonsFromParams(params));
   const [grid] = useState(() => gridFromParams(params));
+  const units = usePitchUnits();
+  const [gridAsGiven] = useState(() => gridHasOctaves(params));
+  const [gridCells] = useState(() => gridCellsFromParams(params));
   const [labelKind] = useState(() => labelKindFromParams(params));
   const { tone, playing, error, play } = useNotePlayer();
 
@@ -55,39 +63,58 @@ export function NoteButtonsDemo({ params, title }: { params: URLSearchParams; ti
           <table className="interval-grid">
             <thead>
               <tr>
+                {/* Which note is which, unless they play where they are, where the order doesn't matter. */}
                 <th scope="col" className="interval-grid-corner">
-                  <span className="interval-grid-axis-across">2nd note →</span>
-                  <span className="interval-grid-axis-down">1st note ↓</span>
+                  {!gridAsGiven && (
+                    <>
+                      <span className="interval-grid-axis-across">2nd note →</span>
+                      <span className="interval-grid-axis-down">1st note ↓</span>
+                    </>
+                  )}
                 </th>
                 {grid.map((second) => (
-                  <th key={second.pitchClass.name} scope="col">
-                    <NoteSwatch name={second.pitchClass.name} cents={second.pitchClass.cents} />
+                  <th key={gridKey(second)} scope="col">
+                    <GridHeading note={second} asGiven={gridAsGiven} baseFrequency={tone.baseFrequency} />
                   </th>
                 ))}
               </tr>
             </thead>
             <tbody>
               {grid.map((first) => (
-                <tr key={first.pitchClass.name}>
+                <tr key={gridKey(first)}>
                   <th scope="row">
-                    <NoteSwatch name={first.pitchClass.name} cents={first.pitchClass.cents} />
+                    <GridHeading note={first} asGiven={gridAsGiven} baseFrequency={tone.baseFrequency} />
                   </th>
                   {grid.map((second) => {
-                    const cell = gridCell(first, second);
-                    const [lower, upper] = cell.button.notes.map((n) => n.name);
+                    const cell = gridCell(first, second, { asGiven: gridAsGiven });
+                    const names = cell.button.notes.map((n) => n.name);
                     const isSounding = playing?.id === cell.button.label;
 
+                    // Just a play button: the headings say what's in it. A note with itself plays alone.
+                    const spoken =
+                      gridCells === 'play'
+                        ? names.length === 1
+                          ? `Play ${names[0]}, ${hertzLabel(cell.button, tone.baseFrequency).replace('Hz', 'hertz')}`
+                          : `Play ${names.join(' and ')} together, ${hertzLabel(cell.button, tone.baseFrequency).replace(' + ', ' and ').replace('Hz', 'hertz')}`
+                        : `Play ${names.join(' and ')} together: ${spokenDistance(formatDistance(cell.cents, units))}, ${cell.ratio}`;
+
                     return (
-                      <td key={second.pitchClass.name}>
+                      <td key={gridKey(second)}>
                         <button
                           type="button"
-                          className={`note-button interval-grid-button${isSounding ? ' is-sounding' : ''}`}
-                          aria-label={`Play ${lower} and ${upper} together: ${Math.round(cell.cents)} cents, ${cell.ratio}`}
+                          className={`note-button interval-grid-button${gridCells === 'play' ? ' is-play-only' : ''}${isSounding ? ' is-sounding' : ''}`}
+                          aria-label={spoken}
                           aria-pressed={isSounding}
                           onClick={() => playButton(cell.button)}
                         >
-                          <span className="interval-grid-ratio">{cell.ratio}</span>
-                          <span className="note-button-hertz">{Math.round(cell.cents)}¢</span>
+                          {gridCells === 'play' ? (
+                            <span aria-hidden="true">▶</span>
+                          ) : (
+                            <>
+                              <span className="interval-grid-ratio">{cell.ratio}</span>
+                              <span className="note-button-hertz">{formatDistance(cell.cents, units)}</span>
+                            </>
+                          )}
                         </button>
                       </td>
                     );
@@ -107,12 +134,12 @@ export function NoteButtonsDemo({ params, title }: { params: URLSearchParams; ti
 
             // Under the notes: their hertz, or with `label=cents`, how far apart they are.
             const showsCents = labelKind === 'cents' && button.notes.length > 1;
-            const cents = Math.round(centsSpan(button));
+            const span = formatDistance(centsSpan(button), units);
             const spoken =
               names.length === 1
                 ? `Play ${names[0]}, ${hertz.replace('Hz', 'hertz')}`
                 : showsCents
-                  ? `Play ${names.join(' and ')} together, ${cents} cents apart`
+                  ? `Play ${names.join(' and ')} together, ${spokenDistance(span)} apart`
                   : `Play ${names.join(' and ')} together, ${hertz.replace(' + ', ' and ').replace('Hz', 'hertz')}`;
 
             return (
@@ -139,7 +166,7 @@ export function NoteButtonsDemo({ params, title }: { params: URLSearchParams; ti
                   ))}
                 </span>
                 {showsCents ? (
-                  <span className={`note-button-hertz${isOddSpan(button, buttons) ? ' is-odd' : ''}`}>{cents}¢</span>
+                  <span className={`note-button-hertz${isOddSpan(button, buttons) ? ' is-odd' : ''}`}>{span}</span>
                 ) : (
                   <span className="note-button-hertz">{hertz}</span>
                 )}
@@ -151,6 +178,28 @@ export function NoteButtonsDemo({ params, title }: { params: URLSearchParams; ti
 
       <DemoError error={error} />
     </div>
+  );
+}
+
+/** A grid note's key: its name, with its octave. */
+function gridKey(note: Note): string {
+  return noteLabel(note);
+}
+
+/**
+ * A row's or column's note: its name in its pitch color, or, with the notes
+ * where they are (`grid=α0,β0,…`), its name with its octave and its hertz.
+ */
+function GridHeading({ note, asGiven, baseFrequency }: { note: Note; asGiven: boolean; baseFrequency: number }) {
+  if (!asGiven) {
+    return <NoteSwatch name={note.pitchClass.name} cents={note.pitchClass.cents} />;
+  }
+  const hertz = Math.round(noteFrequency(note, baseFrequency) * 10) / 10;
+  return (
+    <span className="interval-grid-heading">
+      <NoteSwatch name={noteLabel(note)} cents={note.pitchClass.cents} />
+      <span className="note-button-hertz">{Number.isInteger(hertz) ? hertz : hertz.toFixed(1)} Hz</span>
+    </span>
   );
 }
 

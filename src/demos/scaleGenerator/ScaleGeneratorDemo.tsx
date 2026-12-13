@@ -18,11 +18,16 @@
  *
  * With `tune=linus-and-lucy` (or several, comma-separated), a button for
  * each plays an excerpt of a real piece in the scale, lighting up its notes on the circle as they sound.
+ * With `modes=1` too (and no diatonic scale), it plays in the mode from the
+ * note at the top: each note on the same degree of that mode, e.g. Amazing
+ * Grace, written in α's pentatonic scale, in ε's.
  */
 
 import { useState } from 'react';
 
 import { ratioToCents } from '../../music/pitch';
+import { formatDistance, spokenDistance } from '../../music/pitchDistances';
+import { usePitchUnits } from '../../pitchUnits';
 import { PERFECT_FIFTH } from '../../music/pitchClasses';
 import { prefersReducedMotion } from '../../motion';
 import { DemoError } from '../DemoError';
@@ -50,7 +55,7 @@ import {
 } from './model';
 
 import { DiatonicScaleTable, GapsTable, NORMAL_DIATONIC, NotesTable } from './ScaleTables';
-import { tuneNote, tuneNoteInScale, type Tune } from './tunes';
+import { tuneNote, tuneNoteInMode, tuneNoteInScale, type Tune } from './tunes';
 import { useCircleTurns } from './useCircleTurns';
 
 import '../demo.css';
@@ -65,6 +70,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
   const [size, setSize] = useState(startSize);
   const [octave, setOctave] = useState<OctaveChoice>(0);
   const { tone, playing, parts, error, play, stop } = useNotePlayer();
+  const units = usePitchUnits();
 
   // Modes: which note the scale starts on, the circle turned to bring it to the top (see useCircleTurns).
   const aroundOctave = [...circleNotes(size)].sort((a, b) => a.cents - b.cents);
@@ -121,7 +127,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
     sliding && newest ? settled.map((note) => (note === newest ? { ...note, cents: slidCents } : note)) : settled;
   const move =
     previous && newest
-      ? { from: previous.cents, to: slidCents, label: `+${Math.round(FIFTH_CENTS * progress)}¢` }
+      ? { from: previous.cents, to: slidCents, label: formatDistance(FIFTH_CENTS * progress, units, { signed: true }) }
       : null;
 
   function grow() {
@@ -160,6 +166,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
    */
   function shiftStart(direction: 1 | -1) {
     sequence.clear();
+    setPlayingTune(null);
     const next = circle.shiftStart(direction);
     if (!isPinned) {
       playNote(next, { shift: false, down: false });
@@ -196,14 +203,20 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
       for (const event of events) {
         // With a diatonic scale picked out, a diatonic tune plays in that version of the
         // scale, from its 5th note (or whichever is the tune's key note), its key note at
-        // its usual pitch, so you hear how the tuning around it changes.
+        // its usual pitch, so you hear how the tuning around it changes. In any other
+        // modes demo, it plays in the mode starting at the top: pinned, from the tune's
+        // own key note; otherwise from the starting note's own pitch.
         const notes = event.notes.flatMap(
           (name) =>
             (diatonicScale && tune.keyDegree !== undefined
               ? tuneNoteInScale(name, diatonicScale, NORMAL_DIATONIC, tune.keyDegree, {
                   transposedFrom: turns ? null : startNote.cents,
                 })
-              : tuneNote(name, aroundOctave)) ?? [],
+              : hasModes && !diatonicScale
+                ? tuneNoteInMode(name, aroundOctave, scaleFrom(aroundOctave, startIndex), {
+                    transposedFrom: isPinned ? 0 : startNote.cents,
+                  })
+                : tuneNote(name, aroundOctave)) ?? [],
         );
 
         sequence.at(
@@ -272,7 +285,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
     const cents = hasAnchor ? aboveTop(note.cents) : note.cents;
     void play(frequencyFor(cents, playOctave, tone.baseFrequency), {
       id: note.id,
-      text: `Playing ${note.label} (${Math.round(cents)}¢), ${OCTAVE_NAMES[playOctave].toLowerCase()} octave`,
+      text: `Playing ${note.label} (${spokenDistance(formatDistance(cents, units))}), ${OCTAVE_NAMES[playOctave].toLowerCase()} octave`,
     });
   }
 
@@ -422,7 +435,8 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
             </button>
           )}
 
-          {/* Any pieces to play, beside the scale. */}
+          {/* Any pieces to play, beside the scale. Without a diatonic scale picked out, each plays
+              in the mode from the note at the top, and says so. */}
           {tunes.map((tune) => (
             <button
               key={tune.name}
@@ -432,8 +446,19 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
               onClick={() => playTune(tune)}
             >
               ▶ {tune.name}
+              {!hasDiatonic && (
+                <>
+                  {' '}
+                  from <MathText text={startNote.label} />
+                </>
+              )}
             </button>
           ))}
+          {tunes.length > 0 && (
+            <button type="button" className="scale-generator-play" disabled={!playingTune} onClick={stopTune}>
+              ■ Stop
+            </button>
+          )}
         </div>
       )}
 

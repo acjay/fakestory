@@ -1,3 +1,5 @@
+import { readdirSync } from 'node:fs';
+
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
@@ -27,6 +29,26 @@ describe('demo URLs', () => {
     );
 
     expect(demo?.slug).toBe('scale-generator');
+  });
+
+  it('recognize any branch’s preview build, drawing the demo with this build’s code', () => {
+    const demo = demoFromUrl(
+      'https://adding-sharps-fakestory.alanjay1.workers.dev/demos/clang/?x=1',
+      'fakestory.music',
+    );
+
+    expect(demo?.slug).toBe('clang');
+    expect(demo?.params.get('x')).toBe('1');
+    expect(demoFromUrl('https://adding-sharps-fakestory.alanjay1.workers.dev.evil.com/demos/clang/')).toBeNull();
+  });
+
+  it('each have a page of their own, which tells the import which demos exist', () => {
+    // scripts/demoUrls.ts reads the demos/ folders, since the import can't load the registry.
+    const pages = readdirSync('demos', { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => entry.name);
+
+    expect(pages.sort()).toEqual(Object.keys(DEMOS).sort());
   });
 
   it('recognize the page’s own host, for local development', () => {
@@ -124,9 +146,7 @@ describe('demo index', () => {
   it('copies variant URLs percent-encoded, so captions survive pasting', () => {
     const html = renderToStaticMarkup(<DemoIndex origin="https://fakestory.music" />);
 
-    expect(html).toContain(
-      'captions=Start with α1.|Add α2 an octave (1200 cents) above α1 to define our home octave.|',
-    );
+    expect(html).toContain('captions=Start with α1.|Add α2 an octave above α1 to define our home octave.|');
     expect(html).toContain('href="/demos/number-line/?notes=%CE%B11%7C');
   });
 
