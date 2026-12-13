@@ -91,3 +91,17 @@
   color: var(--demo-muted);
   font-variant-numeric: tabular-nums;
 }
+
+/* The letter dial: the same, with letters either side, which need less room than "3×♯". */
+.demo .letter-dial button.step-dial-shift {
+  min-width: 64px;
+}
+
+.letter-dial-neighbor {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.letter-dial .accidental-dial-current {
+  font-weight: 700;
+}
