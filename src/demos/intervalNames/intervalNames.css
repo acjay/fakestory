@@ -94,7 +94,7 @@
 
 /* The letter dial: the same, with letters either side, which need less room than "3×♯". */
 .demo .letter-dial button.step-dial-shift {
-  min-width: 64px;
+  min-width: 48px;
 }
 
 .letter-dial-neighbor {

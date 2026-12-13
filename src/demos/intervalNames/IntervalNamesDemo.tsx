@@ -182,9 +182,9 @@ function LetterDial({
       aria-label={`Make it ${shifted(direction)}`}
       onClick={() => onChange(shifted(direction))}
     >
-      {direction < 0 && <span aria-hidden="true">←</span>}
+      {direction < 0 && <Chevron direction="left" />}
       <span className="letter-dial-neighbor">{shifted(direction)}</span>
-      {direction > 0 && <span aria-hidden="true">→</span>}
+      {direction > 0 && <Chevron direction="right" />}
     </button>
   );
 
