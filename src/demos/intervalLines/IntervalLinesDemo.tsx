@@ -37,7 +37,7 @@ export function IntervalLinesDemo({ params, title }: { params: URLSearchParams; 
 
     void play(
       [pair.lower, pair.upper].map((n) => noteFrequency(n.note, tone.baseFrequency) * 2 ** octave),
-      { id: pair.label, text: `Playing ${pair.lower.name} and ${pair.upper.name}` },
+      { id: pair.label, text: `Playing ${pair.lower.shown} and ${pair.upper.shown}` },
     );
   }
 
@@ -57,7 +57,7 @@ export function IntervalLinesDemo({ params, title }: { params: URLSearchParams; 
                 <button
                   type="button"
                   className="note-button interval-line-play"
-                  aria-label={`Play ${pair.lower.name} and ${pair.upper.name} together, ${size} apart`}
+                  aria-label={`Play ${pair.lower.shown} and ${pair.upper.shown} together, ${size} apart`}
                   aria-description={OCTAVE_SHORTCUTS}
                   title={OCTAVE_SHORTCUTS}
                   aria-pressed={isSounding}
@@ -71,7 +71,7 @@ export function IntervalLinesDemo({ params, title }: { params: URLSearchParams; 
                       className="note-button-swatch interval-line-swatch"
                       style={{ background: n.color.css, color: n.color.text }}
                     >
-                      <MathText text={n.name} />
+                      <MathText text={n.shown} />
                     </span>
                   ))}
                 </button>
@@ -132,7 +132,7 @@ function IntervalLine({
       className={`interval-line-view${isOdd ? ' is-odd' : ''}`}
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       role="img"
-      aria-label={`${pair.lower.name} to ${pair.upper.name}: ${spokenDistance(formatDistance(pair.cents, units))}`}
+      aria-label={`${pair.lower.shown} to ${pair.upper.shown}: ${spokenDistance(formatDistance(pair.cents, units))}`}
     >
       {/* The line, between the notes rather than through them, since faded notes are see-through:
           heavier across the interval's stretch. */}
@@ -176,13 +176,13 @@ function IntervalLine({
       {/* The notes, faded except the pair. */}
       {notes.map((n) => (
         <g key={n.name} className={isInPair(n) ? (isSounding ? 'is-sounding' : undefined) : 'is-faded'}>
-          <NoteLetterTitle name={n.name} />
+          <NoteLetterTitle name={n.shown} />
           {isInPair(n) && isSounding && (
             <circle className="note-pulse" cx={x(n.cents)} cy={LINE_Y} r={MARK_RADIUS} stroke={n.color.css} />
           )}
           <circle className="interval-line-mark" cx={x(n.cents)} cy={LINE_Y} r={MARK_RADIUS} fill={n.color.css} />
           <NoteLabel
-            name={n.name}
+            name={n.shown}
             x={x(n.cents)}
             y={LINE_Y}
             fill={n.color.text}
