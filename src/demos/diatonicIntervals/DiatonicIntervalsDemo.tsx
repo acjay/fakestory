@@ -8,7 +8,7 @@
  * steps taken, and notes spanned (one more, since both ends count).
  */
 
-import { useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 
 import { DemoError } from '../DemoError';
 import { DemoHeader } from '../DemoHeader';
@@ -17,7 +17,18 @@ import { useTimers } from '../useTimers';
 import { NoteLabel, NoteLetterTitle } from '../views/NoteLabel';
 import { LETTERS } from '../intervalNames/model';
 import { letterName, type FifthsNote } from '../sharps/model';
-import { CHROMATIC, isNatural, lettersFromParams, noteFor, spanBetween, type Place } from './model';
+import {
+  CHROMATIC,
+  CHROMATIC_BY_PITCH,
+  centsAtStep,
+  isNatural,
+  isOneLetterApart,
+  lettersFromParams,
+  noteFor,
+  spanBetween,
+  type Place,
+} from './model';
+import { useSpanMotion, type SpanPlace } from './useSpanMotion';
 
 import '../demo.css';
 import '../views/OctaveCircle.css';
@@ -73,6 +84,14 @@ export function DiatonicIntervalsDemo({ params, title }: { params: URLSearchPara
 
   const { interval, chromatic, diatonic } = spanBetween(letters[0], letters[1]);
   const [first, second] = letters.map(noteFor);
+
+  // The interval as the circle draws it, moving to each new pair of notes (see useSpanMotion).
+  const previous = useRef(letters);
+  const isOneStep = isOneLetterApart(previous.current, letters);
+  useEffect(() => {
+    previous.current = letters;
+  }, [letters]);
+  const place = useSpanMotion(CHROMATIC_BY_PITCH.indexOf(first), chromatic.length - 1, isOneStep);
 
   function choose(index: number, letter: string) {
     sequence.clear();
@@ -159,10 +178,7 @@ export function DiatonicIntervalsDemo({ params, title }: { params: URLSearchPara
 
         <div className="diatonic-intervals-circle">
           <SpanCircle
-            first={first}
-            second={second}
-            chromatic={chromatic}
-            diatonicCount={diatonic.length}
+            place={place}
             playingIds={playingIds}
             onActivate={playNote}
             label={`Octave circle with the natural notes and the sharps between them. ${letters[0]} is ringed as the bottom note and ${letters[1]} as the top note: ${interval.name}, spanning ${notes(diatonic.length, 'natural')} and ${steps(chromatic.length - 1, 'chromatic')}.`}
@@ -211,24 +227,33 @@ export function DiatonicIntervalsDemo({ params, title }: { params: URLSearchPara
  * diatonic arc outside and the chromatic hops inside.
  */
 function SpanCircle({
-  first,
-  second,
-  chromatic,
-  diatonicCount,
+  place,
   playingIds,
   onActivate,
   label,
 }: {
-  first: FifthsNote;
-  second: FifthsNote;
-  chromatic: Place[];
-  diatonicCount: number;
+  /** Where the interval is drawn: it moves when the notes change. */
+  place: SpanPlace;
   playingIds: string[];
   onActivate: (note: FifthsNote) => void;
   label: string;
 }) {
-  const start = chromatic[0].cents;
-  const end = chromatic.at(-1)!.cents;
+  const { low, high, reach } = place;
+  const start = centsAtStep(low);
+  const end = centsAtStep(high);
+
+  // The natural notes inside the interval as it's drawn: its bracket's count, as it grows or shrinks.
+  const EPSILON = 0.001;
+  const firstWhole = Math.ceil(low - EPSILON);
+  const diatonicCount = Array.from({ length: Math.max(0, Math.floor(high + EPSILON) - firstWhole + 1) }, (_, k) =>
+    isNatural(CHROMATIC_BY_PITCH[(((firstWhole + k) % 12) + 12) % 12]),
+  ).filter(Boolean).length;
+
+  // Each chromatic step the interval covers, even partly: drawn as far as it reaches.
+  const hops = Array.from({ length: Math.max(0, Math.ceil(high - EPSILON) - Math.floor(low + EPSILON)) }, (_, k) => {
+    const step = Math.floor(low + EPSILON) + k;
+    return { step, from: Math.max(0, low - step), to: Math.min(1, high - step) };
+  }).filter((hop) => hop.to - hop.from > EPSILON);
 
   const onKey = (note: FifthsNote) => (event: KeyboardEvent) => {
     if (event.key === 'Enter' || event.key === ' ') {
@@ -247,13 +272,24 @@ function SpanCircle({
       <circle className="octave-circle-ring" cx={CENTER} cy={CENTER} r={RADIUS} />
 
       <g aria-hidden="true">
-        <SpanArc from={start - SPAN_PAD_CENTS} to={end + SPAN_PAD_CENTS} />
-        <text className="diatonic-intervals-span-label" {...xy(at((start + end) / 2, SPAN_LABEL_RADIUS))}>
+        <SpanArc from={start - SPAN_PAD_CENTS} to={end + reach * SPAN_PAD_CENTS} />
+        {/* The count shows once the bracket is open, not while it's folded to a tick. */}
+        <text
+          className="diatonic-intervals-span-label"
+          {...xy(at((start + end) / 2, SPAN_LABEL_RADIUS))}
+          opacity={Math.max(0, reach)}
+        >
           {diatonicCount}
         </text>
 
-        {chromatic.slice(1).map((place, index) => (
-          <Hop key={place.cents} from={chromatic[index].cents} to={place.cents} count={index + 1} />
+        {hops.map((hop) => (
+          <Hop
+            key={hop.step}
+            from={centsAtStep(hop.step)}
+            to={centsAtStep(hop.step + 1)}
+            drawn={[hop.from, hop.to]}
+            count={hop.from < EPSILON && hop.to > 1 - EPSILON ? hop.step - firstWhole + 1 : undefined}
+          />
         ))}
       </g>
 
@@ -278,11 +314,11 @@ function SpanCircle({
         </text>
       ))}
 
-      {[first, second].map((note, index) => (
+      {[start, end].map((cents, index) => (
         <circle
           key={index}
           className={`octave-circle-ring-sounding${index === 1 ? ' is-dashed' : ''}`}
-          {...cxy(at(note.cents, RADIUS))}
+          {...cxy(at(cents, RADIUS))}
           r={NOTE_RADIUS + 7 + (index === 1 ? 5 : 0)}
           stroke={COLORS[index]}
           aria-hidden="true"
@@ -335,17 +371,39 @@ function SpanArc({ from, to }: { from: number; to: number }) {
   );
 }
 
-/** One chromatic step, inside the ring: a hop from one note to the next, dipping toward the middle, numbered. */
-function Hop({ from, to, count }: { from: number; to: number; count: number }) {
+/**
+ * One chromatic step, inside the ring: a hop from one note to the next, dipping toward the middle.
+ * `drawn` is the part of it to draw, from 0 to 1 along it, while the interval grows or shrinks
+ * over it; it's numbered once it's whole.
+ */
+function Hop({
+  from,
+  to,
+  drawn: [drawnFrom, drawnTo],
+  count,
+}: {
+  from: number;
+  to: number;
+  drawn: [number, number];
+  count?: number;
+}) {
   const [x1, y1] = at(from, HOP_RADIUS);
   const [x2, y2] = at(to, HOP_RADIUS);
   const [cx, cy] = at((from + to) / 2, HOP_DIP_RADIUS * 2 - HOP_RADIUS);
   return (
     <>
-      <path className="diatonic-intervals-hop" d={`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`} />
-      <text className="diatonic-intervals-hop-label" {...xy(at((from + to) / 2, HOP_LABEL_RADIUS))}>
-        {count}
-      </text>
+      <path
+        className="diatonic-intervals-hop"
+        d={`M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`}
+        pathLength={1}
+        strokeDasharray={drawnFrom > 0 || drawnTo < 1 ? `${drawnTo - drawnFrom} 2` : undefined}
+        strokeDashoffset={drawnFrom > 0 ? -drawnFrom : undefined}
+      />
+      {count !== undefined && (
+        <text className="diatonic-intervals-hop-label" {...xy(at((from + to) / 2, HOP_LABEL_RADIUS))}>
+          {count}
+        </text>
+      )}
     </>
   );
 }

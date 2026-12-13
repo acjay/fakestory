@@ -52,3 +52,27 @@ export function lettersFromParams(params: URLSearchParams): [string, string] {
   const [first, second] = (params.get('notes') ?? '').split(',').map((text) => parseNote(text)?.letter);
   return [first ?? 'C', second ?? 'E'];
 }
+
+/** The chromatic notes in order of pitch from α (F), as the circle goes round. */
+export const CHROMATIC_BY_PITCH = [...CHROMATIC].sort((a, b) => a.cents - b.cents);
+
+/**
+ * A place on the circle, in chromatic steps from α in order of pitch, as cents: whole numbers
+ * are the notes (12 and on, an octave up), and the places between them are in proportion.
+ */
+export function centsAtStep(step: number): number {
+  const centsOf = (whole: number) => CHROMATIC_BY_PITCH[((whole % 12) + 12) % 12].cents + 1200 * Math.floor(whole / 12);
+  const whole = Math.floor(step);
+  return centsOf(whole) + (centsOf(whole + 1) - centsOf(whole)) * (step - whole);
+}
+
+/** Whether one of the two notes moved one letter (round from G to A, too), and the other stayed. */
+export function isOneLetterApart(before: [string, string], after: [string, string]): boolean {
+  const moves = before.map((letter, index) => {
+    const by = (LETTERS_ORDER.indexOf(after[index]) - LETTERS_ORDER.indexOf(letter) + 7) % 7;
+    return by === 0 ? 0 : by === 1 || by === 6 ? 1 : 2;
+  });
+  return moves[0] + moves[1] === 1;
+}
+
+const LETTERS_ORDER = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
