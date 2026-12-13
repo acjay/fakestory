@@ -173,11 +173,11 @@ describe('the content pull request’s demo addresses', () => {
     expect(lead).toBe('Updated.');
     expect(broken).toMatch(/^❌ Broken demo addresses: don't merge yet/);
     expect(broken).toContain(
-      '- [`abandoned-fakestory.alanjay1.workers.dev/demos/note-names/`]' +
-        '(https://www.notion.so/965fc5b8e2dc4c979ee582f68d17c408#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb): #150 was closed',
+      '- `abandoned-fakestory.alanjay1.workers.dev/demos/note-names/` (**[open its block in Notion]' +
+        '(https://www.notion.so/965fc5b8e2dc4c979ee582f68d17c408#bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb)**): #150 was closed',
     );
     expect(stale).toMatch(/^Demo addresses to update in Notion/);
-    expect(stale).toContain('#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa): #160 is on main, so the site draws it');
+    expect(stale).toContain('#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)**): #160 is on main, so the site draws it');
     // The address to paste into Notion, query and all.
     expect(stale).toContain('fakestory.music:\n  `https://fakestory.music/demos/note-names/?captions=a%7Cb`');
     expect(commentMarkdown('Updated.', [])).toBe('Updated.');
