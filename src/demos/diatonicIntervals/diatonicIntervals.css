@@ -151,7 +151,8 @@
     font-size: 13px;
   }
 
-  .interval-dial-cell.is-current {
+  .interval-dial-cell.is-current,
+  .interval-dial-body .interval-dial-marker::before {
     width: 46px;
     font-size: 17px;
   }
@@ -240,25 +241,103 @@
 }
 
 .interval-dial-axis.is-note2 {
-  grid-template-columns: var(--arrow) repeat(var(--columns), var(--cell-width)) var(--arrow);
+  grid-template-columns: var(--arrow) auto var(--arrow);
   --axis-color: var(--note2-color);
 }
 
 .interval-dial-axis.is-note1 {
-  grid-template-rows: var(--arrow) repeat(var(--rows), var(--cell-height)) var(--arrow);
+  grid-template-rows: var(--arrow) auto var(--arrow);
   --axis-color: var(--note1-color);
 }
 
 .interval-dial-body {
   grid-area: body;
-  display: grid;
-  grid-template-columns: repeat(var(--columns), var(--cell-width));
-  grid-template-rows: repeat(var(--rows), var(--cell-height));
   justify-self: start;
   align-self: start;
-  place-items: center;
   /* Room matching the tracks' arrows and padding, so their letters line up with the rows and columns. */
   padding: calc(var(--arrow) + 4px);
+}
+
+/*
+ * The letters or intervals in view, through a window onto a strip that can hold more out of
+ * sight (see IntervalDial.tsx), with the ring over the current one on top.
+ */
+.interval-dial-window {
+  position: relative;
+  overflow: hidden;
+}
+
+.is-note2 > .interval-dial-window {
+  width: calc(var(--columns) * var(--cell-width));
+  height: var(--cell-height);
+}
+
+.is-note1 > .interval-dial-window {
+  width: 52px;
+  height: calc(var(--rows) * var(--cell-height));
+}
+
+.interval-dial-body > .interval-dial-window {
+  width: calc(var(--columns) * var(--cell-width));
+  height: calc(var(--rows) * var(--cell-height));
+}
+
+.interval-dial-strip {
+  display: grid;
+  place-items: center;
+}
+
+.is-note2 .interval-dial-strip {
+  grid-auto-flow: column;
+  grid-auto-columns: var(--cell-width);
+  grid-template-rows: var(--cell-height);
+}
+
+.is-note1 .interval-dial-strip {
+  grid-template-columns: 52px;
+  grid-auto-rows: var(--cell-height);
+}
+
+.interval-dial-body .interval-dial-strip {
+  grid-template-columns: repeat(var(--strip-columns), var(--cell-width));
+  grid-template-rows: repeat(var(--strip-rows), var(--cell-height));
+}
+
+/* The ring: one cell's box, moved to the current one, sliding there when it changes. */
+.interval-dial-marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--cell-width);
+  height: var(--cell-height);
+  pointer-events: none;
+  transition: transform 220ms ease-in-out;
+}
+
+.is-note1 .interval-dial-marker {
+  width: 52px;
+}
+
+.interval-dial-marker::before {
+  content: '';
+  width: 48px;
+  height: 36px;
+  box-sizing: border-box;
+  border: 2px solid var(--axis-color);
+  border-radius: 999px;
+}
+
+.interval-dial-body .interval-dial-marker::before {
+  width: 56px;
+  border-color: var(--demo-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interval-dial-marker {
+    transition: none;
+  }
 }
 
 .demo .interval-dial button {
@@ -294,8 +373,6 @@
   place-items: center;
   width: 48px;
   height: 36px;
-  border: 2px solid var(--axis-color);
-  border-radius: 999px;
   font-size: 20px;
   font-weight: 700;
 }
@@ -310,7 +387,6 @@
 
 .interval-dial-cell.is-current {
   width: 56px;
-  border: 2px solid var(--demo-text);
   color: var(--demo-text);
 }
 
