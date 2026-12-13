@@ -67,3 +67,31 @@
     font-size: 10px;
   }
 }
+
+/* With the notes where they are (grid=α0,β0,…): each heading's hertz under its name. */
+.interval-grid-heading {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-weight: 400;
+}
+
+/* Cells with just a play button: the headings say what's in them. */
+.demo .interval-grid-button.is-play-only {
+  min-width: 44px;
+  min-height: 40px;
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .demo .interval-grid-button.is-play-only {
+    min-width: 34px;
+    min-height: 34px;
+    padding: 0;
+  }
+  .interval-grid-heading .note-button-hertz {
+    font-size: 10px;
+    white-space: nowrap;
+  }
+}

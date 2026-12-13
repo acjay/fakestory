@@ -1,0 +1,100 @@
+/* The scale spelling demo (see ScaleSpellingDemo.tsx). */
+
+.scale-spelling-toolbar {
+  align-items: flex-end;
+}
+
+/*
+ * The scale, written and spelled: one panel holding the staff and, under each note, its
+ * name, as a series rather than separate chips that look clickable. The names' grid has
+ * the staff's columns (TrebleStaff.tsx): an empty one under the clef, then one per note,
+ * in the same proportions, so each name sits under its note at any width. Every name has
+ * the same width and room for a "(using …)" line, whether it has one or not, so changing
+ * the start never shifts the names.
+ */
+.scale-spelling-score {
+  max-width: 600px;
+  margin: 12px auto 0;
+  padding: 8px 4px;
+  border-radius: 12px;
+  background: var(--demo-panel);
+}
+
+.treble-staff {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: var(--demo-text);
+}
+
+.treble-staff-line {
+  stroke: var(--demo-text);
+  stroke-width: 0.13;
+}
+
+/* The note being played: its column lights up in its note's color, joining its name's below. */
+.treble-staff-playing {
+  fill: var(--note-color);
+}
+
+.treble-staff-note.is-playing {
+  fill: #000;
+}
+
+.treble-staff-note.is-playing .treble-staff-line {
+  stroke: #000;
+}
+
+.scale-spelling-notes {
+  display: grid;
+  /* CLEF_COLUMN and NOTE_COLUMN in TrebleStaff.tsx. */
+  grid-template-columns: minmax(0, 4fr) repeat(7, minmax(0, 6fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scale-spelling-notes li:first-child {
+  grid-column: 2;
+}
+
+.scale-spelling-notes li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 0;
+  border-radius: 0 0 8px 8px;
+  text-align: center;
+}
+
+/* The name being played lights up in its note's color, as on the circle. */
+.scale-spelling-notes li.is-playing {
+  background: var(--note-color);
+  color: #000;
+}
+
+.scale-spelling-name {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.scale-spelling-using {
+  min-height: 1.25em;
+  font-size: 13px;
+  line-height: 1.25;
+  color: var(--demo-muted);
+}
+
+/* Too narrow for "(using F)" on one line: always break it after "using", with room for two lines. */
+@media (max-width: 520px) {
+  .scale-spelling-using {
+    width: min-content;
+    min-height: 2.5em;
+    font-size: 12px;
+  }
+}
+
+.scale-spelling-notes li.is-playing .scale-spelling-using {
+  color: inherit;
+}

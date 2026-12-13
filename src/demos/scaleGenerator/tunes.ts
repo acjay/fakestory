@@ -280,3 +280,32 @@ export function tuneNote<T extends { label: string; cents: number }>(
   const note = scale.find((candidate) => candidate.label === letter);
   return note ? { note, cents: note.cents + (Number(octave) - 1) * 1200 } : null;
 }
+
+/**
+ * A note of a tune, moved into a mode of its scale: the same scale degree
+ * and octave, counting from the mode's first note instead of from α. The
+ * tune keeps its rhythm and its contour by degree, but takes on the mode's
+ * gaps, e.g. Amazing Grace, written in α's pentatonic scale, in β's.
+ *
+ * `scale` is the tune's own scale in order of pitch from α (its degrees,
+ * from 0), and `mode` the same notes from the mode's first note, with their
+ * cents above α (see `scaleFrom`). The mode's first note sounds where α does,
+ * or with `transposedFrom`, that many cents above it. Null for a note
+ * outside the scale.
+ */
+export function tuneNoteInMode<T extends { label: string; cents: number }>(
+  name: string,
+  scale: T[],
+  mode: T[],
+  { transposedFrom = 0 }: { transposedFrom?: number } = {},
+): { note: T; cents: number } | null {
+  const { letter, octave } = name.match(NOTE_NAME)?.groups ?? {};
+  const degree = scale.findIndex((note) => note.label === letter);
+  if (degree === -1) {
+    return null;
+  }
+
+  const note = mode[degree];
+  const aboveFirst = note.cents - mode[0].cents;
+  return { note, cents: transposedFrom + aboveFirst + (Number(octave) - 1) * 1200 };
+}

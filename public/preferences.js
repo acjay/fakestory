@@ -12,6 +12,11 @@ try {
   if (localStorage.getItem('fakestory-background') === 'off') {
     document.documentElement.dataset.background = 'off';
   }
+
+  // Pitch distances in cents rather than octaves (see src/pitchUnits.ts): the pages have both.
+  if (localStorage.getItem('fakestory-pitch-units') === 'cents') {
+    document.documentElement.dataset.pitchUnits = 'cents';
+  }
 } catch (error) {
   // Storage blocked: the defaults.
 }

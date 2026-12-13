@@ -28,7 +28,7 @@ describe('circle of fifths', () => {
   it('labels the step that isn’t a fifth, and makes each note playable', () => {
     const html = renderToStaticMarkup(<CircleOfFifthsDemo params={new URLSearchParams('')} title="Circle" />);
 
-    expect(html.match(/class="circle-of-fifths-step is-odd"[^>]*>\+588¢/g)).toHaveLength(1);
+    expect(html.match(/class="circle-of-fifths-step is-odd"[^>]*>\+0\.490 oct/g)).toHaveLength(1);
     expect(html.match(/role="button"/g)).toHaveLength(7);
     expect(html).not.toContain('octave-circle-ring');
   });

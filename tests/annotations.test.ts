@@ -150,6 +150,35 @@ describe('interpreting annotations', () => {
     });
   });
 
+  describe('units marks', () => {
+    it('mark their words with how pitch units treat them', () => {
+      const blocks = [paragraph('p', text('an octave is '), anchored('1200 cents', 'u1'), text(' wide'))];
+      const { story, problems } = interpret(blocks, { u1: annotation('Units: as written') });
+
+      expect(problems).toEqual([]);
+      expect(runsOf(story.blocks[0])[1].units).toBe('as written');
+      expect(runsOf(story.blocks[0])[0].units).toBeUndefined();
+    });
+
+    it('take any of the three, in any case', () => {
+      const blocks = [paragraph('p', anchored('in cents', 'u1'), anchored('in octaves', 'u2'))];
+      const { story } = interpret(blocks, {
+        u1: annotation('Units: Cents only'),
+        u2: annotation('Units: octaves only'),
+      });
+
+      expect(runsOf(story.blocks[0]).map((run) => run.units)).toEqual(['cents only', 'octaves only']);
+    });
+
+    it('report anything else', () => {
+      const blocks = [paragraph('p', anchored('702 cents', 'u1'))];
+
+      expect(interpret(blocks, { u1: annotation('Units: hertz') }).problems).toEqual([
+        'Units u1 in block p: "hertz" isn\'t one of "as written", "cents only", "octaves only".',
+      ]);
+    });
+  });
+
   describe('the glossary', () => {
     const glossaryOf = (entries: [string, string][]) => {
       const blocks = [paragraph('p', ...entries.map(([words], index) => anchored(words, `g${index}`)))];
