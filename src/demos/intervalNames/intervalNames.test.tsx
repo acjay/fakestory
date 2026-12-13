@@ -21,6 +21,15 @@ describe('the interval names demo', () => {
     expect(html.match(/octave-circle-ring-sounding/g)).toHaveLength(2);
   });
 
+  it('dials the letter, wrapping from G round to A', () => {
+    const html = render('notes=G,C');
+    expect(html).toContain('aria-label="Bottom note letter"');
+    expect(html).toContain('aria-label="Make it F"');
+    expect(html).toContain('aria-label="Make it A"');
+    // No row of letter buttons any more.
+    expect(html).not.toContain('demo-segmented');
+  });
+
   it('dials sharps and flats from the current state: one step either side', () => {
     const html = render('notes=F%23,B%F0%9D%84%AA');
     // F♯: the flat side takes the sharp away (♮), the sharp side adds one (2×♯).
