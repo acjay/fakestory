@@ -2,7 +2,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import { DiatonicIntervalsDemo } from './DiatonicIntervalsDemo';
-import { lettersFromParams, spanBetween } from './model';
+import { isOneLetterApart, lettersFromParams, spanBetween } from './model';
+import { legsBetween } from './useSpanMotion';
 
 const counts = (first: string, second: string) => {
   const { interval, diatonic, chromatic } = spanBetween(first, second);
@@ -88,5 +89,29 @@ describe('the diatonic interval names demo', () => {
     const html = render('notes=A,G&picker=dial');
     expect(html).toContain('aria-label="Make the bottom note G"');
     expect(html).toContain('aria-label="Make the top note A"');
+  });
+
+  it('tells a one-letter move from a jump', () => {
+    expect(isOneLetterApart(['C', 'E'], ['C', 'F'])).toBe(true);
+    expect(isOneLetterApart(['C', 'E'], ['B', 'E'])).toBe(true);
+    // Round from G to A.
+    expect(isOneLetterApart(['G', 'C'], ['A', 'C'])).toBe(true);
+    expect(isOneLetterApart(['C', 'E'], ['C', 'G'])).toBe(false);
+    // A swap moves both.
+    expect(isOneLetterApart(['C', 'E'], ['E', 'C'])).toBe(false);
+  });
+
+  it('eases one end for a one-step move, and resets for anything else', () => {
+    const at = { low: 7, high: 11, reach: 1 }; // C up to E: C is 7 steps from F, E 4 more
+    // E → F: the top moves one step.
+    expect(legsBetween(at, { low: 7, steps: 5 }, true).map((leg) => leg.to)).toEqual([{ low: 7, high: 12, reach: 1 }]);
+    // C → G: fold back to a tick before C, slide it to G (the near way round, below F), sweep up to E.
+    expect(legsBetween(at, { low: 2, steps: 9 }, false).map((leg) => leg.to)).toEqual([
+      { low: 7, high: 7, reach: -1 },
+      { low: 2, high: 2, reach: -1 },
+      { low: 2, high: 11, reach: 1 },
+    ]);
+    // B → C with C at the bottom: one letter, but the interval wraps from a seventh to a unison, so it resets.
+    expect(legsBetween({ low: 7, high: 18, reach: 1 }, { low: 7, steps: 0 }, true)).toHaveLength(3);
   });
 });
