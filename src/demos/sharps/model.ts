@@ -20,23 +20,28 @@ import { pythagoreanPitchClass } from '../../music/pitchClasses';
 import type { CircleNote } from '../views/OctaveCircle';
 
 /** The letters in the order the fifths reach them, from α. */
-const LETTERS_BY_FIFTHS = ['F', 'C', 'G', 'D', 'A', 'E', 'B'];
+export const LETTERS_BY_FIFTHS = ['F', 'C', 'G', 'D', 'A', 'E', 'B'];
 
-/** The signs for each time round, up: none, sharp, double sharp, triple sharp. */
-const SHARPS = ['', '♯', '𝄪', '♯𝄪'];
-
-/** And down: flat, double flat. */
-const FLATS = ['♭', '𝄫'];
+/**
+ * The signs for a number of sharps (positive) or flats (negative): ♯, 𝄪
+ * (double sharp), ♯𝄪 (triple), 𝄪𝄪 (quadruple), …; ♭, 𝄫 (double flat),
+ * ♭𝄫 (triple), …; none for 0.
+ */
+export function accidentalSigns(count: number): string {
+  const [single, double] = count >= 0 ? ['♯', '𝄪'] : ['♭', '𝄫'];
+  const size = Math.abs(count);
+  return (size % 2 === 1 ? single : '') + double.repeat(Math.floor(size / 2));
+}
 
 /**
  * The name of the note `fifths` fifths from α, up or (negative) down: e.g.
- * "F" for 0, "F♯" for 7, "F𝄪" for 14, "B♭" for -1.
+ * "F" for 0, "F♯" for 7, "F𝄪" for 14, "B♭" for -1. Each time round the seven
+ * letters adds a sharp going up, or a flat going down.
  */
 export function letterName(fifths: number): string {
   const count = LETTERS_BY_FIFTHS.length;
   const letter = LETTERS_BY_FIFTHS[((fifths % count) + count) % count];
-  const round = Math.floor(fifths / count);
-  return letter + (round >= 0 ? SHARPS[round] : FLATS[-round - 1]);
+  return letter + accidentalSigns(Math.floor(fifths / count));
 }
 
 /** A note on the circle, with its place in the stack of fifths (negative going down from α). */
