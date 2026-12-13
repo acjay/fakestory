@@ -40,8 +40,8 @@ describe('number line notes', () => {
       '450 Hz',
     ]);
     expect(notes.map((lineNote) => valueLabel(lineNote, 'cents'))).toEqual([
-      '-1200¢',
-      '-498¢',
+      '−1200¢',
+      '−498¢',
       '0¢',
       '702¢',
       '1200¢',
@@ -187,7 +187,7 @@ describe('number line demo', () => {
     const html = render();
 
     expect(html.match(/class="number-line-note"/g)).toHaveLength(6);
-    expect(html).toContain('aria-label="β1, 702 cents"');
+    expect(html).toContain('aria-label="β1, 0.585 octaves"');
     expect(html).not.toContain('Previous step');
   });
 
@@ -221,7 +221,7 @@ describe('number line demo', () => {
     const html = render('fifths=5&gaps=1');
 
     expect(html.match(/class="number-line-gap"/g)).toHaveLength(5);
-    expect(html).toContain('Gaps: +204¢, +204¢, +294¢, +204¢, +294¢.');
+    expect(html).toContain('Gaps: +0.170 octaves, +0.170 octaves, +0.245 octaves, +0.170 octaves, +0.245 octaves.');
   });
 
   it('shows hertz on a frequency line', () => {

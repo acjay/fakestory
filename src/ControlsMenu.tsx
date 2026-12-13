@@ -2,7 +2,8 @@
  * The controls menu in the site header: sound on or off, the tone every
  * demo and note in the story plays with (base tone and timbre), light or
  * dark (see theme.ts), and whether the opening page's splash stays on behind
- * the other pages (see background.ts). In the story
+ * the other pages (see background.ts), and whether pitch distances read in
+ * octaves or cents (see pitchUnits.ts). In the story
  * these replace the ♪ button each demo has on its own page. Changes apply
  * everywhere at once, and are remembered in the browser (see
  * audio/toneSettings.ts).
@@ -17,6 +18,7 @@ import { ToneSettingsFields } from './demos/ToneSettingsControl';
 import { useToneSettings } from './demos/useToneSettings';
 import { HeaderMenu } from './HeaderMenu';
 import { setBackground, useBackground } from './background';
+import { setPitchUnits, usePitchUnits } from './pitchUnits';
 import { setTheme, THEMES, useTheme } from './theme';
 
 import './demos/demo.css';
@@ -39,6 +41,7 @@ export function ControlsPanel({ initialView = 'overview' }: { initialView?: 'ove
   const tone = useToneSettings();
   const theme = useTheme();
   const hasBackground = useBackground();
+  const pitchUnits = usePitchUnits();
   const [view, setView] = useState(initialView);
 
   function setSound(on: boolean) {
@@ -105,6 +108,24 @@ export function ControlsPanel({ initialView = 'overview' }: { initialView?: 'ove
               onClick={() => setBackground(on)}
             >
               {on ? 'On' : 'Off'}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* How pitch distances read, in the story and the demos: octaves, or cents for those who know them. */}
+      <div className="controls-row">
+        <span className="controls-label" id="controls-pitch-units-label">
+          Pitch distance
+        </span>
+        <div
+          className="demo-segmented demo-segmented-compact"
+          role="group"
+          aria-labelledby="controls-pitch-units-label"
+        >
+          {(['octaves', 'cents'] as const).map((units) => (
+            <button key={units} type="button" aria-pressed={pitchUnits === units} onClick={() => setPitchUnits(units)}>
+              {units === 'octaves' ? 'Octaves' : 'Cents'}
             </button>
           ))}
         </div>

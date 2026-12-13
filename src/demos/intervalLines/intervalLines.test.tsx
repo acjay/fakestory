@@ -47,7 +47,7 @@ describe('interval lines', () => {
     const html = renderToStaticMarkup(<IntervalLinesDemo params={new URLSearchParams('')} title="Diatonic fifths" />);
 
     expect(html.match(/class="note-button interval-line-play"/g)).toHaveLength(7);
-    expect(html).toContain('aria-label="Play η1 and α2 together, 588 cents apart"');
+    expect(html).toContain('aria-label="Play η1 and α2 together, 0.490 octaves apart"');
     expect(html.match(/interval-line-view is-odd/g)).toHaveLength(1);
   });
 
@@ -80,7 +80,7 @@ describe('interval lines', () => {
     expect(pairs[3].label).toBe('η1 & α2');
 
     const html = renderToStaticMarkup(<IntervalLinesDemo params={params} title="Diatonic fifths, standard naming" />);
-    expect(html).toContain('aria-label="Play B and F together, 588 cents apart"');
+    expect(html).toContain('aria-label="Play B and F together, 0.490 octaves apart"');
   });
 
   it('keeps Greek names for notes beyond the seven, even with standard names', () => {

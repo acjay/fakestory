@@ -12,6 +12,8 @@
 
 import { useRef, useState } from 'react';
 
+import { formatDistance, type PitchUnits } from '../../music/pitchDistances';
+import { usePitchUnits } from '../../pitchUnits';
 import { DemoError } from '../DemoError';
 import { DemoHeader } from '../DemoHeader';
 import { StepControls } from '../StepControls';
@@ -28,7 +30,8 @@ const NOTE_MS = 450;
 const ENTER_STAGGER_MS = 180;
 
 export function PerspectiveDemo({ params, title }: { params: URLSearchParams; title: string }) {
-  const [captions] = useState(() => captionsFromParams(params));
+  const units = usePitchUnits();
+  const captions = captionsFromParams(params, units);
   const [step, setStep] = useState(0);
   const { tone, playing, error, play } = useNotePlayer();
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -52,7 +55,7 @@ export function PerspectiveDemo({ params, title }: { params: URLSearchParams; ti
     label: labelOf(note),
     position: note.cents,
     // The chromatic notes without their cents: the diatonic scale's are what matter here.
-    value: isChromatic(note) ? '' : `${Math.round(note.cents)}¢`,
+    value: isChromatic(note) ? '' : formatDistance(note.cents, units),
     color: note.color,
     isFaded: isChromatic(note),
     enterDelay: enterDelay(note),
@@ -91,14 +94,14 @@ export function PerspectiveDemo({ params, title }: { params: URLSearchParams; ti
         marks={marks}
         domain={[0, 1200]}
         allPositions={STAGES.at(-1)!.notes.map((note) => note.cents)}
-        gaps={showsGaps ? (asSteps ? stepGaps() : centsGaps()) : undefined}
+        gaps={showsGaps ? (asSteps ? stepGaps() : centsGaps(SCALE, units)) : undefined}
         gapIds={showsGaps ? SCALE.map((note) => note.name) : undefined}
         gapsEnterDelay={STAGES[1].added.length * ENTER_STAGGER_MS}
         reserveMoveSpace
         bare={asSteps}
         playingId={playing?.id ?? null}
         onActivate={(mark) => playNote(stage.notes.find((note) => note.name === mark.id)!)}
-        label={LINE_LABELS[step]}
+        label={lineLabels(units)[step]}
       />
 
       <div className="demo-toolbar">
@@ -116,9 +119,9 @@ export function PerspectiveDemo({ params, title }: { params: URLSearchParams; ti
 }
 
 /** Each step's number line, for screen readers. */
-const LINE_LABELS = [
-  'α1 alone on the number line, at 0 cents.',
-  'The diatonic scale from α1 to α2 on the number line, by cents, with the gap between each note and the next.',
+const lineLabels = (units: PitchUnits) => [
+  `α1 alone on the number line, at 0 ${units}.`,
+  `The diatonic scale from α1 to α2 on the number line, by ${units}, with the gap between each note and the next.`,
   'The chromatic scale from α1 to α2 on the number line: the diatonic notes in color, with the gaps between them, and five more in gray.',
   'The diatonic scale as steps: notes 1 to 8, with whole, whole, whole, half, whole, whole and half steps between them, and a nameless note within each whole step.',
 ];
