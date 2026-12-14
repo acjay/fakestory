@@ -10,7 +10,7 @@ There are two major portions of this code:
 Updates to the site happen through GitOps in two ways:
 
 - **Content updates:** The content is loaded from the Notion API into the repo using the [Create PR to update content](https://github.com/acjay/fakestory/actions/workflows/republish.yml) workflow. This runs the content import from Notion and opens a PR to `main` that ships an update to the [`content/story.json`](https://github.com/acjay/fakestory/blob/main/content/story.json) file, which drives the rendering engine. This allows me to draft changes on the Notion page without unintentionally changing the published site. See [docs/publishing.md](https://github.com/acjay/fakestory/blob/main/docs/publishing.md).
-- **Deploys:** Merges to `main` trigger Cloudflare to rebuild the workers, including code and story content. Generally, code and content changes should be shipped as independent PRs. See [docs/hosting.md](https://github.com/acjay/fakestory/blob/main/docs/hosting.md).
+- **Deploys:** Merges to `main` trigger Cloudflare to rebuild the workers, including code and story content. Generally, code and content changes should be shipped as independent PRs so that demos and other code features ship to be available before the content the depends on them. See [docs/hosting.md](https://github.com/acjay/fakestory/blob/main/docs/hosting.md).
 
 ---
 
