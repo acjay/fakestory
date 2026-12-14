@@ -8,9 +8,8 @@
  * The home note can instead be held as a soft drone, or left out
  * (`home=drone` or `home=off` to begin with; the reader can switch).
  *
- * Excerpts are labeled only by that note, e.g. β, not by the name of their
- * mode: the story introduces those itself. With `start=β,δ`, only those
- * excerpts are offered.
+ * Excerpts are labeled by that note, with the name of their mode after it,
+ * e.g. "β (Ionian)". With `start=β,δ`, only those excerpts are offered.
  */
 
 import { useEffect, useId, useRef, useState } from 'react';
@@ -146,11 +145,11 @@ export function ModeExcerptsDemo({ params, title }: { params: URLSearchParams; t
             key={excerpt.start}
             type="button"
             className="mode-excerpts-play"
-            aria-label={`Play the excerpt centered on ${excerpt.start}`}
+            aria-label={`Play the excerpt centered on ${excerpt.start}, in the ${excerpt.mode} mode`}
             aria-pressed={isPlaying && chosen === excerpt}
             onClick={() => playExcerpt(excerpt)}
           >
-            ▶ <MathText text={excerpt.start} />
+            ▶ <MathText text={excerpt.start} /> <span className="mode-excerpts-mode">({excerpt.mode})</span>
           </button>
         ))}
         <button type="button" className="mode-excerpts-play" disabled={!isPlaying} onClick={stopExcerpt}>
@@ -160,10 +159,10 @@ export function ModeExcerptsDemo({ params, title }: { params: URLSearchParams; t
 
       {/* How the home note sounds under the melody. */}
       <div className="demo-toolbar mode-excerpts-home">
-        <div className="demo-segmented" role="group" aria-labelledby={homeNoteId}>
-          <span id={homeNoteId} className="demo-segmented-label">
-            Home note
-          </span>
+        <span id={homeNoteId} className="demo-segmented-label">
+          Home note
+        </span>
+        <div className="demo-segmented demo-segmented-compact" role="group" aria-labelledby={homeNoteId}>
           {HOME_NOTES.map(({ value, label }) => (
             <button key={value} type="button" aria-pressed={homeNote === value} onClick={() => chooseHomeNote(value)}>
               {label}

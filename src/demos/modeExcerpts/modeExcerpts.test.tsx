@@ -22,6 +22,7 @@ describe('the diatonic excerpts', () => {
     // A major scale on D, from the octave down, centered on β.
     const excerpt = toScale({
       start: 'β',
+      mode: 'ionian',
       tempo: 60,
       bar: 4,
       pickup: 0,
@@ -72,10 +73,11 @@ describe('the diatonic excerpts', () => {
     expect(excerptsFromParams(new URLSearchParams())).toHaveLength(7);
   });
 
-  it('are labeled by their note alone', () => {
+  it('names each excerpt’s mode after its note', () => {
     const html = renderToStaticMarkup(<ModeExcerptsDemo params={new URLSearchParams()} title="Diatonic excerpts" />);
-
-    expect(html).toContain('aria-label="Play the excerpt centered on β"');
-    expect(html).not.toMatch(/lydian|ionian|dorian|phrygian|mixolydian|aeolian|locrian|major|minor/i);
+    expect(html).toContain('aria-label="Play the excerpt centered on α, in the Lydian mode"');
+    expect(html).toContain('<span class="mode-excerpts-mode">(Locrian)</span>');
+    // The home note's options, in the standard joined selector.
+    expect(html).toContain('class="demo-segmented demo-segmented-compact" role="group"');
   });
 });

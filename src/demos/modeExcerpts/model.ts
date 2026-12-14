@@ -47,6 +47,9 @@ export type ExcerptNote = {
 export type Excerpt = {
   /** The note it's centered on, e.g. "β": how the demo labels it. */
   start: string;
+
+  /** The name of its mode, e.g. "Lydian": shown after the note. */
+  mode: string;
   beatsPerMinute: number;
   melody: ExcerptNote[];
 
@@ -84,6 +87,8 @@ export function homeNoteFromParams(params: URLSearchParams): HomeNote {
  */
 type StoredExcerpt = {
   start: string;
+  /** Its mode, in lower case, e.g. "lydian". */
+  mode: string;
   tempo: number;
   bar: number;
   pickup: number;
@@ -109,7 +114,7 @@ export const EXCERPTS: Excerpt[] = (excerptData as unknown as StoredExcerpt[])
  * degrees above the starting note, in the octave nearest its own pitch, and
  * the whole melody then moves by octaves to sit in one comfortable range.
  */
-export function toScale({ start, tempo, bar, pickup, notes }: StoredExcerpt): Excerpt {
+export function toScale({ start, mode, tempo, bar, pickup, notes }: StoredExcerpt): Excerpt {
   const startIndex = ASCENDING.findIndex((pitchClass) => pitchClass.name === start);
 
   // A note on the tonic, to measure every other note's pitch from.
@@ -145,6 +150,7 @@ export function toScale({ start, tempo, bar, pickup, notes }: StoredExcerpt): Ex
 
   return {
     start,
+    mode: mode[0].toUpperCase() + mode.slice(1),
     beatsPerMinute: tempo,
     melody,
     drone: noteName(start, droneCents),
