@@ -178,11 +178,11 @@ Keep this in the back of your mind.
 
 Instead of using our traditional note naming system, I'm going to introduce a naming system for building scales. We will start from a base note, which we’ll call $\alpha$, and every time we add a new note, we'll use the next Greek letter. 
 
-In a project whose goal is to demystify terminology, I was wary of introducing new terminology. But I concluded that it is for the best. Our naming system will do several things for us:
+In a project whose goal is to demystify terminology, I am wary of introducing new terminology. But I concluded that it is for the best. Our naming system will do several things for us:
 
 - Gives us an ordered list of names that doesn’t conflict with ordinary letters.
 - Lets us build up to the concepts I want demonstrate, free from the baggage of standard notation. And then we will sync up with standard notation as the concepts are fully covered. 
-- The exact ways that notes are defined—their tuning conventions—changed over time, leading to ambiguities. Our Greek note system is designed to be unambiguous.
+- Establishes an unambiguous definition for each note. By contrast, the notes of  standard notation are ambiguous. Their tuning conventions changed over time. That makes discussing the tuning conventions—as we will—awkward.
 
 Anywhere a Greek letter appears, you can hover your mouse over it to get a tooltip reminder of its name and what number it is in the alphabet, so you won’t have to memorize this list.
 
