@@ -5,6 +5,12 @@ name: Story and code check
 on:
   pull_request:
     types: [opened, reopened, synchronize]
+    # A pull request that changes only the story can't be mixed, so this
+    # doesn't start for one. Above all the content pull request: its pushes
+    # come from a workflow's token, and runs they start wait for an approval
+    # that never comes, then fail.
+    paths-ignore:
+      - 'content/**'
 
 permissions:
   contents: read

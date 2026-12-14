@@ -3,14 +3,17 @@
 # content pull request's has anything to check: scripts/demoUrlStatus.ts
 # sets that one, from the import (see .github/workflows/republish.yml).
 #
-# The content pull request's pushes come from the workflow's own token,
-# which never starts workflows, so this doesn't run for it; the condition
-# below is a second guard.
+# This doesn't start for the content pull request, or any that changes only
+# the story: its pushes come from a workflow's token, and runs they start
+# wait for an approval that never comes, then fail. The condition below is a
+# second guard.
 name: Demo addresses
 
 on:
   pull_request:
     types: [opened, synchronize, reopened]
+    paths-ignore:
+      - 'content/**'
 
 permissions:
   statuses: write
