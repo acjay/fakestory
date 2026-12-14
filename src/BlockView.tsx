@@ -29,8 +29,8 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
           const { start, type } = numbering(group.items[0]);
           return (
             <ol key={group.items[0].id} start={start} type={type}>
-              {group.items.map((item) => (
-                <BlockView key={item.id} block={item} />
+              {group.items.map((item, index) => (
+                <BlockView key={item.id} block={item} listValue={index > 0 ? numbering(item).start : undefined} />
               ))}
             </ol>
           );
@@ -54,8 +54,9 @@ const LIST_ITEM_TYPES = ['bulleted_list_item', 'numbered_list_item'] as const;
 const LIST_FORMATS: Record<string, 'a' | 'i'> = { letters: 'a', roman: 'i' };
 
 /**
- * Where a numbered list starts, if Notion gives a number other than 1 (only on a list's first
- * item, which then begins a list of its own), and how it numbers: digits, letters or roman.
+ * The number Notion gives a numbered list item, if other than 1 (on a list's first item, where
+ * the list starts; elsewhere, the number that item shows), and how it numbers: digits, letters
+ * or roman.
  */
 function numbering(block: Block): { start?: number; type?: 'a' | 'i' } {
   const item = block.numbered_list_item as { list_start_index?: unknown; list_format?: unknown } | undefined;
@@ -77,7 +78,10 @@ function groupListItems(blocks: Block[]): BlockGroup[] {
 
     if (!listType) {
       groups.push({ kind: 'block', block });
-    } else if (last && last.kind === listType && numbering(block).start === undefined) {
+    } else if (last && last.kind === listType) {
+      // An item with a start number of its own stays in the list, numbered with it (see
+      // `listValue`): after moving items around in Notion, items mid-list can keep start
+      // numbers, often the very number they'd get anyway, and a new list there would add a gap.
       last.items.push(block);
     } else {
       groups.push({ kind: listType, items: [block] });
@@ -91,9 +95,10 @@ function groupListItems(blocks: Block[]): BlockGroup[] {
  * Renders one block and, recursively, its children. Unknown block types are
  * shown as a visible notice rather than silently dropped.
  */
-export function BlockView({ block }: { block: Block }) {
+/** `listValue`: the number a numbered list item shows, where it doesn't follow on from the one before. */
+export function BlockView({ block, listValue }: { block: Block; listValue?: number }) {
   const anchor = useStoryLinks().anchorFor(block.id);
-  const rendered = <BlockContent block={block} anchor={anchor} />;
+  const rendered = <BlockContent block={block} anchor={anchor} listValue={listValue} />;
 
   // A block a link points to (other than a heading, which carries its own
   // anchor, or a list item, which must stay inside its list) gets one around it.
@@ -107,7 +112,7 @@ export function BlockView({ block }: { block: Block }) {
   return rendered;
 }
 
-function BlockContent({ block, anchor }: { block: Block; anchor: string | undefined }) {
+function BlockContent({ block, anchor, listValue }: { block: Block; anchor: string | undefined; listValue?: number }) {
   // A section left out (unreleased): its heading is only for the table of contents.
   if (isLeftOut(block)) {
     return null;
@@ -165,7 +170,7 @@ function BlockContent({ block, anchor }: { block: Block; anchor: string | undefi
     case 'bulleted_list_item':
     case 'numbered_list_item':
       return (
-        <li>
+        <li value={listValue}>
           {text}
           {children}
         </li>
