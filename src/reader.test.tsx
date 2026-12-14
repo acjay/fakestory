@@ -88,9 +88,24 @@ describe('numbered lists from Notion', () => {
     expect(html).toContain('<ol start="13"><li>Nu</li><li>Xi</li></ol>');
   });
 
-  it('begins a new list where an item starts its own numbering', () => {
-    const html = render([numbered('a', 'One'), numbered('b', 'Ten', { list_start_index: 10 })]);
-    expect(html).toContain('<ol><li>One</li></ol><ol start="10"><li>Ten</li></ol>');
+  it('keeps an item with its own number in the list, rather than starting a new one with a gap', () => {
+    // As left by moving items between columns in Notion: Iota keeps the 9 it would get anyway.
+    const html = render([
+      numbered('e', 'Eta', { list_start_index: 7 }),
+      numbered('t', 'Theta'),
+      numbered('i', 'Iota', { list_start_index: 9 }),
+      numbered('k', 'Kappa'),
+    ]);
+    expect(html).toContain('<ol start="7"><li>Eta</li><li>Theta</li><li value="9">Iota</li><li>Kappa</li></ol>');
+  });
+
+  it('shows the number Notion gives an item mid-list, and carries on from it', () => {
+    const html = render([
+      numbered('a', 'One'),
+      numbered('b', 'Ten', { list_start_index: 10 }),
+      numbered('c', 'Eleven'),
+    ]);
+    expect(html).toContain('<ol><li>One</li><li value="10">Ten</li><li>Eleven</li></ol>');
   });
 
   it('numbers with letters or roman numerals when Notion does', () => {
