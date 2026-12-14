@@ -304,7 +304,8 @@ li > p {
 }
 .columns {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* One track per column, sized as in Notion (BlockView sets them). */
+  grid-template-columns: var(--column-widths, 1fr 1fr);
   gap: 48px;
   margin: 55px 0;
   align-items: start;
