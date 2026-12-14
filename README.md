@@ -1,10 +1,16 @@
 # The Fake Story of Music
 
-> 🤖 **Agent-written.** This document was written by an AI agent.
+This repo contains the software that backs [The Fake Story of Music](https://fakestory.music). There are two major portions of this code:
 
-A first reading prototype for a Notion-backed site. The previous Fresh prototype is preserved on `archive/original-fresh`.
+- **CMS rendering engine:** I author the content in Notion as a single Notion page, and the rendering engine remixes the content into a static site hosted on Cloudflare Workers.
+- **Interactive demos:** The source code of the interactive demos lives here. In Notion, I insert the demos as embed blocks. When the site is built, these blocks are replaced with the root React component of the demo indicated by the embed block's URL. The demos are also served at these URLs so that they continue to function as embeds in the Notion doc in my authorship process.
 
-**[Create PR to update content →](https://github.com/acjay/fakestory/actions/workflows/republish.yml)** Press **Run workflow** there to import the story and open a pull request with any changes. See [docs/publishing.md](docs/publishing.md).
+Updates to the site happen through GitHub Actions in two ways:
+
+- Content updates happen using the [Create PR to update content](https://github.com/acjay/fakestory/actions/workflows/republish.yml) workflow. This runs the content import from Notion and opens a PR to `main` that ships an update to the [`content/story.json`](https://github.com/acjay/fakestory/blob/main/content/story.json) file, which drives the rendering engine. This allows me to draft changes on the Notion page without unintentionally changing the published site.
+- Code updates are automatically shipped to production when merged to `main`, including the most recent story content. Generally, code and content changes should be shipped as independent PRs.
+
+> 🤖 **Agent-written.** The remainder of this document was written by an AI agent.
 
 ## Try the prototype
 
@@ -40,7 +46,7 @@ Rotate it if it may have been exposed, or periodically:
 2. Replace `NOTION_API_TOKEN` wherever it's stored, and run the import once to confirm the new one works.
 3. If a token was exposed, also check the integration still has only the capabilities and page connections listed above.
 
-### Run the import
+### Run the import locally
 
 ```sh
 npm run import:notion
@@ -62,7 +68,6 @@ To publish what you imported, commit it on a branch and open a pull request: its
 
 - The renderer understands a small subset of Notion-shaped blocks and rich text: paragraphs, headings, bulleted and numbered lists (including nested), tables, callouts (with emoji icons), synced blocks, columns, equations, quotes, dividers, embeds (the rebuilt demos render; others show a placeholder), images (downloaded by the import, with the caption as alt text), and links. Unsupported block types are visibly flagged.
 - Footnotes render as a ♪ marker after the anchored text; hovering the text or marker highlights the anchor, and the marker opens the note. The importer builds them from Notion comments.
-- The fixture demonstrates glossary definitions using explicit links and local records. This is a test convention, not a chosen authoring format. There is no glossary index or backreference system yet.
 - Notion content is never published automatically: the import (by hand, or by the Create PR to update content workflow) opens a pull request, and only merging it publishes. Preview builds are public, so don't import anything you wouldn't want seen.
 - See [the content-model notes](docs/content-model.md) for the API findings and remaining decisions.
 
