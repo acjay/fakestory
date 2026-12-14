@@ -1420,21 +1420,23 @@ body {
 .story-map-dot:only-child {
   flex: 1;
 }
+/* Each page an open ring; the page you're on a filled dot, so it stands out as the one place you are. */
 .story-map-dot::before {
   content: '';
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--map-dot);
+  box-sizing: border-box;
+  box-shadow: inset 0 0 0 1.5px var(--map-dot);
 }
 .story-map-dot.is-here::before {
   width: 10px;
   height: 10px;
-  background: transparent;
-  box-shadow: inset 0 0 0 2px var(--map-accent);
-}
-.story-map-dot.is-pointed::before {
   background: var(--map-accent);
+  box-shadow: none;
+}
+.story-map-dot.is-pointed:not(.is-here)::before {
+  box-shadow: inset 0 0 0 2px var(--map-accent);
 }
 
 /* The part you're in keeps its title showing as the row scrolls past it,
