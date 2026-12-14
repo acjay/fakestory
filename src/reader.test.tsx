@@ -75,6 +75,30 @@ describe('lists', () => {
   });
 });
 
+describe('numbered lists from Notion', () => {
+  const numbered = (id: string, label: string, extra: Record<string, unknown> = {}): Block => ({
+    id,
+    type: 'numbered_list_item',
+    numbered_list_item: { rich_text: [text(label)], ...extra },
+  });
+  const render = (blocks: Block[]) => renderToStaticMarkup(<Reader story={{ ...fixture, blocks }} />);
+
+  it('keeps the number a list starts at, as in a second column carrying on from 13', () => {
+    const html = render([numbered('n', 'Nu', { list_start_index: 13 }), numbered('x', 'Xi')]);
+    expect(html).toContain('<ol start="13"><li>Nu</li><li>Xi</li></ol>');
+  });
+
+  it('begins a new list where an item starts its own numbering', () => {
+    const html = render([numbered('a', 'One'), numbered('b', 'Ten', { list_start_index: 10 })]);
+    expect(html).toContain('<ol><li>One</li></ol><ol start="10"><li>Ten</li></ol>');
+  });
+
+  it('numbers with letters or roman numerals when Notion does', () => {
+    expect(render([numbered('a', 'One', { list_format: 'letters' })])).toContain('<ol type="a">');
+    expect(render([numbered('a', 'One', { list_format: 'roman' })])).toContain('<ol type="i">');
+  });
+});
+
 describe('tables, callouts and synced blocks', () => {
   const render = (blocks: Block[]) => renderToStaticMarkup(<Reader story={{ ...fixture, blocks }} />);
   const row = (id: string, ...cells: string[]): Block => ({

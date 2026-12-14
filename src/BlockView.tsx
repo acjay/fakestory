@@ -13,7 +13,9 @@ import { TableView } from './TableView';
  * Renders a list of sibling blocks.
  *
  * Notion has no list block: each list item is its own block. So consecutive
- * items of the same kind are grouped here into one <ul> or <ol>.
+ * items of the same kind are grouped here into one <ul> or <ol>. A numbered
+ * list keeps the number Notion starts it at (e.g. a second column of a list
+ * that carries on from 13) and its style of numbering (letters or roman).
  */
 export function Blocks({ blocks }: { blocks: Block[] }) {
   return (
@@ -23,13 +25,23 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
           return <BlockView key={group.block.id} block={group.block} />;
         }
 
-        const List = group.kind === 'bulleted_list_item' ? 'ul' : 'ol';
+        if (group.kind === 'numbered_list_item') {
+          const { start, type } = numbering(group.items[0]);
+          return (
+            <ol key={group.items[0].id} start={start} type={type}>
+              {group.items.map((item) => (
+                <BlockView key={item.id} block={item} />
+              ))}
+            </ol>
+          );
+        }
+
         return (
-          <List key={group.items[0].id}>
+          <ul key={group.items[0].id}>
             {group.items.map((item) => (
               <BlockView key={item.id} block={item} />
             ))}
-          </List>
+          </ul>
         );
       })}
     </>
@@ -37,6 +49,20 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
 }
 
 const LIST_ITEM_TYPES = ['bulleted_list_item', 'numbered_list_item'] as const;
+
+/** Notion's list formats, as an <ol>'s `type`. */
+const LIST_FORMATS: Record<string, 'a' | 'i'> = { letters: 'a', roman: 'i' };
+
+/**
+ * Where a numbered list starts, if Notion gives a number other than 1 (only on a list's first
+ * item, which then begins a list of its own), and how it numbers: digits, letters or roman.
+ */
+function numbering(block: Block): { start?: number; type?: 'a' | 'i' } {
+  const item = block.numbered_list_item as { list_start_index?: unknown; list_format?: unknown } | undefined;
+  const start =
+    typeof item?.list_start_index === 'number' && item.list_start_index !== 1 ? item.list_start_index : undefined;
+  return { start, type: LIST_FORMATS[String(item?.list_format)] };
+}
 type ListItemType = (typeof LIST_ITEM_TYPES)[number];
 
 type BlockGroup = { kind: 'block'; block: Block } | { kind: ListItemType; items: Block[] };
@@ -51,7 +77,7 @@ function groupListItems(blocks: Block[]): BlockGroup[] {
 
     if (!listType) {
       groups.push({ kind: 'block', block });
-    } else if (last && last.kind === listType) {
+    } else if (last && last.kind === listType && numbering(block).start === undefined) {
       last.items.push(block);
     } else {
       groups.push({ kind: listType, items: [block] });
