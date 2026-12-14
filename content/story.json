@@ -3590,7 +3590,7 @@
           {
             "type": "text",
             "text": {
-              "content": "In a project whose goal is to demystify terminology, I was wary of introducing new terminology. But I concluded that it is for the best. Our naming system will do several things for us:",
+              "content": "In a project whose goal is to demystify terminology, I am wary of introducing new terminology. But I concluded that it is for the best. Our naming system will do several things for us:",
               "link": null
             },
             "annotations": {
@@ -3601,7 +3601,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "In a project whose goal is to demystify terminology, I was wary of introducing new terminology. But I concluded that it is for the best. Our naming system will do several things for us:",
+            "plain_text": "In a project whose goal is to demystify terminology, I am wary of introducing new terminology. But I concluded that it is for the best. Our naming system will do several things for us:",
             "href": null
           }
         ],
@@ -3672,7 +3672,7 @@
           {
             "type": "text",
             "text": {
-              "content": "The exact ways that notes are defined—their tuning conventions—changed over time, leading to ambiguities. Our Greek note system is designed to be unambiguous.",
+              "content": "Establishes an unambiguous definition for each note. By contrast, the notes of  standard notation are ambiguous. Their tuning conventions changed over time. That makes discussing the tuning conventions—as we will—awkward.",
               "link": null
             },
             "annotations": {
@@ -3683,7 +3683,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "The exact ways that notes are defined—their tuning conventions—changed over time, leading to ambiguities. Our Greek note system is designed to be unambiguous.",
+            "plain_text": "Establishes an unambiguous definition for each note. By contrast, the notes of  standard notation are ambiguous. Their tuning conventions changed over time. That makes discussing the tuning conventions—as we will—awkward.",
             "href": null
           }
         ],
