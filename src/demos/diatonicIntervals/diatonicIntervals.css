@@ -121,7 +121,8 @@
 .interval-dial {
   --cell-width: 60px;
   --cell-height: 40px;
-  --arrow: 22px;
+  /* At least half the left track's width, so its arrows can fill its rounded ends. */
+  --arrow: 26px;
   --gap: 6px;
   display: grid;
   grid-template-areas:
@@ -349,12 +350,28 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* The arrows fill the track's rounded ends, curving with it (see the step dial in demo.css). */
 .demo .interval-dial .interval-dial-arrow {
   display: grid;
   place-items: center;
-  width: var(--arrow);
-  height: var(--arrow);
-  border-radius: 999px;
+  align-self: stretch;
+  justify-self: stretch;
+}
+
+.demo .interval-dial .is-note2 > .interval-dial-arrow:first-child {
+  border-radius: 999px 0 0 999px;
+}
+
+.demo .interval-dial .is-note2 > .interval-dial-arrow:last-child {
+  border-radius: 0 999px 999px 0;
+}
+
+.demo .interval-dial .is-note1 > .interval-dial-arrow:first-child {
+  border-radius: 999px 999px 0 0;
+}
+
+.demo .interval-dial .is-note1 > .interval-dial-arrow:last-child {
+  border-radius: 0 0 999px 999px;
 }
 
 .demo .interval-dial .interval-dial-letter {

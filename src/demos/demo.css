@@ -212,6 +212,21 @@
   line-height: 1;
 }
 
+/*
+ * The end buttons fill the track's rounded ends: their outer corners curve with the track
+ * (the radius comes down to half their height), so the highlight under the mouse follows
+ * the track's outline instead of sitting in it as a smaller pill.
+ */
+.demo .step-dial > button.step-dial-shift:first-child,
+.demo .note-stepper-track > button.note-stepper-shift:first-child {
+  border-radius: 999px 0 0 999px;
+}
+
+.demo .step-dial > button.step-dial-shift:last-child,
+.demo .note-stepper-track > button.note-stepper-shift:last-child {
+  border-radius: 0 999px 999px 0;
+}
+
 @media (hover: hover) {
   .demo button.step-dial-shift:hover:not(:disabled) {
     background: var(--demo-panel);
