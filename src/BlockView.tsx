@@ -225,7 +225,11 @@ function BlockContent({ block, anchor }: { block: Block; anchor: string | undefi
       );
 
     case 'column_list':
-      return <div className="columns">{children}</div>;
+      return (
+        <div className="columns" style={{ '--column-widths': columnWidths(block) } as React.CSSProperties}>
+          {children}
+        </div>
+      );
 
     case 'column':
       return <div className="column">{children}</div>;
@@ -340,4 +344,17 @@ function UnreleasedCallout({ data }: { data: UnreleasedData }) {
       </div>
     </aside>
   );
+}
+
+/**
+ * A column list's grid tracks: one per column, sized by the widths Notion gives
+ * them (as fractions of the row), or evenly when it gives none.
+ */
+function columnWidths(block: Block): string {
+  const columns = (block.children ?? []).filter((child) => child.type === 'column');
+  const ratio = (column: Block) => {
+    const value = (column.column as { width_ratio?: unknown } | undefined)?.width_ratio;
+    return typeof value === 'number' && value > 0 ? value : 1 / columns.length;
+  };
+  return columns.map((column) => `minmax(0, ${Math.round(ratio(column) * 1000) / 1000}fr)`).join(' ');
 }

@@ -326,3 +326,29 @@ describe('pitch distances in the story', () => {
     expect(html).toContain('<span class="pitch-units-octaves-only">measured in ');
   });
 });
+
+describe('columns from Notion', () => {
+  const column = (id: string, width_ratio?: number): Block => ({
+    id,
+    type: 'column',
+    column: width_ratio === undefined ? {} : { width_ratio },
+    has_children: true,
+    children: [{ id: `${id}-p`, type: 'paragraph', paragraph: { rich_text: [text(id)] } }],
+  });
+  const render = (columns: Block[]) =>
+    renderToStaticMarkup(
+      <Reader
+        story={{ ...fixture, blocks: [{ id: 'row', type: 'column_list', has_children: true, children: columns }] }}
+      />,
+    );
+
+  it('gives each column its own track, however many there are', () => {
+    const html = render(['a', 'b', 'c', 'd'].map((id) => column(id)));
+    expect(html).toContain('--column-widths:minmax(0, 0.25fr) minmax(0, 0.25fr) minmax(0, 0.25fr) minmax(0, 0.25fr)');
+  });
+
+  it('keeps the widths set in Notion', () => {
+    const html = render([column('wide', 0.6), column('narrow', 0.4)]);
+    expect(html).toContain('--column-widths:minmax(0, 0.6fr) minmax(0, 0.4fr)');
+  });
+});
