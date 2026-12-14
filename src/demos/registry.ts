@@ -500,9 +500,9 @@ export const DEMOS: Record<string, DemoEntry> = {
         query: 'notes=α0,β0,α1,β1,α2,β2,α3,home&scale=hertz',
       },
       {
-        name: 'Our happy interval, by cents',
-        released: '2026-11-28',
-        title: 'Our happy interval, by cents',
+        name: 'Our happy interval, by pitch distance',
+        released: '2026-12-14',
+        title: 'Our happy interval, by pitch distance',
         query: 'notes=α0,β0,α1,β1,α2,β2,α3,home',
       },
       {
