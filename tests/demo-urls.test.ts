@@ -10,7 +10,7 @@ import {
   fetchPulls,
   type Pull,
 } from '../scripts/demoUrls.ts';
-import { commentMarkdown, demoStatus, type FoundDemoUrl } from '../scripts/demoUrlStatus.ts';
+import { COMMENT_MARKER, commentMarkdown, demoStatus, type FoundDemoUrl } from '../scripts/demoUrlStatus.ts';
 import { blockLink, notionPlaces } from '../scripts/notionLinks.ts';
 
 const embed = (id: string, url: string): Block => ({ id, type: 'embed', embed: { url } }) as Block;
@@ -170,7 +170,8 @@ describe('the content pull request’s demo addresses', () => {
 
     const [lead, broken, stale] = commentMarkdown('Updated.', found).split('\n\n**');
 
-    expect(lead).toBe('Updated.');
+    // Marked, so the next run edits this comment rather than adding another.
+    expect(lead).toBe(`${COMMENT_MARKER}\nUpdated.`);
     expect(broken).toMatch(/^❌ Broken demo addresses: don't merge yet/);
     expect(broken).toContain(
       '- `abandoned-fakestory.alanjay1.workers.dev/demos/note-names/` (**[open its block in Notion]' +
@@ -180,7 +181,7 @@ describe('the content pull request’s demo addresses', () => {
     expect(stale).toContain('#aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)**): #160 is on main, so the site draws it');
     // The address to paste into Notion, query and all.
     expect(stale).toContain('fakestory.music:\n  `https://fakestory.music/demos/note-names/?captions=a%7Cb`');
-    expect(commentMarkdown('Updated.', [])).toBe('Updated.');
+    expect(commentMarkdown('Updated.', [])).toBe(`${COMMENT_MARKER}\nUpdated.`);
   });
 
   it('fail the status only for broken ones', () => {

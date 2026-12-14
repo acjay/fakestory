@@ -37,6 +37,8 @@ env:
   BRANCH: content/notion
   NOTION_PAGE_ID: 965fc5b8e2dc4c979ee582f68d17c408
   PREVIEW_URL: https://content-notion-fakestory.alanjay1.workers.dev
+  # The time zone for the times in the pull request's title and comment.
+  TIMEZONE: America/New_York
 
 jobs:
   republish:

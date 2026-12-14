@@ -8,6 +8,9 @@
  * and GITHUB_TOKEN and GITHUB_REPOSITORY set. The import leaves what it
  * found in demo-urls.json.
  *
+ * The results go in one comment, edited in place on every run, rather than a
+ * new comment each time.
+ *
  * - Any broken address: label "broken demo URLs", the status fails, and
  *   the comment says why and what to do.
  * - Any stale one (works on the site, but not at fakestory.music): label
@@ -34,6 +37,9 @@ export const LABELS = {
 
 export const STATUS_CONTEXT = 'Demo addresses';
 
+/** Marks the comment this script keeps up to date, so each run finds and edits it. */
+export const COMMENT_MARKER = '<!-- content-pr-status -->';
+
 export type FoundDemoUrl = DemoUrl & { link: string | null };
 
 /** The comment: its first line, then the broken addresses, then the ones that only need updating in Notion. */
@@ -46,7 +52,7 @@ export function commentMarkdown(lead: string, found: FoundDemoUrl[]): string {
 
   const broken = found.filter(isBroken);
   const stale = found.filter((each) => !isBroken(each));
-  const sections = [lead];
+  const sections = [COMMENT_MARKER + '\n' + lead];
 
   if (broken.length > 0) {
     sections.push(
@@ -98,9 +104,14 @@ async function main() {
     }
   }
 
-  const comment = await github.call<{ html_url: string }>('POST', `/issues/${number}/comments`, {
-    body: commentMarkdown(COMMENT, found),
-  });
+  // One comment, kept up to date: edit the one an earlier run left, or start it.
+  const body = commentMarkdown(COMMENT, found);
+  type Comment = { id: number; body?: string; html_url: string };
+  const comments = await github.all<Comment>(`/issues/${number}/comments`);
+  const existing = comments.find((each) => each.body?.includes(COMMENT_MARKER));
+  const comment = existing
+    ? await github.call<Comment>('PATCH', `/issues/comments/${existing.id}`, { body })
+    : await github.call<Comment>('POST', `/issues/${number}/comments`, { body });
 
   const { state, description } = demoStatus(found);
   await github.call('POST', `/statuses/${sha}`, {
