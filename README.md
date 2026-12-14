@@ -7,10 +7,10 @@ There are two major portions of this code:
 - **CMS rendering engine:** I author the content in Notion as a single Notion page, and the rendering engine remixes the content into a static site hosted on Cloudflare Workers. See [docs/content-model.md](https://github.com/acjay/fakestory/blob/main/docs/content-model.md).
 - **Interactive demos:** The source code of the interactive demos lives here. In Notion, I insert the demos as embed blocks. When the site is built, these blocks are replaced with the root React component of the demo indicated by the embed block's URL. The demos are also served at these URLs so that they continue to function as embeds in the Notion doc in my authorship process. See [docs/demos.md](https://github.com/acjay/fakestory/blob/main/docs/demos.md).
 
-Updates to the site happen through GitHub Actions in two ways:
+Updates to the site happen through GitOps in two ways:
 
-- Content updates happen using the [Create PR to update content](https://github.com/acjay/fakestory/actions/workflows/republish.yml) workflow. This runs the content import from Notion and opens a PR to `main` that ships an update to the [`content/story.json`](https://github.com/acjay/fakestory/blob/main/content/story.json) file, which drives the rendering engine. This allows me to draft changes on the Notion page without unintentionally changing the published site. See [docs/publishing.md](https://github.com/acjay/fakestory/blob/main/docs/publishing.md).
-- Merges to `main` trigger Cloudflare to rebuild the workers, including code and story content. Generally, code and content changes should be shipped as independent PRs. See [docs/hosting.md](https://github.com/acjay/fakestory/blob/main/docs/hosting.md).
+- **Content updates:** The content is loaded from the Notion API into the repo using the [Create PR to update content](https://github.com/acjay/fakestory/actions/workflows/republish.yml) workflow. This runs the content import from Notion and opens a PR to `main` that ships an update to the [`content/story.json`](https://github.com/acjay/fakestory/blob/main/content/story.json) file, which drives the rendering engine. This allows me to draft changes on the Notion page without unintentionally changing the published site. See [docs/publishing.md](https://github.com/acjay/fakestory/blob/main/docs/publishing.md).
+- **Deploys:** Merges to `main` trigger Cloudflare to rebuild the workers, including code and story content. Generally, code and content changes should be shipped as independent PRs. See [docs/hosting.md](https://github.com/acjay/fakestory/blob/main/docs/hosting.md).
 
 ---
 
