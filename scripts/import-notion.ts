@@ -104,12 +104,16 @@ async function importNotion() {
       plural(anchors.length, 'commented span'),
   );
 
+  // A few blocks at a time (the client keeps to Notion's rate limit), kept in the blocks' order.
   const commentedBlocks = [...new Set(anchors.map((anchor) => anchor.blockId))];
-  const comments: BlockComment[] = [];
-  for (const [index, blockId] of commentedBlocks.entries()) {
-    status.update(`Fetching comments… block ${index + 1} of ${commentedBlocks.length}`);
-    comments.push(...(await client.comments(blockId)).map((comment) => ({ ...comment, block_id: blockId })));
-  }
+  let fetchedBlocks = 0;
+  const perBlock = await mapConcurrently(commentedBlocks, COMMENT_FETCHES, async (blockId) => {
+    const found = (await client.comments(blockId)).map((comment) => ({ ...comment, block_id: blockId }));
+    fetchedBlocks += 1;
+    status.update(`Fetching comments… ${fetchedBlocks} of ${commentedBlocks.length} blocks`);
+    return found;
+  });
+  const comments: BlockComment[] = perBlock.flat();
   status.done(`Fetched ${plural(comments.length, 'comment')} from ${plural(commentedBlocks.length, 'block')}`);
 
   const annotations = selectAnnotations(comments);
@@ -330,8 +334,15 @@ const NOTION_API = 'https://api.notion.com/v1';
 // The page Markdown endpoint needs a recent API version.
 const NOTION_VERSION = '2025-09-03';
 
-/** Pause before every request, to average just under 3 requests/second. */
+/**
+ * Requests start at least this far apart, to average just under Notion's 3 requests a second.
+ * It spaces their starts, not the gaps after their answers, so requests in flight together
+ * (see COMMENT_FETCHES) still keep to the limit.
+ */
 const REQUEST_SPACING_MS = 350;
+
+/** How many blocks' comments are fetched at once: enough to keep a request starting every REQUEST_SPACING_MS. */
+const COMMENT_FETCHES = 4;
 
 /** One initial attempt plus up to four retries, for temporary failures only. */
 const MAX_ATTEMPTS = 5;
@@ -377,14 +388,26 @@ export type NotionClientOptions = {
   // Injectable so tests can run without the network or real delays.
   fetchImpl?: typeof fetch;
   sleep?: (ms: number) => Promise<void>;
+  now?: () => number;
 };
 
 const delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 // Exported for tests.
-export function createNotionClient({ token, fetchImpl = fetch, sleep = delay }: NotionClientOptions) {
+export function createNotionClient({ token, fetchImpl = fetch, sleep = delay, now = Date.now }: NotionClientOptions) {
   if (!token) {
     throw new Error('NOTION_API_TOKEN is required.');
+  }
+
+  // When the next request may start: each takes the next slot, REQUEST_SPACING_MS after the last.
+  let nextSlot = 0;
+  async function waitForSlot() {
+    const at = Math.max(now(), nextSlot);
+    nextSlot = at + REQUEST_SPACING_MS;
+    const wait = at - now();
+    if (wait > 0) {
+      await sleep(wait);
+    }
   }
 
   /**
@@ -394,7 +417,7 @@ export function createNotionClient({ token, fetchImpl = fetch, sleep = delay }: 
    */
   async function get<T>(path: string): Promise<T> {
     for (let attempt = 1; ; attempt++) {
-      await sleep(REQUEST_SPACING_MS);
+      await waitForSlot();
       const canRetry = attempt < MAX_ATTEMPTS;
 
       let response: Response;
@@ -542,4 +565,27 @@ if (import.meta.main) {
     console.error(error instanceof Error ? error.message : 'Notion import failed.');
     process.exitCode = 1;
   }
+}
+
+/**
+ * `work` on each item, at most `limit` at once, the results in the items' order. The first
+ * failure fails the whole, and no more items are started after it.
+ */
+export async function mapConcurrently<T, R>(items: T[], limit: number, work: (item: T) => Promise<R>): Promise<R[]> {
+  const results: R[] = new Array(items.length);
+  let next = 0;
+  let failed = false;
+  const worker = async () => {
+    while (!failed && next < items.length) {
+      const index = next++;
+      try {
+        results[index] = await work(items[index]);
+      } catch (error) {
+        failed = true;
+        throw error;
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return results;
 }

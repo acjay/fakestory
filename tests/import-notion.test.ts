@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
-import { createNotionClient, incompleteSnapshotProblems } from '../scripts/import-notion.ts';
+import { createNotionClient, incompleteSnapshotProblems, mapConcurrently } from '../scripts/import-notion.ts';
 
 const noDelay = async () => {};
 
@@ -185,5 +185,55 @@ describe('the import script', () => {
 
     expect(result.stderr).not.toMatch(/ERR_MODULE_NOT_FOUND|SyntaxError/);
     expect(`${result.stdout}${result.stderr}`).toMatch(/Set NOTION_/);
+  });
+});
+
+describe('fetching in parallel', () => {
+  it('keeps the results in order, with no more than the limit at once', async () => {
+    let running = 0;
+    let most = 0;
+    const results = await mapConcurrently([30, 10, 20, 0, 5], 2, async (ms) => {
+      running += 1;
+      most = Math.max(most, running);
+      await new Promise((resolve) => setTimeout(resolve, ms));
+      running -= 1;
+      return ms * 2;
+    });
+    expect(results).toEqual([60, 20, 40, 0, 10]);
+    expect(most).toBe(2);
+  });
+
+  it('stops starting items after a failure', async () => {
+    const started: number[] = [];
+    const run = mapConcurrently([1, 2, 3, 4], 1, async (item) => {
+      started.push(item);
+      if (item === 2) throw new Error('no');
+      return item;
+    });
+    await expect(run).rejects.toThrow('no');
+    expect(started).toEqual([1, 2]);
+  });
+
+  it('starts requests at least 350 ms apart, even when they overlap', async () => {
+    vi.useFakeTimers();
+    try {
+      const starts: number[] = [];
+      const fetchImpl = (async () => {
+        starts.push(Date.now());
+        return new Response(JSON.stringify({ results: [], has_more: false }), { status: 200 });
+      }) as unknown as typeof fetch;
+      const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+      const client = createNotionClient({ token: 'fake', fetchImpl, sleep, now: () => Date.now() });
+
+      const all = Promise.all(['a', 'b', 'c', 'd'].map((id) => client.comments(id)));
+      await vi.runAllTimersAsync();
+      await all;
+
+      expect(starts).toHaveLength(4);
+      const gaps = starts.slice(1).map((start, index) => start - starts[index]);
+      expect(gaps.every((gap) => gap >= 350)).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
