@@ -9,7 +9,7 @@ If, like me, you love music and you need to know the *why’s* behind everything
 
 I have a story for you, to help answer these questions, and many more.
 
-Welcome to The Fake Story of Music, a highly interactive project exploring why our music system is the way it is, building up from first principles.
+Welcome to The Fake Story of Music, a highly interactive project exploring why our music system is the way it is, building up from first principles and using more than 50 demos to allow you to hear, see, and play with the concepts.
 
 ## Intro
 
@@ -176,9 +176,15 @@ Starting from a base note, we can build scales by adding new notes that are comp
 
 Keep this in the back of your mind.
 
-Instead of using our traditional note naming system, for this section, I'm going to invent a naming system for building scales. Every time we add a note, we'll use the next Greek letter. This is so that we have an ordered list of names that doesn’t conflict with ordinary letters. Anywhere a Greek letter appears, you can hover your mouse over it to get a tooltip reminder of its name and what number it is.
+Instead of using our traditional note naming system, I'm going to introduce a naming system for building scales. We will start from a base note, which we’ll call $\alpha$, and every time we add a new note, we'll use the next Greek letter. 
 
-When the time comes, we'll see how to get from this system to the familiar note names.
+In a project whose goal is to demystify terminology, I was wary of introducing new terminology. But I concluded that it is for the best. Our naming system will do several things for us:
+
+- Gives us an ordered list of names that doesn’t conflict with ordinary letters.
+- Lets us build up to the concepts I want demonstrate, free from the baggage of standard notation. And then we will sync up with standard notation as the concepts are fully covered. 
+- The exact ways that notes are defined—their tuning conventions—changed over time, leading to ambiguities. Our Greek note system is designed to be unambiguous.
+
+Anywhere a Greek letter appears, you can hover your mouse over it to get a tooltip reminder of its name and what number it is in the alphabet, so you won’t have to memorize this list.
 
 1. **α** – Alpha
 2. **β** – Beta
@@ -784,7 +790,7 @@ I’m going to invent another notation here for this concept. If I write $α_1^{
 
 (Insert demo of ratios up to 9:8)
 
-As it turns out, simple ratios between frequencies sound good, as long as the notes remain at least \~250 cents apart. We’ll home in on 4:3 (498 cents), 5:4 (386 cents), and 6:5 (316 cents).
+As it turns out, simple ratios between frequencies sound good, as long as the notes remain at least 25% of an octave apart. We’ll home in on 4:3 (498 cents), 5:4 (386 cents), and 6:5 (316 cents).
 
 ### Right under our nose
 

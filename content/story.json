@@ -154,7 +154,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Welcome to The Fake Story of Music, a highly interactive project exploring why our music system is the way it is, building up from first principles.",
+              "content": "Welcome to The Fake Story of Music, a highly interactive project exploring why our music system is the way it is, building up from first principles and using more than 50 demos to allow you to hear, see, and play with the concepts.",
               "link": null
             },
             "annotations": {
@@ -165,7 +165,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Welcome to The Fake Story of Music, a highly interactive project exploring why our music system is the way it is, building up from first principles.",
+            "plain_text": "Welcome to The Fake Story of Music, a highly interactive project exploring why our music system is the way it is, building up from first principles and using more than 50 demos to allow you to hear, see, and play with the concepts.",
             "href": null
           }
         ],
@@ -3492,7 +3492,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Instead of using our traditional note naming system, for this section, I'm going to invent a naming system for building scales. Every time we add a note, we'll use the next ",
+              "content": "Instead of using our traditional note naming system, I'm going to introduce a naming system for building scales. We will start from a base note, which we’ll call ",
               "link": null
             },
             "annotations": {
@@ -3503,7 +3503,40 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Instead of using our traditional note naming system, for this section, I'm going to invent a naming system for building scales. Every time we add a note, we'll use the next ",
+            "plain_text": "Instead of using our traditional note naming system, I'm going to introduce a naming system for building scales. We will start from a base note, which we’ll call ",
+            "href": null
+          },
+          {
+            "type": "equation",
+            "equation": {
+              "expression": "\\alpha"
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "\\alpha",
+            "href": null
+          },
+          {
+            "type": "text",
+            "text": {
+              "content": ", and every time we add a new note, we'll use the next ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": ", and every time we add a new note, we'll use the next ",
             "href": null
           },
           {
@@ -3529,7 +3562,7 @@
           {
             "type": "text",
             "text": {
-              "content": ". This is so that we have an ordered list of names that doesn’t conflict with ordinary letters. Anywhere a Greek letter appears, you can hover your mouse over it to get a tooltip reminder of its name and what number it is.",
+              "content": ". ",
               "link": null
             },
             "annotations": {
@@ -3540,7 +3573,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": ". This is so that we have an ordered list of names that doesn’t conflict with ordinary letters. Anywhere a Greek letter appears, you can hover your mouse over it to get a tooltip reminder of its name and what number it is.",
+            "plain_text": ". ",
             "href": null
           }
         ],
@@ -3549,7 +3582,7 @@
       }
     },
     {
-      "id": "4335fa8f-f6f5-807e-aa62-f95f88787c5c",
+      "id": "4365fa8f-f6f5-8096-b569-d8187e742de7",
       "type": "paragraph",
       "has_children": false,
       "paragraph": {
@@ -3557,7 +3590,7 @@
           {
             "type": "text",
             "text": {
-              "content": "When the time comes, we'll see how to get from this system to the familiar note names.",
+              "content": "In a project whose goal is to demystify terminology, I was wary of introducing new terminology. But I concluded that it is for the best. Our naming system will do several things for us:",
               "link": null
             },
             "annotations": {
@@ -3568,7 +3601,116 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "When the time comes, we'll see how to get from this system to the familiar note names.",
+            "plain_text": "In a project whose goal is to demystify terminology, I was wary of introducing new terminology. But I concluded that it is for the best. Our naming system will do several things for us:",
+            "href": null
+          }
+        ],
+        "icon": null,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4365fa8f-f6f5-8034-a77d-cb3ffba63156",
+      "type": "bulleted_list_item",
+      "has_children": false,
+      "bulleted_list_item": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Gives us an ordered list of names that doesn’t conflict with ordinary letters.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Gives us an ordered list of names that doesn’t conflict with ordinary letters.",
+            "href": null
+          }
+        ],
+        "color": "default"
+      }
+    },
+    {
+      "id": "4365fa8f-f6f5-80ed-b1d4-e638d1c3fce0",
+      "type": "bulleted_list_item",
+      "has_children": false,
+      "bulleted_list_item": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Lets us build up to the concepts I want demonstrate, free from the baggage of standard notation. And then we will sync up with standard notation as the concepts are fully covered. ",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Lets us build up to the concepts I want demonstrate, free from the baggage of standard notation. And then we will sync up with standard notation as the concepts are fully covered. ",
+            "href": null
+          }
+        ],
+        "color": "default"
+      }
+    },
+    {
+      "id": "4365fa8f-f6f5-801d-8163-ccbb7d6bc1d7",
+      "type": "bulleted_list_item",
+      "has_children": false,
+      "bulleted_list_item": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "The exact ways that notes are defined—their tuning conventions—changed over time, leading to ambiguities. Our Greek note system is designed to be unambiguous.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "The exact ways that notes are defined—their tuning conventions—changed over time, leading to ambiguities. Our Greek note system is designed to be unambiguous.",
+            "href": null
+          }
+        ],
+        "color": "default"
+      }
+    },
+    {
+      "id": "4365fa8f-f6f5-80e0-8bc5-f49b0a67e72c",
+      "type": "paragraph",
+      "has_children": false,
+      "paragraph": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Anywhere a Greek letter appears, you can hover your mouse over it to get a tooltip reminder of its name and what number it is in the alphabet, so you won’t have to memorize this list.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Anywhere a Greek letter appears, you can hover your mouse over it to get a tooltip reminder of its name and what number it is in the alphabet, so you won’t have to memorize this list.",
             "href": null
           }
         ],
@@ -18091,7 +18233,7 @@
           {
             "type": "text",
             "text": {
-              "content": "As it turns out, simple ratios between frequencies sound good, as long as the notes remain at least ~",
+              "content": "As it turns out, simple ratios between frequencies sound good, as long as the notes remain at least 25% of an octave apart. We’ll home in on 4:3 (498 cents), 5:4 (386 cents), and 6:5 (316 cents).",
               "link": null
             },
             "annotations": {
@@ -18102,44 +18244,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "As it turns out, simple ratios between frequencies sound good, as long as the notes remain at least ~",
-            "href": null
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": "250 cents apart",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": "250 cents apart",
-            "href": null,
-            "annotation_ids": [
-              "4335fa8ff6f581e38abd001c757e0cc5"
-            ]
-          },
-          {
-            "type": "text",
-            "text": {
-              "content": ". We’ll home in on 4:3 (498 cents), 5:4 (386 cents), and 6:5 (316 cents).",
-              "link": null
-            },
-            "annotations": {
-              "bold": false,
-              "italic": false,
-              "strikethrough": false,
-              "underline": false,
-              "code": false,
-              "color": "default"
-            },
-            "plain_text": ". We’ll home in on 4:3 (498 cents), 5:4 (386 cents), and 6:5 (316 cents).",
+            "plain_text": "As it turns out, simple ratios between frequencies sound good, as long as the notes remain at least 25% of an octave apart. We’ll home in on 4:3 (498 cents), 5:4 (386 cents), and 6:5 (316 cents).",
             "href": null
           }
         ],
@@ -38888,32 +38993,6 @@
         }
       ],
       "block": "1615fa8ff6f5800b9decd097e80e96bf"
-    },
-    "4335fa8ff6f581e38abd001c757e0cc5": {
-      "name": "proofreading",
-      "attributes": {
-        "dynamic-cents-conversion": true
-      },
-      "body": [
-        {
-          "type": "text",
-          "text": {
-            "content": "The earlier review found that this approximate threshold becomes approximately 0.208 octaves. Consider whether the extra decimal places suggest more precision than intended.",
-            "link": null
-          },
-          "annotations": {
-            "bold": false,
-            "italic": false,
-            "strikethrough": false,
-            "underline": false,
-            "code": false,
-            "color": "default"
-          },
-          "plain_text": "The earlier review found that this approximate threshold becomes approximately 0.208 octaves. Consider whether the extra decimal places suggest more precision than intended.",
-          "href": null
-        }
-      ],
-      "block": "1615fa8ff6f580a88a16e38ce4d5f265"
     },
     "4335fa8ff6f581038c20001c094310b5": {
       "name": "proofreading",
