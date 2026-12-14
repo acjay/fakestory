@@ -1,6 +1,8 @@
 # The Fake Story of Music
 
-This repo contains the software that backs [The Fake Story of Music](https://fakestory.music). There are two major portions of this code:
+This repo contains the software that backs [The Fake Story of Music](https://fakestory.music). The code is open source, for educational purposes. If you find use for it, I would appreciate a shoutout!
+
+There are two major portions of this code:
 
 - **CMS rendering engine:** I author the content in Notion as a single Notion page, and the rendering engine remixes the content into a static site hosted on Cloudflare Workers.
 - **Interactive demos:** The source code of the interactive demos lives here. In Notion, I insert the demos as embed blocks. When the site is built, these blocks are replaced with the root React component of the demo indicated by the embed block's URL. The demos are also served at these URLs so that they continue to function as embeds in the Notion doc in my authorship process.
@@ -9,6 +11,8 @@ Updates to the site happen through GitHub Actions in two ways:
 
 - Content updates happen using the [Create PR to update content](https://github.com/acjay/fakestory/actions/workflows/republish.yml) workflow. This runs the content import from Notion and opens a PR to `main` that ships an update to the [`content/story.json`](https://github.com/acjay/fakestory/blob/main/content/story.json) file, which drives the rendering engine. This allows me to draft changes on the Notion page without unintentionally changing the published site.
 - Code updates are automatically shipped to production when merged to `main`, including the most recent story content. Generally, code and content changes should be shipped as independent PRs.
+
+---
 
 > 🤖 **Agent-written.** The remainder of this document was written by an AI agent.
 
