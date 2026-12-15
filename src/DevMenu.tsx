@@ -1,7 +1,8 @@
 /**
  * The dev menu, only on preview builds: tools for reviewing a change before
- * it's published, kept out of readers' way. It links back to the build's
- * pull request, and switches unreleased sections on and off.
+ * it's published, kept out of readers' way. It switches unreleased sections
+ * on and off. (The link back to the build's pull request is at the foot of
+ * the main menu: see HeaderLinks.tsx.)
  */
 
 import { useEffect, useState } from 'react';
@@ -11,7 +12,7 @@ import { REVEAL_PARAMETER, revealsUnreleased } from './unreleased';
 
 /** On a preview build, its pull request (see scripts/previewLink.ts). */
 // Only the site's build defines it; elsewhere (e.g. the prerender step), there's none.
-const PREVIEW_LINK = typeof __PREVIEW_LINK__ === 'undefined' ? null : __PREVIEW_LINK__;
+export const PREVIEW_LINK = typeof __PREVIEW_LINK__ === 'undefined' ? null : __PREVIEW_LINK__;
 
 export function DevMenu() {
   // Shown once the page's script runs: pages drawn ahead of time have no dev menu,
@@ -25,25 +26,15 @@ export function DevMenu() {
 
   return (
     <HeaderMenu label="Dev" icon={<DevIcon />}>
-      {(close) => <DevPanel preview={PREVIEW_LINK} onFollow={close} />}
+      {() => <DevPanel />}
     </HeaderMenu>
   );
 }
 
-/** The dev menu's panel: the pull request, then the switch. */
-export function DevPanel({ preview, onFollow }: { preview: NonNullable<typeof PREVIEW_LINK>; onFollow?: () => void }) {
+/** The dev menu's panel: the switch. */
+export function DevPanel() {
   return (
     <div className="dev-panel">
-      <ul className="header-menu-list">
-        <li>
-          <a href={preview.url} className="header-menu-item" onClick={onFollow}>
-            <span className="header-menu-item-icon">
-              <PullRequestIcon />
-            </span>
-            {preview.label}
-          </a>
-        </li>
-      </ul>
       <UnreleasedSwitch />
     </div>
   );
@@ -104,7 +95,7 @@ function DevIcon() {
 }
 
 /** Two branches merging, from Lucide's "git-pull-request" (ISC). */
-function PullRequestIcon() {
+export function PullRequestIcon() {
   return (
     <svg
       viewBox="0 0 24 24"

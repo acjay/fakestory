@@ -5,7 +5,6 @@ import { fixture } from './fixture';
 import { storyContents } from './contents';
 import { ContentsPanel } from './ContentsMenu';
 import { ControlsPanel } from './ControlsMenu';
-import { LinksList } from './HeaderLinks';
 import { safeHref } from './links';
 import type { Block, RichText, Story } from './model';
 import { NoteButtonsDemo } from './demos/noteButtons/NoteButtonsDemo';
@@ -225,21 +224,16 @@ describe('images', () => {
 });
 
 describe('header', () => {
-  it('has a links menu, closed to begin with', () => {
+  it('has a main menu, closed to begin with, and a Support link in the corner', () => {
     const html = renderToStaticMarkup(<Reader story={fixture} />);
 
     expect(html).toMatch(
-      /<button type="button" class="header-menu-button" aria-label="Links"[^>]*aria-expanded="false"/,
+      /<button type="button" class="header-menu-button" aria-label="Menu"[^>]*aria-expanded="false"/,
     );
-  });
-
-  it('links to the source, the demos and the author’s website from that menu, with their names', () => {
-    const html = renderToStaticMarkup(<LinksList />);
-
-    expect(html).toContain('<a href="https://github.com/acjay/fakestory" class="header-menu-item">');
-    expect(html).toContain('Source code on GitHub');
-    expect(html).toContain('<a href="/demos/" class="header-menu-item">');
-    expect(html).toContain('<a href="https://acjay.com" class="header-menu-item">');
+    expect(html).not.toContain('aria-label="Links"');
+    expect(html).toContain(
+      '<a href="https://ko-fi.com/acjay" class="support-button" target="_blank" rel="noopener" aria-label="Support">',
+    );
   });
 
   it('has a controls menu: sound on or off, and the tone settings a step further in', () => {
@@ -293,11 +287,25 @@ describe('header', () => {
       { title: 'Conclusion', anchor: 'conclusion', sections: [] },
     ]);
 
-    const list = renderToStaticMarkup(<ContentsPanel parts={parts} />);
-    expect(list).toContain('aria-label="Part 1: Tones: 2 sections"');
-    expect(list).toContain('<a href="#conclusion" class="header-menu-item">Conclusion</a>');
+    // It opens at the top level, even while reading a section: the full table of contents, and the parts beside it.
+    const top = renderToStaticMarkup(
+      <ContentsPanel parts={parts} current="hertz-and-cents" contentsHref="/contents/" />,
+    );
+    expect(top).toContain('<a href="/contents/" class="header-menu-item contents-top-outline">Table of contents</a>');
+    expect(top).toContain('aria-label="Parts: 2"');
+    expect(top).not.toContain('Hertz and cents');
+    expect(top).toContain('Interactive demos');
 
-    const sections = renderToStaticMarkup(<ContentsPanel parts={parts} current="hertz-and-cents" />);
+    // The parts, with the one being read marked.
+    const list = renderToStaticMarkup(<ContentsPanel parts={parts} current="hertz-and-cents" initialView="parts" />);
+    expect(list).toContain('aria-label="Part 1: Tones: 2 sections, you’re here"');
+    expect(list).toContain('class="contents-here"');
+    expect(list).toContain(
+      '<a href="#conclusion" class="header-menu-item"><span class="contents-part-title">Conclusion</span></a>',
+    );
+
+    // A part's sections, with the page being read marked.
+    const sections = renderToStaticMarkup(<ContentsPanel parts={parts} current="hertz-and-cents" initialView={0} />);
     expect(sections).toContain('All parts');
     expect(sections).toContain(
       '<a href="#hertz-and-cents" class="header-menu-item is-current" aria-current="page">Hertz and cents</a>',
