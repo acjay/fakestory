@@ -1439,7 +1439,9 @@ a.story-map-step:hover {
   --pill-fill: transparent;
   --pill-line: var(--map-accent);
 }
-.story-map-part.is-active {
+/* Two weights: the duller one for where you are, while the map just shows it; the bolder one for
+   what you're pointing at or have tapped into, the part you're in too once its tab opens. */
+.story-map-part.is-current:not(.has-panel) {
   --pill-line: var(--map-dot);
 }
 
@@ -1499,19 +1501,14 @@ a.story-map-step:hover {
   box-sizing: border-box;
   box-shadow: inset 0 0 0 1.5px var(--map-dot);
 }
-.story-map-dot.is-here::before {
+.story-map-dot:is(.is-here, .is-pointed)::before {
   width: 10px;
   height: 10px;
-  background: var(--map-accent);
+  background: var(--map-dot);
   box-shadow: none;
 }
-.story-map-dot.is-pointed:not(.is-here)::before {
-  box-shadow: inset 0 0 0 2px var(--map-accent);
-}
-
-/* On the part's own page, its title is where you are. */
-.story-map-pill[aria-current='page'] {
-  color: var(--map-accent);
+.story-map-dot.is-pointed::before {
+  background: var(--map-accent);
 }
 
 /* Pointing at a dot opens the pill downward, like a tab, onto a panel about
@@ -1616,7 +1613,7 @@ a.story-map-step:hover {
 /* --- The opening page (see Splash.tsx, StoryMap.tsx) ----------------------- */
 
 /* The way back to the opening page, before the parts: a house, outlined like
-   the part you're in while you're there. */
+   the part you're in while you're there (the duller weight). */
 .story-map-home {
   position: relative;
   display: flex;
@@ -1641,8 +1638,7 @@ a.story-map-step:hover {
   margin: 0;
   border-radius: 14px;
   background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--map-accent);
-  color: var(--map-accent);
+  box-shadow: inset 0 0 0 1.5px var(--map-dot);
 }
 @media (hover: hover) {
   .story-map-home-link:hover {
