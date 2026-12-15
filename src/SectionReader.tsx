@@ -389,14 +389,13 @@ function scrollToHash(): boolean {
   return target !== null;
 }
 
-/** How far into its part a page is, beside its title: none on the opening page, or a part of one page. */
+/** How far through its part's sections a page is, beside its title: none on a part's own page, or the opening page. */
 function progressOf(map: MapPart[], page: SectionPage): PageProgress | null {
   const part = map.find((each) => each.pages.some((each) => each.id === page.id));
   const first = page.blocks[0];
-  // A part that's only its own page has no way through it to show.
-  if (!part || part.pages.length < 2 || !first?.type.startsWith('heading_')) {
+  const index = part ? part.pages.findIndex((each) => each.id === page.id) : -1;
+  if (!part || index < 1 || !first?.type.startsWith('heading_')) {
     return null;
   }
-  const index = part.pages.findIndex((each) => each.id === page.id);
-  return { blockId: first.id, label: `${index + 1} of ${part.pages.length}` };
+  return { blockId: first.id, label: `${index} of ${part.pages.length - 1}` };
 }
