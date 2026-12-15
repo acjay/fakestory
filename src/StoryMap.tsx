@@ -107,11 +107,16 @@ export function StoryMap({
     place();
 
     // Scrolled mostly out of view, its tab closes: you're looking along the row then, and its
-    // panel would show only in part.
+    // panel would show only in part. Only going out of view, not coming into it, as a tapped
+    // part does (see below).
+    let shown = Infinity;
     const scrolled = () => {
       const tab = scroller.querySelector('.story-map-part.has-panel')?.getBoundingClientRect();
       const view = scroller.getBoundingClientRect();
-      if (tab && Math.min(tab.right, view.right) - Math.max(tab.left, view.left) < tab.width / 2) {
+      const nowShown = tab ? Math.min(tab.right, view.right) - Math.max(tab.left, view.left) : Infinity;
+      const leaving = tab && nowShown < tab.width / 2 && nowShown < shown;
+      shown = nowShown;
+      if (leaving) {
         unpoint();
         return;
       }
@@ -128,20 +133,30 @@ export function StoryMap({
     };
   }, [pointed, scrollerRef]);
 
-  // A panel a tap shows past the row's edge: the row scrolls over to show it.
-  // (Not for a mouse, as that would move the row out from under it.)
+  // A part a tap opens slides fully into view, clear of the fades at the row's ends, once it's
+  // grown to its open width. (Not for a mouse, as that would move the row out from under it.)
+  const tappedPart = pointed?.part;
   useEffect(() => {
     const scroller = scrollerRef.current;
-    const panel = scroller?.querySelector('.story-map-panel');
-    if (!scroller || !panel || !isTouch()) {
+    if (!scroller || tappedPart === undefined || !isTouch()) {
       return;
     }
-    const visibleRight = scroller.getBoundingClientRect().left + scroller.clientWidth - PANEL_MARGIN;
-    const past = panel.getBoundingClientRect().right - visibleRight;
-    if (past > 0) {
-      scroller.scrollBy({ left: past, behavior: 'smooth' });
-    }
-  }, [pointed, scrollerRef, isTouch]);
+    const timer = setTimeout(() => {
+      const tab = scroller.querySelector('.story-map-part.has-panel')?.getBoundingClientRect();
+      if (!tab) {
+        return;
+      }
+      const view = scroller.getBoundingClientRect();
+      const left = view.left + FADE_ROOM;
+      const right = view.left + scroller.clientWidth - FADE_ROOM;
+      // Its right end into view, but never its left end out of it.
+      const by = tab.left < left ? tab.left - left : Math.min(Math.max(0, tab.right - right), tab.left - left);
+      if (Math.abs(by) > 1) {
+        scroller.scrollBy({ left: by, behavior: 'smooth' });
+      }
+    }, OPENING_MS);
+    return () => clearTimeout(timer);
+  }, [tappedPart, scrollerRef, isTouch]);
 
   // A tap does what pointing does, rather than following the link (unless there'd be nothing to show).
   const tap = (event: MouseEvent, partIndex: number, pageIndex: number) => {
@@ -206,8 +221,12 @@ export function StoryMap({
                   pointedPage !== null ? ' has-panel' : ''
                 }${pointedPage !== null && hasDots ? ' has-dots' : ''}`}
                 // The others' widths are set here, so they can be held part open (see useOpening). Yours
-                // is as wide as its title, or its dots, which show in its tab.
-                style={isCurrent ? { minWidth: dotsWidth(part.pages.length) } : { width: widthOf(partIndex) }}
+                // is as wide as its title, and as its dots once its tab opens to show them.
+                style={
+                  isCurrent
+                    ? { minWidth: pointedPage !== null ? dotsWidth(part.pages.length) : undefined }
+                    : { width: widthOf(partIndex) }
+                }
                 // A touch opens a part when it taps, as it may be about to swipe the row instead.
                 onPointerEnter={(event) => pointing(event) && enter(partIndex, event.clientX, false)}
                 // Moving on a part the row scrolled under the pointer opens it then.
@@ -327,13 +346,17 @@ function SectionDots({
 
 /**
  * The tab's body: the page pointed at, its title and first line, a link to
- * it. A part's own page is its title's, so it shows only its first line.
+ * it, with a chevron to say so. A part's own page is its title's, so it shows only its first line.
  */
 function PagePanel({ page, isOwnPage }: { page: MapPart['pages'][number]; isOwnPage: boolean }) {
   return (
     <a className="story-map-panel" href={pageHref(page.id)} tabIndex={-1} aria-hidden="true" draggable={false}>
       {!isOwnPage && <strong className="story-map-panel-title">{page.title}</strong>}
       {page.summary && <span className="story-map-panel-summary">{page.summary}</span>}
+      {/* A chevron at its right: it goes to the page. */}
+      <span className="story-map-panel-go">
+        <ChevronIcon direction="right" />
+      </span>
     </a>
   );
 }
@@ -567,6 +590,9 @@ const SCROLL_HOME = 60;
 
 /** How far the part you're in rests from the row's ends: clear of where they fade (see style.css). */
 const FADE_ROOM = 24;
+
+/** How long a part takes to grow to its open width, as in style.css, and a little more. */
+const OPENING_MS = 220;
 
 /** How far a mouse moves, pressed, before it's dragging the row rather than clicking. */
 const DRAG_START = 5;

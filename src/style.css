@@ -1382,7 +1382,9 @@ a.story-map-step:hover {
   align-items: stretch;
   height: 28px;
   margin: 0;
-  transition: width 200ms ease;
+  transition:
+    width 200ms ease,
+    min-width 200ms ease;
 }
 .story-map-part::before {
   content: '';
@@ -1431,6 +1433,7 @@ a.story-map-step:hover {
 }
 
 .story-map-part:is(.is-current, .is-active) {
+  justify-content: center; /* its title, in a tab widened for its dots */
   --pill-inset: 0px;
   --pill-radius: 14px;
   --pill-fill: transparent;
@@ -1460,15 +1463,17 @@ a.story-map-step:hover {
    the title. The neck under the title grows to hold them, so the tab's body sits below. */
 .story-map-dots {
   position: absolute;
-  top: calc(100% - 2px);
+  top: calc(100% - 5px);
   left: 0;
+  right: 0;
   z-index: 7;
   display: flex;
-  height: 20px;
+  justify-content: center;
+  height: 16px;
   padding: 0 8px;
 }
 .story-map-part.has-dots {
-  --map-neck: 20px;
+  --map-neck: 13px;
 }
 /* A section's dot: a link the dots' row's full height, meeting its neighbors',
    so every point along the row is one of them. Each is an open ring; the page
@@ -1562,6 +1567,25 @@ a.story-map-step:hover {
   text-decoration: none;
   white-space: normal;
 }
+/* The chevron saying it goes to the page, at its right, the text clear of it. */
+.story-map-panel {
+  padding-right: 34px;
+}
+.story-map-panel-go {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  color: var(--map-accent);
+}
+.story-map-panel-go svg {
+  width: 18px;
+  height: 18px;
+}
 .story-map-panel-title {
   color: var(--map-accent);
   font-size: 14px;
@@ -1571,7 +1595,7 @@ a.story-map-step:hover {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 4;
   color: var(--muted);
   font-size: 13px;
   font-weight: 400;
