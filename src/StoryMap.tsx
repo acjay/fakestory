@@ -88,6 +88,11 @@ export function StoryMap({
   );
   const { noteInput, isTouch } = useTouch(listRef, close);
   const { scrollerRef, startDrag } = useScrolling(currentRef, current, close);
+  const hasMoved = usePointerMoved();
+
+  // A mouse pointing at something, as it moves over it. Not as the row scrolls (or parts open)
+  // under a pointer that's still: the browser says the pointer's on whatever's under it then, too.
+  const pointing = (event: ReactPointerEvent) => event.pointerType !== 'touch' && hasMoved(event);
 
   // The part you're in keeps its title showing as the row scrolls past it (see style.css), so
   // a panel under it starts there, and reaches no further than the window's edge, rather than
@@ -149,7 +154,7 @@ export function StoryMap({
           onPointerDown={noteInput}
           onKeyDown={noteInput}
           // A touch leaves when it lifts, before its tap lands: only a mouse closes the map by leaving.
-          onPointerLeave={(event) => event.pointerType !== 'touch' && close()}
+          onPointerLeave={(event) => pointing(event) && close()}
           onBlur={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) {
               close();
@@ -164,7 +169,8 @@ export function StoryMap({
               aria-label="The beginning"
               aria-current={isHome ? 'page' : undefined}
               draggable={false}
-              onPointerEnter={(event) => event.pointerType !== 'touch' && close()}
+              onPointerEnter={(event) => pointing(event) && close()}
+              onPointerMove={(event) => active !== null && pointing(event) && close()}
             >
               <HomeIcon />
             </a>
@@ -190,7 +196,11 @@ export function StoryMap({
                 // The others' widths are set here, so they can be held part open (see useOpening).
                 style={isCurrent ? undefined : { width: widthOf(partIndex) }}
                 // A touch opens a part when it taps, as it may be about to swipe the row instead.
-                onPointerEnter={(event) => event.pointerType !== 'touch' && enter(partIndex, event.clientX, false)}
+                onPointerEnter={(event) => pointing(event) && enter(partIndex, event.clientX, false)}
+                // Moving on a part the row scrolled under the pointer opens it then.
+                onPointerMove={(event) =>
+                  active !== partIndex && pointing(event) && enter(partIndex, event.clientX, false)
+                }
                 // From the keyboard, a part opens as it's focused; a tap opens it itself, as it lands.
                 onFocus={() => !isTouch() && focus(partIndex)}
               >
@@ -211,7 +221,10 @@ export function StoryMap({
                   aria-current={isCurrent && inPart === 0 ? 'page' : undefined}
                   draggable={false}
                   onPointerEnter={(event) =>
-                    event.pointerType !== 'touch' && pointed?.part !== partIndex && point(partIndex, restingPage)
+                    pointed?.part !== partIndex && pointing(event) && point(partIndex, restingPage)
+                  }
+                  onPointerMove={(event) =>
+                    pointed?.part !== partIndex && pointing(event) && point(partIndex, restingPage)
                   }
                   onFocus={() => point(partIndex, restingPage)}
                   // Tapped, a part shows its panel, which has the links.
@@ -227,6 +240,7 @@ export function StoryMap({
                     pageIndex={pointedPage}
                     current={current}
                     onPoint={(pageIndex) => point(partIndex, pageIndex)}
+                    pointing={pointing}
                     onTap={(event, pageIndex) => tap(event, partIndex, pageIndex)}
                   />
                 )}
@@ -260,12 +274,14 @@ function PagePanel({
   pageIndex,
   current,
   onPoint,
+  pointing,
   onTap,
 }: {
   part: MapPart;
   pageIndex: number;
   current: string;
   onPoint: (pageIndex: number) => void;
+  pointing: (event: ReactPointerEvent) => boolean;
   onTap: (event: MouseEvent, pageIndex: number) => void;
 }) {
   const page = part.pages[pageIndex];
@@ -283,7 +299,8 @@ function PagePanel({
             aria-label={eachIndex === 0 ? `${part.title}: introduction` : each.title}
             aria-current={each.id === current ? 'page' : undefined}
             draggable={false}
-            onPointerEnter={(event) => event.pointerType !== 'touch' && onPoint(eachIndex)}
+            onPointerEnter={(event) => pointing(event) && onPoint(eachIndex)}
+            onPointerMove={(event) => eachIndex !== pageIndex && pointing(event) && onPoint(eachIndex)}
             onFocus={() => onPoint(eachIndex)}
             // Tapped, it shows its page below, which is the link.
             onClick={(event) => onTap(event, eachIndex)}
@@ -522,6 +539,34 @@ const HERE_MARGIN = 48;
 
 /** How far a mouse moves, pressed, before it's dragging the row rather than clicking. */
 const DRAG_START = 5;
+
+/**
+ * Whether a pointer event comes from the pointer moving, rather than from
+ * what's under a still pointer changing, as when the row scrolls under it:
+ * then the browser sends the same events, from where the pointer already
+ * is. So an event counts only from somewhere the pointer has moved to,
+ * anywhere in the window. The pointer's moves are followed on the window,
+ * before the map's own handlers see them; one of those moves is compared
+ * with the one before it.
+ */
+function usePointerMoved() {
+  const last = useRef<{ x: number; y: number } | null>(null);
+  const before = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    const moved = (event: PointerEvent) => {
+      before.current = last.current;
+      last.current = { x: event.clientX, y: event.clientY };
+    };
+    window.addEventListener('pointermove', moved, { capture: true, passive: true });
+    return () => window.removeEventListener('pointermove', moved, { capture: true });
+  }, []);
+
+  return (event: ReactPointerEvent) => {
+    const from = event.type === 'pointermove' ? before.current : last.current;
+    return !from || event.clientX !== from.x || event.clientY !== from.y;
+  };
+}
 
 /**
  * The row's sideways scrolling. It rests with the part you're in showing: at
