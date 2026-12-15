@@ -25,6 +25,7 @@ import {
   useState,
   type MouseEvent,
   type PointerEvent as ReactPointerEvent,
+  type ReactNode,
   type RefObject,
 } from 'react';
 
@@ -62,7 +63,20 @@ export function storyProgress(parts: MapPart[], current: string): number {
   return index < 0 ? 0 : (index + 1) / allPages.length;
 }
 
-export function StoryMap({ parts, current }: { parts: MapPart[]; current: string }) {
+/** A page before or after this one, for the map's previous and next buttons. */
+export type PagerTarget = { href: string; title: string };
+
+export function StoryMap({
+  parts,
+  current,
+  previous,
+  next,
+}: {
+  parts: MapPart[];
+  current: string;
+  previous?: PagerTarget;
+  next?: PagerTarget;
+}) {
   const currentPart = parts.find((part) => part.pages.some((page) => page.id === current));
   const inPart = currentPart ? currentPart.pages.findIndex((page) => page.id === current) : -1;
 
@@ -98,7 +112,7 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
     };
   }, [pointed, scrollerRef]);
 
-  // A panel a tap shows past the window's edge: the row scrolls over to show it.
+  // A panel a tap shows past the row's edge: the row scrolls over to show it.
   // (Not for a mouse, as that would move the row out from under it.)
   useEffect(() => {
     const scroller = scrollerRef.current;
@@ -106,7 +120,8 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
     if (!scroller || !panel || !isTouch()) {
       return;
     }
-    const past = panel.getBoundingClientRect().right - (document.documentElement.clientWidth - PANEL_MARGIN);
+    const visibleRight = scroller.getBoundingClientRect().left + scroller.clientWidth - PANEL_MARGIN;
+    const past = panel.getBoundingClientRect().right - visibleRight;
     if (past > 0) {
       scroller.scrollBy({ left: past, behavior: 'smooth' });
     }
@@ -123,6 +138,9 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
 
   return (
     <nav className="story-map" aria-label="Where you are in the story">
+      {/* Previous and next, fixed either side of the row, for paging through quickly. */}
+      <PagerLink to={previous} label="Previous" icon={<ChevronIcon direction="left" />} />
+
       {/* Only the row takes the pointer, not the room left below it for panels (see style.css). */}
       <div className="story-map-scroller" ref={scrollerRef} onPointerDown={startDrag}>
         <ol
@@ -226,6 +244,8 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
           })}
         </ol>
       </div>
+
+      <PagerLink to={next} label="Next" icon={<ChevronIcon direction="right" />} />
     </nav>
   );
 }
@@ -409,8 +429,11 @@ function useTouch(listRef: RefObject<HTMLOListElement | null>, close: () => void
   return { noteInput, isTouch: () => isTouch.current };
 }
 
-/** How far a panel is kept from the window's right edge, scrolling the row if it must. */
-const PANEL_MARGIN = 16;
+/**
+ * How far a panel is kept from the row's right edge (where the next button is), scrolling the
+ * row if it must: just enough that its outline isn't clipped.
+ */
+const PANEL_MARGIN = 2;
 
 /** How round a panel's top corners are, where they're clear of its tab. */
 const PANEL_CORNER = 10;
@@ -634,4 +657,37 @@ function useScrolling(currentRef: RefObject<HTMLLIElement | null>, current: stri
   };
 
   return { scrollerRef, startDrag };
+}
+
+/** A previous or next button (beside the story map), or a disabled one at either end. */
+function PagerLink({ to, label, icon }: { to?: PagerTarget; label: string; icon: ReactNode }) {
+  if (!to) {
+    return (
+      <span className="story-map-step is-disabled" aria-hidden="true">
+        {icon}
+      </span>
+    );
+  }
+  return (
+    <a href={to.href} className="story-map-step" aria-label={`${label}: ${to.title}`} title={`${label}: ${to.title}`}>
+      {icon}
+    </a>
+  );
+}
+
+/** A chevron, for previous and next: drawn, so it centers in its button. From Lucide (ISC). */
+function ChevronIcon({ direction }: { direction: 'left' | 'right' }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={direction === 'left' ? 'm15 18-6-6 6-6' : 'm9 18 6-6-6-6'} />
+    </svg>
+  );
 }

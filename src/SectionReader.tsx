@@ -151,17 +151,6 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
             hasGlossary={Object.keys(story.glossary).length > 0}
             subpages={subpages}
             homeHref="/"
-            pager={
-              page
-                ? {
-                    previous: pages[index - 1] && {
-                      href: pageHref(pages[index - 1].id),
-                      title: pages[index - 1].title,
-                    },
-                    next: pages[index + 1] && { href: pageHref(pages[index + 1].id), title: pages[index + 1].title },
-                  }
-                : undefined
-            }
             progress={page ? storyProgress(map, page.id) : undefined}
           />
 
@@ -186,7 +175,12 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
             ) : (
               <article>
                 {/* Where this page is in the story: its part, and what's before and after. */}
-                <StoryMap parts={map} current={view.page.id} />
+                <StoryMap
+                  parts={map}
+                  current={view.page.id}
+                  previous={pages[index - 1] && { href: pageHref(pages[index - 1].id), title: pages[index - 1].title }}
+                  next={pages[index + 1] && { href: pageHref(pages[index + 1].id), title: pages[index + 1].title }}
+                />
 
                 {view.page.id === START_PAGE && (
                   <div className="hero has-splash">
