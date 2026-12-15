@@ -1,15 +1,16 @@
 /**
  * Where you are in the story, at the top of each page: a row of pills, one
- * per part. The part you're in is open, with its title and a dot for each of
- * its pages, yours ringed. The others are small closed pills, all alike,
- * that open to their dots on hover (or focus). One you move off fades back
- * to blank but keeps its width for a while, so the parts after it don't jump
- * out from under the pointer (see `useOpening`). Pointing at a
- * dot opens the pill downward, like a tab, onto a panel with its section's
- * title and first line, so you can see what's before and after without
- * leaving the page. By touch, a tap does what pointing does: on a closed
- * part, opens it; on a dot, or the title of the part you're in, shows its
- * panel. Then the panel is the link to the page (see `useTouch`).
+ * per part. The part you're in is open, showing its title. The others are
+ * small closed pills, all alike, that open to their titles on hover (or
+ * focus). One you move off fades back to blank but keeps its width for a
+ * while, so the parts after it don't jump out from under the pointer (see
+ * `useOpening`). Pointing at an open part opens it downward, like a tab,
+ * onto a panel: a dot for each of its pages, then the page pointed at (at
+ * first the one you're on, or its first), with its title, how far into the
+ * part it is, and its first line. Pointing at another dot shows that page,
+ * so you can see what's before and after without leaving the page. By
+ * touch, a tap does what pointing does; then the panel is the link to the
+ * page (see `useTouch`).
  *
  * The row scrolls sideways when it's wider than the window, as on phones,
  * by dragging (with a mouse too) or swiping. It rests with the part you're
@@ -178,6 +179,7 @@ export function StoryMap({
 
             // A panel shows only under a part that's open.
             const pointedPage = pointed?.part === partIndex && isOpen ? pointed.page : null;
+            const restingPage = isCurrent ? inPart : 0;
             return (
               <li
                 key={part.pages[0].id}
@@ -196,52 +198,39 @@ export function StoryMap({
                 {/* The gap before it, its own, so moving along the row is always over a part. */}
                 <span className="story-map-gap" aria-hidden="true" />
 
-                {/* Its title, a link to its own page: shown only in the part you're in,
-                  where it stands for that page, as the others' first dots do. */}
+                {/* Its title, a link to its own page: shown when it's open. Pointing at it opens its
+                  panel, on the page you're on in the part you're in, or else its first. */}
                 <a
                   className="story-map-pill"
                   href={pageHref(part.pages[0].id)}
-                  aria-label={part.title}
+                  // The dots show only in the panel, so the part you're in says where in it you are.
+                  aria-label={
+                    isCurrent && inPart > 0
+                      ? `${part.title}: you’re on ${part.pages[inPart].title}, ${inPart + 1} of ${part.pages.length}`
+                      : part.title
+                  }
                   aria-current={isCurrent && inPart === 0 ? 'page' : undefined}
                   draggable={false}
-                  onPointerEnter={(event) => isOpen && event.pointerType !== 'touch' && point(partIndex, 0)}
-                  onFocus={isOpen ? () => point(partIndex, 0) : undefined}
-                  // Tapped, a closed part opens, with its own page's panel; so does the title of
-                  // yours, if it has a first line to show.
-                  onClick={(event) => (!isCurrent || part.pages[0].summary) && tap(event, partIndex, 0)}
+                  onPointerEnter={(event) =>
+                    event.pointerType !== 'touch' && pointed?.part !== partIndex && point(partIndex, restingPage)
+                  }
+                  onFocus={() => point(partIndex, restingPage)}
+                  // Tapped, a part shows its panel, which has the links.
+                  onClick={(event) => tap(event, partIndex, pointed?.part === partIndex ? pointed.page : restingPage)}
                 >
                   <span className="story-map-title">{part.title}</span>
                 </a>
 
-                {/* A dot for each page in the part: its introduction (but in the part
-                  you're in, that's its title), then its sections. */}
-                <span className="story-map-dots">
-                  {part.pages.map(
-                    (page, pageIndex) =>
-                      // Its own page is its title's: dots for its sections.
-                      pageIndex > 0 && (
-                        <a
-                          key={page.id}
-                          className={`story-map-dot${page.id === current ? ' is-here' : ''}${
-                            pointedPage === pageIndex ? ' is-pointed' : ''
-                          }`}
-                          href={pageHref(page.id)}
-                          aria-label={page.title}
-                          aria-current={page.id === current ? 'page' : undefined}
-                          // Only the part you're in is in the tab order, to keep it short.
-                          tabIndex={isCurrent ? undefined : -1}
-                          draggable={false}
-                          onPointerEnter={(event) => event.pointerType !== 'touch' && point(partIndex, pageIndex)}
-                          onFocus={() => point(partIndex, pageIndex)}
-                          // Tapped, it shows its panel, which is the link.
-                          onClick={(event) => tap(event, partIndex, pageIndex)}
-                        />
-                      ),
-                  )}
-                </span>
-
-                {/* Under the pill, as if the pill were its tab: what the page pointed at is. */}
-                {pointedPage !== null && <PagePanel part={part} pageIndex={pointedPage} />}
+                {/* Under the pill, as if the pill were its tab: its pages' dots, and the one pointed at. */}
+                {pointedPage !== null && (
+                  <PagePanel
+                    part={part}
+                    pageIndex={pointedPage}
+                    current={current}
+                    onPoint={(pageIndex) => point(partIndex, pageIndex)}
+                    onTap={(event, pageIndex) => tap(event, partIndex, pageIndex)}
+                  />
+                )}
               </li>
             );
           })}
@@ -263,24 +252,55 @@ function HomeIcon() {
 }
 
 /**
- * What a page is, under its part's pill: its title and first line, and for
- * another part's section, which part it's in. The part you're in already
- * shows its title, so its own page shows only its first line. A link to the
- * page, like its dot.
+ * Under a part's pill: a dot for each of its pages, its own (its
+ * introduction) first, the one you're on filled; then the one pointed at,
+ * its title, how far into the part it is, and its first line, a link to it.
  */
-function PagePanel({ part, pageIndex }: { part: MapPart; pageIndex: number }) {
+function PagePanel({
+  part,
+  pageIndex,
+  current,
+  onPoint,
+  onTap,
+}: {
+  part: MapPart;
+  pageIndex: number;
+  current: string;
+  onPoint: (pageIndex: number) => void;
+  onTap: (event: MouseEvent, pageIndex: number) => void;
+}) {
   const page = part.pages[pageIndex];
-  // The part's title is in the pill above, so its own page's panel shows only its first line.
-  const showsTitle = pageIndex > 0;
-  if (!showsTitle && !page.summary) {
-    return null;
-  }
 
   return (
-    <a className="story-map-panel" href={pageHref(page.id)} tabIndex={-1} aria-hidden="true" draggable={false}>
-      {showsTitle && <strong className="story-map-panel-title">{page.title}</strong>}
-      {page.summary && <span className="story-map-panel-summary">{page.summary}</span>}
-    </a>
+    <div className="story-map-panel">
+      <span className="story-map-dots">
+        {part.pages.map((each, eachIndex) => (
+          <a
+            key={each.id}
+            className={`story-map-dot${each.id === current ? ' is-here' : ''}${
+              eachIndex === pageIndex ? ' is-pointed' : ''
+            }`}
+            href={pageHref(each.id)}
+            aria-label={eachIndex === 0 ? `${part.title}: introduction` : each.title}
+            aria-current={each.id === current ? 'page' : undefined}
+            draggable={false}
+            onPointerEnter={(event) => event.pointerType !== 'touch' && onPoint(eachIndex)}
+            onFocus={() => onPoint(eachIndex)}
+            // Tapped, it shows its page below, which is the link.
+            onClick={(event) => onTap(event, eachIndex)}
+          />
+        ))}
+      </span>
+      <a className="story-map-panel-link" href={pageHref(page.id)} tabIndex={-1} aria-hidden="true" draggable={false}>
+        <span className="story-map-panel-head">
+          <strong className="story-map-panel-title">{pageIndex === 0 ? 'Introduction' : page.title}</strong>
+          <span className="story-map-panel-count">
+            {pageIndex + 1} of {part.pages.length}
+          </span>
+        </span>
+        {page.summary && <span className="story-map-panel-summary">{page.summary}</span>}
+      </a>
+    </div>
   );
 }
 
@@ -289,14 +309,11 @@ const CLOSED_WIDTH = 28;
 const PART_GAP = 6;
 
 /**
- * An open part's width, as in style.css: its title above its sections' dots, whichever is wider,
- * with the room at each end; never narrower than closed. The title's width is measured: it's
- * laid out, unseen, while the part is closed.
+ * An open part's width: its title's, measured, as it's laid out unseen (with its padding) while
+ * the part is closed; never narrower than closed.
  */
-function openWidth(part: HTMLElement | undefined, pageCount: number): number {
-  // The unseen title carries its padding.
-  const title = part?.querySelector<HTMLElement>('.story-map-title')?.offsetWidth ?? 0;
-  return Math.max(CLOSED_WIDTH, title, (pageCount - 1) * 16 + 2 * 4 + 2 * 4);
+function openWidth(part: HTMLElement | undefined): number {
+  return Math.max(CLOSED_WIDTH, part?.querySelector<HTMLElement>('.story-map-title')?.offsetWidth ?? 0);
 }
 
 /** How far inside an opening part's right edge the pointer is kept: about half its last dot. */
@@ -338,7 +355,7 @@ function useOpening(parts: MapPart[], currentPartIndex: number) {
 
   const partElement = (index: number) =>
     listRef.current?.querySelectorAll<HTMLElement>('.story-map-part')[index] ?? undefined;
-  const openWidthOf = (index: number) => openWidth(partElement(index), parts[index].pages.length);
+  const openWidthOf = (index: number) => openWidth(partElement(index));
 
   const widthAt = (index: number, activeIndex: number | null, heldWidths: ReadonlyMap<number, number>) => {
     if (index === currentPartIndex) {

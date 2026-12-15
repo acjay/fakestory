@@ -1312,7 +1312,7 @@ a.story-map-step:hover {
 .story-map-scroller {
   --fade-before: 0px;
   --fade-after: 0px;
-  --row-band: 58px; /* the row's room above its pills, and the pills, open */
+  --row-band: 40px; /* the row's room above its pills, and the pills */
   mask-image:
     linear-gradient(to right, transparent, #000 var(--fade-before), #000 calc(100% - var(--fade-after)), transparent),
     linear-gradient(#000, #000);
@@ -1337,8 +1337,7 @@ a.story-map-step:hover {
 .story-map-parts {
   display: flex;
   width: max-content;
-  min-height: 46px; /* an open part's height, so opening one on the opening page moves nothing */
-  align-items: flex-start;
+  align-items: center;
   gap: 6px;
   margin: 0;
   padding: 12px 0;
@@ -1363,9 +1362,7 @@ a.story-map-step:hover {
   align-items: stretch;
   height: 28px;
   margin: 0;
-  transition:
-    width 200ms ease,
-    height 150ms ease;
+  transition: width 200ms ease;
 }
 .story-map-part::before {
   content: '';
@@ -1393,16 +1390,14 @@ a.story-map-step:hover {
   width: 5px;
 }
 
-/* An open part (the one you're in, or another pointed at) is taller than the
-   closed ones: its title on top, a link to its own page, and below it, lined
-   up with its start, a dot for each of its sections. A closed part is a
-   slimmer filled pill, one link to its first page; its title is laid out
-   unseen, so its open width can be measured (StoryMap.tsx). */
+/* An open part (the one you're in, or another pointed at): its title, a link
+   to its own page. A closed part is a slimmer filled pill, one link to its
+   first page; its title is laid out unseen, so its open width can be
+   measured (StoryMap.tsx). */
 .story-map-pill {
   display: flex;
   flex: none;
   align-items: center;
-  height: 28px;
   padding: 0 12px;
   color: inherit;
   text-decoration: none;
@@ -1415,34 +1410,21 @@ a.story-map-step:hover {
     color: var(--map-accent);
   }
 }
-.story-map-dots {
-  display: flex;
-  height: 18px;
-  padding: 0 4px;
-  transition: opacity 150ms ease;
-}
 
 .story-map-part:is(.is-current, .is-active) {
   --pill-inset: 0px;
   --pill-radius: 14px;
   --pill-fill: transparent;
   --pill-line: var(--map-accent);
-  flex-direction: column;
-  height: 46px;
 }
 .story-map-part.is-active {
   --pill-line: var(--map-dot);
-}
-/* A part with no sections is only its title. */
-.story-map-part:is(.is-current, .is-active):has(.story-map-dots:empty) {
-  height: 28px;
 }
 
 .story-map-part:not(.is-current, .is-active) .story-map-pill {
   position: absolute;
   inset: 0;
   z-index: 1;
-  height: auto;
   padding: 0;
   border-radius: var(--pill-radius);
 }
@@ -1451,11 +1433,13 @@ a.story-map-step:hover {
   padding: 0 12px;
   visibility: hidden;
 }
-.story-map-part:not(.is-current, .is-active) .story-map-dots {
-  opacity: 0;
-  pointer-events: none;
-}
 
+/* In the panel, a dot for each of the part's pages, its first lined up with the text below. */
+.story-map-dots {
+  display: flex;
+  height: 18px;
+  margin: 0 -8px 4px;
+}
 /* A section's dot: a link the dots' row's full height, meeting its neighbors',
    so every point along the row is one of them. Each is an open ring; the page
    you're on, a filled dot. */
@@ -1535,9 +1519,6 @@ a.story-map-step:hover {
   top: calc(100% + var(--map-neck));
   left: calc(-1 * var(--panel-shift, 0px));
   z-index: 5;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
   box-sizing: border-box;
   min-width: var(--panel-min-width, calc(100% + 14px));
   width: max-content;
@@ -1550,8 +1531,27 @@ a.story-map-step:hover {
     0 6px 16px rgba(0, 0, 0, 0.08);
   color: inherit;
   text-align: left;
-  text-decoration: none;
   white-space: normal;
+}
+.story-map-panel-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: inherit;
+  text-decoration: none;
+}
+/* The page's title, and how far into the part it is, at the far right. */
+.story-map-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.story-map-panel-count {
+  flex: none;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
 }
 .story-map-panel-title {
   color: var(--map-accent);
@@ -1570,8 +1570,7 @@ a.story-map-step:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .story-map-part,
-  .story-map-part .story-map-dots {
+  .story-map-part {
     transition: none;
   }
 }
