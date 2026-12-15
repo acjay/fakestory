@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 
 import { Blocks } from './BlockView';
 import { SiteBackground } from './Splash';
@@ -148,8 +148,8 @@ export function SiteHeader({
         {/* Previous and next, always in the same place, for paging through quickly. */}
         {pager && (
           <nav className="header-pager" aria-label="Sections">
-            <PagerLink to={pager.previous} label="Previous" icon="‹" />
-            <PagerLink to={pager.next} label="Next" icon="›" />
+            <PagerLink to={pager.previous} label="Previous" icon={<ChevronIcon direction="left" />} />
+            <PagerLink to={pager.next} label="Next" icon={<ChevronIcon direction="right" />} />
           </nav>
         )}
         <ContentsMenu
@@ -182,7 +182,7 @@ export function SiteHeader({
 }
 
 /** A previous or next button in the header, or a disabled one at either end. */
-function PagerLink({ to, label, icon }: { to?: { href: string; title: string }; label: string; icon: string }) {
+function PagerLink({ to, label, icon }: { to?: { href: string; title: string }; label: string; icon: ReactNode }) {
   if (!to) {
     return (
       <span className="header-menu-button is-disabled" aria-hidden="true">
@@ -197,7 +197,7 @@ function PagerLink({ to, label, icon }: { to?: { href: string; title: string }; 
       aria-label={`${label}: ${to.title}`}
       title={`${label}: ${to.title}`}
     >
-      <span aria-hidden="true">{icon}</span>
+      {icon}
     </a>
   );
 }
@@ -252,6 +252,23 @@ function SupportIcon() {
       aria-hidden="true"
     >
       <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+    </svg>
+  );
+}
+
+/** A chevron, for previous and next: drawn, like the header's other icons, so it centers in its button. From Lucide (ISC). */
+function ChevronIcon({ direction }: { direction: 'left' | 'right' }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={direction === 'left' ? 'm15 18-6-6 6-6' : 'm9 18 6-6-6-6'} />
     </svg>
   );
 }

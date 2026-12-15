@@ -886,8 +886,6 @@ body {
   border-right: 1px solid var(--line);
 }
 .header-pager .header-menu-button {
-  font-size: 26px;
-  line-height: 1;
   text-decoration: none;
 }
 .header-pager .is-disabled {
