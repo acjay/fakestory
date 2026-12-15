@@ -14,8 +14,9 @@ export const SITE_URL = 'https://fakestory.music';
 
 export const SITE_NAME = 'The Fake Story of Music';
 
-/** For pages without text of their own: the story's opening words. */
-export const SITE_DESCRIPTION = 'A project exploring why our music system is the way it is.';
+/** The site's blurb: the opening page's description, and the fallback for pages without text of their own. */
+export const SITE_DESCRIPTION =
+  'A highly interactive project exploring why our music system is the way it is, building up from first principles and using more than 50 demos to allow you to hear, see, and play with the concepts.';
 
 /** The share image (public/share.png, made from scripts/share-image.html). */
 const IMAGE = { path: '/share.png', width: 1200, height: 630, alt: 'The Fake Story of Music, beside its ♫ mark' };
