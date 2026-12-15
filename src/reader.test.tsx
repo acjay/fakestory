@@ -292,7 +292,7 @@ describe('header', () => {
       <ContentsPanel parts={parts} current="hertz-and-cents" contentsHref="/contents/" />,
     );
     expect(top).toContain('<a href="/contents/" class="header-menu-item contents-top-outline">Table of contents</a>');
-    expect(top).toContain('aria-label="Parts: 2"');
+    expect(top).toMatch(/aria-label="Parts" title="Parts"><span aria-hidden="true">›<\/span><\/button>/);
     expect(top).not.toContain('Hertz and cents');
     expect(top).toContain('Interactive demos');
 

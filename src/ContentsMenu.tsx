@@ -155,10 +155,11 @@ export function ContentsPanel({
           <button
             type="button"
             className="header-menu-item contents-top-parts"
-            aria-label={`Parts: ${parts.length}`}
+            aria-label="Parts"
+            title="Parts"
             onClick={() => setView('parts')}
           >
-            Parts <span aria-hidden="true">›</span>
+            <span aria-hidden="true">›</span>
           </button>
         )}
       </div>
