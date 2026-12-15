@@ -1418,7 +1418,6 @@ a.story-map-step:hover {
   display: flex;
   flex: none;
   align-items: center;
-  padding: 0 12px;
   color: inherit;
   text-decoration: none;
   font-size: 13px;
@@ -1448,9 +1447,12 @@ a.story-map-step:hover {
   padding: 0;
   border-radius: var(--pill-radius);
 }
+/* The room at its ends is the title's own, so it measures the same open or closed. */
+.story-map-title {
+  padding: 0 12px;
+}
 .story-map-part:not(.is-current, .is-active) .story-map-title {
   position: absolute;
-  padding: 0 12px;
   visibility: hidden;
 }
 
@@ -1511,28 +1513,29 @@ a.story-map-step:hover {
   /* Straight to its open shape: fading from a closed pill's fill and growing to its full height,
      it would show its bottom edge across the top of the neck below it for a few frames. */
   transition: none;
+  /* Its sides run on down the neck to the panel's, drawn in one piece: drawn separately, browsers
+     that place the two at different device pixels (Firefox) showed a step where they met. */
+  bottom: calc(-1 * (var(--map-neck) + 1.5px));
   border-radius: var(--pill-radius) var(--pill-radius) 0 0;
   box-shadow:
     inset 1.5px 0 0 var(--pill-line),
     inset -1.5px 0 0 var(--pill-line),
     inset 0 1.5px 0 var(--pill-line);
 }
+/* The neck, between the sides: the page's background over the panel's top line there, and the
+   pointer's way down from the pill to the panel. A strip just below it too, as covering the line
+   only exactly, browsers that round the two to different device pixels (Firefox on Android) left
+   a sliver of it showing. */
 .story-map-part.has-panel::after {
   content: '';
   position: absolute;
   top: 100%;
-  left: 0;
-  right: 0;
+  left: 1.5px;
+  right: 1.5px;
   z-index: 6;
   height: calc(var(--map-neck) + 1.5px);
   background: var(--page-background);
-  /* Its sides, then a strip just below it, between them: covering the panel's top line only
-     exactly, browsers that round the two to different device pixels (Firefox on Android) left a
-     sliver of it showing. Clear of the sides, the panel's own shows through where they line up. */
-  box-shadow:
-    inset 1.5px 0 0 var(--pill-line),
-    inset -1.5px 0 0 var(--pill-line),
-    0 3.5px 0 -1.5px var(--page-background);
+  box-shadow: 0 2px 0 0 var(--page-background);
 }
 .story-map-panel {
   position: absolute;
