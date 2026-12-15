@@ -1312,7 +1312,7 @@ a.story-map-step:hover {
 .story-map-scroller {
   --fade-before: 0px;
   --fade-after: 0px;
-  --row-band: 40px; /* the row's room above its pills, and the pills */
+  --row-band: 58px; /* the row's room above its pills, and the pills, open */
   mask-image:
     linear-gradient(to right, transparent, #000 var(--fade-before), #000 calc(100% - var(--fade-after)), transparent),
     linear-gradient(#000, #000);
@@ -1337,7 +1337,8 @@ a.story-map-step:hover {
 .story-map-parts {
   display: flex;
   width: max-content;
-  align-items: center;
+  min-height: 46px; /* an open part's height, so opening one on the opening page moves nothing */
+  align-items: flex-start;
   gap: 6px;
   margin: 0;
   padding: 12px 0;
@@ -1362,7 +1363,9 @@ a.story-map-step:hover {
   align-items: stretch;
   height: 28px;
   margin: 0;
-  transition: width 200ms ease;
+  transition:
+    width 200ms ease,
+    height 150ms ease;
 }
 .story-map-part::before {
   content: '';
@@ -1390,11 +1393,17 @@ a.story-map-step:hover {
   width: 5px;
 }
 
-/* The part's title, a link to its own page: shown only in the part you're in. */
+/* An open part (the one you're in, or another pointed at) is taller than the
+   closed ones: its title on top, a link to its own page, and below it, lined
+   up with its start, a dot for each of its sections. A closed part is a
+   slimmer filled pill, one link to its first page; its title is laid out
+   unseen, so its open width can be measured (StoryMap.tsx). */
 .story-map-pill {
   display: flex;
+  flex: none;
   align-items: center;
-  padding: 0 0 0 12px;
+  height: 28px;
+  padding: 0 12px;
   color: inherit;
   text-decoration: none;
   font-size: 13px;
@@ -1406,58 +1415,50 @@ a.story-map-step:hover {
     color: var(--map-accent);
   }
 }
-
-/* Its dots, each a link spanning the pill's full height. */
 .story-map-dots {
   display: flex;
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
+  height: 18px;
+  padding: 0 4px;
   transition: opacity 150ms ease;
 }
 
-/* The part you're in, and another one pointed at: outlined and open. */
 .story-map-part:is(.is-current, .is-active) {
   --pill-inset: 0px;
   --pill-radius: 14px;
   --pill-fill: transparent;
   --pill-line: var(--map-accent);
+  flex-direction: column;
+  height: 46px;
+}
+.story-map-part.is-active {
+  --pill-line: var(--map-dot);
+}
+/* A part with no sections is only its title. */
+.story-map-part:is(.is-current, .is-active):has(.story-map-dots:empty) {
+  height: 28px;
 }
 
-/* A part with no sections (or the part you're in, if it has none): room after its title. */
-.story-map-part:has(.story-map-dots:empty) .story-map-pill {
-  padding-right: 12px;
-}
-
-/* Another part, closed or held part open: blank, one link to its first page across the whole pill. */
 .story-map-part:not(.is-current, .is-active) .story-map-pill {
   position: absolute;
   inset: 0;
   z-index: 1;
+  height: auto;
   padding: 0;
   border-radius: var(--pill-radius);
 }
 .story-map-part:not(.is-current, .is-active) .story-map-title {
-  display: none;
+  position: absolute;
+  padding: 0 12px;
+  visibility: hidden;
 }
 .story-map-part:not(.is-current, .is-active) .story-map-dots {
   opacity: 0;
   pointer-events: none;
 }
 
-/* Another part, open: only its dots, the first its own page; its title is in their panels. */
-.story-map-part.is-active {
-  --pill-line: var(--map-dot);
-}
-.story-map-part.is-active .story-map-pill {
-  width: 0;
-  padding: 0;
-  overflow: hidden;
-}
-
-/* A page's dot: a link the pill's full height, meeting its neighbors' and the
-   pill's ends, so every point inside the pill is one of them. The dot itself
-   is drawn in the middle, filled; yours, a ring. */
+/* A section's dot: a link the dots' row's full height, meeting its neighbors',
+   so every point along the row is one of them. Each is an open ring; the page
+   you're on, a filled dot. */
 .story-map-dot {
   display: flex;
   flex: none;
@@ -1472,11 +1473,6 @@ a.story-map-step:hover {
 .story-map-dot:last-child {
   padding-right: 4px;
 }
-/* A part's only dot fills it, centered, as the part may be wider than the dot. */
-.story-map-dot:only-child {
-  flex: 1;
-}
-/* Each page an open ring; the page you're on a filled dot, so it stands out as the one place you are. */
 .story-map-dot::before {
   content: '';
   width: 8px;
@@ -1493,69 +1489,6 @@ a.story-map-step:hover {
 }
 .story-map-dot.is-pointed:not(.is-here)::before {
   box-shadow: inset 0 0 0 2px var(--map-accent);
-}
-
-/* The part you're in keeps its title showing as the row scrolls past it,
-   lined up with the text, its dots passing under it, until the part's end
-   comes along and takes it off. It draws its own rounded end, outline and
-   background, which match the pill's when it's not held there; held,
-   it fades the dots out at its right. Only its rounded end: the pill's own
-   lines run on under it, unbroken. */
-.story-map-part.is-current {
-  --held-clearance: calc(3 * 16px + 4px);
-}
-.story-map-part.is-current > .story-map-pill {
-  /* Kept a few dots and the pill's end short of the part's end, so those show as it's taken off:
-     a margin for where it can be held, taken back by the dots, so it doesn't move them. */
-  margin-right: var(--held-clearance);
-  position: sticky;
-  left: 0; /* within the scroller's padding: lined up with the text */
-  z-index: 1;
-}
-.story-map-part.is-current > .story-map-pill::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: var(--pill-radius) 0 0 var(--pill-radius);
-  /* Between the outline's lines, not over them: where it ends, between the screen's pixels,
-     it would dim the pill's own lines it lies on. */
-  background: linear-gradient(var(--page-background), var(--page-background)) center / 100% calc(100% - 5px) no-repeat;
-  box-shadow: inset 1.5px 0 0 var(--pill-line);
-}
-.story-map-part.is-current[data-held] > .story-map-pill::after {
-  content: '';
-  position: absolute;
-  top: 2px; /* clear of the outline, even rounded to the screen's pixels */
-  bottom: 2px;
-  left: 100%;
-  width: 28px;
-  background: linear-gradient(to right, var(--page-background) 25%, transparent);
-}
-.story-map-part.is-current > .story-map-pill + .story-map-dots {
-  margin-left: calc(-1 * var(--held-clearance));
-}
-/* A part with no dots but its title has nothing to pass under it, and its title is all of it, its
-   right end too, which the title's background would cover. */
-.story-map-part.is-current:has(.story-map-dots:empty) > .story-map-pill::before {
-  display: none;
-}
-/* Held, what's scrolled past of the pill, to its left, is hidden. */
-.story-map-part.is-current[data-held] > .story-map-pill::before {
-  box-shadow:
-    inset 1.5px 0 0 var(--pill-line),
-    -100px 0 0 1px var(--page-background),
-    -200px 0 0 1px var(--page-background);
-}
-/* Open onto a panel, the pill's bottom is open, so the title's is too. */
-.story-map-part.is-current.has-panel > .story-map-pill::before {
-  border-radius: var(--pill-radius) 0 0 0;
-}
-.story-map-part.is-current[data-held].has-panel > .story-map-pill::before {
-  box-shadow:
-    inset 1.5px 0 0 var(--pill-line),
-    -100px 0 0 1px var(--page-background),
-    -200px 0 0 1px var(--page-background);
 }
 
 /* On the part's own page, its title is where you are. */
@@ -1584,7 +1517,7 @@ a.story-map-step:hover {
   content: '';
   position: absolute;
   top: 100%;
-  left: var(--panel-left, 0px); /* where its panel starts: under the title, if it's held */
+  left: 0;
   right: 0;
   z-index: 6;
   height: calc(var(--map-neck) + 1.5px);
@@ -1600,7 +1533,7 @@ a.story-map-step:hover {
 .story-map-panel {
   position: absolute;
   top: calc(100% + var(--map-neck));
-  left: calc(var(--panel-left, 0px) - var(--panel-shift, 0px));
+  left: calc(-1 * var(--panel-shift, 0px));
   z-index: 5;
   display: flex;
   flex-direction: column;
@@ -1608,7 +1541,7 @@ a.story-map-step:hover {
   box-sizing: border-box;
   min-width: var(--panel-min-width, calc(100% + 14px));
   width: max-content;
-  max-width: min(360px, calc(2 * var(--map-half) - 2 * var(--map-step) - 24px));
+  max-width: min(360px, var(--panel-max-width, 100vw));
   padding: 8px 12px 10px;
   border-radius: var(--panel-corner-start, 0px) var(--panel-corner-end, 10px) 10px 10px;
   background: var(--page-background);
@@ -1619,12 +1552,6 @@ a.story-map-step:hover {
   text-align: left;
   text-decoration: none;
   white-space: normal;
-}
-.story-map-panel-part {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
 }
 .story-map-panel-title {
   color: var(--map-accent);

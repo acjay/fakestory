@@ -174,8 +174,10 @@ export function StoryMap({
             const isCurrent = part === currentPart;
             const isActive = !isCurrent && active === partIndex;
 
+            const isOpen = isCurrent || isActive;
+
             // A panel shows only under a part that's open.
-            const pointedPage = pointed?.part === partIndex && (isCurrent || isActive) ? pointed.page : null;
+            const pointedPage = pointed?.part === partIndex && isOpen ? pointed.page : null;
             return (
               <li
                 key={part.pages[0].id}
@@ -202,8 +204,8 @@ export function StoryMap({
                   aria-label={part.title}
                   aria-current={isCurrent && inPart === 0 ? 'page' : undefined}
                   draggable={false}
-                  onPointerEnter={(event) => isCurrent && event.pointerType !== 'touch' && point(partIndex, 0)}
-                  onFocus={isCurrent ? () => point(partIndex, 0) : undefined}
+                  onPointerEnter={(event) => isOpen && event.pointerType !== 'touch' && point(partIndex, 0)}
+                  onFocus={isOpen ? () => point(partIndex, 0) : undefined}
                   // Tapped, a closed part opens, with its own page's panel; so does the title of
                   // yours, if it has a first line to show.
                   onClick={(event) => (!isCurrent || part.pages[0].summary) && tap(event, partIndex, 0)}
@@ -216,7 +218,8 @@ export function StoryMap({
                 <span className="story-map-dots">
                   {part.pages.map(
                     (page, pageIndex) =>
-                      !(isCurrent && pageIndex === 0) && (
+                      // Its own page is its title's: dots for its sections.
+                      pageIndex > 0 && (
                         <a
                           key={page.id}
                           className={`story-map-dot${page.id === current ? ' is-here' : ''}${
@@ -238,7 +241,7 @@ export function StoryMap({
                 </span>
 
                 {/* Under the pill, as if the pill were its tab: what the page pointed at is. */}
-                {pointedPage !== null && <PagePanel part={part} pageIndex={pointedPage} inCurrentPart={isCurrent} />}
+                {pointedPage !== null && <PagePanel part={part} pageIndex={pointedPage} />}
               </li>
             );
           })}
@@ -265,16 +268,16 @@ function HomeIcon() {
  * shows its title, so its own page shows only its first line. A link to the
  * page, like its dot.
  */
-function PagePanel({ part, pageIndex, inCurrentPart }: { part: MapPart; pageIndex: number; inCurrentPart: boolean }) {
+function PagePanel({ part, pageIndex }: { part: MapPart; pageIndex: number }) {
   const page = part.pages[pageIndex];
-  const showsTitle = !(inCurrentPart && pageIndex === 0);
+  // The part's title is in the pill above, so its own page's panel shows only its first line.
+  const showsTitle = pageIndex > 0;
   if (!showsTitle && !page.summary) {
     return null;
   }
 
   return (
     <a className="story-map-panel" href={pageHref(page.id)} tabIndex={-1} aria-hidden="true" draggable={false}>
-      {!inCurrentPart && pageIndex > 0 && <span className="story-map-panel-part">{part.title}</span>}
       {showsTitle && <strong className="story-map-panel-title">{page.title}</strong>}
       {page.summary && <span className="story-map-panel-summary">{page.summary}</span>}
     </a>
@@ -285,9 +288,15 @@ function PagePanel({ part, pageIndex, inCurrentPart }: { part: MapPart; pageInde
 const CLOSED_WIDTH = 28;
 const PART_GAP = 6;
 
-/** An open part's width, as in style.css: its dots and the space at each end; never narrower than closed. */
-function openWidth(pageCount: number): number {
-  return Math.max(CLOSED_WIDTH, pageCount * 16 + 2 * 4);
+/**
+ * An open part's width, as in style.css: its title above its sections' dots, whichever is wider,
+ * with the room at each end; never narrower than closed. The title's width is measured: it's
+ * laid out, unseen, while the part is closed.
+ */
+function openWidth(part: HTMLElement | undefined, pageCount: number): number {
+  // The unseen title carries its padding.
+  const title = part?.querySelector<HTMLElement>('.story-map-title')?.offsetWidth ?? 0;
+  return Math.max(CLOSED_WIDTH, title, (pageCount - 1) * 16 + 2 * 4 + 2 * 4);
 }
 
 /** How far inside an opening part's right edge the pointer is kept: about half its last dot. */
@@ -327,11 +336,15 @@ function useOpening(parts: MapPart[], currentPartIndex: number) {
     setDrawn(latest.current);
   };
 
+  const partElement = (index: number) =>
+    listRef.current?.querySelectorAll<HTMLElement>('.story-map-part')[index] ?? undefined;
+  const openWidthOf = (index: number) => openWidth(partElement(index), parts[index].pages.length);
+
   const widthAt = (index: number, activeIndex: number | null, heldWidths: ReadonlyMap<number, number>) => {
     if (index === currentPartIndex) {
       return currentRef.current?.offsetWidth ?? 0;
     }
-    return index === activeIndex ? openWidth(parts[index].pages.length) : (heldWidths.get(index) ?? CLOSED_WIDTH);
+    return index === activeIndex ? openWidthOf(index) : (heldWidths.get(index) ?? CLOSED_WIDTH);
   };
 
   const enter = (index: number, pointerX: number, isTouch: boolean) => {
@@ -345,7 +358,7 @@ function useOpening(parts: MapPart[], currentPartIndex: number) {
     // A tap isn't moving along the row, so it holds nothing open.
     const widths = new Map(isTouch ? [] : held);
     if (active !== null && active !== currentPartIndex) {
-      widths.set(active, openWidth(parts[active].pages.length));
+      widths.set(active, openWidthOf(active));
     }
     for (const each of [...widths.keys()].filter((each) => each >= index)) {
       widths.delete(each);
@@ -439,13 +452,12 @@ const PANEL_MARGIN = 2;
 const PANEL_CORNER = 10;
 
 /**
- * Where a panel goes. Under the part you're in, it starts from where its
- * title shows, as wide as the part from there, but no wider than the window
- * leaves room for. Then, under any part, if it'd reach past the end of the
- * row and the window's edge both, making the row wider just to show it, it
- * slides left, its tab moving in from its left edge, as far as to its right
- * edge for the last part. Where it's slid clear of the tab, its top corner
- * is rounded.
+ * Where a panel goes: under its part, lined up with its left side. Under the
+ * part you're in, as wide as the part, but no wider than the window leaves
+ * room for. Then, under any part, no wider than the row shows, and if it'd
+ * reach past the row's visible end, it slides left, its tab moving in from
+ * its left edge, as far as to its right edge. Where it's slid clear of the
+ * tab, its top corner is rounded.
  */
 function placePanel(scroller: HTMLElement) {
   placeCurrentPanel(scroller);
@@ -457,16 +469,11 @@ function placeCurrentPanel(scroller: HTMLElement) {
   if (!part) {
     return;
   }
-  const title = part.querySelector('.story-map-pill')!.getBoundingClientRect();
   const partBox = part.getBoundingClientRect();
   const visibleRight = scroller.getBoundingClientRect().left + scroller.clientWidth - PANEL_MARGIN;
 
-  const shift = title.left - partBox.left;
-  // Held there, past where it'd be (set as an attribute, as React sets the class).
-  part.toggleAttribute('data-held', shift > 0.5);
-  const width = Math.min(partBox.width + 14 - shift, visibleRight - title.left);
-  part.style.setProperty('--panel-left', `${shift}px`);
-  part.style.setProperty('--panel-min-width', `${width}px`);
+  // As wide as the part, but no wider than the window leaves room for.
+  part.style.setProperty('--panel-min-width', `${Math.min(partBox.width + 14, visibleRight - partBox.left)}px`);
 }
 
 function slidePanel(scroller: HTMLElement) {
@@ -475,16 +482,21 @@ function slidePanel(scroller: HTMLElement) {
     return;
   }
 
-  // Where it'd be, unslid.
+  // Where it'd be, unslid, and no wider than the row shows.
+  const scrollerBox = scroller.getBoundingClientRect();
+  const visibleLeft = scrollerBox.left + PANEL_MARGIN;
+  const visibleRight = scrollerBox.left + scroller.clientWidth - PANEL_MARGIN;
   panel.style.setProperty('--panel-shift', '0px');
+  panel.style.setProperty('--panel-max-width', `${visibleRight - visibleLeft}px`);
   const box = panel.getBoundingClientRect();
   const tab = panel.parentElement!.getBoundingClientRect();
-  const rowEnd = scroller.querySelector('.story-map-parts')!.getBoundingClientRect().right;
-  const visibleRight = scroller.getBoundingClientRect().left + scroller.clientWidth - PANEL_MARGIN;
 
-  // Slid back to whichever is further right, the row's end or the window's edge, but not past its tab.
-  const limit = Math.max(rowEnd, visibleRight);
-  const shift = Math.min(Math.max(0, box.right - limit), Math.max(0, box.right - tab.right));
+  // Slid back inside the row's visible part, but not past its tab, nor its own left end past the row's.
+  const shift = Math.min(
+    Math.max(0, box.right - visibleRight),
+    Math.max(0, box.right - tab.right),
+    Math.max(0, box.left - visibleLeft),
+  );
 
   panel.style.setProperty('--panel-shift', `${shift}px`);
   panel.style.setProperty('--panel-corner-start', `${Math.min(PANEL_CORNER, shift)}px`);
