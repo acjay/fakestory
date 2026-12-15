@@ -204,9 +204,6 @@ button.header-menu-item {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-.contents-back {
-  color: var(--muted);
-}
 /* A part's own start, above its sections, set apart as their heading. */
 .contents-part-start {
   font-weight: 700;
@@ -216,22 +213,6 @@ button.header-menu-item {
 }
 .header-menu-item:hover {
   background: rgb(127 127 127 / 0.12);
-}
-.header-menu-item-icon {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  flex: none;
-}
-.header-menu-item-icon svg {
-  width: 20px;
-  height: 20px;
-}
-/* The acjay.com logo's thin strokes need a little more size to read. */
-.header-menu-item-icon .acjay-icon {
-  width: 24px;
-  height: 24px;
 }
 .hero {
   padding: 64px 0 44px;
@@ -905,8 +886,6 @@ body {
   border-right: 1px solid var(--line);
 }
 .header-pager .header-menu-button {
-  font-size: 26px;
-  line-height: 1;
   text-decoration: none;
 }
 .header-pager .is-disabled {
@@ -922,29 +901,107 @@ body {
   background: rgb(127 127 127 / 0.14);
   font-weight: 600;
 }
-.contents-footer {
-  margin-top: 6px;
-  padding-top: 6px;
-  border-top: 1px solid var(--line);
-}
-/* The dev menu, on preview builds (see DevMenu.tsx): the pull request, then a divider and the switch. */
-.dev-panel {
-  min-width: 260px;
-}
+/* On preview builds, the switch for unreleased sections, at the menu's foot (see PreviewTools.tsx). */
 .demo.dev-unreleased {
-  margin: 6px 0 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
+  margin: 0;
+  padding: 6px 12px 4px;
+}
+.dev-unreleased .controls-label {
+  white-space: nowrap;
 }
 
-/* The link to the full table of contents, set apart above the parts. */
-.contents-outline-link {
-  margin-bottom: 6px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid var(--line);
+/* The menu's top row: the full table of contents, a divider, and the parts a step further in. */
+.contents-top {
+  display: flex;
+  align-items: stretch;
 }
-.contents-footer .header-menu-item {
-  color: var(--muted);
+.contents-top-outline {
+  flex: 1;
+}
+button.header-menu-item.contents-top-parts {
+  width: 44px;
+  flex: none;
+  justify-content: center;
+  padding: 0;
+  font-size: 22px;
+  line-height: 1;
+  /* The divider, inset from the row's top and bottom. */
+  position: relative;
+  margin-left: 9px;
+}
+.contents-top-parts::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 8px;
+  bottom: 8px;
+  border-left: 1px solid var(--line);
+}
+/* The part being read, among the parts: a dot before its title. */
+.contents-part-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.contents-here {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Support, in the header's corner: outlined, so it doesn't compete with the story. */
+.support-button {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  margin-left: 8px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.support-button:hover {
+  background: rgb(127 127 127 / 0.12);
+}
+.support-button svg {
+  width: 15px;
+  height: 15px;
+  margin-right: 6px;
+  color: var(--accent);
+}
+/* On a phone, just the heart, in a circle, and a little less room between the buttons. */
+@media (max-width: 480px) {
+  .site-header-end {
+    gap: 0;
+  }
+  .header-pager {
+    margin-right: 4px;
+    padding-right: 4px;
+  }
+  .support-button {
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-left: 4px;
+    padding: 0;
+  }
+  .support-button svg {
+    margin-right: 0;
+  }
+  .support-button-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
 }
 
 /* On a phone with previous and next in the header, the brand is just its

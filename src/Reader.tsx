@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 
 import { Blocks } from './BlockView';
 import { SiteBackground } from './Splash';
@@ -7,8 +7,7 @@ import { storyContents } from './contents';
 import { ContentsMenu } from './ContentsMenu';
 import { ControlsMenu } from './ControlsMenu';
 import { InStoryContext } from './demos/inStory';
-import { DevMenu } from './DevMenu';
-import { LinksMenu, type AlternateView } from './HeaderLinks';
+import { type AlternateView } from './HeaderLinks';
 import { CONTENTS_PAGE, GLOSSARY_PAGE, pageHref, sectionPages, START_PAGE } from './sectionPages';
 import type { ContentsPart } from './contents';
 import type { Story, Subpage } from './model';
@@ -18,6 +17,9 @@ import { buildStoryLinks, StoryLinksProvider } from './storyLinks';
 /**
  * The full page: site header, title, and the story's blocks.
  */
+/** Where readers can support the project. */
+const SUPPORT_URL = 'https://ko-fi.com/acjay';
+
 export function Reader({ story: fullStory }: { story: Story }) {
   // Unreleased parts: their sections hidden, unless ?unreleased (see unreleased.ts).
   const story = useUnreleased(fullStory);
@@ -93,7 +95,7 @@ export function SiteFooter() {
 
 /**
  * The site header, which stays at the top as the story scrolls: the brand,
- * and the contents, controls and links menus. Shared by both ways of reading.
+ * the main and controls menus, and a link to support the project. Shared by both ways of reading.
  */
 export function SiteHeader({
   contents,
@@ -146,8 +148,8 @@ export function SiteHeader({
         {/* Previous and next, always in the same place, for paging through quickly. */}
         {pager && (
           <nav className="header-pager" aria-label="Sections">
-            <PagerLink to={pager.previous} label="Previous" icon="‹" />
-            <PagerLink to={pager.next} label="Next" icon="›" />
+            <PagerLink to={pager.previous} label="Previous" icon={<ChevronIcon direction="left" />} />
+            <PagerLink to={pager.next} label="Next" icon={<ChevronIcon direction="right" />} />
           </nav>
         )}
         <ContentsMenu
@@ -162,8 +164,12 @@ export function SiteHeader({
           ]}
         />
         <ControlsMenu />
-        <LinksMenu />
-        <DevMenu />
+        {/* Outlined rather than filled, so it doesn't compete with the story. */}
+        <a href={SUPPORT_URL} className="support-button" target="_blank" rel="noopener" aria-label="Support">
+          <SupportIcon />
+          {/* On narrow screens, just the heart. */}
+          <span className="support-button-label">Support</span>
+        </a>
       </div>
 
       {progress !== undefined && (
@@ -176,7 +182,7 @@ export function SiteHeader({
 }
 
 /** A previous or next button in the header, or a disabled one at either end. */
-function PagerLink({ to, label, icon }: { to?: { href: string; title: string }; label: string; icon: string }) {
+function PagerLink({ to, label, icon }: { to?: { href: string; title: string }; label: string; icon: ReactNode }) {
   if (!to) {
     return (
       <span className="header-menu-button is-disabled" aria-hidden="true">
@@ -191,7 +197,7 @@ function PagerLink({ to, label, icon }: { to?: { href: string; title: string }; 
       aria-label={`${label}: ${to.title}`}
       title={`${label}: ${to.title}`}
     >
-      <span aria-hidden="true">{icon}</span>
+      {icon}
     </a>
   );
 }
@@ -231,4 +237,38 @@ function useSectionUnderHeader(pageIds: string[]): string {
   }, [pageIds]);
 
   return current;
+}
+
+/** A heart, from Lucide (ISC). */
+function SupportIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+    </svg>
+  );
+}
+
+/** A chevron, for previous and next: drawn, like the header's other icons, so it centers in its button. From Lucide (ISC). */
+function ChevronIcon({ direction }: { direction: 'left' | 'right' }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={direction === 'left' ? 'm15 18-6-6 6-6' : 'm9 18 6-6-6-6'} />
+    </svg>
+  );
 }

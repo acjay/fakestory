@@ -1,33 +1,30 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import { DevMenu, DevPanel } from './DevMenu';
-import { LinksList } from './HeaderLinks';
+import { MenuLinks } from './HeaderLinks';
+import { UnreleasedSwitch } from './PreviewTools';
 
-describe('the links menu', () => {
-  it('starts with a way to get in touch', () => {
-    expect(renderToStaticMarkup(<LinksList />)).toMatch(
-      /^<nav[^>]*><ul[^>]*><li><a href="https:\/\/acjay.com\/contact\/#content"[^>]*>.*?Tell me what you think!<\/a>/,
-    );
+describe('the links at the foot of the main menu', () => {
+  it('has a way to get in touch, and no longer the demos', () => {
+    const html = renderToStaticMarkup(<MenuLinks />);
+
+    expect(html).toMatch(/<a href="https:\/\/acjay.com\/contact\/#content"[^>]*>Tell me what you think!<\/a>/);
+    expect(html).not.toContain('/demos/');
   });
 
-  it('leaves the pull request to the dev menu', () => {
-    expect(renderToStaticMarkup(<LinksList />)).not.toContain('Pull request');
+  it('adds the preview tools only once the page runs, on a preview build', () => {
+    // Drawn ahead of time (as here), there are none, so pages drawn then match the first render.
+    const html = renderToStaticMarkup(<MenuLinks />);
+    expect(html).not.toContain('Pull request');
+    expect(html).not.toContain('Unreleased sections');
   });
 });
 
-describe('the dev menu', () => {
-  it('links to the pull request, then switches unreleased sections', () => {
-    const html = renderToStaticMarkup(
-      <DevPanel preview={{ url: 'https://github.com/acjay/fakestory/pull/100', label: 'Pull request #100' }} />,
-    );
+describe('the switch for unreleased sections', () => {
+  it('turns them on or off', () => {
+    const html = renderToStaticMarkup(<UnreleasedSwitch />);
 
-    expect(html).toMatch(/<a href="https:\/\/github.com\/acjay\/fakestory\/pull\/100"[^>]*>.*Pull request #100<\/a>/);
     expect(html).toContain('Unreleased sections');
     expect(html).toMatch(/<button type="button" aria-pressed="false">On<\/button>/);
-  });
-
-  it('is left out of pages drawn ahead of time, and of builds that aren’t previews', () => {
-    expect(renderToStaticMarkup(<DevMenu />)).toBe('');
   });
 });
