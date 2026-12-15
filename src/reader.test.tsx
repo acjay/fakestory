@@ -294,7 +294,7 @@ describe('header', () => {
     expect(top).toContain('<a href="/contents/" class="header-menu-item contents-top-outline">Table of contents</a>');
     expect(top).toMatch(/aria-label="Parts" title="Parts"><span aria-hidden="true">›<\/span><\/button>/);
     expect(top).not.toContain('Hertz and cents');
-    expect(top).toContain('Interactive demos');
+    expect(top).toContain('Tell me what you think!');
 
     // The parts, with the one being read marked.
     const list = renderToStaticMarkup(<ContentsPanel parts={parts} current="hertz-and-cents" initialView="parts" />);

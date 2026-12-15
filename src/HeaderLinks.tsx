@@ -1,17 +1,14 @@
 /**
- * The links at the foot of the main (contents) menu: the demos and a way to
- * get in touch, and on preview builds the build's pull request and the switch
- * for unreleased sections.
+ * The links at the foot of the main (contents) menu: a way to get in touch,
+ * and on preview builds the build's pull request and the switch for
+ * unreleased sections.
  */
 
 import { useEffect, useState } from 'react';
 
 import { PREVIEW_LINK, UnreleasedSwitch } from './PreviewTools';
 
-const LINKS = [
-  { href: '/demos/', label: 'Interactive demos' },
-  { href: 'https://acjay.com/contact/#content', label: 'Tell me what you think!' },
-];
+const LINKS = [{ href: 'https://acjay.com/contact/#content', label: 'Tell me what you think!' }];
 
 /** A link to the other way of reading the story: all on one page, or a section at a time. */
 export type AlternateView = { href: string; label: string };

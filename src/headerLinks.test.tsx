@@ -5,12 +5,11 @@ import { MenuLinks } from './HeaderLinks';
 import { UnreleasedSwitch } from './PreviewTools';
 
 describe('the links at the foot of the main menu', () => {
-  it('lists the demos, then a way to get in touch', () => {
+  it('has a way to get in touch, and no longer the demos', () => {
     const html = renderToStaticMarkup(<MenuLinks />);
 
-    expect(html).toMatch(
-      /<a href="\/demos\/"[^>]*>Interactive demos<\/a>.*<a href="https:\/\/acjay.com\/contact\/#content"[^>]*>Tell me what you think!<\/a>/,
-    );
+    expect(html).toMatch(/<a href="https:\/\/acjay.com\/contact\/#content"[^>]*>Tell me what you think!<\/a>/);
+    expect(html).not.toContain('/demos/');
   });
 
   it('adds the preview tools only once the page runs, on a preview build', () => {

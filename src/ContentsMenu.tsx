@@ -1,8 +1,8 @@
 /**
  * The main menu in the site header. Its top level has a link to the full
  * table of contents and, beside it, a button for the story's parts; then the
- * other ways in (the glossary, the other way of reading, "About…"); then the
- * demos and a way to get in touch. Choosing a part with sections shows them,
+ * other ways in (the glossary, the other way of reading, "About…"); then a
+ * way to get in touch. Choosing a part with sections shows them,
  * with a way back and a link to the part's own start. It always opens at the
  * top level; the part being read is marked in the parts, and the page being
  * read in its part's sections.

@@ -903,16 +903,10 @@ body {
   background: rgb(127 127 127 / 0.14);
   font-weight: 600;
 }
-.contents-footer {
-  margin-top: 6px;
-  padding-top: 6px;
-  border-top: 1px solid var(--line);
-}
 /* On preview builds, the switch for unreleased sections, at the menu's foot (see PreviewTools.tsx). */
 .demo.dev-unreleased {
-  margin: 6px 0 0;
-  padding: 10px 12px 4px;
-  border-top: 1px solid var(--line);
+  margin: 0;
+  padding: 6px 12px 4px;
 }
 .dev-unreleased .controls-label {
   white-space: nowrap;
@@ -958,12 +952,6 @@ button.header-menu-item.contents-top-parts {
   margin-left: -4px;
   border-radius: 50%;
   background: var(--accent);
-}
-/* The demos, getting in touch and (on previews) the pull request, at the menu's foot. */
-.menu-links {
-  margin-top: 6px;
-  padding-top: 6px;
-  border-top: 1px solid var(--line);
 }
 
 /* Support, in the header's corner: outlined, so it doesn't compete with the story. */
