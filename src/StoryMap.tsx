@@ -108,12 +108,16 @@ export function StoryMap({
 
     // Scrolled mostly out of view, its tab closes: you're looking along the row then, and its
     // panel would show only in part. Only going out of view, not coming into it, as a tapped
-    // part does (see below).
-    let shown = Infinity;
-    const scrolled = () => {
+    // part does (see below): how much of it shows is followed from when it opened, and it closes
+    // only once that's going down.
+    const shownNow = () => {
       const tab = scroller.querySelector('.story-map-part.has-panel')?.getBoundingClientRect();
       const view = scroller.getBoundingClientRect();
-      const nowShown = tab ? Math.min(tab.right, view.right) - Math.max(tab.left, view.left) : Infinity;
+      return { tab, shown: tab ? Math.min(tab.right, view.right) - Math.max(tab.left, view.left) : Infinity };
+    };
+    let shown = shownNow().shown;
+    const scrolled = () => {
+      const { tab, shown: nowShown } = shownNow();
       const leaving = tab && nowShown < tab.width / 2 && nowShown < shown;
       shown = nowShown;
       if (leaving) {

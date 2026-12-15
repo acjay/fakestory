@@ -1463,7 +1463,7 @@ a.story-map-step:hover {
    the title. The neck under the title grows to hold them, so the tab's body sits below. */
 .story-map-dots {
   position: absolute;
-  top: calc(100% - 5px);
+  top: 10px;
   left: 0;
   right: 0;
   z-index: 7;
@@ -1472,8 +1472,13 @@ a.story-map-step:hover {
   height: 16px;
   padding: 0 8px;
 }
-.story-map-part.has-dots {
-  --map-neck: 13px;
+/* Opened onto its dots, the tab grows up into the room above the row, its title moving up with
+   it, rather than down: so its panel hangs no lower than one with no dots. */
+.story-map-part.has-dots::before {
+  top: -12px;
+}
+.story-map-part.has-dots > .story-map-pill {
+  transform: translateY(-15px);
 }
 /* A section's dot: a link the dots' row's full height, meeting its neighbors',
    so every point along the row is one of them. Each is an open ring; the page
