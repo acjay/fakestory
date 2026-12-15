@@ -39,7 +39,8 @@ import {
   type SectionPage,
 } from './sectionPages';
 import { SiteBackground, Splash } from './Splash';
-import { StoryMap, storyMap, storyProgress } from './StoryMap';
+import { StoryMap, storyMap, storyProgress, type MapPart } from './StoryMap';
+import { PageProgressContext, type PageProgress } from './pageProgress';
 import { buildStoryLinks, StoryLinksProvider, type StoryLinks } from './storyLinks';
 
 /** `pageId` is the page to open on, from the address; null for the opening page. */
@@ -190,7 +191,9 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
                 )}
 
                 <div className="reading section-page">
-                  <Blocks blocks={view.page.blocks} />
+                  <PageProgressContext.Provider value={progressOf(map, view.page)}>
+                    <Blocks blocks={view.page.blocks} />
+                  </PageProgressContext.Provider>
                 </div>
 
                 <PageLinks previous={pages[index - 1]} next={pages[index + 1]} isStart={view.page.id === START_PAGE} />
@@ -384,4 +387,16 @@ function scrollToHash(): boolean {
   const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
   target?.scrollIntoView();
   return target !== null;
+}
+
+/** How far into its part a page is, beside its title: none on the opening page, or a part of one page. */
+function progressOf(map: MapPart[], page: SectionPage): PageProgress | null {
+  const part = map.find((each) => each.pages.some((each) => each.id === page.id));
+  const first = page.blocks[0];
+  // A part that's only its own page has no way through it to show.
+  if (!part || part.pages.length < 2 || !first?.type.startsWith('heading_')) {
+    return null;
+  }
+  const index = part.pages.findIndex((each) => each.id === page.id);
+  return { blockId: first.id, label: `${index + 1} of ${part.pages.length}` };
 }

@@ -6,8 +6,7 @@
  * while, so the parts after it don't jump out from under the pointer (see
  * `useOpening`). Pointing at an open part opens it downward, like a tab,
  * onto a panel: a dot for each of its pages, then the page pointed at (at
- * first the one you're on, or its first), with its title, how far into the
- * part it is, and its first line. Pointing at another dot shows that page,
+ * first the one you're on, or its first), with its title and first line. Pointing at another dot shows that page,
  * so you can see what's before and after without leaving the page. By
  * touch, a tap does what pointing does; then the panel is the link to the
  * page (see `useTouch`).
@@ -254,7 +253,7 @@ function HomeIcon() {
 /**
  * Under a part's pill: a dot for each of its pages, its own (its
  * introduction) first, the one you're on filled; then the one pointed at,
- * its title, how far into the part it is, and its first line, a link to it.
+ * its title and first line, a link to it.
  */
 function PagePanel({
   part,
@@ -292,12 +291,7 @@ function PagePanel({
         ))}
       </span>
       <a className="story-map-panel-link" href={pageHref(page.id)} tabIndex={-1} aria-hidden="true" draggable={false}>
-        <span className="story-map-panel-head">
-          <strong className="story-map-panel-title">{pageIndex === 0 ? 'Introduction' : page.title}</strong>
-          <span className="story-map-panel-count">
-            {pageIndex + 1} of {part.pages.length}
-          </span>
-        </span>
+        <strong className="story-map-panel-title">{pageIndex === 0 ? 'Introduction' : page.title}</strong>
         {page.summary && <span className="story-map-panel-summary">{page.summary}</span>}
       </a>
     </div>

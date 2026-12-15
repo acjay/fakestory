@@ -7,6 +7,7 @@ import { WithoutTerms } from './glossary';
 import { RichTextView } from './RichTextView';
 import { storyImageUrl } from './storyImages';
 import { useStoryLinks } from './storyLinks';
+import { usePageProgress } from './pageProgress';
 import { TableView } from './TableView';
 
 /**
@@ -113,6 +114,9 @@ export function BlockView({ block, listValue }: { block: Block; listValue?: numb
 }
 
 function BlockContent({ block, anchor, listValue }: { block: Block; anchor: string | undefined; listValue?: number }) {
+  // The page's title line also says how far into its part the page is, at its right.
+  const progress = usePageProgress(block.id);
+
   // A section left out (unreleased): its heading is only for the table of contents.
   if (isLeftOut(block)) {
     return null;
@@ -131,12 +135,24 @@ function BlockContent({ block, anchor, listValue }: { block: Block; anchor: stri
   );
   const children = block.children?.length ? <Blocks blocks={block.children} /> : null;
 
+  const headingText = progress ? (
+    <>
+      <span>{text}</span>
+      <span className="page-progress">{progress}</span>
+    </>
+  ) : (
+    text
+  );
+  const headingClass = progress ? 'has-page-progress' : undefined;
+
   switch (block.type) {
     // The page title is the only <h1>, so Notion headings start at <h2>.
     case 'heading_1':
       return (
         <section className="section-heading">
-          <h2 id={anchor}>{text}</h2>
+          <h2 id={anchor} className={headingClass}>
+            {headingText}
+          </h2>
           {children}
         </section>
       );
@@ -144,7 +160,9 @@ function BlockContent({ block, anchor, listValue }: { block: Block; anchor: stri
     case 'heading_2':
       return (
         <>
-          <h3 id={anchor}>{text}</h3>
+          <h3 id={anchor} className={headingClass}>
+            {headingText}
+          </h3>
           {children}
         </>
       );
@@ -152,7 +170,9 @@ function BlockContent({ block, anchor, listValue }: { block: Block; anchor: stri
     case 'heading_3':
       return (
         <>
-          <h4 id={anchor}>{text}</h4>
+          <h4 id={anchor} className={headingClass}>
+            {headingText}
+          </h4>
           {children}
         </>
       );
