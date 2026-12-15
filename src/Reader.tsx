@@ -7,7 +7,6 @@ import { storyContents } from './contents';
 import { ContentsMenu } from './ContentsMenu';
 import { ControlsMenu } from './ControlsMenu';
 import { InStoryContext } from './demos/inStory';
-import { DevMenu } from './DevMenu';
 import { type AlternateView } from './HeaderLinks';
 import { CONTENTS_PAGE, GLOSSARY_PAGE, pageHref, sectionPages, START_PAGE } from './sectionPages';
 import type { ContentsPart } from './contents';
@@ -165,7 +164,6 @@ export function SiteHeader({
           ]}
         />
         <ControlsMenu />
-        <DevMenu />
         {/* Outlined rather than filled, so it doesn't compete with the story. */}
         <a href={SUPPORT_URL} className="support-button" target="_blank" rel="noopener" aria-label="Support">
           <SupportIcon />

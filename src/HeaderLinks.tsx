@@ -1,11 +1,12 @@
 /**
  * The links at the foot of the main (contents) menu: the demos and a way to
- * get in touch, and on preview builds the build's pull request.
+ * get in touch, and on preview builds the build's pull request and the switch
+ * for unreleased sections.
  */
 
 import { useEffect, useState } from 'react';
 
-import { PREVIEW_LINK } from './DevMenu';
+import { PREVIEW_LINK, UnreleasedSwitch } from './PreviewTools';
 
 const LINKS = [
   { href: '/demos/', label: 'Interactive demos' },
@@ -25,14 +26,17 @@ export function MenuLinks({ onFollow }: { onFollow?: () => void }) {
   const links = [...LINKS, ...(preview ? [{ href: preview.url, label: preview.label }] : [])];
 
   return (
-    <ul className="header-menu-list menu-links">
-      {links.map(({ href, label }) => (
-        <li key={href}>
-          <a href={href} className="header-menu-item" onClick={onFollow}>
-            {label}
-          </a>
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul className="header-menu-list menu-links">
+        {links.map(({ href, label }) => (
+          <li key={href}>
+            <a href={href} className="header-menu-item" onClick={onFollow}>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      {preview && <UnreleasedSwitch />}
+    </>
   );
 }

@@ -1,44 +1,14 @@
 /**
- * The dev menu, only on preview builds: tools for reviewing a change before
- * it's published, kept out of readers' way. It switches unreleased sections
- * on and off. (The link back to the build's pull request is at the foot of
- * the main menu: see HeaderLinks.tsx.)
+ * Tools for reviewing a change on a preview build before it's published, at
+ * the foot of the main menu (see HeaderLinks.tsx): the build's pull request,
+ * and a switch for unreleased sections.
  */
 
-import { useEffect, useState } from 'react';
-
-import { HeaderMenu } from './HeaderMenu';
 import { REVEAL_PARAMETER, revealsUnreleased } from './unreleased';
 
 /** On a preview build, its pull request (see scripts/previewLink.ts). */
 // Only the site's build defines it; elsewhere (e.g. the prerender step), there's none.
 export const PREVIEW_LINK = typeof __PREVIEW_LINK__ === 'undefined' ? null : __PREVIEW_LINK__;
-
-export function DevMenu() {
-  // Shown once the page's script runs: pages drawn ahead of time have no dev menu,
-  // so the first render here must match them.
-  const [isShown, setShown] = useState(false);
-  useEffect(() => setShown(PREVIEW_LINK !== null), []);
-
-  if (!isShown || !PREVIEW_LINK) {
-    return null;
-  }
-
-  return (
-    <HeaderMenu label="Dev" icon={<DevIcon />}>
-      {() => <DevPanel />}
-    </HeaderMenu>
-  );
-}
-
-/** The dev menu's panel: the switch. */
-export function DevPanel() {
-  return (
-    <div className="dev-panel">
-      <UnreleasedSwitch />
-    </div>
-  );
-}
 
 /**
  * Unreleased sections, on or off, like the controls menu's sound switch. It
@@ -46,7 +16,7 @@ export function DevPanel() {
  * again), which reloads the page with them shown or hidden for the rest of
  * the tab (see unreleased.ts).
  */
-function UnreleasedSwitch() {
+export function UnreleasedSwitch() {
   const shown = revealsUnreleased();
 
   const show = (on: boolean) => {
@@ -74,22 +44,5 @@ function UnreleasedSwitch() {
         ))}
       </div>
     </div>
-  );
-}
-
-/** A wrench, from Lucide (ISC). */
-function DevIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-    </svg>
   );
 }
