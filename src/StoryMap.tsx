@@ -91,6 +91,13 @@ export function StoryMap({
   const { scrollerRef, startDrag } = useScrolling(currentRef, current, close);
   const hasMoved = usePointerMoved();
 
+  // The tab last scrolled out of view, to open again once its part's fully back in view, if it's
+  // still the one open. Forgotten as soon as anything else opens, or the map closes.
+  const scrolledAway = useRef<{ part: number; page: number } | null>(null);
+  if (pointed || active !== scrolledAway.current?.part) {
+    scrolledAway.current = null;
+  }
+
   // A mouse pointing at something, as it moves over it. Not as the row scrolls (or parts open)
   // under a pointer that's still: the browser says the pointer's on whatever's under it then, too.
   const pointing = (event: ReactPointerEvent) => event.pointerType !== 'touch' && hasMoved(event);
@@ -117,12 +124,23 @@ export function StoryMap({
     };
     let shown = shownNow().shown;
     const scrolled = () => {
+      const away = scrolledAway.current;
+      if (away) {
+        const part = scroller.querySelectorAll('.story-map-part')[away.part]?.getBoundingClientRect();
+        const view = scroller.getBoundingClientRect();
+        if (part && part.left >= view.left - 0.5 && part.right <= view.right + 0.5) {
+          point(away.part, away.page);
+        }
+        return;
+      }
+
       const { tab, shown: nowShown } = shownNow();
       const leaving = tab && nowShown < tab.width / 2 && nowShown < shown;
       shown = nowShown;
       // Only the tab: the part stays open, showing its title, so you can see where it went, and
       // nothing moves under the pointer.
       if (leaving) {
+        scrolledAway.current = pointed;
         unpoint();
         return;
       }
@@ -137,7 +155,7 @@ export function StoryMap({
       scroller.removeEventListener('scroll', scrolled);
       resized?.disconnect();
     };
-  }, [pointed, scrollerRef]);
+  }, [pointed, active, scrollerRef]);
 
   // A part a tap opens slides fully into view, clear of the fades at the row's ends, once it's
   // grown to its open width. (Not for a mouse, as that would move the row out from under it.)
