@@ -245,6 +245,26 @@ h1 {
 .reading > ol {
   max-width: 680px;
 }
+/* A page's title line, with how far into its part the page is at its right. */
+.reading .has-page-progress {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+.page-progress {
+  flex: none;
+  color: var(--muted);
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
 .section-heading h2 {
   font-size: clamp(36px, 5vw, 52px);
   line-height: 1.12;
@@ -878,24 +898,6 @@ body {
   min-width: 0;
 }
 
-/* Previous and next in the header, reading a section at a time. */
-.header-pager {
-  display: flex;
-  margin-right: 8px;
-  padding-right: 8px;
-  border-right: 1px solid var(--line);
-}
-.header-pager .header-menu-button {
-  text-decoration: none;
-}
-.header-pager .is-disabled {
-  opacity: 0.3;
-  cursor: default;
-}
-.header-pager .is-disabled:hover {
-  background: none;
-}
-
 /* The page being read, in the contents menu. */
 .header-menu-item.is-current {
   background: rgb(127 127 127 / 0.14);
@@ -981,10 +983,6 @@ button.header-menu-item.contents-top-parts {
   .site-header-end {
     gap: 0;
   }
-  .header-pager {
-    margin-right: 4px;
-    padding-right: 4px;
-  }
   .support-button {
     justify-content: center;
     width: 36px;
@@ -996,18 +994,6 @@ button.header-menu-item.contents-top-parts {
     margin-right: 0;
   }
   .support-button-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-}
-
-/* On a phone with previous and next in the header, the brand is just its
-   mark, so the buttons have room. */
-@media (max-width: 480px) {
-  .site-header:has(.header-pager) .brand-name {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -1284,8 +1270,38 @@ button.header-menu-item.contents-top-parts {
   --map-closed: #d5dad2;
   --map-dot: #8a958d;
   --map-neck: 8px;
-  max-width: 680px;
-  margin: 40px auto -14px;
+  /* Previous and next, fixed either side, and the row scrolling between them. The row lines up
+     with the text, and the buttons sit just outside it, as far as the window allows. */
+  --map-step: 40px;
+  --map-half: min(50vw - 4px, 340px + var(--map-step) + 4px);
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  width: calc(2 * var(--map-half));
+  margin: 40px 0 -14px calc(50% - var(--map-half));
+}
+/* Previous and next: icons without a background, like the header's, centred on the row's pills. */
+.story-map-step {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--map-step);
+  height: var(--map-step);
+  margin-top: -6px;
+  border-radius: 50%;
+  color: inherit;
+}
+.story-map-step svg {
+  width: 22px;
+  height: 22px;
+}
+a.story-map-step:hover {
+  background: rgb(127 127 127 / 0.14);
+}
+.story-map-step.is-disabled {
+  opacity: 0.3;
 }
 @media (prefers-color-scheme: dark) {
   .story-map {
@@ -1301,8 +1317,10 @@ button.header-menu-item.contents-top-parts {
 .story-map-scroller {
   position: relative;
   z-index: 2;
-  margin: -12px calc(50% - 50vw) -140px;
-  padding: 0 16px 128px calc(50vw - 50%);
+  flex: 1;
+  min-width: 0;
+  margin: -12px 0 -192px;
+  padding: 0 0 180px; /* the tallest panel: a two-line title and four lines of summary */
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
@@ -1364,7 +1382,9 @@ button.header-menu-item.contents-top-parts {
   align-items: stretch;
   height: 28px;
   margin: 0;
-  transition: width 200ms ease;
+  transition:
+    width 200ms ease,
+    min-width 200ms ease;
 }
 .story-map-part::before {
   content: '';
@@ -1392,11 +1412,14 @@ button.header-menu-item.contents-top-parts {
   width: 5px;
 }
 
-/* The part's title, a link to its own page: shown only in the part you're in. */
+/* An open part (the one you're in, or another pointed at): its title, a link
+   to its own page. A closed part is a slimmer filled pill, one link to its
+   first page; its title is laid out unseen, so its open width can be
+   measured (StoryMap.tsx). */
 .story-map-pill {
   display: flex;
+  flex: none;
   align-items: center;
-  padding: 0 0 0 12px;
   color: inherit;
   text-decoration: none;
   font-size: 13px;
@@ -1409,29 +1432,26 @@ button.header-menu-item.contents-top-parts {
   }
 }
 
-/* Its dots, each a link spanning the pill's full height. */
-.story-map-dots {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  transition: opacity 150ms ease;
-}
-
-/* The part you're in, and another one pointed at: outlined and open. */
 .story-map-part:is(.is-current, .is-active) {
+  justify-content: center; /* its title, in a tab widened for its dots */
   --pill-inset: 0px;
   --pill-radius: 14px;
   --pill-fill: transparent;
   --pill-line: var(--map-accent);
 }
-
-/* A part with no sections (or the part you're in, if it has none): room after its title. */
-.story-map-part:has(.story-map-dots:empty) .story-map-pill {
-  padding-right: 12px;
+/* Its title link spans its whole head, even widened for its dots, so a tap anywhere along it lands
+   on the link: a tap that misses it, as the title shifts to the middle as the tab opens, didn't
+   open the tab (in Firefox, at least). */
+.story-map-part:is(.is-current, .is-active) .story-map-pill {
+  flex: 1;
+  justify-content: center;
+}
+/* Two weights: the duller one for where you are, while the map just shows it; the bolder one for
+   what you're pointing at or have tapped into, the part you're in too once its tab opens. */
+.story-map-part.is-current:not(.has-panel) {
+  --pill-line: var(--map-dot);
 }
 
-/* Another part, closed or held part open: blank, one link to its first page across the whole pill. */
 .story-map-part:not(.is-current, .is-active) .story-map-pill {
   position: absolute;
   inset: 0;
@@ -1439,27 +1459,35 @@ button.header-menu-item.contents-top-parts {
   padding: 0;
   border-radius: var(--pill-radius);
 }
+/* The room at its ends is the title's own, so it measures the same open or closed. */
+.story-map-title {
+  padding: 0 12px;
+}
 .story-map-part:not(.is-current, .is-active) .story-map-title {
-  display: none;
-}
-.story-map-part:not(.is-current, .is-active) .story-map-dots {
-  opacity: 0;
-  pointer-events: none;
+  position: absolute;
+  visibility: hidden;
 }
 
-/* Another part, open: only its dots, the first its own page; its title is in their panels. */
-.story-map-part.is-active {
-  --pill-line: var(--map-dot);
+/* In an open tab, just under the title, a dot for each section, centred. */
+.story-map-dots {
+  position: absolute;
+  top: 26px; /* just below where the pill's bottom edge was, clear of the title */
+  left: 0;
+  right: 0;
+  z-index: 7;
+  display: flex;
+  justify-content: center;
+  height: 16px;
+  padding: 0 8px;
 }
-.story-map-part.is-active .story-map-pill {
-  width: 0;
-  padding: 0;
-  overflow: hidden;
+/* Opened onto its dots, the title stays put, and the dots sit just below where the pill's bottom
+   edge was, the neck long enough for them. */
+.story-map-part.has-dots {
+  --map-neck: 14px;
 }
-
-/* A page's dot: a link the pill's full height, meeting its neighbors' and the
-   pill's ends, so every point inside the pill is one of them. The dot itself
-   is drawn in the middle, filled; yours, a ring. */
+/* A section's dot: a link the dots' row's full height, meeting its neighbors',
+   so every point along the row is one of them. Each is an open ring; the page
+   you're on, a filled dot. */
 .story-map-dot {
   display: flex;
   flex: none;
@@ -1468,17 +1496,6 @@ button.header-menu-item.contents-top-parts {
   justify-content: center;
   width: 16px;
 }
-.story-map-dot:first-child {
-  padding-left: 4px;
-}
-.story-map-dot:last-child {
-  padding-right: 4px;
-}
-/* A part's only dot fills it, centered, as the part may be wider than the dot. */
-.story-map-dot:only-child {
-  flex: 1;
-}
-/* Each page an open ring; the page you're on a filled dot, so it stands out as the one place you are. */
 .story-map-dot::before {
   content: '';
   width: 8px;
@@ -1487,82 +1504,14 @@ button.header-menu-item.contents-top-parts {
   box-sizing: border-box;
   box-shadow: inset 0 0 0 1.5px var(--map-dot);
 }
-.story-map-dot.is-here::before {
+.story-map-dot:is(.is-here, .is-pointed)::before {
   width: 10px;
   height: 10px;
-  background: var(--map-accent);
+  background: var(--map-dot);
   box-shadow: none;
 }
-.story-map-dot.is-pointed:not(.is-here)::before {
-  box-shadow: inset 0 0 0 2px var(--map-accent);
-}
-
-/* The part you're in keeps its title showing as the row scrolls past it,
-   lined up with the text, its dots passing under it, until the part's end
-   comes along and takes it off. It draws its own rounded end, outline and
-   background, which match the pill's when it's not held there; held,
-   it fades the dots out at its right. Only its rounded end: the pill's own
-   lines run on under it, unbroken. */
-.story-map-part.is-current {
-  --held-clearance: calc(3 * 16px + 4px);
-}
-.story-map-part.is-current > .story-map-pill {
-  /* Kept a few dots and the pill's end short of the part's end, so those show as it's taken off:
-     a margin for where it can be held, taken back by the dots, so it doesn't move them. */
-  margin-right: var(--held-clearance);
-  position: sticky;
-  left: 0; /* within the scroller's padding: lined up with the text */
-  z-index: 1;
-}
-.story-map-part.is-current > .story-map-pill::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: var(--pill-radius) 0 0 var(--pill-radius);
-  /* Between the outline's lines, not over them: where it ends, between the screen's pixels,
-     it would dim the pill's own lines it lies on. */
-  background: linear-gradient(var(--page-background), var(--page-background)) center / 100% calc(100% - 5px) no-repeat;
-  box-shadow: inset 1.5px 0 0 var(--pill-line);
-}
-.story-map-part.is-current[data-held] > .story-map-pill::after {
-  content: '';
-  position: absolute;
-  top: 2px; /* clear of the outline, even rounded to the screen's pixels */
-  bottom: 2px;
-  left: 100%;
-  width: 28px;
-  background: linear-gradient(to right, var(--page-background) 25%, transparent);
-}
-.story-map-part.is-current > .story-map-pill + .story-map-dots {
-  margin-left: calc(-1 * var(--held-clearance));
-}
-/* A part with no dots but its title has nothing to pass under it, and its title is all of it, its
-   right end too, which the title's background would cover. */
-.story-map-part.is-current:has(.story-map-dots:empty) > .story-map-pill::before {
-  display: none;
-}
-/* Held, what's scrolled past of the pill, to its left, is hidden. */
-.story-map-part.is-current[data-held] > .story-map-pill::before {
-  box-shadow:
-    inset 1.5px 0 0 var(--pill-line),
-    -100px 0 0 1px var(--page-background),
-    -200px 0 0 1px var(--page-background);
-}
-/* Open onto a panel, the pill's bottom is open, so the title's is too. */
-.story-map-part.is-current.has-panel > .story-map-pill::before {
-  border-radius: var(--pill-radius) 0 0 0;
-}
-.story-map-part.is-current[data-held].has-panel > .story-map-pill::before {
-  box-shadow:
-    inset 1.5px 0 0 var(--pill-line),
-    -100px 0 0 1px var(--page-background),
-    -200px 0 0 1px var(--page-background);
-}
-
-/* On the part's own page, its title is where you are. */
-.story-map-pill[aria-current='page'] {
-  color: var(--map-accent);
+.story-map-dot.is-pointed::before {
+  background: var(--map-accent);
 }
 
 /* Pointing at a dot opens the pill downward, like a tab, onto a panel about
@@ -1576,68 +1525,83 @@ button.header-menu-item.contents-top-parts {
   /* Straight to its open shape: fading from a closed pill's fill and growing to its full height,
      it would show its bottom edge across the top of the neck below it for a few frames. */
   transition: none;
+  /* Its sides run on down the neck to the panel's, drawn in one piece: drawn separately, browsers
+     that place the two at different device pixels (Firefox) showed a step where they met. */
+  bottom: calc(-1 * (var(--map-neck) + 1.5px));
   border-radius: var(--pill-radius) var(--pill-radius) 0 0;
   box-shadow:
     inset 1.5px 0 0 var(--pill-line),
     inset -1.5px 0 0 var(--pill-line),
     inset 0 1.5px 0 var(--pill-line);
 }
+/* The neck, between the sides: the page's background over the panel's top line there, and the
+   pointer's way down from the pill to the panel. A strip just below it too, as covering the line
+   only exactly, browsers that round the two to different device pixels (Firefox on Android) left
+   a sliver of it showing. */
 .story-map-part.has-panel::after {
   content: '';
   position: absolute;
   top: 100%;
-  left: var(--panel-left, 0px); /* where its panel starts: under the title, if it's held */
-  right: 0;
+  left: 1.5px;
+  right: 1.5px;
   z-index: 6;
   height: calc(var(--map-neck) + 1.5px);
   background: var(--page-background);
-  /* Its sides, then a strip just below it, between them: covering the panel's top line only
-     exactly, browsers that round the two to different device pixels (Firefox on Android) left a
-     sliver of it showing. Clear of the sides, the panel's own shows through where they line up. */
-  box-shadow:
-    inset 1.5px 0 0 var(--pill-line),
-    inset -1.5px 0 0 var(--pill-line),
-    0 3.5px 0 -1.5px var(--page-background);
+  box-shadow: 0 2px 0 0 var(--page-background);
 }
 .story-map-panel {
   position: absolute;
   top: calc(100% + var(--map-neck));
-  left: calc(var(--panel-left, 0px) - var(--panel-shift, 0px));
+  left: calc(-1 * var(--panel-shift, 0px));
   z-index: 5;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
   box-sizing: border-box;
   min-width: var(--panel-min-width, calc(100% + 14px));
   width: max-content;
-  max-width: min(360px, calc(100vw - 48px));
+  max-width: min(360px, var(--panel-max-width, 100vw));
   padding: 8px 12px 10px;
   border-radius: var(--panel-corner-start, 0px) var(--panel-corner-end, 10px) 10px 10px;
   background: var(--page-background);
   box-shadow:
     inset 0 0 0 1.5px var(--pill-line),
     0 6px 16px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   color: inherit;
   text-align: left;
   text-decoration: none;
   white-space: normal;
 }
-.story-map-panel-part {
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+/* The chevron saying it goes to the page, at its right, the text clear of it. */
+.story-map-panel {
+  padding-right: 34px;
+}
+.story-map-panel-go {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  color: var(--map-accent);
+}
+.story-map-panel-go svg {
+  width: 18px;
+  height: 18px;
 }
 .story-map-panel-title {
   color: var(--map-accent);
   font-size: 14px;
   font-weight: 600;
+  line-height: 1.3;
 }
 .story-map-panel-summary {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 4;
   color: var(--muted);
   font-size: 13px;
   font-weight: 400;
@@ -1645,8 +1609,7 @@ button.header-menu-item.contents-top-parts {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .story-map-part,
-  .story-map-part .story-map-dots {
+  .story-map-part {
     transition: none;
   }
 }
@@ -1654,7 +1617,7 @@ button.header-menu-item.contents-top-parts {
 /* --- The opening page (see Splash.tsx, StoryMap.tsx) ----------------------- */
 
 /* The way back to the opening page, before the parts: a house, outlined like
-   the part you're in while you're there. */
+   the part you're in while you're there (the duller weight). */
 .story-map-home {
   position: relative;
   display: flex;
@@ -1679,8 +1642,7 @@ button.header-menu-item.contents-top-parts {
   margin: 0;
   border-radius: 14px;
   background: transparent;
-  box-shadow: inset 0 0 0 1.5px var(--map-accent);
-  color: var(--map-accent);
+  box-shadow: inset 0 0 0 1.5px var(--map-dot);
 }
 @media (hover: hover) {
   .story-map-home-link:hover {

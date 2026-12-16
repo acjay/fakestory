@@ -39,7 +39,8 @@ import {
   type SectionPage,
 } from './sectionPages';
 import { SiteBackground, Splash } from './Splash';
-import { StoryMap, storyMap, storyProgress } from './StoryMap';
+import { StoryMap, storyMap, storyProgress, type MapPart } from './StoryMap';
+import { PageProgressContext, type PageProgress } from './pageProgress';
 import { buildStoryLinks, StoryLinksProvider, type StoryLinks } from './storyLinks';
 
 /** `pageId` is the page to open on, from the address; null for the opening page. */
@@ -151,17 +152,6 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
             hasGlossary={Object.keys(story.glossary).length > 0}
             subpages={subpages}
             homeHref="/"
-            pager={
-              page
-                ? {
-                    previous: pages[index - 1] && {
-                      href: pageHref(pages[index - 1].id),
-                      title: pages[index - 1].title,
-                    },
-                    next: pages[index + 1] && { href: pageHref(pages[index + 1].id), title: pages[index + 1].title },
-                  }
-                : undefined
-            }
             progress={page ? storyProgress(map, page.id) : undefined}
           />
 
@@ -186,7 +176,12 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
             ) : (
               <article>
                 {/* Where this page is in the story: its part, and what's before and after. */}
-                <StoryMap parts={map} current={view.page.id} />
+                <StoryMap
+                  parts={map}
+                  current={view.page.id}
+                  previous={pages[index - 1] && { href: pageHref(pages[index - 1].id), title: pages[index - 1].title }}
+                  next={pages[index + 1] && { href: pageHref(pages[index + 1].id), title: pages[index + 1].title }}
+                />
 
                 {view.page.id === START_PAGE && (
                   <div className="hero has-splash">
@@ -196,7 +191,9 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
                 )}
 
                 <div className="reading section-page">
-                  <Blocks blocks={view.page.blocks} />
+                  <PageProgressContext.Provider value={progressOf(map, view.page)}>
+                    <Blocks blocks={view.page.blocks} />
+                  </PageProgressContext.Provider>
                 </div>
 
                 <PageLinks previous={pages[index - 1]} next={pages[index + 1]} isStart={view.page.id === START_PAGE} />
@@ -390,4 +387,15 @@ function scrollToHash(): boolean {
   const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
   target?.scrollIntoView();
   return target !== null;
+}
+
+/** How far through its part's sections a page is, beside its title: none on a part's own page, or the opening page. */
+function progressOf(map: MapPart[], page: SectionPage): PageProgress | null {
+  const part = map.find((each) => each.pages.some((each) => each.id === page.id));
+  const first = page.blocks[0];
+  const index = part ? part.pages.findIndex((each) => each.id === page.id) : -1;
+  if (!part || index < 1 || !first?.type.startsWith('heading_')) {
+    return null;
+  }
+  return { blockId: first.id, label: `${index} of ${part.pages.length - 1}` };
 }

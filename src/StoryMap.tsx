@@ -1,15 +1,16 @@
 /**
  * Where you are in the story, at the top of each page: a row of pills, one
- * per part. The part you're in is open, with its title and a dot for each of
- * its pages, yours ringed. The others are small closed pills, all alike,
- * that open to their dots on hover (or focus). One you move off fades back
- * to blank but keeps its width for a while, so the parts after it don't jump
- * out from under the pointer (see `useOpening`). Pointing at a
- * dot opens the pill downward, like a tab, onto a panel with its section's
- * title and first line, so you can see what's before and after without
- * leaving the page. By touch, a tap does what pointing does: on a closed
- * part, opens it; on a dot, or the title of the part you're in, shows its
- * panel. Then the panel is the link to the page (see `useTouch`).
+ * per part. The part you're in is open, showing its title. The others are
+ * small closed pills, all alike, that open to their titles on hover (or
+ * focus). One you move off fades back to blank but keeps its width for a
+ * while, so the parts after it don't jump out from under the pointer (see
+ * `useOpening`). Pointing at an open part opens it downward, like a tab: a
+ * dot for each of its sections just under its title, then the page pointed
+ * at (at first the one you're on, or its own), with its title and first
+ * line. Pointing at another dot shows that page, so you can see what's
+ * before and after without leaving the page. By
+ * touch, a tap does what pointing does; then the panel is the link to the
+ * page (see `useTouch`).
  *
  * The row scrolls sideways when it's wider than the window, as on phones,
  * by dragging (with a mouse too) or swiping. It rests with the part you're
@@ -25,6 +26,7 @@ import {
   useState,
   type MouseEvent,
   type PointerEvent as ReactPointerEvent,
+  type ReactNode,
   type RefObject,
 } from 'react';
 
@@ -62,24 +64,47 @@ export function storyProgress(parts: MapPart[], current: string): number {
   return index < 0 ? 0 : (index + 1) / allPages.length;
 }
 
-export function StoryMap({ parts, current }: { parts: MapPart[]; current: string }) {
+/** A page before or after this one, for the map's previous and next buttons. */
+export type PagerTarget = { href: string; title: string };
+
+export function StoryMap({
+  parts,
+  current,
+  previous,
+  next,
+}: {
+  parts: MapPart[];
+  current: string;
+  previous?: PagerTarget;
+  next?: PagerTarget;
+}) {
   const currentPart = parts.find((part) => part.pages.some((page) => page.id === current));
   const inPart = currentPart ? currentPart.pages.findIndex((page) => page.id === current) : -1;
 
   const currentPartIndex = currentPart ? parts.indexOf(currentPart) : -1;
   const isHome = current === START_PAGE;
-  const { listRef, currentRef, active, pointed, widthOf, enter, point, focus, close } = useOpening(
+  const { listRef, currentRef, active, pointed, widthOf, enter, point, unpoint, focus, close } = useOpening(
     parts,
     currentPartIndex,
   );
   const { noteInput, isTouch } = useTouch(listRef, close);
   const { scrollerRef, startDrag } = useScrolling(currentRef, current, close);
+  const hasMoved = usePointerMoved();
 
-  // The part you're in keeps its title showing as the row scrolls past it (see style.css), so
-  // a panel under it starts there, and reaches no further than the window's edge, rather than
-  // lining up with the part's start off past the edge. And a panel near the row's end slides
-  // left, rather than widen the row. Placed again as the row scrolls, and as parts open and
-  // close, growing and shrinking over a moment, which moves the row's end and the panel's tab.
+  // The tab last scrolled out of view, to open again once its part's fully back in view, if it's
+  // still the one open. Forgotten as soon as anything else opens, or the map closes.
+  const scrolledAway = useRef<{ part: number; page: number } | null>(null);
+  if (pointed || active !== scrolledAway.current?.part) {
+    scrolledAway.current = null;
+  }
+
+  // A mouse pointing at something, as it moves over it. Not as the row scrolls (or parts open)
+  // under a pointer that's still: the browser says the pointer's on whatever's under it then, too.
+  const pointing = (event: ReactPointerEvent) => event.pointerType !== 'touch' && hasMoved(event);
+
+  // A panel stays inside the row's visible part, sliding left near its end (see placePanel).
+  // Placed again as the row scrolls, and as parts open and close, growing and shrinking over a
+  // moment, which moves the row's end and the panel's tab.
   useLayoutEffect(() => {
     const scroller = scrollerRef.current;
     if (!scroller) {
@@ -87,30 +112,75 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
     }
     const place = () => placePanel(scroller);
     place();
-    scroller.addEventListener('scroll', place, { passive: true });
+
+    // Scrolled mostly out of view, its tab closes: you're looking along the row then, and its
+    // panel would show only in part. Only going out of view, not coming into it, as a tapped
+    // part does (see below): how much of it shows is followed from when it opened, and it closes
+    // only once that's going down.
+    const shownNow = () => {
+      const tab = scroller.querySelector('.story-map-part.has-panel')?.getBoundingClientRect();
+      const view = scroller.getBoundingClientRect();
+      return { tab, shown: tab ? Math.min(tab.right, view.right) - Math.max(tab.left, view.left) : Infinity };
+    };
+    let shown = shownNow().shown;
+    const scrolled = () => {
+      const away = scrolledAway.current;
+      if (away) {
+        const part = scroller.querySelectorAll('.story-map-part')[away.part]?.getBoundingClientRect();
+        const view = scroller.getBoundingClientRect();
+        if (part && part.left >= view.left - 0.5 && part.right <= view.right + 0.5) {
+          point(away.part, away.page);
+        }
+        return;
+      }
+
+      const { tab, shown: nowShown } = shownNow();
+      const leaving = tab && nowShown < tab.width / 2 && nowShown < shown;
+      shown = nowShown;
+      // Only the tab: the part stays open, showing its title, so you can see where it went, and
+      // nothing moves under the pointer.
+      if (leaving) {
+        scrolledAway.current = pointed;
+        unpoint();
+        return;
+      }
+      place();
+    };
+    scroller.addEventListener('scroll', scrolled, { passive: true });
 
     const resized = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(place);
     scroller.querySelectorAll('.story-map-parts, .story-map-panel').forEach((element) => resized?.observe(element));
 
     return () => {
-      scroller.removeEventListener('scroll', place);
+      scroller.removeEventListener('scroll', scrolled);
       resized?.disconnect();
     };
-  }, [pointed, scrollerRef]);
+  }, [pointed, active, scrollerRef]);
 
-  // A panel a tap shows past the window's edge: the row scrolls over to show it.
-  // (Not for a mouse, as that would move the row out from under it.)
+  // A part a tap opens slides fully into view, clear of the fades at the row's ends, once it's
+  // grown to its open width. (Not for a mouse, as that would move the row out from under it.)
+  const tappedPart = pointed?.part;
   useEffect(() => {
     const scroller = scrollerRef.current;
-    const panel = scroller?.querySelector('.story-map-panel');
-    if (!scroller || !panel || !isTouch()) {
+    if (!scroller || tappedPart === undefined || !isTouch()) {
       return;
     }
-    const past = panel.getBoundingClientRect().right - (document.documentElement.clientWidth - PANEL_MARGIN);
-    if (past > 0) {
-      scroller.scrollBy({ left: past, behavior: 'smooth' });
-    }
-  }, [pointed, scrollerRef, isTouch]);
+    const timer = setTimeout(() => {
+      const tab = scroller.querySelector('.story-map-part.has-panel')?.getBoundingClientRect();
+      if (!tab) {
+        return;
+      }
+      const view = scroller.getBoundingClientRect();
+      const left = view.left + FADE_ROOM;
+      const right = view.left + scroller.clientWidth - FADE_ROOM;
+      // Its right end into view, but never its left end out of it.
+      const by = tab.left < left ? tab.left - left : Math.min(Math.max(0, tab.right - right), tab.left - left);
+      if (Math.abs(by) > 1) {
+        scroller.scrollBy({ left: by, behavior: 'smooth' });
+      }
+    }, OPENING_MS);
+    return () => clearTimeout(timer);
+  }, [tappedPart, scrollerRef, isTouch]);
 
   // A tap does what pointing does, rather than following the link (unless there'd be nothing to show).
   const tap = (event: MouseEvent, partIndex: number, pageIndex: number) => {
@@ -123,6 +193,9 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
 
   return (
     <nav className="story-map" aria-label="Where you are in the story">
+      {/* Previous and next, fixed either side of the row, for paging through quickly. */}
+      <PagerLink to={previous} label="Previous" icon={<ChevronIcon direction="left" />} />
+
       {/* Only the row takes the pointer, not the room left below it for panels (see style.css). */}
       <div className="story-map-scroller" ref={scrollerRef} onPointerDown={startDrag}>
         <ol
@@ -131,7 +204,7 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
           onPointerDown={noteInput}
           onKeyDown={noteInput}
           // A touch leaves when it lifts, before its tap lands: only a mouse closes the map by leaving.
-          onPointerLeave={(event) => event.pointerType !== 'touch' && close()}
+          onPointerLeave={(event) => pointing(event) && close()}
           onBlur={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) {
               close();
@@ -146,7 +219,8 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
               aria-label="The beginning"
               aria-current={isHome ? 'page' : undefined}
               draggable={false}
-              onPointerEnter={(event) => event.pointerType !== 'touch' && close()}
+              onPointerEnter={(event) => pointing(event) && close()}
+              onPointerMove={(event) => active !== null && pointing(event) && close()}
             >
               <HomeIcon />
             </a>
@@ -156,8 +230,16 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
             const isCurrent = part === currentPart;
             const isActive = !isCurrent && active === partIndex;
 
+            const isOpen = isCurrent || isActive;
+
             // A panel shows only under a part that's open.
-            const pointedPage = pointed?.part === partIndex && (isCurrent || isActive) ? pointed.page : null;
+            const pointedPage = pointed?.part === partIndex && isOpen ? pointed.page : null;
+            const restingPage = isCurrent ? inPart : 0;
+            const hasDots = part.pages.length > 1;
+            const pointAt = (event: ReactPointerEvent) => {
+              enter(partIndex, event.clientX, false);
+              point(partIndex, restingPage);
+            };
             return (
               <li
                 key={part.pages[0].id}
@@ -165,67 +247,71 @@ export function StoryMap({ parts, current }: { parts: MapPart[]; current: string
                 // Opened onto a panel: a class, not :has(), as Firefox can draw a frame before it matches.
                 className={`story-map-part${isCurrent ? ' is-current' : ''}${isActive ? ' is-active' : ''}${
                   pointedPage !== null ? ' has-panel' : ''
-                }`}
-                // The others' widths are set here, so they can be held part open (see useOpening).
-                style={isCurrent ? undefined : { width: widthOf(partIndex) }}
+                }${pointedPage !== null && hasDots ? ' has-dots' : ''}`}
+                // The others' widths are set here, so they can be held part open (see useOpening). Yours
+                // is as wide as its title, and as its dots once its tab opens to show them.
+                style={
+                  isCurrent
+                    ? { minWidth: pointedPage !== null ? dotsWidth(part.pages.length) : undefined }
+                    : { width: widthOf(partIndex) }
+                }
                 // A touch opens a part when it taps, as it may be about to swipe the row instead.
-                onPointerEnter={(event) => event.pointerType !== 'touch' && enter(partIndex, event.clientX, false)}
+                onPointerEnter={(event) => pointing(event) && enter(partIndex, event.clientX, false)}
+                // Moving on a part the row scrolled under the pointer opens it then.
+                onPointerMove={(event) =>
+                  active !== partIndex && pointing(event) && enter(partIndex, event.clientX, false)
+                }
                 // From the keyboard, a part opens as it's focused; a tap opens it itself, as it lands.
                 onFocus={() => !isTouch() && focus(partIndex)}
               >
                 {/* The gap before it, its own, so moving along the row is always over a part. */}
                 <span className="story-map-gap" aria-hidden="true" />
 
-                {/* Its title, a link to its own page: shown only in the part you're in,
-                  where it stands for that page, as the others' first dots do. */}
+                {/* Its title, a link to its own page: shown when it's open. Pointing at it opens its
+                  panel, on the page you're on in the part you're in, or else its first. */}
                 <a
                   className="story-map-pill"
                   href={pageHref(part.pages[0].id)}
-                  aria-label={part.title}
+                  // The dots show only in its tab, so the part you're in says where in it you are.
+                  aria-label={
+                    isCurrent && inPart > 0
+                      ? `${part.title}: you’re on ${part.pages[inPart].title}, ${inPart} of ${part.pages.length - 1}`
+                      : part.title
+                  }
                   aria-current={isCurrent && inPart === 0 ? 'page' : undefined}
                   draggable={false}
-                  onPointerEnter={(event) => isCurrent && event.pointerType !== 'touch' && point(partIndex, 0)}
-                  onFocus={isCurrent ? () => point(partIndex, 0) : undefined}
-                  // Tapped, a closed part opens, with its own page's panel; so does the title of
-                  // yours, if it has a first line to show.
-                  onClick={(event) => (!isCurrent || part.pages[0].summary) && tap(event, partIndex, 0)}
+                  // Opening its part first, if the pointer got here before the part's own handler ran.
+                  onPointerEnter={(event) => pointed?.part !== partIndex && pointing(event) && pointAt(event)}
+                  onPointerMove={(event) => pointed?.part !== partIndex && pointing(event) && pointAt(event)}
+                  // A tap focuses it too, just before it lands: the tap opens it itself (see onClick).
+                  onFocus={() => !isTouch() && point(partIndex, restingPage)}
+                  // Tapped, a part shows its panel, which has the links: at first on its resting page, then,
+                  // tapped again, on its own page, which has no dot of its own.
+                  onClick={(event) => tap(event, partIndex, pointed?.part === partIndex ? 0 : restingPage)}
                 >
                   <span className="story-map-title">{part.title}</span>
                 </a>
 
-                {/* A dot for each page in the part: its introduction (but in the part
-                  you're in, that's its title), then its sections. */}
-                <span className="story-map-dots">
-                  {part.pages.map(
-                    (page, pageIndex) =>
-                      !(isCurrent && pageIndex === 0) && (
-                        <a
-                          key={page.id}
-                          className={`story-map-dot${page.id === current ? ' is-here' : ''}${
-                            pointedPage === pageIndex ? ' is-pointed' : ''
-                          }`}
-                          href={pageHref(page.id)}
-                          aria-label={page.title}
-                          aria-current={page.id === current ? 'page' : undefined}
-                          // Only the part you're in is in the tab order, to keep it short.
-                          tabIndex={isCurrent ? undefined : -1}
-                          draggable={false}
-                          onPointerEnter={(event) => event.pointerType !== 'touch' && point(partIndex, pageIndex)}
-                          onFocus={() => point(partIndex, pageIndex)}
-                          // Tapped, it shows its panel, which is the link.
-                          onClick={(event) => tap(event, partIndex, pageIndex)}
-                        />
-                      ),
-                  )}
-                </span>
-
-                {/* Under the pill, as if the pill were its tab: what the page pointed at is. */}
-                {pointedPage !== null && <PagePanel part={part} pageIndex={pointedPage} inCurrentPart={isCurrent} />}
+                {/* Opened like a tab: a dot for each of its sections just under its title, then
+                  below, as the tab's body, the page pointed at. */}
+                {pointedPage !== null && hasDots && (
+                  <SectionDots
+                    part={part}
+                    pageIndex={pointedPage}
+                    current={current}
+                    onPoint={(pageIndex) => point(partIndex, pageIndex)}
+                    pointing={pointing}
+                    onTap={(event, pageIndex) => tap(event, partIndex, pageIndex)}
+                  />
+                )}
+                {pointedPage !== null && <PagePanel page={part.pages[pointedPage]} isOwnPage={pointedPage === 0} />}
               </li>
             );
           })}
         </ol>
       </div>
+
+      <PagerLink to={next} label="Next" icon={<ChevronIcon direction="right" />} />
     </nav>
   );
 }
@@ -240,23 +326,64 @@ function HomeIcon() {
 }
 
 /**
- * What a page is, under its part's pill: its title and first line, and for
- * another part's section, which part it's in. The part you're in already
- * shows its title, so its own page shows only its first line. A link to the
- * page, like its dot.
+ * In an open part's tab, under its title: a dot for each of its sections
+ * (not its own page, which its title links to), the one you're on filled.
+ * Pointing at one shows its page in the tab's body.
  */
-function PagePanel({ part, pageIndex, inCurrentPart }: { part: MapPart; pageIndex: number; inCurrentPart: boolean }) {
-  const page = part.pages[pageIndex];
-  const showsTitle = !(inCurrentPart && pageIndex === 0);
-  if (!showsTitle && !page.summary) {
-    return null;
-  }
+function SectionDots({
+  part,
+  pageIndex,
+  current,
+  onPoint,
+  pointing,
+  onTap,
+}: {
+  part: MapPart;
+  pageIndex: number;
+  current: string;
+  onPoint: (pageIndex: number) => void;
+  pointing: (event: ReactPointerEvent) => boolean;
+  onTap: (event: MouseEvent, pageIndex: number) => void;
+}) {
+  return (
+    <span className="story-map-dots">
+      {part.pages.map(
+        (each, eachIndex) =>
+          eachIndex > 0 && (
+            <a
+              key={each.id}
+              className={`story-map-dot${each.id === current ? ' is-here' : ''}${
+                eachIndex === pageIndex ? ' is-pointed' : ''
+              }`}
+              href={pageHref(each.id)}
+              aria-label={each.title}
+              aria-current={each.id === current ? 'page' : undefined}
+              draggable={false}
+              onPointerEnter={(event) => pointing(event) && onPoint(eachIndex)}
+              onPointerMove={(event) => eachIndex !== pageIndex && pointing(event) && onPoint(eachIndex)}
+              onFocus={() => onPoint(eachIndex)}
+              // Tapped, it shows its page below, which is the link.
+              onClick={(event) => onTap(event, eachIndex)}
+            />
+          ),
+      )}
+    </span>
+  );
+}
 
+/**
+ * The tab's body: the page pointed at, its title and first line, a link to
+ * it, with a chevron to say so. A part's own page is its title's, so it shows only its first line.
+ */
+function PagePanel({ page, isOwnPage }: { page: MapPart['pages'][number]; isOwnPage: boolean }) {
   return (
     <a className="story-map-panel" href={pageHref(page.id)} tabIndex={-1} aria-hidden="true" draggable={false}>
-      {!inCurrentPart && pageIndex > 0 && <span className="story-map-panel-part">{part.title}</span>}
-      {showsTitle && <strong className="story-map-panel-title">{page.title}</strong>}
+      {!isOwnPage && <strong className="story-map-panel-title">{page.title}</strong>}
       {page.summary && <span className="story-map-panel-summary">{page.summary}</span>}
+      {/* A chevron at its right: it goes to the page. */}
+      <span className="story-map-panel-go">
+        <ChevronIcon direction="right" />
+      </span>
     </a>
   );
 }
@@ -265,9 +392,18 @@ function PagePanel({ part, pageIndex, inCurrentPart }: { part: MapPart; pageInde
 const CLOSED_WIDTH = 28;
 const PART_GAP = 6;
 
-/** An open part's width, as in style.css: its dots and the space at each end; never narrower than closed. */
-function openWidth(pageCount: number): number {
-  return Math.max(CLOSED_WIDTH, pageCount * 16 + 2 * 4);
+/** How wide a part's dots are, in its tab, with the room at their ends, as in style.css. */
+function dotsWidth(pageCount: number): number {
+  return pageCount > 1 ? (pageCount - 1) * 16 + 2 * 8 : 0;
+}
+
+/**
+ * An open part's width: its title's, measured, as it's laid out unseen (with its padding) while
+ * the part is closed, or its dots', whichever is wider; never narrower than closed.
+ */
+function openWidth(part: HTMLElement | undefined, pageCount: number): number {
+  const title = part?.querySelector<HTMLElement>('.story-map-title')?.offsetWidth ?? 0;
+  return Math.max(CLOSED_WIDTH, title, dotsWidth(pageCount));
 }
 
 /** How far inside an opening part's right edge the pointer is kept: about half its last dot. */
@@ -307,11 +443,15 @@ function useOpening(parts: MapPart[], currentPartIndex: number) {
     setDrawn(latest.current);
   };
 
+  const partElement = (index: number) =>
+    listRef.current?.querySelectorAll<HTMLElement>('.story-map-part')[index] ?? undefined;
+  const openWidthOf = (index: number) => openWidth(partElement(index), parts[index].pages.length);
+
   const widthAt = (index: number, activeIndex: number | null, heldWidths: ReadonlyMap<number, number>) => {
     if (index === currentPartIndex) {
       return currentRef.current?.offsetWidth ?? 0;
     }
-    return index === activeIndex ? openWidth(parts[index].pages.length) : (heldWidths.get(index) ?? CLOSED_WIDTH);
+    return index === activeIndex ? openWidthOf(index) : (heldWidths.get(index) ?? CLOSED_WIDTH);
   };
 
   const enter = (index: number, pointerX: number, isTouch: boolean) => {
@@ -325,7 +465,7 @@ function useOpening(parts: MapPart[], currentPartIndex: number) {
     // A tap isn't moving along the row, so it holds nothing open.
     const widths = new Map(isTouch ? [] : held);
     if (active !== null && active !== currentPartIndex) {
-      widths.set(active, openWidth(parts[active].pages.length));
+      widths.set(active, openWidthOf(active));
     }
     for (const each of [...widths.keys()].filter((each) => each >= index)) {
       widths.delete(each);
@@ -357,7 +497,17 @@ function useOpening(parts: MapPart[], currentPartIndex: number) {
     update({ active: index, held: widths, pointed: pointed?.part === index ? pointed : null });
   };
 
-  const point = (part: number, page: number) => update({ pointed: { part, page } });
+  // Only one part is ever open: the one whose page is pointed at. A page shown in another part
+  // (from a tap, or focus, without moving onto it first) closes whichever was open.
+  const unpoint = () => latest.current.pointed && update({ pointed: null });
+  const point = (part: number, page: number) => {
+    const { active, held } = latest.current;
+    const widths = new Map(held);
+    if (active !== null && active !== part) {
+      widths.delete(active);
+    }
+    update({ active: part, held: widths, pointed: { part, page } });
+  };
 
   // From the keyboard, a part simply opens.
   const focus = (index: number) => {
@@ -376,6 +526,7 @@ function useOpening(parts: MapPart[], currentPartIndex: number) {
     widthOf: (index: number) => widthAt(index, drawn.active, drawn.held),
     enter,
     point,
+    unpoint,
     focus,
     close,
   };
@@ -409,20 +560,22 @@ function useTouch(listRef: RefObject<HTMLOListElement | null>, close: () => void
   return { noteInput, isTouch: () => isTouch.current };
 }
 
-/** How far a panel is kept from the window's right edge, scrolling the row if it must. */
-const PANEL_MARGIN = 16;
+/**
+ * How far a panel is kept from the row's right edge (where the next button is), scrolling the
+ * row if it must: just enough that its outline isn't clipped.
+ */
+const PANEL_MARGIN = 2;
 
 /** How round a panel's top corners are, where they're clear of its tab. */
 const PANEL_CORNER = 10;
 
 /**
- * Where a panel goes. Under the part you're in, it starts from where its
- * title shows, as wide as the part from there, but no wider than the window
- * leaves room for. Then, under any part, if it'd reach past the end of the
- * row and the window's edge both, making the row wider just to show it, it
- * slides left, its tab moving in from its left edge, as far as to its right
- * edge for the last part. Where it's slid clear of the tab, its top corner
- * is rounded.
+ * Where a panel goes: under its part, lined up with its left side. Under the
+ * part you're in, as wide as the part, but no wider than the window leaves
+ * room for. Then, under any part, no wider than the row shows, and if it'd
+ * reach past the row's visible end, it slides left, its tab moving in from
+ * its left edge, as far as to its right edge. Where it's slid clear of the
+ * tab, its top corner is rounded.
  */
 function placePanel(scroller: HTMLElement) {
   placeCurrentPanel(scroller);
@@ -434,16 +587,11 @@ function placeCurrentPanel(scroller: HTMLElement) {
   if (!part) {
     return;
   }
-  const title = part.querySelector('.story-map-pill')!.getBoundingClientRect();
   const partBox = part.getBoundingClientRect();
   const visibleRight = scroller.getBoundingClientRect().left + scroller.clientWidth - PANEL_MARGIN;
 
-  const shift = title.left - partBox.left;
-  // Held there, past where it'd be (set as an attribute, as React sets the class).
-  part.toggleAttribute('data-held', shift > 0.5);
-  const width = Math.min(partBox.width + 14 - shift, visibleRight - title.left);
-  part.style.setProperty('--panel-left', `${shift}px`);
-  part.style.setProperty('--panel-min-width', `${width}px`);
+  // As wide as the part, but no wider than the window leaves room for.
+  part.style.setProperty('--panel-min-width', `${Math.min(partBox.width + 14, visibleRight - partBox.left)}px`);
 }
 
 function slidePanel(scroller: HTMLElement) {
@@ -452,16 +600,21 @@ function slidePanel(scroller: HTMLElement) {
     return;
   }
 
-  // Where it'd be, unslid.
+  // Where it'd be, unslid, and no wider than the row shows.
+  const scrollerBox = scroller.getBoundingClientRect();
+  const visibleLeft = scrollerBox.left + PANEL_MARGIN;
+  const visibleRight = scrollerBox.left + scroller.clientWidth - PANEL_MARGIN;
   panel.style.setProperty('--panel-shift', '0px');
+  panel.style.setProperty('--panel-max-width', `${visibleRight - visibleLeft}px`);
   const box = panel.getBoundingClientRect();
   const tab = panel.parentElement!.getBoundingClientRect();
-  const rowEnd = scroller.querySelector('.story-map-parts')!.getBoundingClientRect().right;
-  const visibleRight = scroller.getBoundingClientRect().left + scroller.clientWidth - PANEL_MARGIN;
 
-  // Slid back to whichever is further right, the row's end or the window's edge, but not past its tab.
-  const limit = Math.max(rowEnd, visibleRight);
-  const shift = Math.min(Math.max(0, box.right - limit), Math.max(0, box.right - tab.right));
+  // Slid back inside the row's visible part, but not past its tab, nor its own left end past the row's.
+  const shift = Math.min(
+    Math.max(0, box.right - visibleRight),
+    Math.max(0, box.right - tab.right),
+    Math.max(0, box.left - visibleLeft),
+  );
 
   panel.style.setProperty('--panel-shift', `${shift}px`);
   panel.style.setProperty('--panel-corner-start', `${Math.min(PANEL_CORNER, shift)}px`);
@@ -471,11 +624,42 @@ function slidePanel(scroller: HTMLElement) {
 /** How far the page scrolls, in pixels, before the row goes back to where it rests. */
 const SCROLL_HOME = 60;
 
-/** How much of a long part shows after your page's dot, where the row rests: a few dots. */
-const HERE_MARGIN = 48;
+/** How far the part you're in rests from the row's ends: clear of where they fade (see style.css). */
+const FADE_ROOM = 24;
+
+/** How long a part takes to grow to its open width, as in style.css, and a little more. */
+const OPENING_MS = 220;
 
 /** How far a mouse moves, pressed, before it's dragging the row rather than clicking. */
 const DRAG_START = 5;
+
+/**
+ * Whether a pointer event comes from the pointer moving, rather than from
+ * what's under a still pointer changing, as when the row scrolls under it:
+ * then the browser sends the same events, from where the pointer already
+ * is. So an event counts only from somewhere the pointer has moved to,
+ * anywhere in the window. The pointer's moves are followed on the window,
+ * before the map's own handlers see them; one of those moves is compared
+ * with the one before it.
+ */
+function usePointerMoved() {
+  const last = useRef<{ x: number; y: number } | null>(null);
+  const before = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    const moved = (event: PointerEvent) => {
+      before.current = last.current;
+      last.current = { x: event.clientX, y: event.clientY };
+    };
+    window.addEventListener('pointermove', moved, { capture: true, passive: true });
+    return () => window.removeEventListener('pointermove', moved, { capture: true });
+  }, []);
+
+  return (event: ReactPointerEvent) => {
+    const from = event.type === 'pointermove' ? before.current : last.current;
+    return !from || event.clientX !== from.x || event.clientY !== from.y;
+  };
+}
 
 /**
  * The row's sideways scrolling. It rests with the part you're in showing: at
@@ -508,20 +692,13 @@ function useScrolling(currentRef: RefObject<HTMLLIElement | null>, current: stri
       const start = parseFloat(getComputedStyle(scroller).paddingLeft);
       const end = scroller.clientWidth - start;
 
-      // At the start, if your part fits; otherwise lined up with the text.
+      // At the start, if your part fits clear of the fade at the row's end; otherwise just clear of
+      // the fade at its start, as there's more of the row before it then.
       const partAt = fromStart(part);
-      if (partAt + part.offsetWidth <= end) {
+      if (partAt + part.offsetWidth <= end - FADE_ROOM) {
         return 0;
       }
-      let left = partAt - start;
-
-      // But a long part can reach past the window: then on, until your page's dot shows, with a few after it.
-      const here = part.querySelector('.story-map-dot.is-here');
-      if (here) {
-        const hereEnd = fromStart(here) + here.getBoundingClientRect().width + HERE_MARGIN;
-        left = Math.max(left, hereEnd - end);
-      }
-      return Math.min(left, scroller.scrollWidth - scroller.clientWidth);
+      return Math.min(Math.max(0, partAt - start - FADE_ROOM), scroller.scrollWidth - scroller.clientWidth);
     };
     home.current = findHome();
     scroller.scrollLeft = home.current;
@@ -634,4 +811,37 @@ function useScrolling(currentRef: RefObject<HTMLLIElement | null>, current: stri
   };
 
   return { scrollerRef, startDrag };
+}
+
+/** A previous or next button (beside the story map), or a disabled one at either end. */
+function PagerLink({ to, label, icon }: { to?: PagerTarget; label: string; icon: ReactNode }) {
+  if (!to) {
+    return (
+      <span className="story-map-step is-disabled" aria-hidden="true">
+        {icon}
+      </span>
+    );
+  }
+  return (
+    <a href={to.href} className="story-map-step" aria-label={`${label}: ${to.title}`} title={`${label}: ${to.title}`}>
+      {icon}
+    </a>
+  );
+}
+
+/** A chevron, for previous and next: drawn, so it centers in its button. From Lucide (ISC). */
+function ChevronIcon({ direction }: { direction: 'left' | 'right' }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={direction === 'left' ? 'm15 18-6-6 6-6' : 'm9 18 6-6-6-6'} />
+    </svg>
+  );
 }

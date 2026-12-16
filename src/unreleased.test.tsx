@@ -167,7 +167,7 @@ describe('unreleased parts', () => {
 
     const html = renderToStaticMarkup(<SectionReader story={withSection} pageId="pitch" />);
     expect(html).toContain('This section is under revision');
-    expect(html).toContain('<h3 id="pitch">');
+    expect(html).toMatch(/<h3 id="pitch"[ >]/);
     expect(html).not.toContain('Pitch is unreleased.');
   });
 });

@@ -69,7 +69,7 @@ describe('section pages', () => {
     expect(html).toContain('About cents');
     expect(html).not.toContain('Opening words');
     expect(html).toContain('<span class="story-map-title">Part 1: Tones</span>');
-    expect(html).toContain('aria-label="Hertz and cents" aria-current="page"');
+    expect(html).toMatch(/aria-label="Part 1: Tones: you’re on Hertz and cents, 1 of \d+"/);
     expect(html).toContain('href="/part-1-tones/" rel="prev"');
     expect(html).toContain('href="/our-first-scale/" rel="next"');
     expect(html).toContain('aria-label="Next: Our first scale"'); // and in the header
