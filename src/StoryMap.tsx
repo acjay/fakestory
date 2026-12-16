@@ -120,14 +120,10 @@ export function StoryMap({
       const { tab, shown: nowShown } = shownNow();
       const leaving = tab && nowShown < tab.width / 2 && nowShown < shown;
       shown = nowShown;
-      // By touch, its part closes too. Not for a mouse, which may still be over the row: the part
-      // keeps its width, so the parts after it don't move under the pointer.
+      // Only the tab: the part stays open, showing its title, so you can see where it went, and
+      // nothing moves under the pointer.
       if (leaving) {
-        if (isTouch()) {
-          close();
-        } else {
-          unpoint();
-        }
+        unpoint();
         return;
       }
       place();
