@@ -1439,6 +1439,13 @@ a.story-map-step:hover {
   --pill-fill: transparent;
   --pill-line: var(--map-accent);
 }
+/* Its title link spans its whole head, even widened for its dots, so a tap anywhere along it lands
+   on the link: a tap that misses it, as the title shifts to the middle as the tab opens, didn't
+   open the tab (in Firefox, at least). */
+.story-map-part:is(.is-current, .is-active) .story-map-pill {
+  flex: 1;
+  justify-content: center;
+}
 /* Two weights: the duller one for where you are, while the map just shows it; the bolder one for
    what you're pointing at or have tapped into, the part you're in too once its tab opens. */
 .story-map-part.is-current:not(.has-panel) {
@@ -1464,7 +1471,7 @@ a.story-map-step:hover {
 /* In an open tab, just under the title, a dot for each section, centred. */
 .story-map-dots {
   position: absolute;
-  top: 20px; /* centred on where the pill's bottom edge was */
+  top: 26px; /* just below where the pill's bottom edge was, clear of the title */
   left: 0;
   right: 0;
   z-index: 7;
@@ -1473,10 +1480,10 @@ a.story-map-step:hover {
   height: 16px;
   padding: 0 8px;
 }
-/* Opened onto its dots, the title stays put, and the dots sit in line with where the pill's bottom
-   edge was, the neck below just long enough for them. */
+/* Opened onto its dots, the title stays put, and the dots sit just below where the pill's bottom
+   edge was, the neck long enough for them. */
 .story-map-part.has-dots {
-  --map-neck: 10px;
+  --map-neck: 14px;
 }
 /* A section's dot: a link the dots' row's full height, meeting its neighbors',
    so every point along the row is one of them. Each is an open ring; the page
