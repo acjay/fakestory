@@ -83,7 +83,7 @@ export function StoryMap({
 
   const currentPartIndex = currentPart ? parts.indexOf(currentPart) : -1;
   const isHome = current === START_PAGE;
-  const { listRef, currentRef, active, pointed, widthOf, enter, point, focus, close } = useOpening(
+  const { listRef, currentRef, active, pointed, widthOf, enter, point, unpoint, focus, close } = useOpening(
     parts,
     currentPartIndex,
   );
@@ -120,8 +120,14 @@ export function StoryMap({
       const { tab, shown: nowShown } = shownNow();
       const leaving = tab && nowShown < tab.width / 2 && nowShown < shown;
       shown = nowShown;
+      // By touch, its part closes too. Not for a mouse, which may still be over the row: the part
+      // keeps its width, so the parts after it don't move under the pointer.
       if (leaving) {
-        close();
+        if (isTouch()) {
+          close();
+        } else {
+          unpoint();
+        }
         return;
       }
       place();
@@ -216,6 +222,10 @@ export function StoryMap({
             const pointedPage = pointed?.part === partIndex && isOpen ? pointed.page : null;
             const restingPage = isCurrent ? inPart : 0;
             const hasDots = part.pages.length > 1;
+            const pointAt = (event: ReactPointerEvent) => {
+              enter(partIndex, event.clientX, false);
+              point(partIndex, restingPage);
+            };
             return (
               <li
                 key={part.pages[0].id}
@@ -256,12 +266,9 @@ export function StoryMap({
                   }
                   aria-current={isCurrent && inPart === 0 ? 'page' : undefined}
                   draggable={false}
-                  onPointerEnter={(event) =>
-                    pointed?.part !== partIndex && pointing(event) && point(partIndex, restingPage)
-                  }
-                  onPointerMove={(event) =>
-                    pointed?.part !== partIndex && pointing(event) && point(partIndex, restingPage)
-                  }
+                  // Opening its part first, if the pointer got here before the part's own handler ran.
+                  onPointerEnter={(event) => pointed?.part !== partIndex && pointing(event) && pointAt(event)}
+                  onPointerMove={(event) => pointed?.part !== partIndex && pointing(event) && pointAt(event)}
                   onFocus={() => point(partIndex, restingPage)}
                   // Tapped, a part shows its panel, which has the links.
                   onClick={(event) => tap(event, partIndex, pointed?.part === partIndex ? pointed.page : restingPage)}
@@ -476,6 +483,7 @@ function useOpening(parts: MapPart[], currentPartIndex: number) {
 
   // Only one part is ever open: the one whose page is pointed at. A page shown in another part
   // (from a tap, or focus, without moving onto it first) closes whichever was open.
+  const unpoint = () => latest.current.pointed && update({ pointed: null });
   const point = (part: number, page: number) => {
     const { active, held } = latest.current;
     const widths = new Map(held);
@@ -502,6 +510,7 @@ function useOpening(parts: MapPart[], currentPartIndex: number) {
     widthOf: (index: number) => widthAt(index, drawn.active, drawn.held),
     enter,
     point,
+    unpoint,
     focus,
     close,
   };
