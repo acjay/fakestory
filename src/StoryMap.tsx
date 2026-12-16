@@ -283,9 +283,11 @@ export function StoryMap({
                   // Opening its part first, if the pointer got here before the part's own handler ran.
                   onPointerEnter={(event) => pointed?.part !== partIndex && pointing(event) && pointAt(event)}
                   onPointerMove={(event) => pointed?.part !== partIndex && pointing(event) && pointAt(event)}
-                  onFocus={() => point(partIndex, restingPage)}
-                  // Tapped, a part shows its panel, which has the links.
-                  onClick={(event) => tap(event, partIndex, pointed?.part === partIndex ? pointed.page : restingPage)}
+                  // A tap focuses it too, just before it lands: the tap opens it itself (see onClick).
+                  onFocus={() => !isTouch() && point(partIndex, restingPage)}
+                  // Tapped, a part shows its panel, which has the links: at first on its resting page, then,
+                  // tapped again, on its own page, which has no dot of its own.
+                  onClick={(event) => tap(event, partIndex, pointed?.part === partIndex ? 0 : restingPage)}
                 >
                   <span className="story-map-title">{part.title}</span>
                 </a>
