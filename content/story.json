@@ -326,6 +326,143 @@
       }
     },
     {
+      "id": "4375fa8f-f6f5-80cd-acdb-e9318875ad18",
+      "type": "heading_3",
+      "has_children": false,
+      "heading_3": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "Who this is for?",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "Who this is for?",
+            "href": null
+          }
+        ],
+        "is_toggleable": false,
+        "color": "default"
+      }
+    },
+    {
+      "id": "4375fa8f-f6f5-80a4-9bbc-f0c5da62c6d7",
+      "type": "bulleted_list_item",
+      "has_children": false,
+      "bulleted_list_item": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "If you play music and have always been curious about music theory, my hope is that this project will teach you concepts you may have struggled to understand and give you a strong foundation for further exploration.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "If you play music and have always been curious about music theory, my hope is that this project will teach you concepts you may have struggled to understand and give you a strong foundation for further exploration.",
+            "href": null
+          }
+        ],
+        "color": "default"
+      }
+    },
+    {
+      "id": "4375fa8f-f6f5-80af-9036-c7d59afaa2cf",
+      "type": "bulleted_list_item",
+      "has_children": false,
+      "bulleted_list_item": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "If you already have a strong basis in music theory, my hope is that this project will give you new ways to see how concepts you already know are connected.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "If you already have a strong basis in music theory, my hope is that this project will give you new ways to see how concepts you already know are connected.",
+            "href": null
+          }
+        ],
+        "color": "default"
+      }
+    },
+    {
+      "id": "4375fa8f-f6f5-801a-9ba8-ca67ec8522a3",
+      "type": "bulleted_list_item",
+      "has_children": false,
+      "bulleted_list_item": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "If you are an academic or music educator, my hope is that this project will give you ideas on how to make music theory more approachable for students.",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "If you are an academic or music educator, my hope is that this project will give you ideas on how to make music theory more approachable for students.",
+            "href": null
+          }
+        ],
+        "color": "default"
+      }
+    },
+    {
+      "id": "4375fa8f-f6f5-803a-8178-ed7262788e7e",
+      "type": "heading_3",
+      "has_children": false,
+      "heading_3": {
+        "rich_text": [
+          {
+            "type": "text",
+            "text": {
+              "content": "What is a fake story?",
+              "link": null
+            },
+            "annotations": {
+              "bold": false,
+              "italic": false,
+              "strikethrough": false,
+              "underline": false,
+              "code": false,
+              "color": "default"
+            },
+            "plain_text": "What is a fake story?",
+            "href": null
+          }
+        ],
+        "is_toggleable": false,
+        "color": "default"
+      }
+    },
+    {
       "id": "10d5fa8f-f6f5-800d-929c-d36ac94ac15f",
       "type": "paragraph",
       "has_children": false,
@@ -495,7 +632,7 @@
           {
             "type": "text",
             "text": {
-              "content": "The part of this that’s “fake” is the linearity of it. But the underlying concepts are all based on widely agreed upon knowledge of the math and physics behind sound and the studies of how we perceive it. This is just one way of making sense of music.",
+              "content": "The part of this that’s “fake” is the linearity of it and my intentional avoidance of names and dates. But the underlying concepts are all based on widely agreed upon knowledge of the math and physics behind sound and the studies of how we perceive it. This is just one way of making sense of music.",
               "link": null
             },
             "annotations": {
@@ -506,7 +643,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "The part of this that’s “fake” is the linearity of it. But the underlying concepts are all based on widely agreed upon knowledge of the math and physics behind sound and the studies of how we perceive it. This is just one way of making sense of music.",
+            "plain_text": "The part of this that’s “fake” is the linearity of it and my intentional avoidance of names and dates. But the underlying concepts are all based on widely agreed upon knowledge of the math and physics behind sound and the studies of how we perceive it. This is just one way of making sense of music.",
             "href": null
           }
         ],
@@ -36475,7 +36612,7 @@
           {
             "type": "text",
             "text": {
-              "content": "There’s so much I had to omit to keep this project on track, which is worth further exploration:",
+              "content": "There’s so much I had to omit to keep this project on track that is worth further exploration:",
               "link": null
             },
             "annotations": {
@@ -36486,7 +36623,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "There’s so much I had to omit to keep this project on track, which is worth further exploration:",
+            "plain_text": "There’s so much I had to omit to keep this project on track that is worth further exploration:",
             "href": null
           }
         ],
@@ -36889,7 +37026,7 @@
           {
             "type": "text",
             "text": {
-              "content": "Bibliography",
+              "content": "Bibliography highlights",
               "link": null
             },
             "annotations": {
@@ -36900,7 +37037,7 @@
               "code": false,
               "color": "default"
             },
-            "plain_text": "Bibliography",
+            "plain_text": "Bibliography highlights",
             "href": null
           }
         ],
@@ -37009,33 +37146,6 @@
                   "color": "default"
                 },
                 "plain_text": "Tuning and Temperament: A Historical Study",
-                "href": null
-              }
-            ],
-            "color": "default"
-          }
-        },
-        {
-          "id": "10a5fa8f-f6f5-80d8-89e4-c563d3682b70",
-          "type": "bulleted_list_item",
-          "has_children": false,
-          "bulleted_list_item": {
-            "rich_text": [
-              {
-                "type": "text",
-                "text": {
-                  "content": "Voice Leading: The Science Behind a Musical Art",
-                  "link": null
-                },
-                "annotations": {
-                  "bold": false,
-                  "italic": false,
-                  "strikethrough": false,
-                  "underline": false,
-                  "code": false,
-                  "color": "default"
-                },
-                "plain_text": "Voice Leading: The Science Behind a Musical Art",
                 "href": null
               }
             ],
@@ -37335,6 +37445,1617 @@
               }
             ],
             "icon": null,
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-8065-b769-d616f1b846f0",
+          "type": "heading_2",
+          "has_children": false,
+          "heading_2": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Acknowledgements",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Acknowledgements",
+                "href": null
+              }
+            ],
+            "is_toggleable": false,
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-80f1-9726-d4726fe2a1a4",
+          "type": "paragraph",
+          "has_children": false,
+          "paragraph": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "The Fake Story of Music has been a huge solo project, but it would not exist without the following people:",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "The Fake Story of Music has been a huge solo project, but it would not exist without the following people:",
+                "href": null
+              }
+            ],
+            "icon": null,
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-8038-ab33-cc795b9a5d69",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "My wife, Jen Zimmerman, for taking care of our family in every possible way in the time I have taken to build this passion project.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "My wife, Jen Zimmerman, for taking care of our family in every possible way in the time I have taken to build this passion project.",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-80c4-8483-c967c3f71025",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "My siblings, Brian Johnson and Dr. Chelsea Johnson Rabb, for reviewing my work over the years, encouraging me, and providing feedback that pushed me to think differently.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "My siblings, Brian Johnson and Dr. Chelsea Johnson Rabb, for reviewing my work over the years, encouraging me, and providing feedback that pushed me to think differently.",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-80ad-aa28-e7f4607d0cd3",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "My great friend and music buddy Lauren Feldstein Dalloro. Our long-running music chat first gave me the idea to put all my thoughts down.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "My great friend and music buddy Lauren Feldstein Dalloro. Our long-running music chat first gave me the idea to put all my thoughts down.",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-80c5-bae4-d7f43365c721",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Prof. Dimitry Tymoczko, whose book, ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Prof. Dimitry Tymoczko, whose book, ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "A Geometry of Music",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": true,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "A Geometry of Music",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": ", was the first thing I read that I felt stopped at nothing to build a bridge between first principles and real-world music practice.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": ", was the first thing I read that I felt stopped at nothing to build a bridge between first principles and real-world music practice.",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-803b-b80e-d25ddd773d50",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Prof. William Sethares, whose book, ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Prof. William Sethares, whose book, ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "Tuning, Timbre, Spectrum, Scale",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": true,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Tuning, Timbre, Spectrum, Scale",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": ", opened my eyes to the ways in which other types of music systems are possible.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": ", opened my eyes to the ways in which other types of music systems are possible.",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-80fc-bc5b-d2d446497376",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "The New York University Music Technology program, where I had the chance to learn about music and every adjacent field of study from experts and pioneers.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "The New York University Music Technology program, where I had the chance to learn about music and every adjacent field of study from experts and pioneers.",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        }
+      ]
+    },
+    {
+      "id": "4375fa8f-f6f5-80f4-aea8-fa287c526839",
+      "type": "child_page",
+      "has_children": true,
+      "child_page": {
+        "title": "Bibliography and influences"
+      },
+      "children": [
+        {
+          "id": "4375fa8f-f6f5-80ef-8872-efa6b169c29c",
+          "type": "paragraph",
+          "has_children": false,
+          "paragraph": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "It is difficult to do a traditional reference section for this project because my goal is to build up our musical system from scratch, rather than attempting follow music history. Most of what I’m doing is connecting well known topics to math in my own way. But I would not have the knowledge or perspective that went into this project without the influence of so many other thinkers and their work.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "It is difficult to do a traditional reference section for this project because my goal is to build up our musical system from scratch, rather than attempting follow music history. Most of what I’m doing is connecting well known topics to math in my own way. But I would not have the knowledge or perspective that went into this project without the influence of so many other thinkers and their work.",
+                "href": null
+              }
+            ],
+            "icon": null,
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-8095-9cbd-d1de413fd569",
+          "type": "paragraph",
+          "has_children": false,
+          "paragraph": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "This work also owes a massive debt to countless Wikipedia articles and online conversations.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "This work also owes a massive debt to countless Wikipedia articles and online conversations.",
+                "href": null
+              }
+            ],
+            "icon": null,
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-80c1-8bad-ea38b351a8d4",
+          "type": "heading_2",
+          "has_children": false,
+          "heading_2": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Bibliography",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Bibliography",
+                "href": null
+              }
+            ],
+            "is_toggleable": false,
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-804c-b995-d8c33e7d886e",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Barbour, J. Murray. ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Barbour, J. Murray. ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "Tuning and Temperament: A Historical Survey",
+                  "link": {
+                    "url": "https://store.doverpublications.com/products/9780486434063"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": true,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Tuning and Temperament: A Historical Survey",
+                "href": "https://store.doverpublications.com/products/9780486434063"
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": ". Dover Publications.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": ". Dover Publications.",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-80e0-b63a-f2c6e7b7c7b0",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Boulanger, Richard, ed. ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Boulanger, Richard, ed. ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming",
+                  "link": {
+                    "url": "https://mitpress.mit.edu/9780262522618/the-csound-book/"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": true,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming",
+                "href": "https://mitpress.mit.edu/9780262522618/the-csound-book/"
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": ". MIT Press, 2000.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": ". MIT Press, 2000.",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-8054-8cbf-e907641453da",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Boulanger, Richard, and Victor Lazzarini, eds. ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Boulanger, Richard, and Victor Lazzarini, eds. ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "The Audio Programming Book",
+                  "link": {
+                    "url": "https://mitpress.mit.edu/9780262014465/the-audio-programming-book/"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": true,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "The Audio Programming Book",
+                "href": "https://mitpress.mit.edu/9780262014465/the-audio-programming-book/"
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": ". MIT Press, 2010.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": ". MIT Press, 2010.",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-80e8-a4fa-c935e228aec8",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Brent, Jeff, and Schell Barkley. ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Brent, Jeff, and Schell Barkley. ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "Modalogy: Scales, Modes & Chords: The Primordial Building Blocks of Music",
+                  "link": {
+                    "url": "https://www.halleonard.com/product/312274/modalogy"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": true,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Modalogy: Scales, Modes & Chords: The Primordial Building Blocks of Music",
+                "href": "https://www.halleonard.com/product/312274/modalogy"
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": ". Hal Leonard.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": ". Hal Leonard.",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-809d-a521-dbee6eaa8751",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Burkholder, J. Peter, Donald Jay Grout, and Claude V. Palisca. ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Burkholder, J. Peter, Donald Jay Grout, and Claude V. Palisca. ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "A History of Western Music",
+                  "link": {
+                    "url": "https://catalog.hathitrust.org/Record/005956569"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": true,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "A History of Western Music",
+                "href": "https://catalog.hathitrust.org/Record/005956569"
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": ". 8th ed., W. W. Norton & Company, 2010.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": ". 8th ed., W. W. Norton & Company, 2010.",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-80ff-8932-d20a064c3b91",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Chadabe, Joel. ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Chadabe, Joel. ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "Electric Sound: The Past and Promise of Electronic Music",
+                  "link": {
+                    "url": "https://books.google.com/books?id=eAwJAQAAMAAJ"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": true,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Electric Sound: The Past and Promise of Electronic Music",
+                "href": "https://books.google.com/books?id=eAwJAQAAMAAJ"
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": ". Prentice Hall, 1997.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": ". Prentice Hall, 1997.",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-80c6-b609-fd14e994cd9f",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Clendinning, Jane Piper, and Elizabeth West Marvin. ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Clendinning, Jane Piper, and Elizabeth West Marvin. ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "The Musician’s Guide to Theory and Analysis",
+                  "link": {
+                    "url": "https://find.library.upenn.edu/catalog/9935793863503681"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": true,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "The Musician’s Guide to Theory and Analysis",
+                "href": "https://find.library.upenn.edu/catalog/9935793863503681"
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": ". W. W. Norton.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": ". W. W. Norton.",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-80ce-ab93-ff08bf1334e0",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Dodge, Charles, and Thomas A. Jerse. ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Dodge, Charles, and Thomas A. Jerse. ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "Computer Music: Synthesis, Composition, and Performance",
+                  "link": {
+                    "url": "https://www.charlesames.net/references/DodgeAndJerse/computer-music.html"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": true,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Computer Music: Synthesis, Composition, and Performance",
+                "href": "https://www.charlesames.net/references/DodgeAndJerse/computer-music.html"
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": ". 2nd ed., Schirmer Books, 1997.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": ". 2nd ed., Schirmer Books, 1997.",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-800f-b2c1-c74584dd32af",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Haluška, Ján. ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Haluška, Ján. ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "The Mathematical Theory of Tone Systems",
+                  "link": {
+                    "url": "https://www.routledge.com/The-Mathematical-Theory-of-Tone-Systems/Haluska/p/book/9780367394707"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": true,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "The Mathematical Theory of Tone Systems",
+                "href": "https://www.routledge.com/The-Mathematical-Theory-of-Tone-Systems/Haluska/p/book/9780367394707"
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": ". CRC Press, 2004.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": ". CRC Press, 2004.",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-802c-9042-ed8fc7bacea3",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Howard, David N. ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Howard, David N. ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "Sonic Alchemy: Visionary Music Producers and Their Maverick Recordings",
+                  "link": {
+                    "url": "https://archive.org/details/sonicalchemyvisi0000howa/"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": true,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Sonic Alchemy: Visionary Music Producers and Their Maverick Recordings",
+                "href": "https://archive.org/details/sonicalchemyvisi0000howa/"
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": ". Hal Leonard, 2004.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": ". Hal Leonard, 2004.",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-80dd-a649-c477fe301fbd",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Huron, David. ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Huron, David. ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "Voice Leading: The Science behind a Musical Art",
+                  "link": {
+                    "url": "https://mitpress.mit.edu/9780262537384/voice-leading/"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": true,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Voice Leading: The Science behind a Musical Art",
+                "href": "https://mitpress.mit.edu/9780262537384/voice-leading/"
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": ". MIT Press, 2016.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": ". MIT Press, 2016.",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-80fc-9478-d140ad1f9507",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Laitz, Steven G., and Christopher Bartlette. ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Laitz, Steven G., and Christopher Bartlette. ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "Graduate Review of Tonal Theory: A Recasting of Common-Practice Harmony, Form, and Counterpoint",
+                  "link": {
+                    "url": "https://learninglink.oup.com/access/laitz-bartlette"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": true,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Graduate Review of Tonal Theory: A Recasting of Common-Practice Harmony, Form, and Counterpoint",
+                "href": "https://learninglink.oup.com/access/laitz-bartlette"
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": ". Oxford University Press, 2010.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": ". Oxford University Press, 2010.",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-80b0-b4a3-cf9db6d94ac6",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Mitra, Sanjit K. ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Mitra, Sanjit K. ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "Digital Signal Processing: A Computer-Based Approach",
+                  "link": {
+                    "url": "https://highered.mheducation.com/sites/0073380490/index.html"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": true,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Digital Signal Processing: A Computer-Based Approach",
+                "href": "https://highered.mheducation.com/sites/0073380490/index.html"
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": ". McGraw-Hill.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": ". McGraw-Hill.",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-80ff-b401-f196bc96e3de",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Sethares, William A. ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Sethares, William A. ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "Tuning, Timbre, Spectrum, Scale",
+                  "link": {
+                    "url": "https://link.springer.com/book/10.1007/b138848"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": true,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Tuning, Timbre, Spectrum, Scale",
+                "href": "https://link.springer.com/book/10.1007/b138848"
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": ". 2nd ed., Springer, 2005.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": ". 2nd ed., Springer, 2005.",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-80bc-8431-e1520a99090a",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Slawson, Wayne. ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Slawson, Wayne. ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "Sound Color",
+                  "link": {
+                    "url": "https://www.nypl.org/research/research-catalog/bib/b10956907"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": true,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Sound Color",
+                "href": "https://www.nypl.org/research/research-catalog/bib/b10956907"
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": ". University of California Press, 1985.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": ". University of California Press, 1985.",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-8012-8410-f43800ba0bf5",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Steiglitz, Ken. ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Steiglitz, Ken. ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "A Digital Signal Processing Primer: With Applications to Digital Audio and Computer Music",
+                  "link": {
+                    "url": "https://obnb.uk/p12651257-a-dsp-primer-with-applications-to-digital-audio-and-computer-music"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": true,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "A Digital Signal Processing Primer: With Applications to Digital Audio and Computer Music",
+                "href": "https://obnb.uk/p12651257-a-dsp-primer-with-applications-to-digital-audio-and-computer-music"
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": ". Addison-Wesley, 1996. Also cataloged as ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": ". Addison-Wesley, 1996. Also cataloged as ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "A DSP Primer",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": true,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "A DSP Primer",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": ".",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": ".",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-806e-aa0e-dcc66622ca68",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Tymoczko, Dmitri. ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Tymoczko, Dmitri. ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "A Geometry of Music: Harmony and Counterpoint in the Extended Common Practice",
+                  "link": {
+                    "url": "https://dmitri.mycpanel.princeton.edu/geometry-of-music.html"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": true,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "A Geometry of Music: Harmony and Counterpoint in the Extended Common Practice",
+                "href": "https://dmitri.mycpanel.princeton.edu/geometry-of-music.html"
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": ". Oxford University Press, 2011.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": ". Oxford University Press, 2011.",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-80aa-b22f-ee6829e236b8",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Tymoczko, Dmitri. ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Tymoczko, Dmitri. ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "Tonality: An Owner’s Manual",
+                  "link": {
+                    "url": "https://academic.oup.com/book/57582"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": true,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Tonality: An Owner’s Manual",
+                "href": "https://academic.oup.com/book/57582"
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": ". Oxford University Press, 2023.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": ". Oxford University Press, 2023.",
+                "href": null
+              }
+            ],
+            "color": "default"
+          }
+        },
+        {
+          "id": "4375fa8f-f6f5-800b-a5cd-c4586c965c5c",
+          "type": "bulleted_list_item",
+          "has_children": false,
+          "bulleted_list_item": {
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Zölzer, Udo, ed. ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Zölzer, Udo, ed. ",
+                "href": null
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": "DAFX: Digital Audio Effects",
+                  "link": {
+                    "url": "https://onlinelibrary.wiley.com/doi/book/10.1002/9781119991298"
+                  }
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": true,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "DAFX: Digital Audio Effects",
+                "href": "https://onlinelibrary.wiley.com/doi/book/10.1002/9781119991298"
+              },
+              {
+                "type": "text",
+                "text": {
+                  "content": ". Wiley.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": ". Wiley.",
+                "href": null
+              }
+            ],
             "color": "default"
           }
         }

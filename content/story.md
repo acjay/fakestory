@@ -17,13 +17,21 @@ Our system of music terminology, notation, and theory is *convoluted*, and from 
 
 Did it have to be this way? This project is my attempt to put everything I have learned about this topic into a digestible narrative.
 
+#### Who this is for?
+
+- If you play music and have always been curious about music theory, my hope is that this project will teach you concepts you may have struggled to understand and give you a strong foundation for further exploration.
+- If you already have a strong basis in music theory, my hope is that this project will give you new ways to see how concepts you already know are connected.
+- If you are an academic or music educator, my hope is that this project will give you ideas on how to make music theory more approachable for students.
+
+#### What is a fake story?
+
 This is not a formal history of how the development of music *actually* happened, which was way more complex and nonlinear. It may even be unknowable. History is an incomplete record of snapshots of people’s thinking. But on some level, I don’t think this makes my story *wrong*. My goal is to help make sense of why we converged on the system we have, not to produce a rigorous work of history. As they say, “the map is not the territory”.[^25a664f4] This is a map.
 
 [^25a664f4]: Maps omit and simplify the infinite complexity of the real world into the details that are important for specific situations. They can be very useful, even if they’re wildly inaccurate.
 
 I hope that this map gives you a hub for further exploring music theory, a topic which can be unbelievably disorienting, arcane, and prone to quackery. But learning music theory is also great fun once you have built strong conceptual frameworks in your mind.
 
-The part of this that’s “fake” is the linearity of it. But the underlying concepts are all based on widely agreed upon knowledge of the math and physics behind sound and the studies of how we perceive it. This is just one way of making sense of music.
+The part of this that’s “fake” is the linearity of it and my intentional avoidance of names and dates. But the underlying concepts are all based on widely agreed upon knowledge of the math and physics behind sound and the studies of how we perceive it. This is just one way of making sense of music.
 
 > Continue reading this section for more context on this project, or:
 >
@@ -1214,7 +1222,7 @@ Rather than starting from a position of seeing Lydian as a mathematical ideal fo
 
 ## Further Reading
 
-There’s so much I had to omit to keep this project on track, which is worth further exploration:
+There’s so much I had to omit to keep this project on track that is worth further exploration:
 
 - Acoustics and perception
 
@@ -1234,13 +1242,12 @@ There’s so much I had to omit to keep this project on track, which is worth fu
 - Tuning
 
   - 7-limit tuning
-- Bibliography
+- Bibliography highlights
 
   - A Geometry of Music: Harmony and Counterpoint in the Extended Common Practice
   - Tuning, Timbre, Spectrum, Scale
   - Temperament: The Idea That Solved Music’s Greatest Riddle
   - Tuning and Temperament: A Historical Study
-  - Voice Leading: The Science Behind a Musical Art
 
 ## 📄 About the Fake Story of Music
 
@@ -1253,6 +1260,45 @@ All of the published text was typed by me, without use of AI.
 On the other hand, I heavily used AI agents to build [the code](https://github.com/acjay/fakestory/) to realize my conceptual designs for [the demos](https://fakestory.music/demos/) and the website, itself.
 
 [I would love to hear your thoughts and feedback](https://acjay.com/contact/#content)
+
+### Acknowledgements
+
+The Fake Story of Music has been a huge solo project, but it would not exist without the following people:
+
+- My wife, Jen Zimmerman, for taking care of our family in every possible way in the time I have taken to build this passion project.
+- My siblings, Brian Johnson and Dr. Chelsea Johnson Rabb, for reviewing my work over the years, encouraging me, and providing feedback that pushed me to think differently.
+- My great friend and music buddy Lauren Feldstein Dalloro. Our long-running music chat first gave me the idea to put all my thoughts down.
+- Prof. Dimitry Tymoczko, whose book, *A Geometry of Music*, was the first thing I read that I felt stopped at nothing to build a bridge between first principles and real-world music practice.
+- Prof. William Sethares, whose book, *Tuning, Timbre, Spectrum, Scale*, opened my eyes to the ways in which other types of music systems are possible.
+- The New York University Music Technology program, where I had the chance to learn about music and every adjacent field of study from experts and pioneers.
+
+## 📄 Bibliography and influences
+
+It is difficult to do a traditional reference section for this project because my goal is to build up our musical system from scratch, rather than attempting follow music history. Most of what I’m doing is connecting well known topics to math in my own way. But I would not have the knowledge or perspective that went into this project without the influence of so many other thinkers and their work.
+
+This work also owes a massive debt to countless Wikipedia articles and online conversations.
+
+### Bibliography
+
+- Barbour, J. Murray. [*Tuning and Temperament: A Historical Survey*](https://store.doverpublications.com/products/9780486434063). Dover Publications.
+- Boulanger, Richard, ed. [*The Csound Book: Perspectives in Software Synthesis, Sound Design, Signal Processing, and Programming*](https://mitpress.mit.edu/9780262522618/the-csound-book/). MIT Press, 2000.
+- Boulanger, Richard, and Victor Lazzarini, eds. [*The Audio Programming Book*](https://mitpress.mit.edu/9780262014465/the-audio-programming-book/). MIT Press, 2010.
+- Brent, Jeff, and Schell Barkley. [*Modalogy: Scales, Modes & Chords: The Primordial Building Blocks of Music*](https://www.halleonard.com/product/312274/modalogy). Hal Leonard.
+- Burkholder, J. Peter, Donald Jay Grout, and Claude V. Palisca. [*A History of Western Music*](https://catalog.hathitrust.org/Record/005956569). 8th ed., W. W. Norton & Company, 2010.
+- Chadabe, Joel. [*Electric Sound: The Past and Promise of Electronic Music*](https://books.google.com/books?id=eAwJAQAAMAAJ). Prentice Hall, 1997.
+- Clendinning, Jane Piper, and Elizabeth West Marvin. [*The Musician’s Guide to Theory and Analysis*](https://find.library.upenn.edu/catalog/9935793863503681). W. W. Norton.
+- Dodge, Charles, and Thomas A. Jerse. [*Computer Music: Synthesis, Composition, and Performance*](https://www.charlesames.net/references/DodgeAndJerse/computer-music.html). 2nd ed., Schirmer Books, 1997.
+- Haluška, Ján. [*The Mathematical Theory of Tone Systems*](https://www.routledge.com/The-Mathematical-Theory-of-Tone-Systems/Haluska/p/book/9780367394707). CRC Press, 2004.
+- Howard, David N. [*Sonic Alchemy: Visionary Music Producers and Their Maverick Recordings*](https://archive.org/details/sonicalchemyvisi0000howa/). Hal Leonard, 2004.
+- Huron, David. [*Voice Leading: The Science behind a Musical Art*](https://mitpress.mit.edu/9780262537384/voice-leading/). MIT Press, 2016.
+- Laitz, Steven G., and Christopher Bartlette. [*Graduate Review of Tonal Theory: A Recasting of Common-Practice Harmony, Form, and Counterpoint*](https://learninglink.oup.com/access/laitz-bartlette). Oxford University Press, 2010.
+- Mitra, Sanjit K. [*Digital Signal Processing: A Computer-Based Approach*](https://highered.mheducation.com/sites/0073380490/index.html). McGraw-Hill.
+- Sethares, William A. [*Tuning, Timbre, Spectrum, Scale*](https://link.springer.com/book/10.1007/b138848). 2nd ed., Springer, 2005.
+- Slawson, Wayne. [*Sound Color*](https://www.nypl.org/research/research-catalog/bib/b10956907). University of California Press, 1985.
+- Steiglitz, Ken. [*A Digital Signal Processing Primer: With Applications to Digital Audio and Computer Music*](https://obnb.uk/p12651257-a-dsp-primer-with-applications-to-digital-audio-and-computer-music). Addison-Wesley, 1996. Also cataloged as *A DSP Primer*.
+- Tymoczko, Dmitri. [*A Geometry of Music: Harmony and Counterpoint in the Extended Common Practice*](https://dmitri.mycpanel.princeton.edu/geometry-of-music.html). Oxford University Press, 2011.
+- Tymoczko, Dmitri. [*Tonality: An Owner’s Manual*](https://academic.oup.com/book/57582). Oxford University Press, 2023.
+- Zölzer, Udo, ed. [*DAFX: Digital Audio Effects*](https://onlinelibrary.wiley.com/doi/book/10.1002/9781119991298). Wiley.
 
 ## Glossary
 
