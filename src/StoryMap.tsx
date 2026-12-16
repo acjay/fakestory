@@ -83,7 +83,7 @@ export function StoryMap({
 
   const currentPartIndex = currentPart ? parts.indexOf(currentPart) : -1;
   const isHome = current === START_PAGE;
-  const { listRef, currentRef, active, pointed, widthOf, enter, point, unpoint, focus, close } = useOpening(
+  const { listRef, currentRef, active, pointed, widthOf, enter, point, focus, close } = useOpening(
     parts,
     currentPartIndex,
   );
@@ -121,7 +121,7 @@ export function StoryMap({
       const leaving = tab && nowShown < tab.width / 2 && nowShown < shown;
       shown = nowShown;
       if (leaving) {
-        unpoint();
+        close();
         return;
       }
       place();
@@ -474,8 +474,16 @@ function useOpening(parts: MapPart[], currentPartIndex: number) {
     update({ active: index, held: widths, pointed: pointed?.part === index ? pointed : null });
   };
 
-  const point = (part: number, page: number) => update({ pointed: { part, page } });
-  const unpoint = () => latest.current.pointed && update({ pointed: null });
+  // Only one part is ever open: the one whose page is pointed at. A page shown in another part
+  // (from a tap, or focus, without moving onto it first) closes whichever was open.
+  const point = (part: number, page: number) => {
+    const { active, held } = latest.current;
+    const widths = new Map(held);
+    if (active !== null && active !== part) {
+      widths.delete(active);
+    }
+    update({ active: part, held: widths, pointed: { part, page } });
+  };
 
   // From the keyboard, a part simply opens.
   const focus = (index: number) => {
@@ -494,7 +502,6 @@ function useOpening(parts: MapPart[], currentPartIndex: number) {
     widthOf: (index: number) => widthAt(index, drawn.active, drawn.held),
     enter,
     point,
-    unpoint,
     focus,
     close,
   };
