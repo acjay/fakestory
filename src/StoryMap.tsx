@@ -6,10 +6,10 @@
  * while, so the parts after it don't jump out from under the pointer (see
  * `useOpening`). Pointing at an open part opens it downward, like a tab: a
  * dot for each of its sections just under its title, then the page in its
- * panel (at first the one you're on, or its own), with its title and first
+ * dropdown (at first the one you're on, or its own), with its title and first
  * line. Pointing at another dot shows that page, so you can see what's
  * before and after without leaving the page. By
- * touch, a tap does what pointing does; then the panel is the link to the
+ * touch, a tap does what pointing does; then the dropdown is the link to the
  * page (see `useTouch`).
  *
  * The row scrolls sideways when it's wider than the window, as on phones,
@@ -83,7 +83,7 @@ export function StoryMap({
 
   const currentPartIndex = currentPart ? parts.indexOf(currentPart) : -1;
   const isHome = current === START_PAGE;
-  const { listRef, currentRef, active, pageInPanel, widthOf, enter, showInPanel, closePanel, focus, close } =
+  const { listRef, currentRef, active, pageInDropdown, widthOf, enter, showInDropdown, closeDropdown, focus, close } =
     useOpening(parts, currentPartIndex);
   const { noteInput, isTouch } = useTouch(listRef, close);
   const { scrollerRef, startDrag } = useScrolling(currentRef, current, close);
@@ -92,7 +92,7 @@ export function StoryMap({
   // The tab last scrolled out of view, to open again once its part's fully back in view, if it's
   // still the one open. Forgotten as soon as anything else opens, or the map closes.
   const scrolledAway = useRef<{ part: number; page: number } | null>(null);
-  if (pageInPanel || active !== scrolledAway.current?.part) {
+  if (pageInDropdown || active !== scrolledAway.current?.part) {
     scrolledAway.current = null;
   }
 
@@ -100,23 +100,23 @@ export function StoryMap({
   // under a pointer that's still: the browser says the pointer's on whatever's under it then, too.
   const pointing = (event: ReactPointerEvent) => event.pointerType !== 'touch' && hasMoved(event);
 
-  // A panel stays inside the row's visible part, sliding left near its end (see placePanel).
+  // A dropdown stays inside the row's visible part, sliding left near its end (see placeDropdown).
   // Placed again as the row scrolls, and as parts open and close, growing and shrinking over a
-  // moment, which moves the row's end and the panel's tab.
+  // moment, which moves the row's end and the dropdown's tab.
   useLayoutEffect(() => {
     const scroller = scrollerRef.current;
     if (!scroller) {
       return;
     }
-    const place = () => placePanel(scroller);
+    const place = () => placeDropdown(scroller);
     place();
 
     // Scrolled mostly out of view, its tab closes: you're looking along the row then, and its
-    // panel would show only in part. Only going out of view, not coming into it, as a tapped
+    // dropdown would show only in part. Only going out of view, not coming into it, as a tapped
     // part does (see below): how much of it shows is followed from when it opened, and it closes
     // only once that's going down.
     const shownNow = () => {
-      const tab = scroller.querySelector('.story-map-part.has-panel')?.getBoundingClientRect();
+      const tab = scroller.querySelector('.story-map-part.has-dropdown')?.getBoundingClientRect();
       const view = scroller.getBoundingClientRect();
       return { tab, shown: tab ? Math.min(tab.right, view.right) - Math.max(tab.left, view.left) : Infinity };
     };
@@ -127,7 +127,7 @@ export function StoryMap({
         const part = scroller.querySelectorAll('.story-map-part')[away.part]?.getBoundingClientRect();
         const view = scroller.getBoundingClientRect();
         if (part && part.left >= view.left - 0.5 && part.right <= view.right + 0.5) {
-          showInPanel(away.part, away.page);
+          showInDropdown(away.part, away.page);
         }
         return;
       }
@@ -138,8 +138,8 @@ export function StoryMap({
       // Only the tab: the part stays open, showing its title, so you can see where it went, and
       // nothing moves under the pointer.
       if (leaving) {
-        scrolledAway.current = pageInPanel;
-        closePanel();
+        scrolledAway.current = pageInDropdown;
+        closeDropdown();
         return;
       }
       place();
@@ -147,24 +147,24 @@ export function StoryMap({
     scroller.addEventListener('scroll', scrolled, { passive: true });
 
     const resized = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(place);
-    scroller.querySelectorAll('.story-map-parts, .story-map-panel').forEach((element) => resized?.observe(element));
+    scroller.querySelectorAll('.story-map-parts, .story-map-dropdown').forEach((element) => resized?.observe(element));
 
     return () => {
       scroller.removeEventListener('scroll', scrolled);
       resized?.disconnect();
     };
-  }, [pageInPanel, active, scrollerRef]);
+  }, [pageInDropdown, active, scrollerRef]);
 
   // A part a tap opens slides fully into view, clear of the fades at the row's ends, once it's
   // grown to its open width. (Not for a mouse, as that would move the row out from under it.)
-  const tappedPart = pageInPanel?.part;
+  const tappedPart = pageInDropdown?.part;
   useEffect(() => {
     const scroller = scrollerRef.current;
     if (!scroller || tappedPart === undefined || !isTouch()) {
       return;
     }
     const timer = setTimeout(() => {
-      const tab = scroller.querySelector('.story-map-part.has-panel')?.getBoundingClientRect();
+      const tab = scroller.querySelector('.story-map-part.has-dropdown')?.getBoundingClientRect();
       if (!tab) {
         return;
       }
@@ -185,7 +185,7 @@ export function StoryMap({
     if (isTouch()) {
       event.preventDefault();
       enter(partIndex, event.clientX, true);
-      showInPanel(partIndex, pageIndex);
+      showInDropdown(partIndex, pageIndex);
     }
   };
 
@@ -194,7 +194,7 @@ export function StoryMap({
       {/* Previous and next, fixed either side of the row, for paging through quickly. */}
       <PagerLink to={previous} label="Previous" icon={<ChevronIcon direction="left" />} />
 
-      {/* Only the row takes the pointer, not the room left below it for panels (see style.css). */}
+      {/* Only the row takes the pointer, not the room left below it for dropdowns (see style.css). */}
       <div className="story-map-scroller" ref={scrollerRef} onPointerDown={startDrag}>
         <ol
           ref={listRef}
@@ -230,31 +230,31 @@ export function StoryMap({
 
             const isOpen = isCurrent || isActive;
 
-            // A panel shows only under a part that's open.
-            const panelPage = pageInPanel?.part === partIndex && isOpen ? pageInPanel.page : null;
+            // A dropdown shows only under a part that's open.
+            const dropdownPage = pageInDropdown?.part === partIndex && isOpen ? pageInDropdown.page : null;
             const restingPage = isCurrent ? inPart : 0;
             const hasDots = part.pages.length > 1;
             // Pointing at its title shows its own page, which has no dot: the title's its selector.
             const pointAtTitle = (event: ReactPointerEvent) => {
-              if (panelPage === 0 || !pointing(event)) {
+              if (dropdownPage === 0 || !pointing(event)) {
                 return;
               }
               enter(partIndex, event.clientX, false);
-              showInPanel(partIndex, 0);
+              showInDropdown(partIndex, 0);
             };
             return (
               <li
                 key={part.pages[0].id}
                 ref={isCurrent ? currentRef : undefined}
-                // Opened onto a panel: a class, not :has(), as Firefox can draw a frame before it matches.
+                // Opened onto a dropdown: a class, not :has(), as Firefox can draw a frame before it matches.
                 className={`story-map-part${isCurrent ? ' is-current' : ''}${isActive ? ' is-active' : ''}${
-                  panelPage !== null ? ' has-panel' : ''
-                }${panelPage !== null && hasDots ? ' has-dots' : ''}`}
+                  dropdownPage !== null ? ' has-dropdown' : ''
+                }${dropdownPage !== null && hasDots ? ' has-dots' : ''}`}
                 // The others' widths are set here, so they can be held part open (see useOpening). Yours
                 // is as wide as its title, and as its dots once its tab opens to show them.
                 style={
                   isCurrent
-                    ? { minWidth: panelPage !== null ? dotsWidth(part.pages.length) : undefined }
+                    ? { minWidth: dropdownPage !== null ? dotsWidth(part.pages.length) : undefined }
                     : { width: widthOf(partIndex) }
                 }
                 // A touch opens a part when it taps, as it may be about to swipe the row instead.
@@ -270,7 +270,7 @@ export function StoryMap({
                 <span className="story-map-gap" aria-hidden="true" />
 
                 {/* Its title, a link to its own page: shown when it's open. Pointing at it opens its
-                  panel on that page; a tap, on the page you're on in the part you're in, then that one. */}
+                  dropdown on that page; a tap, on the page you're on in the part you're in, then that one. */}
                 <a
                   className="story-map-pill"
                   href={pageHref(part.pages[0].id)}
@@ -286,27 +286,29 @@ export function StoryMap({
                   onPointerEnter={pointAtTitle}
                   onPointerMove={pointAtTitle}
                   // A tap focuses it too, just before it lands: the tap opens it itself (see onClick).
-                  onFocus={() => !isTouch() && showInPanel(partIndex, restingPage)}
-                  // Tapped, a part shows its panel, which has the links: at first on its resting page, then,
+                  onFocus={() => !isTouch() && showInDropdown(partIndex, restingPage)}
+                  // Tapped, a part shows its dropdown, which has the links: at first on its resting page, then,
                   // tapped again, on its own page, which has no dot of its own.
-                  onClick={(event) => tap(event, partIndex, pageInPanel?.part === partIndex ? 0 : restingPage)}
+                  onClick={(event) => tap(event, partIndex, pageInDropdown?.part === partIndex ? 0 : restingPage)}
                 >
                   <span className="story-map-title">{part.title}</span>
                 </a>
 
                 {/* Opened like a tab: a dot for each of its sections just under its title, then
-                  below, as the tab's body, the page in its panel. */}
-                {panelPage !== null && hasDots && (
+                  below, as the tab's body, the page in its dropdown. */}
+                {dropdownPage !== null && hasDots && (
                   <SectionDots
                     part={part}
-                    pageIndex={panelPage}
+                    pageIndex={dropdownPage}
                     current={current}
-                    onPoint={(pageIndex) => showInPanel(partIndex, pageIndex)}
+                    onPoint={(pageIndex) => showInDropdown(partIndex, pageIndex)}
                     pointing={pointing}
                     onTap={(event, pageIndex) => tap(event, partIndex, pageIndex)}
                   />
                 )}
-                {panelPage !== null && <PagePanel page={part.pages[panelPage]} isOwnPage={panelPage === 0} />}
+                {dropdownPage !== null && (
+                  <PageDropdown page={part.pages[dropdownPage]} isOwnPage={dropdownPage === 0} />
+                )}
               </li>
             );
           })}
@@ -374,16 +376,16 @@ function SectionDots({
 }
 
 /**
- * The tab's body: the page in its panel, its title and first line, a link to
+ * The tab's body: the page in its dropdown, its title and first line, a link to
  * it, with a chevron to say so. A part's own page is its title's, so it shows only its first line.
  */
-function PagePanel({ page, isOwnPage }: { page: MapPart['pages'][number]; isOwnPage: boolean }) {
+function PageDropdown({ page, isOwnPage }: { page: MapPart['pages'][number]; isOwnPage: boolean }) {
   return (
-    <a className="story-map-panel" href={pageHref(page.id)} tabIndex={-1} aria-hidden="true" draggable={false}>
-      {!isOwnPage && <strong className="story-map-panel-title">{page.title}</strong>}
-      {page.summary && <span className="story-map-panel-summary">{page.summary}</span>}
+    <a className="story-map-dropdown" href={pageHref(page.id)} tabIndex={-1} aria-hidden="true" draggable={false}>
+      {!isOwnPage && <strong className="story-map-dropdown-title">{page.title}</strong>}
+      {page.summary && <span className="story-map-dropdown-summary">{page.summary}</span>}
       {/* A chevron at its right: it goes to the page. */}
-      <span className="story-map-panel-go">
+      <span className="story-map-dropdown-go">
         <ChevronIcon direction="right" />
       </span>
     </a>
@@ -411,8 +413,8 @@ function openWidth(part: HTMLElement | undefined, pageCount: number): number {
 /** How far inside an opening part's right edge the pointer is kept: about half its last dot. */
 const POINTER_MARGIN = 12;
 
-/** The page an open part's panel shows: the part's index in the row, and the page's in the part. */
-type PageInPanel = {
+/** The page an open part's dropdown shows: the part's index in the row, and the page's in the part. */
+type PageInDropdown = {
   part: number;
   /** 0 for the part's own page; 1 on for its sections, one per dot. */
   page: number;
@@ -426,30 +428,30 @@ type Opening = {
   currentRef: RefObject<HTMLLIElement | null>;
   /**
    * The part that's open, showing its title, besides the part you're in, which always is; or null.
-   * It may be open without a panel, as when its tab's been scrolled out of view.
+   * It may be open without a dropdown, as when its tab's been scrolled out of view.
    */
   active: number | null;
-  /** The page in the open part's panel, or null when no panel shows. Its part is the active one. */
-  pageInPanel: PageInPanel | null;
+  /** The page in the open part's dropdown, or null when no dropdown shows. Its part is the active one. */
+  pageInDropdown: PageInDropdown | null;
   /** How wide a part is drawn: open, held part open as the pointer moves on, or closed. */
   widthOf: (index: number) => number;
   /**
    * The pointer's moved onto a part: open it, keeping it under the pointer (see above). A tap holds
-   * no others open. Its panel stays only if it was this part's.
+   * no others open. Its dropdown stays only if it was this part's.
    */
   enter: (index: number, pointerX: number, isTouch: boolean) => void;
-  /** Show a page in a part's panel, opening that part, and closing any other. */
-  showInPanel: (part: number, page: number) => void;
-  /** Close the panel, leaving its part open. */
-  closePanel: () => void;
+  /** Show a page in a part's dropdown, opening that part, and closing any other. */
+  showInDropdown: (part: number, page: number) => void;
+  /** Close the dropdown, leaving its part open. */
+  closeDropdown: () => void;
   /** Focused from the keyboard, a part opens, as it is. */
   focus: (index: number) => void;
-  /** Close everything: no part open but yours, and no panel. */
+  /** Close everything: no part open but yours, and no dropdown. */
   close: () => void;
 };
 
 /**
- * Which part is open, how wide the others are, and which page's panel shows.
+ * Which part is open, how wide the others are, and which page's dropdown shows.
  * Opening a part widens it, and moving off one narrows it, which shifts every
  * part after it: moving to the right, the one you moved onto would slide off
  * under the pointer. So a part you move off keeps its width, faded back to
@@ -458,7 +460,7 @@ type Opening = {
  * it. Parts after it close, which shifts nothing under the pointer; all close
  * when it leaves.
  *
- * A page's panel shows from when its dot is pointed at until the pointer
+ * A page's dropdown shows from when its dot is pointed at until the pointer
  * moves onto another part or off the map, so it stays as the pointer moves
  * down onto it or drifts off the pill.
  *
@@ -473,9 +475,9 @@ function useOpening(parts: MapPart[], currentPartIndex: number): Opening {
     active: number | null;
     /** Widths parts are held open to as the pointer moves on along the row, by part index. */
     held: ReadonlyMap<number, number>;
-    pageInPanel: PageInPanel | null;
+    pageInDropdown: PageInDropdown | null;
   };
-  const closed: State = { active: null, held: new Map(), pageInPanel: null };
+  const closed: State = { active: null, held: new Map(), pageInDropdown: null };
   const latest = useRef<State>(closed);
   const [drawn, setDrawn] = useState<State>(closed);
   const update = (changes: Partial<State>) => {
@@ -495,7 +497,7 @@ function useOpening(parts: MapPart[], currentPartIndex: number): Opening {
   };
 
   const enter = (index: number, pointerX: number, isTouch: boolean) => {
-    const { active, held, pageInPanel } = latest.current;
+    const { active, held, pageInDropdown } = latest.current;
     const list = listRef.current;
     if (index === active || !list) {
       return;
@@ -534,23 +536,23 @@ function useOpening(parts: MapPart[], currentPartIndex: number): Opening {
       }
     }
 
-    update({ active: index, held: widths, pageInPanel: pageInPanel?.part === index ? pageInPanel : null });
+    update({ active: index, held: widths, pageInDropdown: pageInDropdown?.part === index ? pageInDropdown : null });
   };
 
-  // Only one part is ever open: the one whose page is in the panel. A page shown in another part
+  // Only one part is ever open: the one whose page is in the dropdown. A page shown in another part
   // (from a tap, or focus, without moving onto it first) closes whichever was open.
-  const closePanel = () => {
-    if (latest.current.pageInPanel) {
-      update({ pageInPanel: null });
+  const closeDropdown = () => {
+    if (latest.current.pageInDropdown) {
+      update({ pageInDropdown: null });
     }
   };
-  const showInPanel = (part: number, page: number) => {
+  const showInDropdown = (part: number, page: number) => {
     const { active, held } = latest.current;
     const widths = new Map(held);
     if (active !== null && active !== part) {
       widths.delete(active);
     }
-    update({ active: part, held: widths, pageInPanel: { part, page } });
+    update({ active: part, held: widths, pageInDropdown: { part, page } });
   };
 
   // From the keyboard, a part simply opens.
@@ -566,11 +568,11 @@ function useOpening(parts: MapPart[], currentPartIndex: number): Opening {
     listRef,
     currentRef,
     active: drawn.active,
-    pageInPanel: drawn.pageInPanel,
+    pageInDropdown: drawn.pageInDropdown,
     widthOf: (index: number) => widthAt(index, drawn.active, drawn.held),
     enter,
-    showInPanel,
-    closePanel,
+    showInDropdown,
+    closeDropdown,
     focus,
     close,
   };
@@ -605,53 +607,53 @@ function useTouch(listRef: RefObject<HTMLOListElement | null>, close: () => void
 }
 
 /**
- * How far a panel is kept from the row's right edge (where the next button is), scrolling the
+ * How far a dropdown is kept from the row's right edge (where the next button is), scrolling the
  * row if it must: just enough that its outline isn't clipped.
  */
-const PANEL_MARGIN = 2;
+const DROPDOWN_MARGIN = 2;
 
-/** How round a panel's top corners are, where they're clear of its tab. */
-const PANEL_CORNER = 10;
+/** How round a dropdown's top corners are, where they're clear of its tab. */
+const DROPDOWN_CORNER = 10;
 
 /**
- * Where a panel goes: under its part, lined up with its left side. Under the
+ * Where a dropdown goes: under its part, lined up with its left side. Under the
  * part you're in, as wide as the part, but no wider than the window leaves
  * room for. Then, under any part, no wider than the row shows, and if it'd
  * reach past the row's visible end, it slides left, its tab moving in from
  * its left edge, as far as to its right edge. Where it's slid clear of the
  * tab, its top corner is rounded.
  */
-function placePanel(scroller: HTMLElement) {
-  placeCurrentPanel(scroller);
-  slidePanel(scroller);
+function placeDropdown(scroller: HTMLElement) {
+  placeCurrentDropdown(scroller);
+  slideDropdown(scroller);
 }
 
-function placeCurrentPanel(scroller: HTMLElement) {
+function placeCurrentDropdown(scroller: HTMLElement) {
   const part = scroller.querySelector<HTMLElement>('.story-map-part.is-current');
   if (!part) {
     return;
   }
   const partBox = part.getBoundingClientRect();
-  const visibleRight = scroller.getBoundingClientRect().left + scroller.clientWidth - PANEL_MARGIN;
+  const visibleRight = scroller.getBoundingClientRect().left + scroller.clientWidth - DROPDOWN_MARGIN;
 
   // As wide as the part, but no wider than the window leaves room for.
-  part.style.setProperty('--panel-min-width', `${Math.min(partBox.width + 14, visibleRight - partBox.left)}px`);
+  part.style.setProperty('--dropdown-min-width', `${Math.min(partBox.width + 14, visibleRight - partBox.left)}px`);
 }
 
-function slidePanel(scroller: HTMLElement) {
-  const panel = scroller.querySelector<HTMLElement>('.story-map-panel');
-  if (!panel) {
+function slideDropdown(scroller: HTMLElement) {
+  const dropdown = scroller.querySelector<HTMLElement>('.story-map-dropdown');
+  if (!dropdown) {
     return;
   }
 
   // Where it'd be, unslid, and no wider than the row shows.
   const scrollerBox = scroller.getBoundingClientRect();
-  const visibleLeft = scrollerBox.left + PANEL_MARGIN;
-  const visibleRight = scrollerBox.left + scroller.clientWidth - PANEL_MARGIN;
-  panel.style.setProperty('--panel-shift', '0px');
-  panel.style.setProperty('--panel-max-width', `${visibleRight - visibleLeft}px`);
-  const box = panel.getBoundingClientRect();
-  const tab = panel.parentElement!.getBoundingClientRect();
+  const visibleLeft = scrollerBox.left + DROPDOWN_MARGIN;
+  const visibleRight = scrollerBox.left + scroller.clientWidth - DROPDOWN_MARGIN;
+  dropdown.style.setProperty('--dropdown-shift', '0px');
+  dropdown.style.setProperty('--dropdown-max-width', `${visibleRight - visibleLeft}px`);
+  const box = dropdown.getBoundingClientRect();
+  const tab = dropdown.parentElement!.getBoundingClientRect();
 
   // Slid back inside the row's visible part, but not past its tab, nor its own left end past the row's.
   const shift = Math.min(
@@ -660,9 +662,9 @@ function slidePanel(scroller: HTMLElement) {
     Math.max(0, box.left - visibleLeft),
   );
 
-  panel.style.setProperty('--panel-shift', `${shift}px`);
-  panel.style.setProperty('--panel-corner-start', `${Math.min(PANEL_CORNER, shift)}px`);
-  panel.style.setProperty('--panel-corner-end', `${Math.min(PANEL_CORNER, box.right - shift - tab.right)}px`);
+  dropdown.style.setProperty('--dropdown-shift', `${shift}px`);
+  dropdown.style.setProperty('--dropdown-corner-start', `${Math.min(DROPDOWN_CORNER, shift)}px`);
+  dropdown.style.setProperty('--dropdown-corner-end', `${Math.min(DROPDOWN_CORNER, box.right - shift - tab.right)}px`);
 }
 
 /** How far the page scrolls, in pixels, before the row goes back to where it rests. */

@@ -1272,7 +1272,7 @@ button.header-menu-item.contents-top-parts {
   --map-strong: color-mix(in srgb, var(--accent) 55%, var(--ink));
   --map-closed: #d5dad2;
   --map-dot: #8a958d;
-  --map-neck: 3px; /* a panel's top as far below the closed pills as they're apart */
+  --map-neck: 3px; /* a dropdown's top as far below the closed pills as they're apart */
   /* Previous and next, fixed either side, and the row scrolling between them. The row lines up
      with the text, and the buttons sit just outside it, as far as the window allows. */
   --map-step: 40px;
@@ -1314,16 +1314,16 @@ a.story-map-step:hover {
 }
 /* The row, on one line, scrolling sideways across the whole window when it's
    wider than that (it starts lined up with the text). A scroller clips what
-   hangs below it, so it reaches far enough down for a panel, overlapping
+   hangs below it, so it reaches far enough down for a dropdown, overlapping
    what follows; that room lets the pointer through to it, as only the row
-   and its panels take it. No scrollbar: it's dragged or swiped. */
+   and its dropdowns take it. No scrollbar: it's dragged or swiped. */
 .story-map-scroller {
   position: relative;
   z-index: 2;
   flex: 1;
   min-width: 0;
   margin: -12px 0 -192px;
-  padding: 0 0 180px; /* the tallest panel: a two-line title and four lines of summary */
+  padding: 0 0 180px; /* the tallest dropdown: a two-line title and four lines of summary */
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
@@ -1331,7 +1331,7 @@ a.story-map-step:hover {
   pointer-events: none;
 }
 /* Where there's more of the row past the window's edge, it fades out there:
-   across the pills' band only, not the panels below it. */
+   across the pills' band only, not the dropdowns below it. */
 .story-map-scroller {
   --fade-before: 0px;
   --fade-after: 0px;
@@ -1456,7 +1456,7 @@ a.story-map-step:hover {
 }
 /* The part you're in, while the map just shows it: the quieter accent; once its tab opens, the
    stronger one, like any part you point at. */
-.story-map-part.is-current:not(.has-panel) {
+.story-map-part.is-current:not(.has-dropdown) {
   --pill-line: var(--map-accent);
   color: var(--map-accent);
 }
@@ -1490,8 +1490,8 @@ a.story-map-step:hover {
   padding: 0 8px;
 }
 /* Opened onto its dots, the title stays put, and the dots sit just below where the pill's bottom
-   edge was, in the tab where it opens into the panel; the panel's text starts below them. */
-.story-map-part.has-dots .story-map-panel {
+   edge was, in the tab where it opens into the dropdown; the dropdown's text starts below them. */
+.story-map-part.has-dots .story-map-dropdown {
   padding-top: 17.5px;
 }
 /* A section's dot: a link the dots' row's full height, meeting its neighbors',
@@ -1523,21 +1523,21 @@ a.story-map-step:hover {
   background: var(--map-strong);
 }
 
-/* Pointing at a dot opens the pill downward, like a tab, onto a panel about
+/* Pointing at a dot opens the pill downward, like a tab, onto a dropdown about
    its page: the pill's sides run straight down a little way, clear of the
-   parts beside it, then on into the panel's, its bottom left open. The panel
+   parts beside it, then on into the dropdown's, its bottom left open. The dropdown
    lines up with the pill's left side, and reaches past its right far enough
-   to round that corner; near the row's end, it slides left (--panel-shift,
+   to round that corner; near the row's end, it slides left (--dropdown-shift,
    set in StoryMap.tsx), rounding the corner it's slid clear of. The pointer
    can move down onto it. */
-.story-map-part.has-panel::before {
+.story-map-part.has-dropdown::before {
   /* Straight to its open shape: fading from a closed pill's fill and growing to its full height,
      it would show its bottom edge across the top of the neck below it for a few frames. */
   transition: none;
-  /* Its sides run on down the neck to the panel's, drawn in one piece: drawn separately, browsers
+  /* Its sides run on down the neck to the dropdown's, drawn in one piece: drawn separately, browsers
      that place the two at different device pixels (Firefox) showed a step where they met. */
-  /* Into the panel's top line, not to its bottom: rounded to device pixels a little differently
-     (Firefox), they poked below it into the panel. Its bottom border cut off, not left out: drawn
+  /* Into the dropdown's top line, not to its bottom: rounded to device pixels a little differently
+     (Firefox), they poked below it into the dropdown. Its bottom border cut off, not left out: drawn
      with no bottom border, its rounded outline left a faint line across where the bottom would be
      (Chrome). */
   bottom: calc(-1 * (var(--map-neck) + 2.5px));
@@ -1547,15 +1547,15 @@ a.story-map-step:hover {
   /* Over the neck's cover (below), so that can reach right across under them. */
   z-index: 7;
 }
-.story-map-part.has-panel {
+.story-map-part.has-dropdown {
   border-radius: var(--pill-radius) var(--pill-radius) 0 0;
   background: var(--page-background);
 }
-/* The neck: the page's background over the panel's top line there, and the pointer's way down
-   from the pill to the panel. Right across, under the sides, which are drawn over it, so no sliver
+/* The neck: the page's background over the dropdown's top line there, and the pointer's way down
+   from the pill to the dropdown. Right across, under the sides, which are drawn over it, so no sliver
    of the line shows beside them however they're rounded; and a strip just below it too, between
    the sides. */
-.story-map-part.has-panel::after {
+.story-map-part.has-dropdown::after {
   content: '';
   position: absolute;
   top: 100%;
@@ -1563,8 +1563,8 @@ a.story-map-step:hover {
   right: 0;
   z-index: 6;
   height: calc(var(--map-neck) + 3.5px);
-  /* Right across down to where the sides end; below that, a little past the panel's top line, only
-     between them, so it doesn't hide the top of the panel's side where that runs on below the tab's. */
+  /* Right across down to where the sides end; below that, a little past the dropdown's top line, only
+     between them, so it doesn't hide the top of the dropdown's side where that runs on below the tab's. */
   background:
     linear-gradient(var(--page-background), var(--page-background)) top / 100% calc(var(--map-neck) + 1px) no-repeat,
     linear-gradient(
@@ -1574,18 +1574,18 @@ a.story-map-step:hover {
       transparent calc(100% - 1.5px)
     );
 }
-.story-map-panel {
+.story-map-dropdown {
   position: absolute;
   top: calc(100% + var(--map-neck));
-  left: calc(-1 * var(--panel-shift, 0px));
+  left: calc(-1 * var(--dropdown-shift, 0px));
   z-index: 5;
   box-sizing: border-box;
-  min-width: var(--panel-min-width, calc(100% + 14px));
+  min-width: var(--dropdown-min-width, calc(100% + 14px));
   width: max-content;
-  max-width: min(360px, var(--panel-max-width, 100vw));
+  max-width: min(360px, var(--dropdown-max-width, 100vw));
   padding: 6.5px 10.5px 8.5px; /* inside its border */
   border: 1.5px solid var(--pill-line);
-  border-radius: var(--panel-corner-start, 0px) var(--panel-corner-end, 10px) 10px 10px;
+  border-radius: var(--dropdown-corner-start, 0px) var(--dropdown-corner-end, 10px) 10px 10px;
   background: var(--page-background);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
   display: flex;
@@ -1597,10 +1597,10 @@ a.story-map-step:hover {
   white-space: normal;
 }
 /* The chevron saying it goes to the page, at its right, the text clear of it. */
-.story-map-panel {
+.story-map-dropdown {
   padding-right: 32.5px;
 }
-.story-map-panel-go {
+.story-map-dropdown-go {
   position: absolute;
   top: 50%;
   right: 8px;
@@ -1611,17 +1611,17 @@ a.story-map-step:hover {
   margin-top: -10px;
   color: var(--map-strong);
 }
-.story-map-panel-go svg {
+.story-map-dropdown-go svg {
   width: 18px;
   height: 18px;
 }
-.story-map-panel-title {
+.story-map-dropdown-title {
   color: var(--map-strong);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.3;
 }
-.story-map-panel-summary {
+.story-map-dropdown-summary {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
