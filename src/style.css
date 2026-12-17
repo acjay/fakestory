@@ -1716,6 +1716,11 @@ a.story-map-step:hover {
   .splash-strand {
     stroke: #8d9890;
   }
+  /* On the dark page, the notes' colors are much nearer the background than they are on the light
+     one, so it takes about twice as much of them to show as much. */
+  .splash.is-site-background {
+    opacity: 0.3;
+  }
 }
 
 /* The way in, on the opening page: the next page alone, in the middle, as a
