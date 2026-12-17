@@ -1537,7 +1537,8 @@ a.story-map-step:hover {
 }
 /* The neck: the page's background over the panel's top line there, and the pointer's way down
    from the pill to the panel. Right across, under the sides, which are drawn over it, so no sliver
-   of the line shows beside them however they're rounded; and a strip just below it too. */
+   of the line shows beside them however they're rounded; and a strip just below it too, between
+   the sides. */
 .story-map-part.has-panel::after {
   content: '';
   position: absolute;
@@ -1547,7 +1548,9 @@ a.story-map-step:hover {
   z-index: 6;
   height: calc(var(--map-neck) + 1.5px);
   background: var(--page-background);
-  box-shadow: 0 2px 0 0 var(--page-background);
+  /* Inset from its ends, so it doesn't hide the top of the panel's side where that runs on below
+     the tab's. */
+  box-shadow: 0 3.5px 0 -1.5px var(--page-background);
 }
 .story-map-panel {
   position: absolute;
