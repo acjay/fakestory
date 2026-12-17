@@ -1269,7 +1269,7 @@ button.header-menu-item.contents-top-parts {
   --map-accent: var(--accent);
   --map-closed: #d5dad2;
   --map-dot: #8a958d;
-  --map-neck: 8px;
+  --map-neck: 3px; /* a panel's top as far below the closed pills as they're apart */
   /* Previous and next, fixed either side, and the row scrolling between them. The row lines up
      with the text, and the buttons sit just outside it, as far as the window allows. */
   --map-step: 40px;
@@ -1369,8 +1369,9 @@ a.story-map-step:hover {
 /* Every part is the same height, whether closed or open, so none moves as
    others open and close; what it looks like is drawn inside it (::before):
    closed, a slimmer filled pill; open, an outline its full height. Outlines
-   are inset shadows rather than borders, which browsers round to whole
-   pixels, so the pieces of an open tab (below) meet exactly. */
+   are borders, the same in every piece of an open tab (below), so they're
+   rounded to device pixels alike and meet exactly; inset shadows, offset one
+   per side, drew rough corners in Firefox. */
 .story-map-part {
   --pill-inset: 3px;
   --pill-radius: 11px;
@@ -1393,7 +1394,8 @@ a.story-map-step:hover {
   z-index: -1;
   border-radius: var(--pill-radius);
   background: var(--pill-fill);
-  box-shadow: inset 0 0 0 1.5px var(--pill-line);
+  border: 1.5px solid var(--pill-line);
+  pointer-events: none;
   transition:
     top 150ms ease,
     bottom 150ms ease,
@@ -1481,9 +1483,9 @@ a.story-map-step:hover {
   padding: 0 8px;
 }
 /* Opened onto its dots, the title stays put, and the dots sit just below where the pill's bottom
-   edge was, the neck long enough for them. */
-.story-map-part.has-dots {
-  --map-neck: 14px;
+   edge was, in the tab where it opens into the panel; the panel's text starts below them. */
+.story-map-part.has-dots .story-map-panel {
+  padding-top: 17.5px;
 }
 /* A section's dot: a link the dots' row's full height, meeting its neighbors',
    so every point along the row is one of them. Each is an open ring; the page
@@ -1528,22 +1530,20 @@ a.story-map-step:hover {
   /* Its sides run on down the neck to the panel's, drawn in one piece: drawn separately, browsers
      that place the two at different device pixels (Firefox) showed a step where they met. */
   bottom: calc(-1 * (var(--map-neck) + 1.5px));
+  border-bottom-width: 0;
   border-radius: var(--pill-radius) var(--pill-radius) 0 0;
-  box-shadow:
-    inset 1.5px 0 0 var(--pill-line),
-    inset -1.5px 0 0 var(--pill-line),
-    inset 0 1.5px 0 var(--pill-line);
+  /* Over the neck's cover (below), so that can reach right across under them. */
+  z-index: 7;
 }
-/* The neck, between the sides: the page's background over the panel's top line there, and the
-   pointer's way down from the pill to the panel. A strip just below it too, as covering the line
-   only exactly, browsers that round the two to different device pixels (Firefox on Android) left
-   a sliver of it showing. */
+/* The neck: the page's background over the panel's top line there, and the pointer's way down
+   from the pill to the panel. Right across, under the sides, which are drawn over it, so no sliver
+   of the line shows beside them however they're rounded; and a strip just below it too. */
 .story-map-part.has-panel::after {
   content: '';
   position: absolute;
   top: 100%;
-  left: 1.5px;
-  right: 1.5px;
+  left: 0;
+  right: 0;
   z-index: 6;
   height: calc(var(--map-neck) + 1.5px);
   background: var(--page-background);
@@ -1558,12 +1558,11 @@ a.story-map-step:hover {
   min-width: var(--panel-min-width, calc(100% + 14px));
   width: max-content;
   max-width: min(360px, var(--panel-max-width, 100vw));
-  padding: 8px 12px 10px;
+  padding: 6.5px 10.5px 8.5px; /* inside its border */
+  border: 1.5px solid var(--pill-line);
   border-radius: var(--panel-corner-start, 0px) var(--panel-corner-end, 10px) 10px 10px;
   background: var(--page-background);
-  box-shadow:
-    inset 0 0 0 1.5px var(--pill-line),
-    0 6px 16px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -1574,7 +1573,7 @@ a.story-map-step:hover {
 }
 /* The chevron saying it goes to the page, at its right, the text clear of it. */
 .story-map-panel {
-  padding-right: 34px;
+  padding-right: 32.5px;
 }
 .story-map-panel-go {
   position: absolute;
