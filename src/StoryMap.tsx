@@ -5,8 +5,8 @@
  * focus). One you move off fades back to blank but keeps its width for a
  * while, so the parts after it don't jump out from under the pointer (see
  * `useOpening`). Pointing at an open part opens it downward, like a tab: a
- * dot for each of its sections just under its title, then the page pointed
- * at (at first the one you're on, or its own), with its title and first
+ * dot for each of its sections just under its title, then the page in its
+ * panel (at first the one you're on, or its own), with its title and first
  * line. Pointing at another dot shows that page, so you can see what's
  * before and after without leaving the page. By
  * touch, a tap does what pointing does; then the panel is the link to the
@@ -83,10 +83,8 @@ export function StoryMap({
 
   const currentPartIndex = currentPart ? parts.indexOf(currentPart) : -1;
   const isHome = current === START_PAGE;
-  const { listRef, currentRef, active, pointed, widthOf, enter, point, unpoint, focus, close } = useOpening(
-    parts,
-    currentPartIndex,
-  );
+  const { listRef, currentRef, active, pageInPanel, widthOf, enter, showInPanel, closePanel, focus, close } =
+    useOpening(parts, currentPartIndex);
   const { noteInput, isTouch } = useTouch(listRef, close);
   const { scrollerRef, startDrag } = useScrolling(currentRef, current, close);
   const hasMoved = usePointerMoved();
@@ -94,7 +92,7 @@ export function StoryMap({
   // The tab last scrolled out of view, to open again once its part's fully back in view, if it's
   // still the one open. Forgotten as soon as anything else opens, or the map closes.
   const scrolledAway = useRef<{ part: number; page: number } | null>(null);
-  if (pointed || active !== scrolledAway.current?.part) {
+  if (pageInPanel || active !== scrolledAway.current?.part) {
     scrolledAway.current = null;
   }
 
@@ -129,7 +127,7 @@ export function StoryMap({
         const part = scroller.querySelectorAll('.story-map-part')[away.part]?.getBoundingClientRect();
         const view = scroller.getBoundingClientRect();
         if (part && part.left >= view.left - 0.5 && part.right <= view.right + 0.5) {
-          point(away.part, away.page);
+          showInPanel(away.part, away.page);
         }
         return;
       }
@@ -140,8 +138,8 @@ export function StoryMap({
       // Only the tab: the part stays open, showing its title, so you can see where it went, and
       // nothing moves under the pointer.
       if (leaving) {
-        scrolledAway.current = pointed;
-        unpoint();
+        scrolledAway.current = pageInPanel;
+        closePanel();
         return;
       }
       place();
@@ -155,11 +153,11 @@ export function StoryMap({
       scroller.removeEventListener('scroll', scrolled);
       resized?.disconnect();
     };
-  }, [pointed, active, scrollerRef]);
+  }, [pageInPanel, active, scrollerRef]);
 
   // A part a tap opens slides fully into view, clear of the fades at the row's ends, once it's
   // grown to its open width. (Not for a mouse, as that would move the row out from under it.)
-  const tappedPart = pointed?.part;
+  const tappedPart = pageInPanel?.part;
   useEffect(() => {
     const scroller = scrollerRef.current;
     if (!scroller || tappedPart === undefined || !isTouch()) {
@@ -187,7 +185,7 @@ export function StoryMap({
     if (isTouch()) {
       event.preventDefault();
       enter(partIndex, event.clientX, true);
-      point(partIndex, pageIndex);
+      showInPanel(partIndex, pageIndex);
     }
   };
 
@@ -233,16 +231,16 @@ export function StoryMap({
             const isOpen = isCurrent || isActive;
 
             // A panel shows only under a part that's open.
-            const pointedPage = pointed?.part === partIndex && isOpen ? pointed.page : null;
+            const panelPage = pageInPanel?.part === partIndex && isOpen ? pageInPanel.page : null;
             const restingPage = isCurrent ? inPart : 0;
             const hasDots = part.pages.length > 1;
             // Pointing at its title shows its own page, which has no dot: the title's its selector.
             const pointAtTitle = (event: ReactPointerEvent) => {
-              if (pointedPage === 0 || !pointing(event)) {
+              if (panelPage === 0 || !pointing(event)) {
                 return;
               }
               enter(partIndex, event.clientX, false);
-              point(partIndex, 0);
+              showInPanel(partIndex, 0);
             };
             return (
               <li
@@ -250,13 +248,13 @@ export function StoryMap({
                 ref={isCurrent ? currentRef : undefined}
                 // Opened onto a panel: a class, not :has(), as Firefox can draw a frame before it matches.
                 className={`story-map-part${isCurrent ? ' is-current' : ''}${isActive ? ' is-active' : ''}${
-                  pointedPage !== null ? ' has-panel' : ''
-                }${pointedPage !== null && hasDots ? ' has-dots' : ''}`}
+                  panelPage !== null ? ' has-panel' : ''
+                }${panelPage !== null && hasDots ? ' has-dots' : ''}`}
                 // The others' widths are set here, so they can be held part open (see useOpening). Yours
                 // is as wide as its title, and as its dots once its tab opens to show them.
                 style={
                   isCurrent
-                    ? { minWidth: pointedPage !== null ? dotsWidth(part.pages.length) : undefined }
+                    ? { minWidth: panelPage !== null ? dotsWidth(part.pages.length) : undefined }
                     : { width: widthOf(partIndex) }
                 }
                 // A touch opens a part when it taps, as it may be about to swipe the row instead.
@@ -288,27 +286,27 @@ export function StoryMap({
                   onPointerEnter={pointAtTitle}
                   onPointerMove={pointAtTitle}
                   // A tap focuses it too, just before it lands: the tap opens it itself (see onClick).
-                  onFocus={() => !isTouch() && point(partIndex, restingPage)}
+                  onFocus={() => !isTouch() && showInPanel(partIndex, restingPage)}
                   // Tapped, a part shows its panel, which has the links: at first on its resting page, then,
                   // tapped again, on its own page, which has no dot of its own.
-                  onClick={(event) => tap(event, partIndex, pointed?.part === partIndex ? 0 : restingPage)}
+                  onClick={(event) => tap(event, partIndex, pageInPanel?.part === partIndex ? 0 : restingPage)}
                 >
                   <span className="story-map-title">{part.title}</span>
                 </a>
 
                 {/* Opened like a tab: a dot for each of its sections just under its title, then
-                  below, as the tab's body, the page pointed at. */}
-                {pointedPage !== null && hasDots && (
+                  below, as the tab's body, the page in its panel. */}
+                {panelPage !== null && hasDots && (
                   <SectionDots
                     part={part}
-                    pageIndex={pointedPage}
+                    pageIndex={panelPage}
                     current={current}
-                    onPoint={(pageIndex) => point(partIndex, pageIndex)}
+                    onPoint={(pageIndex) => showInPanel(partIndex, pageIndex)}
                     pointing={pointing}
                     onTap={(event, pageIndex) => tap(event, partIndex, pageIndex)}
                   />
                 )}
-                {pointedPage !== null && <PagePanel page={part.pages[pointedPage]} isOwnPage={pointedPage === 0} />}
+                {panelPage !== null && <PagePanel page={part.pages[panelPage]} isOwnPage={panelPage === 0} />}
               </li>
             );
           })}
@@ -376,7 +374,7 @@ function SectionDots({
 }
 
 /**
- * The tab's body: the page pointed at, its title and first line, a link to
+ * The tab's body: the page in its panel, its title and first line, a link to
  * it, with a chevron to say so. A part's own page is its title's, so it shows only its first line.
  */
 function PagePanel({ page, isOwnPage }: { page: MapPart['pages'][number]; isOwnPage: boolean }) {
@@ -413,6 +411,43 @@ function openWidth(part: HTMLElement | undefined, pageCount: number): number {
 /** How far inside an opening part's right edge the pointer is kept: about half its last dot. */
 const POINTER_MARGIN = 12;
 
+/** The page an open part's panel shows: the part's index in the row, and the page's in the part. */
+type PageInPanel = {
+  part: number;
+  /** 0 for the part's own page; 1 on for its sections, one per dot. */
+  page: number;
+};
+
+/** What `useOpening` gives the map: what's open, as last drawn, and the ways to change it. */
+type Opening = {
+  /** For the list of parts, which the widths are measured in. */
+  listRef: RefObject<HTMLOListElement | null>;
+  /** For the part you're in (or the home link, on the opening page). */
+  currentRef: RefObject<HTMLLIElement | null>;
+  /**
+   * The part that's open, showing its title, besides the part you're in, which always is; or null.
+   * It may be open without a panel, as when its tab's been scrolled out of view.
+   */
+  active: number | null;
+  /** The page in the open part's panel, or null when no panel shows. Its part is the active one. */
+  pageInPanel: PageInPanel | null;
+  /** How wide a part is drawn: open, held part open as the pointer moves on, or closed. */
+  widthOf: (index: number) => number;
+  /**
+   * The pointer's moved onto a part: open it, keeping it under the pointer (see above). A tap holds
+   * no others open. Its panel stays only if it was this part's.
+   */
+  enter: (index: number, pointerX: number, isTouch: boolean) => void;
+  /** Show a page in a part's panel, opening that part, and closing any other. */
+  showInPanel: (part: number, page: number) => void;
+  /** Close the panel, leaving its part open. */
+  closePanel: () => void;
+  /** Focused from the keyboard, a part opens, as it is. */
+  focus: (index: number) => void;
+  /** Close everything: no part open but yours, and no panel. */
+  close: () => void;
+};
+
 /**
  * Which part is open, how wide the others are, and which page's panel shows.
  * Opening a part widens it, and moving off one narrows it, which shifts every
@@ -430,16 +465,17 @@ const POINTER_MARGIN = 12;
  * The pointer can cross several parts before the map redraws, so each event
  * works from the latest state, kept in a ref, not from the last drawn.
  */
-function useOpening(parts: MapPart[], currentPartIndex: number) {
+function useOpening(parts: MapPart[], currentPartIndex: number): Opening {
   const listRef = useRef<HTMLOListElement>(null);
   const currentRef = useRef<HTMLLIElement>(null);
 
   type State = {
     active: number | null;
+    /** Widths parts are held open to as the pointer moves on along the row, by part index. */
     held: ReadonlyMap<number, number>;
-    pointed: { part: number; page: number } | null;
+    pageInPanel: PageInPanel | null;
   };
-  const closed: State = { active: null, held: new Map(), pointed: null };
+  const closed: State = { active: null, held: new Map(), pageInPanel: null };
   const latest = useRef<State>(closed);
   const [drawn, setDrawn] = useState<State>(closed);
   const update = (changes: Partial<State>) => {
@@ -459,7 +495,7 @@ function useOpening(parts: MapPart[], currentPartIndex: number) {
   };
 
   const enter = (index: number, pointerX: number, isTouch: boolean) => {
-    const { active, held, pointed } = latest.current;
+    const { active, held, pageInPanel } = latest.current;
     const list = listRef.current;
     if (index === active || !list) {
       return;
@@ -498,19 +534,23 @@ function useOpening(parts: MapPart[], currentPartIndex: number) {
       }
     }
 
-    update({ active: index, held: widths, pointed: pointed?.part === index ? pointed : null });
+    update({ active: index, held: widths, pageInPanel: pageInPanel?.part === index ? pageInPanel : null });
   };
 
-  // Only one part is ever open: the one whose page is pointed at. A page shown in another part
+  // Only one part is ever open: the one whose page is in the panel. A page shown in another part
   // (from a tap, or focus, without moving onto it first) closes whichever was open.
-  const unpoint = () => latest.current.pointed && update({ pointed: null });
-  const point = (part: number, page: number) => {
+  const closePanel = () => {
+    if (latest.current.pageInPanel) {
+      update({ pageInPanel: null });
+    }
+  };
+  const showInPanel = (part: number, page: number) => {
     const { active, held } = latest.current;
     const widths = new Map(held);
     if (active !== null && active !== part) {
       widths.delete(active);
     }
-    update({ active: part, held: widths, pointed: { part, page } });
+    update({ active: part, held: widths, pageInPanel: { part, page } });
   };
 
   // From the keyboard, a part simply opens.
@@ -526,11 +566,11 @@ function useOpening(parts: MapPart[], currentPartIndex: number) {
     listRef,
     currentRef,
     active: drawn.active,
-    pointed: drawn.pointed,
+    pageInPanel: drawn.pageInPanel,
     widthOf: (index: number) => widthAt(index, drawn.active, drawn.held),
     enter,
-    point,
-    unpoint,
+    showInPanel,
+    closePanel,
     focus,
     close,
   };
