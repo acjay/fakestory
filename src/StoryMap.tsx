@@ -236,9 +236,13 @@ export function StoryMap({
             const pointedPage = pointed?.part === partIndex && isOpen ? pointed.page : null;
             const restingPage = isCurrent ? inPart : 0;
             const hasDots = part.pages.length > 1;
-            const pointAt = (event: ReactPointerEvent) => {
+            // Pointing at its title shows its own page, which has no dot: the title's its selector.
+            const pointAtTitle = (event: ReactPointerEvent) => {
+              if (pointedPage === 0 || !pointing(event)) {
+                return;
+              }
               enter(partIndex, event.clientX, false);
-              point(partIndex, restingPage);
+              point(partIndex, 0);
             };
             return (
               <li
@@ -268,7 +272,7 @@ export function StoryMap({
                 <span className="story-map-gap" aria-hidden="true" />
 
                 {/* Its title, a link to its own page: shown when it's open. Pointing at it opens its
-                  panel, on the page you're on in the part you're in, or else its first. */}
+                  panel on that page; a tap, on the page you're on in the part you're in, then that one. */}
                 <a
                   className="story-map-pill"
                   href={pageHref(part.pages[0].id)}
@@ -281,8 +285,8 @@ export function StoryMap({
                   aria-current={isCurrent && inPart === 0 ? 'page' : undefined}
                   draggable={false}
                   // Opening its part first, if the pointer got here before the part's own handler ran.
-                  onPointerEnter={(event) => pointed?.part !== partIndex && pointing(event) && pointAt(event)}
-                  onPointerMove={(event) => pointed?.part !== partIndex && pointing(event) && pointAt(event)}
+                  onPointerEnter={pointAtTitle}
+                  onPointerMove={pointAtTitle}
                   // A tap focuses it too, just before it lands: the tap opens it itself (see onClick).
                   onFocus={() => !isTouch() && point(partIndex, restingPage)}
                   // Tapped, a part shows its panel, which has the links: at first on its resting page, then,
