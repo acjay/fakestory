@@ -1437,7 +1437,7 @@ a.story-map-step:hover {
   }
 }
 
-.story-map-part:is(.is-current, .is-active) {
+.story-map-part:is(.is-current, .is-under-cursor) {
   justify-content: center; /* its title, in a tab widened for its dots */
   --pill-inset: 0px;
   --pill-radius: 14px;
@@ -1450,7 +1450,7 @@ a.story-map-step:hover {
 /* Its title link spans its whole head, even widened for its dots, so a tap anywhere along it lands
    on the link: a tap that misses it, as the title shifts to the middle as the tab opens, didn't
    open the tab (in Firefox, at least). */
-.story-map-part:is(.is-current, .is-active) .story-map-pill {
+.story-map-part:is(.is-current, .is-under-cursor) .story-map-pill {
   flex: 1;
   justify-content: center;
 }
@@ -1461,7 +1461,7 @@ a.story-map-step:hover {
   color: var(--map-accent);
 }
 
-.story-map-part:not(.is-current, .is-active) .story-map-pill {
+.story-map-part:not(.is-current, .is-under-cursor) .story-map-pill {
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -1472,7 +1472,7 @@ a.story-map-step:hover {
 .story-map-title {
   padding: 0 12px;
 }
-.story-map-part:not(.is-current, .is-active) .story-map-title {
+.story-map-part:not(.is-current, .is-under-cursor) .story-map-title {
   position: absolute;
   visibility: hidden;
 }

@@ -83,8 +83,18 @@ export function StoryMap({
 
   const currentPartIndex = currentPart ? parts.indexOf(currentPart) : -1;
   const isHome = current === START_PAGE;
-  const { listRef, currentRef, active, pageInDropdown, widthOf, enter, showInDropdown, closeDropdown, focus, close } =
-    useOpening(parts, currentPartIndex);
+  const {
+    listRef,
+    currentRef,
+    partUnderCursor,
+    pageInDropdown,
+    widthOf,
+    enter,
+    showInDropdown,
+    closeDropdown,
+    focus,
+    close,
+  } = useOpening(parts, currentPartIndex);
   const { noteInput, isTouch } = useTouch(listRef, close);
   const { scrollerRef, startDrag } = useScrolling(currentRef, current, close);
   const hasMoved = usePointerMoved();
@@ -92,7 +102,7 @@ export function StoryMap({
   // The tab last scrolled out of view, to open again once its part's fully back in view, if it's
   // still the one open. Forgotten as soon as anything else opens, or the map closes.
   const scrolledAway = useRef<{ part: number; page: number } | null>(null);
-  if (pageInDropdown || active !== scrolledAway.current?.part) {
+  if (pageInDropdown || partUnderCursor !== scrolledAway.current?.part) {
     scrolledAway.current = null;
   }
 
@@ -153,7 +163,7 @@ export function StoryMap({
       scroller.removeEventListener('scroll', scrolled);
       resized?.disconnect();
     };
-  }, [pageInDropdown, active, scrollerRef]);
+  }, [pageInDropdown, partUnderCursor, scrollerRef]);
 
   // A part a tap opens slides fully into view, clear of the fades at the row's ends, once it's
   // grown to its open width. (Not for a mouse, as that would move the row out from under it.)
@@ -218,7 +228,7 @@ export function StoryMap({
               aria-current={isHome ? 'page' : undefined}
               draggable={false}
               onPointerEnter={(event) => pointing(event) && close()}
-              onPointerMove={(event) => active !== null && pointing(event) && close()}
+              onPointerMove={(event) => partUnderCursor !== null && pointing(event) && close()}
             >
               <HomeIcon />
             </a>
@@ -226,9 +236,9 @@ export function StoryMap({
 
           {parts.map((part, partIndex) => {
             const isCurrent = part === currentPart;
-            const isActive = !isCurrent && active === partIndex;
+            const isUnderCursor = !isCurrent && partUnderCursor === partIndex;
 
-            const isOpen = isCurrent || isActive;
+            const isOpen = isCurrent || isUnderCursor;
 
             // A dropdown shows only under a part that's open.
             const dropdownPage = pageInDropdown?.part === partIndex && isOpen ? pageInDropdown.page : null;
@@ -247,7 +257,7 @@ export function StoryMap({
                 key={part.pages[0].id}
                 ref={isCurrent ? currentRef : undefined}
                 // Opened onto a dropdown: a class, not :has(), as Firefox can draw a frame before it matches.
-                className={`story-map-part${isCurrent ? ' is-current' : ''}${isActive ? ' is-active' : ''}${
+                className={`story-map-part${isCurrent ? ' is-current' : ''}${isUnderCursor ? ' is-under-cursor' : ''}${
                   dropdownPage !== null ? ' has-dropdown' : ''
                 }${dropdownPage !== null && hasDots ? ' has-dots' : ''}`}
                 // The others' widths are set here, so they can be held part open (see useOpening). Yours
@@ -261,7 +271,7 @@ export function StoryMap({
                 onPointerEnter={(event) => pointing(event) && enter(partIndex, event.clientX, false)}
                 // Moving on a part the row scrolled under the pointer opens it then.
                 onPointerMove={(event) =>
-                  active !== partIndex && pointing(event) && enter(partIndex, event.clientX, false)
+                  partUnderCursor !== partIndex && pointing(event) && enter(partIndex, event.clientX, false)
                 }
                 // From the keyboard, a part opens as it's focused; a tap opens it itself, as it lands.
                 onFocus={() => !isTouch() && focus(partIndex)}
@@ -427,11 +437,12 @@ type Opening = {
   /** For the part you're in (or the home link, on the opening page). */
   currentRef: RefObject<HTMLLIElement | null>;
   /**
-   * The part that's open, showing its title, besides the part you're in, which always is; or null.
-   * It may be open without a dropdown, as when its tab's been scrolled out of view.
+   * The index of the part under the cursor, open to show its title (the part you're in always
+   * shows its), or null. A tap or keyboard focus sets it too, where there's no cursor; and it
+   * stays set when its tab's scrolled out of view, the part still showing its title.
    */
-  active: number | null;
-  /** The page in the open part's dropdown, or null when no dropdown shows. Its part is the active one. */
+  partUnderCursor: number | null;
+  /** The page in the dropdown, or null when no dropdown shows. Its part is partUnderCursor. */
   pageInDropdown: PageInDropdown | null;
   /** How wide a part is drawn: open, held part open as the pointer moves on, or closed. */
   widthOf: (index: number) => number;
@@ -472,12 +483,12 @@ function useOpening(parts: MapPart[], currentPartIndex: number): Opening {
   const currentRef = useRef<HTMLLIElement>(null);
 
   type State = {
-    active: number | null;
+    partUnderCursor: number | null;
     /** Widths parts are held open to as the pointer moves on along the row, by part index. */
     held: ReadonlyMap<number, number>;
     pageInDropdown: PageInDropdown | null;
   };
-  const closed: State = { active: null, held: new Map(), pageInDropdown: null };
+  const closed: State = { partUnderCursor: null, held: new Map(), pageInDropdown: null };
   const latest = useRef<State>(closed);
   const [drawn, setDrawn] = useState<State>(closed);
   const update = (changes: Partial<State>) => {
@@ -489,25 +500,25 @@ function useOpening(parts: MapPart[], currentPartIndex: number): Opening {
     listRef.current?.querySelectorAll<HTMLElement>('.story-map-part')[index] ?? undefined;
   const openWidthOf = (index: number) => openWidth(partElement(index), parts[index].pages.length);
 
-  const widthAt = (index: number, activeIndex: number | null, heldWidths: ReadonlyMap<number, number>) => {
+  const widthAt = (index: number, cursorPartIndex: number | null, heldWidths: ReadonlyMap<number, number>) => {
     if (index === currentPartIndex) {
       return currentRef.current?.offsetWidth ?? 0;
     }
-    return index === activeIndex ? openWidthOf(index) : (heldWidths.get(index) ?? CLOSED_WIDTH);
+    return index === cursorPartIndex ? openWidthOf(index) : (heldWidths.get(index) ?? CLOSED_WIDTH);
   };
 
   const enter = (index: number, pointerX: number, isTouch: boolean) => {
-    const { active, held, pageInDropdown } = latest.current;
+    const { partUnderCursor, held, pageInDropdown } = latest.current;
     const list = listRef.current;
-    if (index === active || !list) {
+    if (index === partUnderCursor || !list) {
       return;
     }
 
     // The part moved off keeps the width it's open to; parts from this one on close.
     // A tap isn't moving along the row, so it holds nothing open.
     const widths = new Map(isTouch ? [] : held);
-    if (active !== null && active !== currentPartIndex) {
-      widths.set(active, openWidthOf(active));
+    if (partUnderCursor !== null && partUnderCursor !== currentPartIndex) {
+      widths.set(partUnderCursor, openWidthOf(partUnderCursor));
     }
     for (const each of [...widths.keys()].filter((each) => each >= index)) {
       widths.delete(each);
@@ -536,7 +547,11 @@ function useOpening(parts: MapPart[], currentPartIndex: number): Opening {
       }
     }
 
-    update({ active: index, held: widths, pageInDropdown: pageInDropdown?.part === index ? pageInDropdown : null });
+    update({
+      partUnderCursor: index,
+      held: widths,
+      pageInDropdown: pageInDropdown?.part === index ? pageInDropdown : null,
+    });
   };
 
   // Only one part is ever open: the one whose page is in the dropdown. A page shown in another part
@@ -547,18 +562,18 @@ function useOpening(parts: MapPart[], currentPartIndex: number): Opening {
     }
   };
   const showInDropdown = (part: number, page: number) => {
-    const { active, held } = latest.current;
+    const { partUnderCursor, held } = latest.current;
     const widths = new Map(held);
-    if (active !== null && active !== part) {
-      widths.delete(active);
+    if (partUnderCursor !== null && partUnderCursor !== part) {
+      widths.delete(partUnderCursor);
     }
-    update({ active: part, held: widths, pageInDropdown: { part, page } });
+    update({ partUnderCursor: part, held: widths, pageInDropdown: { part, page } });
   };
 
   // From the keyboard, a part simply opens.
   const focus = (index: number) => {
-    if (latest.current.active !== index) {
-      update({ active: index });
+    if (latest.current.partUnderCursor !== index) {
+      update({ partUnderCursor: index });
     }
   };
 
@@ -567,9 +582,9 @@ function useOpening(parts: MapPart[], currentPartIndex: number): Opening {
   return {
     listRef,
     currentRef,
-    active: drawn.active,
+    partUnderCursor: drawn.partUnderCursor,
     pageInDropdown: drawn.pageInDropdown,
-    widthOf: (index: number) => widthAt(index, drawn.active, drawn.held),
+    widthOf: (index: number) => widthAt(index, drawn.partUnderCursor, drawn.held),
     enter,
     showInDropdown,
     closeDropdown,
