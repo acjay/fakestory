@@ -106,9 +106,9 @@ export function StoryMap({
     scrolledAway.current = null;
   }
 
-  // A mouse pointing at something, as it moves over it. Not as the row scrolls (or parts open)
+  // The user moving a mouse (or pen) over something. Not as the row scrolls (or parts open)
   // under a pointer that's still: the browser says the pointer's on whatever's under it then, too.
-  const pointing = (event: ReactPointerEvent) => event.pointerType !== 'touch' && hasMoved(event);
+  const userIsMovingMouse = (event: ReactPointerEvent) => event.pointerType !== 'touch' && hasMoved(event);
 
   // A dropdown stays inside the row's visible part, sliding left near its end (see placeDropdown).
   // Placed again as the row scrolls, and as parts open and close, growing and shrinking over a
@@ -212,7 +212,7 @@ export function StoryMap({
           onPointerDown={noteInput}
           onKeyDown={noteInput}
           // A touch leaves when it lifts, before its tap lands: only a mouse closes the map by leaving.
-          onPointerLeave={(event) => pointing(event) && close()}
+          onPointerLeave={(event) => userIsMovingMouse(event) && close()}
           onBlur={(event) => {
             if (!event.currentTarget.contains(event.relatedTarget)) {
               close();
@@ -227,8 +227,8 @@ export function StoryMap({
               aria-label="The beginning"
               aria-current={isHome ? 'page' : undefined}
               draggable={false}
-              onPointerEnter={(event) => pointing(event) && close()}
-              onPointerMove={(event) => partUnderCursor !== null && pointing(event) && close()}
+              onPointerEnter={(event) => userIsMovingMouse(event) && close()}
+              onPointerMove={(event) => partUnderCursor !== null && userIsMovingMouse(event) && close()}
             >
               <HomeIcon />
             </a>
@@ -246,7 +246,7 @@ export function StoryMap({
             const hasDots = part.pages.length > 1;
             // Pointing at its title shows its own page, which has no dot: the title's its selector.
             const pointAtTitle = (event: ReactPointerEvent) => {
-              if (dropdownPage === 0 || !pointing(event)) {
+              if (dropdownPage === 0 || !userIsMovingMouse(event)) {
                 return;
               }
               enter(partIndex, event.clientX, false);
@@ -268,10 +268,10 @@ export function StoryMap({
                     : { width: widthOf(partIndex) }
                 }
                 // A touch opens a part when it taps, as it may be about to swipe the row instead.
-                onPointerEnter={(event) => pointing(event) && enter(partIndex, event.clientX, false)}
+                onPointerEnter={(event) => userIsMovingMouse(event) && enter(partIndex, event.clientX, false)}
                 // Moving on a part the row scrolled under the pointer opens it then.
                 onPointerMove={(event) =>
-                  partUnderCursor !== partIndex && pointing(event) && enter(partIndex, event.clientX, false)
+                  partUnderCursor !== partIndex && userIsMovingMouse(event) && enter(partIndex, event.clientX, false)
                 }
                 // From the keyboard, a part opens as it's focused; a tap opens it itself, as it lands.
                 onFocus={() => !isTouch() && focus(partIndex)}
@@ -312,7 +312,7 @@ export function StoryMap({
                     pageIndex={dropdownPage}
                     current={current}
                     onPoint={(pageIndex) => showInDropdown(partIndex, pageIndex)}
-                    pointing={pointing}
+                    userIsMovingMouse={userIsMovingMouse}
                     onTap={(event, pageIndex) => tap(event, partIndex, pageIndex)}
                   />
                 )}
@@ -349,14 +349,14 @@ function SectionDots({
   pageIndex,
   current,
   onPoint,
-  pointing,
+  userIsMovingMouse,
   onTap,
 }: {
   part: MapPart;
   pageIndex: number;
   current: string;
   onPoint: (pageIndex: number) => void;
-  pointing: (event: ReactPointerEvent) => boolean;
+  userIsMovingMouse: (event: ReactPointerEvent) => boolean;
   onTap: (event: MouseEvent, pageIndex: number) => void;
 }) {
   return (
@@ -373,8 +373,8 @@ function SectionDots({
               aria-label={each.title}
               aria-current={each.id === current ? 'page' : undefined}
               draggable={false}
-              onPointerEnter={(event) => pointing(event) && onPoint(eachIndex)}
-              onPointerMove={(event) => eachIndex !== pageIndex && pointing(event) && onPoint(eachIndex)}
+              onPointerEnter={(event) => userIsMovingMouse(event) && onPoint(eachIndex)}
+              onPointerMove={(event) => eachIndex !== pageIndex && userIsMovingMouse(event) && onPoint(eachIndex)}
               onFocus={() => onPoint(eachIndex)}
               // Tapped, it shows its page below, which is the link.
               onClick={(event) => onTap(event, eachIndex)}
