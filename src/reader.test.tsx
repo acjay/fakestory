@@ -52,11 +52,11 @@ describe('lists', () => {
 
   it('groups consecutive items into one list, nesting children', () => {
     const html = render([
-      item('a', 'bulleted_list_item', 'A', [item('a1', 'bulleted_list_item', 'A1')]),
-      item('b', 'bulleted_list_item', 'B'),
+      item('a', 'bulleted_list_item', 'One', [item('a1', 'bulleted_list_item', 'One and a half')]),
+      item('b', 'bulleted_list_item', 'Two'),
     ]);
 
-    expect(html).toContain('<ul><li>A<ul><li>A1</li></ul></li><li>B</li></ul>');
+    expect(html).toContain('<ul><li>One<ul><li>One and a half</li></ul></li><li>Two</li></ul>');
   });
 
   it('starts a new list when the type changes or another block interrupts', () => {
@@ -138,9 +138,9 @@ describe('tables, callouts and synced blocks', () => {
   });
 
   it('renders a table without headers as plain cells', () => {
-    const html = render([{ id: 't', type: 'table', table: {}, children: [row('r', 'A', 'B')] }]);
+    const html = render([{ id: 't', type: 'table', table: {}, children: [row('r', 'One', 'Two')] }]);
 
-    expect(html).toContain('<table><tbody><tr><td>A</td><td>B</td></tr></tbody></table>');
+    expect(html).toContain('<table><tbody><tr><td>One</td><td>Two</td></tr></tbody></table>');
   });
 
   it('renders a callout with its emoji and color', () => {

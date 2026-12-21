@@ -399,6 +399,17 @@ li > p {
 }
 /* A note named in the text, like α1: KaTeX, playable on click. Looks like the
    prose around it, with the footnote hover highlight. */
+/* A standard note name ("C", "F♯"): the letter in KaTeX's math italic and size, like the Greek note names. */
+.note-name {
+  white-space: nowrap;
+}
+.note-name-letter {
+  font-family: KaTeX_Math, 'Times New Roman', serif;
+  font-size: 1.21em;
+  font-style: italic;
+  line-height: 1;
+}
+
 .note-mention {
   padding: 0;
   border: 0;

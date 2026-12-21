@@ -27,7 +27,11 @@ describe('sharps and flats', () => {
         }),
       );
 
-    expect(render({ type: 'text', plain_text: 'From F# to Bb' })).toContain('From F♯ to B♭');
+    // Note names are set apart too (see note-names.test.tsx), with their signs after the letter.
+    expect(render({ type: 'text', plain_text: 'From F# to Bb' })).toContain(
+      'From <span class="note-name"><span class="note-name-letter">F</span>♯</span> to ' +
+        '<span class="note-name"><span class="note-name-letter">B</span>♭</span>',
+    );
     expect(render({ type: 'text', plain_text: 'F#', annotations: { code: true } })).toContain('<code>F#</code>');
   });
 });
