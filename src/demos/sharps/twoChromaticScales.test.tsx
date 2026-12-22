@@ -2,6 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
 import { extensionFromParams, TwoChromaticScalesDemo } from './TwoChromaticScalesDemo';
+import { enharmonicName } from './EnharmonicChromaticDemo';
 
 const render = (query = '') =>
   renderToStaticMarkup(<TwoChromaticScalesDemo params={new URLSearchParams(query)} title="Test" />);
@@ -25,5 +26,12 @@ describe('two chromatic scales', () => {
   it('reads which to show from the URL, defaulting to the diatonic notes', () => {
     expect(extensionFromParams(new URLSearchParams('show=flats'))).toBe('flats');
     expect(extensionFromParams(new URLSearchParams('show=nonsense'))).toBe('diatonic');
+  });
+});
+
+describe('the enharmonic chromatic scale', () => {
+  it('names each sharp with its flat, and the diatonic notes alone', () => {
+    expect([0, 1, 2, 3, 4, 5, 6].map(enharmonicName)).toEqual(['F', 'C', 'G', 'D', 'A', 'E', 'B']);
+    expect([7, 8, 9, 10, 11].map(enharmonicName)).toEqual(['F♯/G♭', 'C♯/D♭', 'G♯/A♭', 'D♯/E♭', 'A♯/B♭']);
   });
 });
