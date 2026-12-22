@@ -9,8 +9,14 @@
 # nothing; if the import finds problems (e.g. a footnote it can't place), the
 # run fails and its summary lists them.
 #
-# Needs the NOTION_TOKEN secret, and "Allow GitHub Actions to create and
-# approve pull requests" (Settings → Actions → General).
+# The story is saved to the private content repository ($CONTENT_REPO), and
+# the pull request here only changes content.lock.json, the commit of it that
+# builds use (see docs/publishing.md).
+#
+# Needs the NOTION_TOKEN secret; the CONTENT_DEPLOY_KEY secret, the private
+# half of a deploy key with write access to the content repository; and
+# "Allow GitHub Actions to create and approve pull requests" (Settings →
+# Actions → General).
 name: Create PR to update content
 
 on:
@@ -37,6 +43,7 @@ env:
   BRANCH: content/notion
   NOTION_PAGE_ID: 965fc5b8e2dc4c979ee582f68d17c408
   PREVIEW_URL: https://content-notion-fakestory.alanjay1.workers.dev
+  CONTENT_REPO: acjay/fakestory-content
   # The time zone for the times in the pull request's title and comment.
   TIMEZONE: America/New_York
 
@@ -45,6 +52,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      # The content repository, where the import is saved, with its whole
+      # (small) history, to compare the import with what main pins.
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.CONTENT_REPO }}
+          path: content-repo
+          ssh-key: ${{ secrets.CONTENT_DEPLOY_KEY }}
+          fetch-depth: 0
 
       - uses: actions/setup-node@v4
         with:
