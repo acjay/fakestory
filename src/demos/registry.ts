@@ -20,6 +20,7 @@ import { CircleOfFifthsDemo } from './circleOfFifths/CircleOfFifthsDemo';
 import { DiatonicNamesDemo } from './diatonicNames/DiatonicNamesDemo';
 import { AddingFlatsDemo, AddingSharpsDemo, SharpsBeyond12Demo } from './sharps/SharpsDemo';
 import { TwoChromaticScalesDemo } from './sharps/TwoChromaticScalesDemo';
+import { EnharmonicChromaticDemo } from './sharps/EnharmonicChromaticDemo';
 import { HarmonicCompatibilityDemo } from './harmonicCompatibility/HarmonicCompatibilityDemo';
 import { ClangDemo } from './clang/ClangDemo';
 import { HarmonicToneDemo } from './harmonicTone/HarmonicToneDemo';
@@ -824,6 +825,16 @@ export const DEMOS: Record<string, DemoEntry> = {
       { name: 'With the flats', released: '2026-12-08', query: 'show=flats' },
     ],
     Component: TwoChromaticScalesDemo,
+  },
+
+  'enharmonic-chromatic': {
+    title: 'Enharmonic chromatic scale',
+    released: '2026-12-22',
+    description:
+      'The 12-note chromatic scale with the sharps, on the octave circle, each sharp also named by its flat: F♯/G♭, C♯/D♭, G♯/A♭, D♯/E♭ and A♯/B♭. Play the scale, or click a note to hear it.',
+    parameters: [],
+    variants: [],
+    Component: EnharmonicChromaticDemo,
   },
 
   'interval-names': {
