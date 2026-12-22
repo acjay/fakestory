@@ -7,3 +7,5 @@ private/
 *.tsbuildinfo
 .wrangler/
 demo-urls.json
+# The commit content/ was fetched from (scripts/fetch-content.ts).
+content/.commit
