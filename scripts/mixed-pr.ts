@@ -1,8 +1,9 @@
 /**
  * Warns when a pull request changes both the story and anything else.
  *
- * Merging a pull request that touches content/ publishes the story as it
- * stands on that branch. When the same pull request also changes code, it's
+ * Merging a pull request that touches content/, or content.lock.json (the
+ * commit of the content repository that builds use), publishes the story as
+ * it stands on that branch. When the same pull request also changes code, it's
  * easy to publish a test import by accident while merging a code change (or
  * the other way round). This never blocks a merge: it labels the pull request
  * and keeps one comment on it up to date. See docs/publishing.md.
@@ -24,7 +25,8 @@ export type ChangedFile = { filename: string; previous_filename?: string };
 
 /** Which changed files are story content, and which are everything else. */
 export function classifyFiles(files: ChangedFile[]): { content: string[]; code: string[] } {
-  const isContent = (path: string) => path.startsWith('content/');
+  // The story itself, or the pin to the commit of the content repository that builds use.
+  const isContent = (path: string) => path.startsWith('content/') || path === 'content.lock.json';
   const content: string[] = [];
   const code: string[] = [];
 

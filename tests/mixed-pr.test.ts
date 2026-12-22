@@ -23,6 +23,10 @@ describe('classifying a pull request’s files', () => {
     expect(changes).toEqual({ content: ['content/notes.md'], code: ['content/notes.md'] });
   });
 
+  it('counts the content pin as content', () => {
+    expect(classifyFiles([{ filename: 'content.lock.json' }])).toEqual({ content: ['content.lock.json'], code: [] });
+  });
+
   it('doesn’t mistake similar names for content', () => {
     expect(classifyFiles([{ filename: 'src/content/x.ts' }, { filename: 'contents.md' }]).content).toEqual([]);
   });

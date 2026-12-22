@@ -14,6 +14,7 @@ on:
     types: [opened, synchronize, reopened]
     paths-ignore:
       - 'content/**'
+      - 'content.lock.json'
 
 permissions:
   statuses: write

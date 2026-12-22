@@ -6,13 +6,23 @@ The story is written in Notion. The site shows the version committed to this rep
 
 ## Updating content from GitHub
 
-The quickest way: in the repository's **Actions** tab, pick **Create PR to update content** and press **Run workflow**. It imports the story and, if anything changed, opens a pull request from the `content/notion` branch, with its preview URL at the top. Review the preview and merge to publish. There's only ever one such pull request: later runs update it, and its title says when (e.g. "Update content from Notion (2026-12-14 00:53 EST)"). It also runs on every merge to main, which re-checks the demo addresses even when Notion hasn't changed. The results go in a single comment on the pull request, edited on each run.
+The quickest way: in the repository's **Actions** tab, pick **Create PR to update content** and press **Run workflow**. It imports the story and saves it to the private content repository, [acjay/fakestory-content](https://github.com/acjay/fakestory-content). If that differs from what's published, it opens a pull request from the `content/notion` branch, with its preview URL at the top. The pull request changes only `content.lock.json`, the commit of the content repository that builds use (see [hosting.md](hosting.md#the-storys-content)); its description says what changed and links to the changes in the content repository, where `story.md`'s diff shows the text. Review the preview and merge to publish. There's only ever one such pull request: later runs update it, and its title says when (e.g. "Update content from Notion (2026-12-14 00:53 EST)"). It also runs on every merge to main, which re-checks the demo addresses even when Notion hasn't changed. The results go in a single comment on the pull request, edited on each run.
 
 - **It also runs nightly,** so changes in Notion that haven't been published show up as a pull request on their own.
 - **One pull request at a time.** Later runs update the open pull request instead of opening another, and leave it alone if Notion hasn't changed since. The branch is replaced on each update, so don't push your own commits to `content/notion`; use a branch of your own for those.
 - **Nothing changed, nothing happens.** If Notion matches what's published, the run just says so in its summary.
 - **Problems stop it.** If the import finds problems, such as a footnote it can't place, the run fails and its summary lists them. Fix them in Notion and run it again.
 - **Setup:** the workflow needs a Notion token as the `NOTION_TOKEN` Actions secret (Settings → Secrets and variables → Actions), and **Allow GitHub Actions to create and approve pull requests** turned on (Settings → Actions → General). Pull requests it opens don't start other workflows, such as the `content + code` check, but Cloudflare still builds their previews.
+
+**Once `content.lock.json` is on main**, builds use the pinned content, not `content/` in this repository, so a pull request that changes only `content/` (as in the steps below) no longer changes the site. Publish through the workflow above. (These steps are being rewritten as the story moves to the content repository.)
+
+**The workflow needs** the `NOTION_TOKEN` secret and the `CONTENT_DEPLOY_KEY` secret: the private half of a deploy key with write access to the content repository. To make one, on your own machine:
+
+```bash
+ssh-keygen -t ed25519 -C "fakestory import" -N "" -f fakestory-content-deploy
+```
+
+Add `fakestory-content-deploy.pub` to the content repository under **Settings → Deploy keys**, with **Allow write access** ticked. Add the private half, `fakestory-content-deploy`, to this repository under **Settings → Secrets and variables → Actions** as `CONTENT_DEPLOY_KEY`. Then delete both files.
 
 ## Steps by hand
 
