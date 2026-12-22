@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-import { IntervalNamesDemo, NamingIntervalsDemo } from './IntervalNamesDemo';
+import { IntervalNamesDemo } from './IntervalNamesDemo';
 
 const render = (query = '') =>
   renderToStaticMarkup(<IntervalNamesDemo params={new URLSearchParams(query)} title="Test" />);
@@ -45,22 +45,5 @@ describe('the interval names demo', () => {
 
   it('says when the top note comes out lower', () => {
     expect(render('notes=C,Cb')).toContain('−114¢, so the top note is a little lower');
-  });
-});
-
-describe('the naming intervals demo', () => {
-  const renderNaming = (query = '') =>
-    renderToStaticMarkup(<NamingIntervalsDemo params={new URLSearchParams(query)} title="Test" />);
-
-  it('offers flat, natural or sharp for each note, and no dial for more', () => {
-    const html = renderNaming('notes=C,Eb');
-    expect(html.match(/class="demo-segmented demo-segmented-compact accidental-choice"/g)).toHaveLength(2);
-    expect(html).not.toContain('sharps and flats');
-    expect(html).toContain('<button type="button" aria-pressed="true" aria-label="flat">');
-    expect(html).toContain('<strong>minor third</strong> (m3)');
-  });
-
-  it('counts more than one sharp or flat in the address as one', () => {
-    expect(renderNaming('notes=Fbb,Bx')).toContain('<strong>triply augmented fourth</strong>');
   });
 });

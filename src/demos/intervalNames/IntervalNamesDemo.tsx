@@ -6,8 +6,8 @@
  * pickers' colors, among the seven natural notes, with an arc from the first
  * to the second. A button plays them one after the other, then together.
  *
- * Naming intervals is the same demo with one sharp or flat at most: each
- * note's sharps-and-flats dial becomes a choice of three, ♭, ♮ or ♯.
+ * Interval names in the chromatic scale uses the same pickers, with one sharp
+ * or flat at most: a choice of three, ♭, ♮ or ♯, rather than the dial.
  */
 
 import { useState, type CSSProperties } from 'react';
@@ -49,28 +49,8 @@ const NOTE_MS = 700;
 /** The choices with one sharp or flat at most, left to right. */
 const SINGLE_ACCIDENTALS = [-1, 0, 1];
 
-/** Naming intervals: interval names with one sharp or flat at most on each note. */
-export function NamingIntervalsDemo(props: { params: URLSearchParams; title: string }) {
-  return <IntervalNamesDemo {...props} singleAccidental />;
-}
-
-export function IntervalNamesDemo({
-  params,
-  title,
-  singleAccidental = false,
-}: {
-  params: URLSearchParams;
-  title: string;
-  /** One sharp or flat at most, chosen from three, rather than any number on a dial. */
-  singleAccidental?: boolean;
-}) {
-  const [chosen, setChosen] = useState(() => {
-    const notes = notesFromParams(params);
-    if (!singleAccidental) {
-      return notes;
-    }
-    return notes.map((note) => ({ ...note, accidentals: Math.sign(note.accidentals) })) as [SpelledNote, SpelledNote];
-  });
+export function IntervalNamesDemo({ params, title }: { params: URLSearchParams; title: string }) {
+  const [chosen, setChosen] = useState(() => notesFromParams(params));
   const { tone, playing, error, play } = useNotePlayer();
   const sequence = useTimers();
 
@@ -116,7 +96,7 @@ export function IntervalNamesDemo({
             label={NOTE_NAMES[index]}
             color={COLORS[index]}
             note={note}
-            singleAccidental={singleAccidental}
+            singleAccidental={false}
             onChange={(next) => choose(index, next)}
           />
         ))}
@@ -162,7 +142,7 @@ export function IntervalNamesDemo({
  * One note's picker, edged in the note's color: a dial for its letter, and a
  * dial for its sharps or flats, or with singleAccidental, a choice of ♭, ♮ or ♯.
  */
-function NotePicker({
+export function NotePicker({
   label,
   color,
   note,
