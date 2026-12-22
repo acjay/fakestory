@@ -20,6 +20,7 @@ Every demo in `src/demos/registry.ts`, and every variant, has a `released` date 
 
 - Give a new demo or variant today's date.
 - When you change a variant's query or title (its URL), bump its date to today too, so it comes back to the top.
+- A pull request that adds a demo or variant gives its production address right under the preview link, e.g. `**Production:** https://fakestory.music/demos/<slug>/`, and each new variant's full address, as it will be once merged, for copying into Notion. Write each as a bare URL: GitHub makes it a clickable link, and it copies as plain text. Not in backticks or a code block, which Notion pastes as code instead of offering to embed it.
 
 ## Shared workflow
 
