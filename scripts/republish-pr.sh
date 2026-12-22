@@ -55,6 +55,13 @@ else
   compare="$GITHUB_SERVER_URL/$CONTENT_REPO/commit/$commit"
 fi
 
+# Links to one file's changes on that page. GitHub names each file's place
+# in a diff after the SHA-256 of its path, and `short_path` (the first 7
+# characters of it) shows a Markdown file's changes rendered instead.
+file_hash() { printf '%s' "$1" | sha256sum | cut -c1-64; }
+diff_link() { echo "$compare#diff-$(file_hash "$1")"; }
+rendered_link() { echo "$compare?short_path=$(file_hash "$1" | cut -c1-7)#diff-$(file_hash "$1")"; }
+
 # 3. Pin it on top of main. Only the pin changes: content/ goes back to main's.
 git checkout --quiet -- content 2>/dev/null || true
 git clean --quiet -fd -- content
@@ -88,7 +95,10 @@ body="$(
 
 The story in Notion has changes that aren't published yet. Merging this pull request publishes them.
 
-Changes: $changes ([see them in the content repository]($compare))
+Changes: $changes ([all of them, in the content repository]($compare))
+
+- \`story.md\`, the story's text: [diff]($(diff_link story.md)) · [rendered]($(rendered_link story.md))
+- \`story.json\`, what the site reads: [diff]($(diff_link story.json))
 
 Opened by the [Create PR to update content]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/workflows/republish.yml) workflow, which updates this pull request when Notion changes again. See the [run's summary]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID) for the import's report.
 BODY
