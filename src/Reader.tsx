@@ -79,8 +79,7 @@ const COPYRIGHT_YEAR = 2026;
 
 /**
  * The foot of every page: who the story belongs to. The site's code is open
- * source, but the story isn't covered by its license (see LICENSE and
- * CONTENT-LICENSE.md).
+ * source (see LICENSE); the story, kept in a private repository, is not.
  */
 export function SiteFooter() {
   return (

@@ -11,6 +11,7 @@ The shared workflow (below) refers to these.
 - **Default branch:** `main`
 - **Build:** `npm run build`. It type-checks, builds with Vite and prerenders every page into `dist/`. `vite build` alone skips the prerendering. To keep two builds side by side for a comparison, copy `dist/` elsewhere after each.
 - **Serve a build:** `npx vite preview --outDir <dir> --port <port>`
+- **Content:** the story isn't in this repository. Builds and `npm run content:pull` fetch the commit of the private [acjay/fakestory-content](https://github.com/acjay/fakestory-content) that `content.lock.json` pins into `content/` (ignored by git). Without access, builds show the invented fixture (`src/fixture.ts`).
 - **Format:** `npm run format` (Prettier). **Type-check:** `npx tsc --noEmit -p .` **Test:** `npx vitest run`
 
 ## Demos

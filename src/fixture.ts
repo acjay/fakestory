@@ -41,6 +41,10 @@ export const fixture: Story = {
     ],
   },
   blocks: [
+    // Before the first part, like the real story: the opening page, at the site's root.
+    block('opening', 'paragraph', [
+      text('An invented sample story, shown wherever the real one isn’t available, such as a copy of this repository.'),
+    ]),
     block('intro', 'heading_1', [text('A small experiment in listening')]),
     block('intro-p', 'paragraph', [
       text('Music can be understood as '),

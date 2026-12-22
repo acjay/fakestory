@@ -9,7 +9,7 @@ There are two major portions of this code:
 
 Updates to the site happen through GitOps in two ways:
 
-- **Content updates:** The content is loaded from the Notion API into the repo using the [Create PR to update content](https://github.com/acjay/fakestory/actions/workflows/republish.yml) workflow. This runs the content import from Notion and opens a PR to `main` that ships an update to the [`content/story.json`](https://github.com/acjay/fakestory/blob/main/content/story.json) file, which drives the rendering engine. This allows me to draft changes on the Notion page without unintentionally changing the published site. See [docs/publishing.md](https://github.com/acjay/fakestory/blob/main/docs/publishing.md).
+- **Content updates:** The content is loaded from the Notion API using the [Create PR to update content](https://github.com/acjay/fakestory/actions/workflows/republish.yml) workflow. This runs the content import from Notion, saves the story (`story.json`, which drives the rendering engine) to a private content repository, and opens a PR to `main` that updates [`content.lock.json`](content.lock.json), the commit of it that builds use. This allows me to draft changes on the Notion page without unintentionally changing the published site. See [docs/publishing.md](https://github.com/acjay/fakestory/blob/main/docs/publishing.md).
 - **Deploys:** Merges to `main` trigger Cloudflare to rebuild the workers, including code and story content. Generally, code and content changes should be shipped as independent PRs so that demos and other code features ship to be available before the content the depends on them. See [docs/hosting.md](https://github.com/acjay/fakestory/blob/main/docs/hosting.md).
 
 ---
@@ -28,7 +28,7 @@ npm run build
 npm run dev
 ```
 
-Open the local URL printed by Vite. Until the story has been imported, the page shows **invented fixture text** (`src/fixture.ts`); after that, the committed story in `content/story.json`. Embeds of the rebuilt demos render in place; other embeds show a placeholder (see [docs/demos.md](docs/demos.md)). This is not the final design or a production renderer.
+Open the local URL printed by Vite. The story isn't in this repository: builds and `npm run content:pull` download the pinned commit of the private content repository into `content/` (with `CONTENT_TOKEN`, or your GitHub CLI login), and without access to it, the page shows **invented fixture text** (`src/fixture.ts`). Embeds of the rebuilt demos render in place; other embeds show a placeholder (see [docs/demos.md](docs/demos.md)). This is not the final design or a production renderer.
 
 ## Hosting and preview builds
 
@@ -56,7 +56,7 @@ Rotate it if it may have been exposed, or periodically:
 npm run import:notion
 ```
 
-This read-only script fetches the page's block tree, its Markdown and the comments on anchored blocks, and writes the story to `content/story.json`, in the shape the reader renders. Footnotes come from comments (see [the content-model notes](docs/content-model.md)). It prints progress, counts and problems by ID, not story text.
+This read-only script fetches the page's block tree, its Markdown and the comments on anchored blocks, and writes the story to `content/story.json`, in the shape the reader renders. `content/` isn't committed here: `npm run content:pull` puts the pinned story back. Footnotes come from comments (see [the content-model notes](docs/content-model.md)). It prints progress, counts and problems by ID, not story text.
 
 Temporary failures (rate limits, Notion server errors, dropped connections) are retried with backoff. Anything else, such as a wrong page ID or missing access, stops the import immediately.
 
@@ -66,7 +66,7 @@ Temporary failures (rate limits, Notion server errors, dropped connections) are 
 npm run import:notion -- --allow-incomplete
 ```
 
-To publish what you imported, commit it on a branch and open a pull request: its preview build shows the story, and merging publishes it. See [docs/publishing.md](docs/publishing.md).
+To publish what you imported, use the workflow above, or save it to the content repository and pin it in a pull request here: its preview build shows the story, and merging publishes it. See [docs/publishing.md](docs/publishing.md).
 
 ## What is and isn't here
 
@@ -77,4 +77,4 @@ To publish what you imported, commit it on a branch and open a pull request: its
 
 ## License
 
-The site's code is open source, under the [MIT License](LICENSE). The story is not: its text, footnotes, glossary and images, in `content/` and as shown on the site, are © 2026 Alan Johnson, all rights reserved (see [CONTENT-LICENSE.md](CONTENT-LICENSE.md)).
+Everything in this repository is open source, under the [MIT License](LICENSE). The story isn't in it: its text, footnotes, glossary and images live in a private repository and, as shown on the site, are © 2026 Alan Johnson, all rights reserved.
