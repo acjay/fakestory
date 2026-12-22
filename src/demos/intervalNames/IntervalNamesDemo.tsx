@@ -5,6 +5,9 @@
  * size in Pythagorean tuning. The octave circle rings both notes in their
  * pickers' colors, among the seven natural notes, with an arc from the first
  * to the second. A button plays them one after the other, then together.
+ *
+ * Naming intervals is the same demo with one sharp or flat at most: each
+ * note's sharps-and-flats dial becomes a choice of three, ♭, ♮ or ♯.
  */
 
 import { useState, type CSSProperties } from 'react';
@@ -43,8 +46,31 @@ const NATURALS = [0, 1, 2, 3, 4, 5, 6];
 /** The time between the notes when the interval plays, then together. */
 const NOTE_MS = 700;
 
-export function IntervalNamesDemo({ params, title }: { params: URLSearchParams; title: string }) {
-  const [chosen, setChosen] = useState(() => notesFromParams(params));
+/** The choices with one sharp or flat at most, left to right. */
+const SINGLE_ACCIDENTALS = [-1, 0, 1];
+
+/** Naming intervals: interval names with one sharp or flat at most on each note. */
+export function NamingIntervalsDemo(props: { params: URLSearchParams; title: string }) {
+  return <IntervalNamesDemo {...props} singleAccidental />;
+}
+
+export function IntervalNamesDemo({
+  params,
+  title,
+  singleAccidental = false,
+}: {
+  params: URLSearchParams;
+  title: string;
+  /** One sharp or flat at most, chosen from three, rather than any number on a dial. */
+  singleAccidental?: boolean;
+}) {
+  const [chosen, setChosen] = useState(() => {
+    const notes = notesFromParams(params);
+    if (!singleAccidental) {
+      return notes;
+    }
+    return notes.map((note) => ({ ...note, accidentals: Math.sign(note.accidentals) })) as [SpelledNote, SpelledNote];
+  });
   const { tone, playing, error, play } = useNotePlayer();
   const sequence = useTimers();
 
@@ -90,6 +116,7 @@ export function IntervalNamesDemo({ params, title }: { params: URLSearchParams; 
             label={NOTE_NAMES[index]}
             color={COLORS[index]}
             note={note}
+            singleAccidental={singleAccidental}
             onChange={(next) => choose(index, next)}
           />
         ))}
@@ -131,16 +158,21 @@ export function IntervalNamesDemo({ params, title }: { params: URLSearchParams; 
   );
 }
 
-/** One note's picker: a dial for its letter, and one for its sharps or flats, edged in the note's color. */
+/**
+ * One note's picker, edged in the note's color: a dial for its letter, and a
+ * dial for its sharps or flats, or with singleAccidental, a choice of ♭, ♮ or ♯.
+ */
 function NotePicker({
   label,
   color,
   note,
+  singleAccidental,
   onChange,
 }: {
   label: string;
   color: string;
   note: SpelledNote;
+  singleAccidental: boolean;
   onChange: (note: SpelledNote) => void;
 }) {
   return (
@@ -151,11 +183,31 @@ function NotePicker({
 
       <LetterDial label={`${label} letter`} letter={note.letter} onChange={(letter) => onChange({ ...note, letter })} />
 
-      <AccidentalDial
-        label={`${label} sharps and flats`}
-        accidentals={note.accidentals}
-        onChange={(accidentals) => onChange({ ...note, accidentals })}
-      />
+      {singleAccidental ? (
+        <div
+          className="demo-segmented demo-segmented-compact accidental-choice"
+          role="group"
+          aria-label={`${label} sharp, natural or flat`}
+        >
+          {SINGLE_ACCIDENTALS.map((accidentals) => (
+            <button
+              key={accidentals}
+              type="button"
+              aria-pressed={note.accidentals === accidentals}
+              aria-label={accidentalName(accidentals)}
+              onClick={() => onChange({ ...note, accidentals })}
+            >
+              <AccidentalSign accidentals={accidentals} />
+            </button>
+          ))}
+        </div>
+      ) : (
+        <AccidentalDial
+          label={`${label} sharps and flats`}
+          accidentals={note.accidentals}
+          onChange={(accidentals) => onChange({ ...note, accidentals })}
+        />
+      )}
     </fieldset>
   );
 }
