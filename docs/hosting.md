@@ -99,4 +99,6 @@ It reads the content repository with `CONTENT_TOKEN` if it's set, or else your G
 4. Pick an expiry, and generate the token.
 5. In the Cloudflare dashboard, open the `fakestory` Worker, then **Settings → Build → Variables and secrets**. Add `CONTENT_TOKEN` as a **secret** with the token as its value. It applies to production and preview builds.
 
+**Branches that already have a preview keep their own build settings.** Each branch's preview build copies **Previews Base** when it's first created, and keeps that copy: a variable added to Previews Base later doesn't reach it. For such a branch (e.g. `content/notion`), open the Worker's branch (the branch picker at the top of its page), then **Settings → Builds → Variables and secrets**, and add `CONTENT_TOKEN` there too. A build that's missing it fails with a message naming `CONTENT_TOKEN`, followed by the names of the environment variables it did get.
+
 When the token expires, builds fail with a message naming `CONTENT_TOKEN`. Make a new one the same way and replace the secret.
