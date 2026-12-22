@@ -78,7 +78,11 @@ export function TwoChromaticScalesDemo({ params, title }: { params: URLSearchPar
       <DemoHeader title={title} />
 
       <div className="demo-toolbar two-chromatic-scales-toolbar">
-        <div className="demo-segmented" role="group" aria-label="Notes beyond the diatonic scale">
+        <div
+          className="demo-segmented demo-segmented-compact"
+          role="group"
+          aria-label="Notes beyond the diatonic scale"
+        >
           {CHOICES.map(({ value, label }) => (
             <button key={value} type="button" aria-pressed={extension === value} onClick={() => choose(value)}>
               {label}
