@@ -1,0 +1,9 @@
+/* Interval names in the chromatic scale (see ChromaticIntervalsDemo.tsx): the rest is styled as in diatonic interval names. */
+
+/* When the top note sounds lower (C♯ up to C), said on a line of its own, under the name. */
+.chromatic-intervals-lower {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.9em;
+  color: var(--demo-muted);
+}
