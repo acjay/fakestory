@@ -23,7 +23,7 @@
  * the Notion API client. The script is started at the very bottom.
  */
 
-import { mkdir, rename, writeFile } from 'node:fs/promises';
+import { mkdir, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 
 import { interpretAnnotations } from '../src/annotations.ts';
@@ -37,6 +37,7 @@ import { blockLink, notionPlaces, withNotionLinks } from './notionLinks.ts';
 import { checkDemoUrls, demosOnMain, describeDemoUrl, fetchPulls, isBroken } from './demoUrls.ts';
 import { publishedStory, serializeStory } from './snapshot.ts';
 import { withExamples } from '../src/regex.ts';
+import { COMMIT_FILE } from './contentPin.ts';
 
 /** The published story, committed to the repository and built into the site. */
 const STORY_FILE = join(import.meta.dirname, '..', 'content', 'story.json');
@@ -189,6 +190,8 @@ async function importNotion() {
 
   await writeImages(dirname(STORY_FILE), images.files);
   await writeStory(stored);
+  // content/ no longer holds the pinned commit, so the next build or `npm run content:pull` fetches it again.
+  await rm(COMMIT_FILE, { force: true });
   console.log(
     `Saved ${relative(process.cwd(), STORY_FILE)} and story.md, with ${plural(images.files.length, 'image')} in content/images/`,
   );

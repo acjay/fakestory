@@ -7,7 +7,7 @@ private/
 *.tsbuildinfo
 .wrangler/
 demo-urls.json
-# The commit content/ was fetched from (scripts/fetch-content.ts).
-content/.commit
+# The story, fetched from the content repository (scripts/fetch-content.ts).
+content/
 # The content repository, checked out next to the code by the import workflow.
 content-repo/

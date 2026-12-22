@@ -4,12 +4,12 @@
 
 The site is a static Cloudflare Worker: no server code, just the files `npm run build` produces in `dist/`, served by Cloudflare. [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) connects it to GitHub:
 
-- **`main` deploys to production**, at `https://fakestory.music`, and also at `https://fakestory.alanjay1.workers.dev`. It's public, open to search engines, and holds only what's in the repository: the reader with the story committed in `content/`, and the demos. Pages name `https://fakestory.music` as their canonical address, so searches list that one.
+- **`main` deploys to production**, at `https://fakestory.music`, and also at `https://fakestory.alanjay1.workers.dev`. It's public, open to search engines, and holds only what's in the repository: the reader with the story (fetched at the commit `content.lock.json` pins, see below), and the demos. Pages name `https://fakestory.music` as their canonical address, so searches list that one.
 - **Every other branch gets a preview build** with its own URL, and pull requests get a comment linking to it. Previews are open to anyone with the link; they're kept out of search engines but aren't secret.
 
 The story is read a section at a time, each at its own address (e.g. `/hertz-and-cents/`). After `vite build`, `scripts/prerender.ts` writes each section's page, already drawn, to `dist/<section>/index.html`, so it shows before the site's script loads; once loaded, the script switches between sections without loading another file.
 
-Builds show the story in `content/story.json` (or the invented fixture, `src/fixture.ts`, when there's none). The story is moving to a private repository, [acjay/fakestory-content](https://github.com/acjay/fakestory-content), so that everything in this one is code under its license: see [The story's content](#the-storys-content) below. The Notion import runs on your own machine, and Cloudflare never gets a Notion token. Publishing a content change works like a code change: see [publishing.md](publishing.md).
+Builds show the story from a private repository, [acjay/fakestory-content](https://github.com/acjay/fakestory-content), so that everything in this one is code under its license: see [The story's content](#the-storys-content) below. Without access to it, a build shows the invented fixture, `src/fixture.ts`. The Notion import runs on your own machine, and Cloudflare never gets a Notion token. Publishing a content change works like a code change: see [publishing.md](publishing.md).
 
 ## What's in the repository
 
@@ -87,7 +87,7 @@ The story's text and images live in a private repository, [acjay/fakestory-conte
 { "repository": "acjay/fakestory-content", "commit": "<full commit hash>" }
 ```
 
-Before every build, `scripts/fetch-content.ts` downloads that commit's `story.json`, `story.md` and `images/` into `content/`, skipping it if `content/` already holds that commit. Run it yourself with `npm run content:pull`. Without `content.lock.json`, builds use `content/` as it is.
+Before every build, `scripts/fetch-content.ts` downloads that commit's `story.json`, `story.md` and `images/` into `content/`, skipping it if `content/` already holds that commit. Run it yourself with `npm run content:pull`. `content/` isn't committed here. A local `npm run import:notion` replaces it, and the next build or `content:pull` puts the pinned story back.
 
 It reads the content repository with `CONTENT_TOKEN` if it's set, or else your GitHub CLI login (`gh auth token`). If it can't fetch the content, Cloudflare's builds fail, so they never publish stale content or the fixture; builds elsewhere carry on with a warning.
 
