@@ -38,6 +38,8 @@ if (!pin) {
     if (mustFetch()) {
       console.error(`Couldn't fetch the story's content (${pin.repository}@${pin.commit.slice(0, 7)}): ${reason}`);
       console.error('Check that the build has a CONTENT_TOKEN that can read that repository. See docs/hosting.md.');
+      // Names only, never values: shows which of the host's variables and secrets reached the build.
+      console.error(`The build's environment variables: ${Object.keys(process.env).sort().join(', ')}`);
       process.exit(1);
     }
     console.warn(`Couldn't fetch the story's content: ${reason}`);
