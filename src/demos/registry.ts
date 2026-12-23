@@ -20,12 +20,14 @@ import { CircleOfFifthsDemo } from './circleOfFifths/CircleOfFifthsDemo';
 import { DiatonicNamesDemo } from './diatonicNames/DiatonicNamesDemo';
 import { AddingFlatsDemo, AddingSharpsDemo, SharpsBeyond12Demo } from './sharps/SharpsDemo';
 import { TwoChromaticScalesDemo } from './sharps/TwoChromaticScalesDemo';
+import { EnharmonicChromaticDemo } from './sharps/EnharmonicChromaticDemo';
 import { HarmonicCompatibilityDemo } from './harmonicCompatibility/HarmonicCompatibilityDemo';
 import { ClangDemo } from './clang/ClangDemo';
 import { HarmonicToneDemo } from './harmonicTone/HarmonicToneDemo';
 import { IntervalLinesDemo } from './intervalLines/IntervalLinesDemo';
 import { DiatonicIntervalsDemo } from './diatonicIntervals/DiatonicIntervalsDemo';
 import { IntervalNamesDemo } from './intervalNames/IntervalNamesDemo';
+import { ChromaticIntervalsDemo } from './chromaticIntervals/ChromaticIntervalsDemo';
 import { ScaleSpellingDemo } from './scaleSpelling/ScaleSpellingDemo';
 import { KeyboardDemo } from './keyboard/KeyboardDemo';
 import { ModeExcerptsDemo } from './modeExcerpts/ModeExcerptsDemo';
@@ -826,6 +828,16 @@ export const DEMOS: Record<string, DemoEntry> = {
     Component: TwoChromaticScalesDemo,
   },
 
+  'enharmonic-chromatic': {
+    title: 'Enharmonic chromatic scale',
+    released: '2026-12-22',
+    description:
+      'The 12-note chromatic scale with the sharps, on the octave circle, each sharp also named by its flat: F♯/G♭, C♯/D♭, G♯/A♭, D♯/E♭ and A♯/B♭. Play the scale, or click a note to hear it.',
+    parameters: [],
+    variants: [],
+    Component: EnharmonicChromaticDemo,
+  },
+
   'interval-names': {
     title: 'All possible interval names',
     released: '2026-12-11',
@@ -845,6 +857,25 @@ export const DEMOS: Record<string, DemoEntry> = {
       { name: 'Something wacky', released: '2026-12-08', query: 'notes=Fb,Bx' },
     ],
     Component: IntervalNamesDemo,
+  },
+  'chromatic-interval-names': {
+    title: 'Interval names in the chromatic scale',
+    released: '2026-12-22',
+    description:
+      'Pick two notes, each a letter with a flat, natural or sharp, and see the interval from the first up to the second named, with its size counted two ways, among the twelve notes of the chromatic scale: an arc outside the octave circle spans the letters it covers, and hops inside count its chromatic steps. A table beside it gives the steps taken and the notes spanned.',
+    parameters: [
+      {
+        name: 'notes',
+        values: 'two notes, e.g. F#,Bb',
+        description:
+          'The two notes to start with: a letter, then # or ♯ for a sharp, or b or ♭ for a flat. More than one counts as one. Default C,E.',
+      },
+    ],
+    variants: [
+      { name: 'A perfect fifth', released: '2026-12-22', query: 'notes=C,G' },
+      { name: 'A diminished fourth, F♯ to B♭', released: '2026-12-22', query: 'notes=F%23,Bb' },
+    ],
+    Component: ChromaticIntervalsDemo,
   },
   'diatonic-interval-names': {
     title: 'Diatonic interval names',

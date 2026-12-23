@@ -2,11 +2,11 @@
 
 > 🤖 **Agent-written.** This document was written by an AI agent.
 
-The story is written in Notion. The site shows the version committed to this repository, in `content/story.json`, so a content change works like a code change: import, preview in a pull request, merge to publish.
+The story is written in Notion. The site shows the version saved in the private content repository, [acjay/fakestory-content](https://github.com/acjay/fakestory-content), at the commit `content.lock.json` pins here. So a content change works like a code change: import, preview in a pull request that moves the pin, merge to publish. (The story is kept out of this repository so that everything in it is open source; see [hosting.md](hosting.md#the-storys-content).)
 
 ## Updating content from GitHub
 
-The quickest way: in the repository's **Actions** tab, pick **Create PR to update content** and press **Run workflow**. It imports the story and, if anything changed, opens a pull request from the `content/notion` branch, with its preview URL at the top. Review the preview and merge to publish. There's only ever one such pull request: later runs update it, and its title says when (e.g. "Update content from Notion (2026-12-14 00:53 EST)"). It also runs on every merge to main, which re-checks the demo addresses even when Notion hasn't changed. The results go in a single comment on the pull request, edited on each run.
+The quickest way: in the repository's **Actions** tab, pick **Create PR to update content** and press **Run workflow**. It imports the story and saves it to the private content repository, [acjay/fakestory-content](https://github.com/acjay/fakestory-content). If that differs from what's published, it opens a pull request from the `content/notion` branch, with its preview URL at the top. The pull request changes only `content.lock.json`, the commit of the content repository that builds use (see [hosting.md](hosting.md#the-storys-content)); its description says what changed and links to the changes in the content repository, where `story.md`'s diff shows the text. Review the preview and merge to publish. There's only ever one such pull request: later runs update it, and its title says when (e.g. "Update content from Notion (2026-12-14 00:53 EST)"). It also runs on every merge to main, which re-checks the demo addresses even when Notion hasn't changed. The results go in a single comment on the pull request, edited on each run.
 
 - **It also runs nightly,** so changes in Notion that haven't been published show up as a pull request on their own.
 - **One pull request at a time.** Later runs update the open pull request instead of opening another, and leave it alone if Notion hasn't changed since. The branch is replaced on each update, so don't push your own commits to `content/notion`; use a branch of your own for those.
@@ -14,44 +14,44 @@ The quickest way: in the repository's **Actions** tab, pick **Create PR to updat
 - **Problems stop it.** If the import finds problems, such as a footnote it can't place, the run fails and its summary lists them. Fix them in Notion and run it again.
 - **Setup:** the workflow needs a Notion token as the `NOTION_TOKEN` Actions secret (Settings → Secrets and variables → Actions), and **Allow GitHub Actions to create and approve pull requests** turned on (Settings → Actions → General). Pull requests it opens don't start other workflows, such as the `content + code` check, but Cloudflare still builds their previews.
 
+**The workflow needs** the `NOTION_TOKEN` secret and the `CONTENT_DEPLOY_KEY` secret: the private half of a deploy key with write access to the content repository. To make one, on your own machine:
+
+```bash
+ssh-keygen -t ed25519 -C "fakestory import" -N "" -f fakestory-content-deploy
+```
+
+Add `fakestory-content-deploy.pub` to the content repository under **Settings → Deploy keys**, with **Allow write access** ticked. Add the private half, `fakestory-content-deploy`, to this repository under **Settings → Secrets and variables → Actions** as `CONTENT_DEPLOY_KEY`. Then delete both files.
+
 ## Steps by hand
 
-1. **Start a branch** from an up-to-date `main`:
-
-   ```sh
-   git switch main && git pull && git switch -c content/2026-11-25
-   ```
-
-2. **Import** the story from Notion (setup is in the README):
+1. **Import** the story from Notion (setup is in the README):
 
    ```sh
    npm run import:notion
    ```
 
-   This writes `content/story.json`, a Markdown copy of it in `content/story.md`, and the images in `content/images/`. If anything would make it incomplete, such as a footnote that can't be placed, it saves nothing and lists the problems instead. Fix them in Notion and run it again.
+   This writes `content/story.json`, a Markdown copy of it in `content/story.md`, and the images in `content/images/`. If anything would make it incomplete, such as a footnote that can't be placed, it saves nothing and lists the problems instead. Fix them in Notion and run it again. `content/` isn't committed in this repository; `npm run dev` shows whatever it holds.
 
-3. **Review the diff.** `git diff content/story.md` shows which text changed, as Markdown, and `git diff content/` also lists any added or changed images. In a pull request, GitHub can show `story.md`'s diff rendered (the rich diff button on the file). The snapshot keeps only what the reader renders, so re-importing an unchanged story produces no diff.
+2. **Save it to the content repository.** In a clone of `acjay/fakestory-content`, copy in `story.json`, `story.md` and `images/`, review the diff (`git diff story.md` shows which text changed, as Markdown), then commit and push. The snapshot keeps only what the reader renders, so re-importing an unchanged story produces no diff.
 
-4. **Commit, push and open a pull request.** Cloudflare builds a preview of the site with the new content, and comments on the pull request with its URL. Check the story there; push more commits if needed.
+3. **Pin it here, on a branch:** set `commit` in `content.lock.json` to the new commit's full hash, then commit, push and open a pull request. Cloudflare builds a preview of the site with that content, and comments with its URL.
 
-5. **Merge to publish.** Production rebuilds from `main` with the new story. To undo a publish, revert the merge.
-
-Locally, `npm run dev` shows whatever `content/story.json` holds, so you can also look before pushing.
+4. **Merge to publish.** Production rebuilds from `main` with the new pin. To undo a publish, revert the merge: the pin goes back, and the content repository's history keeps every version.
 
 ## Trying changes without publishing
 
 Nothing reaches production until it's merged into `main`, so any branch can be a test:
 
-- **Content only:** import on a branch, push it, and look at its preview. Every pushed branch gets one, with or without a pull request. Re-import and push to update it. If you decide not to publish, delete the branch or close the pull request.
-- **Content and demos together:** put both on one branch. Demos embedded in the story render from the preview's own code, so the preview shows the new demo inside the current story. Notion's own embeds keep pointing at the production demos until you merge.
-- **Shipping only part of it:** keep re-imports on `content/…` branches, and code changes on their own branches. That way you can merge a code change without publishing a test import, or the other way round.
+- **Content only:** save the import to the content repository, on `main` or a branch of its own, and pin that commit on a branch here. Every pushed branch gets a preview, with or without a pull request. If you decide not to publish, delete the branch or close the pull request.
+- **Content and demos together:** pin the content on the demo's branch. Demos embedded in the story render from the preview's own code, so the preview shows the new demo inside the current story. Notion's own embeds keep pointing at the production demos until you merge.
+- **Shipping only part of it:** keep pins on their own branches, and code changes on theirs. That way you can merge a code change without publishing a test import, or the other way round.
 - **Merged pull requests show their deploy.** When Cloudflare starts deploying `main`, the pull request that was merged gets a `deploying` label, replaced by `deployed` once the change is live, or `deploy failed`. Cloudflare's build log is linked from the check on the merge commit.
-- **Mixed pull requests get flagged.** If a pull request changes both `content/` and anything else, a check labels it `content + code` and comments on it, since merging it publishes both. It's only a warning: merge anyway if that's what you want.
-- **Locally, without pushing:** `npm run import:notion`, then `npm run dev`. `git restore content/` puts the committed story back (`git clean -f content/images/` removes newly downloaded images). This is the only way to look at a draft without making it public.
+- **Mixed pull requests get flagged.** If a pull request changes both `content.lock.json` and anything else, a check labels it `content + code` and comments on it, since merging it publishes both. It's only a warning: merge anyway if that's what you want.
+- **Locally, without pushing:** `npm run import:notion`, then `npm run dev`. `npm run content:pull` puts the pinned story back. This is the only way to look at a draft without anyone else seeing it.
 
 ## Good to know
 
-- **Everything pushed is public.** The repository is open source, so a pushed branch's story, and its preview build, can be read by anyone who finds them, even before merging. Previews are kept out of search engines (by robots.txt) but aren't secret.
+- **Previews are public.** The content repository is private, but a preview build shows its story to anyone who finds it, even before merging. Previews are kept out of search engines (by robots.txt) but aren't secret.
 - **The Markdown copy** (`content/story.md`) exists only for readable diffs: the site never reads it, and edits to it are overwritten by the next import. Dynamic numbers appear as `<dynamic-content expr="base tone + octave">400Hz</dynamic-content>`, so a changed expression shows in the diff; GitHub's rendered view shows only the number, so a change to an expression alone shows only in the normal diff. Demos are links with their settings spelled out. If `story.json` changes some other way, such as resolving a merge conflict in it, `npm run render:markdown` brings `story.md` back in line, and `npm test` checks that the two match.
 - **What's in the snapshot:** each block's ID, type, content and children; the title; and the annotations (below). Other comments, edit times and editor IDs are left out.
 - **Annotations** are comments that tell the site to do something with the words they're on. They all take one form, `Name: body`, or `Name (attributes): body`: a name of one to three words, in any case; optionally, attributes in parentheses, separated by semicolons, each a flag (`sic`) or a key and value (`use: scale`, `also: fifth, P5`); and after the colon, the body, which can be empty. Only a discussion's first comment counts: replies are discussion, never published. Every annotation is saved, including kinds the site doesn't know yet, so a new kind works as soon as the site learns it, with no re-import. That also means every comment of that form is published, so keep private notes in another form, or in replies. The kinds the site knows are `Footnote:`, `Glossary:`, `Unreleased:`, `Dynamic:` and `Units:`, below (src/annotations.ts).
@@ -62,5 +62,5 @@ Nothing reaches production until it's merged into `main`, so any branch can be a
 - **Numbers that follow the reader's tone.** To make a number in the text follow the reader's base tone, comment on it in Notion with `Dynamic: ` and an expression for it relative to the base tone, e.g. `Dynamic: base tone + octave` on "400Hz". Intervals stack up (`+`) or down (`-`): `octave`, `perfect fifth` and `perfect fourth`, optionally counted (`2 octaves`). Other intervals, from `minor second` to `major seventh` (and `augmented fourth`, `diminished fifth`), differ between tunings, so they name one: `Pythagorean major second` (stacked fifths, 9:8), `just major third` (simple ratios, 5:4; `pure` also works) or `12tet major third` (equal temperament; also `12-TET` or `equal-tempered`). Without a tuning, the import stops and asks for one. The site then shows the number for the reader's base tone, in the text's own style, with a dotted underline. The import checks that each expression matches its number at the default 200 Hz, so a typo stops the import instead of publishing a wrong number.
 - **Pitch distances in octaves or cents.** Readers see pitch distances in octaves by default, and can switch to cents in the controls menu (Pitch distance). Write them in cents, as before: the site finds a number with its unit, "702 cents", "a 90 cent gap", "+204¢", or several sharing one, "90 and 114 cents", and shows it in the reader's units ("0.585 octaves", "a 0.075 octave gap", "+0.170 oct"), to three decimal places (one more for each the cents have), and whole octaves as they are ("1 octave"). A number without its unit (e.g. in a table under a "cents" heading), or the word on its own ("measured in cents"), isn't changed. Where that reads wrong, comment on the words with `Units: ` and one of three: `as written` keeps them as written for every reader (e.g. "an octave is 1200 cents wide", defining the cent); `cents only` and `octaves only` show them only to readers using those units, so a passage can be written both ways, side by side in Notion. On the site, the other version is hidden.
 - **Demos before their code merges.** To try a new demo in the story, embed its address on the pull request's preview build (e.g. `https://adding-sharps-fakestory.alanjay1.workers.dev/demos/…`). The site never loads an embed's address: it reads the demo's name and settings from it and draws the demo with its own code, for an address at fakestory.music, at `fakestory.alanjay1.workers.dev`, or on any preview build. Content and code deploy together, so what matters is whether main has the demo. The import checks each one: an address on a preview build needs its pull request on main (directly, or through the pull requests it was stacked on), and any address needs main to have a demo by that name. One that fails is **broken**: the content pull request gets the `broken demo URLs` label, its **Demo addresses** status fails, which blocks the merge, and a comment says why for each, and what to do, with a link to its block in Notion. The import runs again whenever main changes, so merging the demo's pull request clears it. Notion's own embeds do load the address, though, and a preview build's goes away after its pull request merges. So an address that works on the site but isn't at fakestory.music (a merged pull request's preview build, or `fakestory.alanjay1.workers.dev`) is **stale**: the pull request gets the `stale demo URLs` label, and the comment lists them, to change in Notion to `https://fakestory.music/…`. Other pull requests pass the Demo addresses status at once (`.github/workflows/demo-addresses.yml`).
-- **Images** are downloaded by the import into `content/images/`, named after their block, and committed with the story. The site serves its own copies, since Notion's links to uploaded files expire within the hour. Images the story no longer uses are deleted. An image's caption is also its text alternative for screen readers, so the import lists any image without one.
-- **Before the first import**, there's no `content/story.json`, and the site shows the invented fixture story (`src/fixture.ts`).
+- **Images** are downloaded by the import into `content/images/`, named after their block, and saved with the story in the content repository. The site serves its own copies, since Notion's links to uploaded files expire within the hour. Images the story no longer uses are deleted. An image's caption is also its text alternative for screen readers, so the import lists any image without one.
+- **Without the content**, such as in a fork, or a clone without access to the content repository, the site shows the invented fixture story (`src/fixture.ts`).

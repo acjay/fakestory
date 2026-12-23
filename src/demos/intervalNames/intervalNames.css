@@ -105,3 +105,11 @@
 .letter-dial .accidental-dial-current {
   font-weight: 700;
 }
+
+/* Naming intervals: the flat, natural or sharp, as the standard joined pill, sized to match the
+   letter dial above it, so the signs are easy to read and to tap. */
+.demo .accidental-choice button {
+  min-width: 56px;
+  min-height: 44px;
+  font-size: 18px;
+}

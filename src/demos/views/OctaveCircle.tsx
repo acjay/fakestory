@@ -106,6 +106,12 @@ type Props = {
    * there are fewer, so the view keeps its height. Default: one if there are names.
    */
   nameRows?: number;
+
+  /**
+   * Push names wider than a letter (e.g. "F♯/G♭") out sideways, so they clear
+   * their notes beside the ring, and widen the view to fit them.
+   */
+  wideNames?: boolean;
 };
 
 const SIZE = 400;
@@ -141,6 +147,7 @@ export function OctaveCircle({
   rotates = false,
   names = [],
   nameRows = names.length > 0 ? 1 : 0,
+  wideNames = false,
 }: Props) {
   // Where a pitch sits on the circle as it's turned now.
   const at = (cents: number, radius: number) => position(cents - rotation, radius);
@@ -194,12 +201,17 @@ export function OctaveCircle({
   // circle is drawn at the same scale in every demo.
   const [top, bottom] = verticalExtent([notes, ...extents], showGaps, rotates, nameRows);
   const nameRowOf = nameRowsFor(names, RADIUS + markRadius + NAME_OFFSET);
+  // With wideNames, names wider than a letter are pushed out sideways, and the
+  // view widens by as much, so they don't clip.
+  const overhang = (text: string) => (wideNames ? nameOverhang(text) : 0);
+  const widest = Math.max(0, ...names.map((name) => overhang(name.text)));
+  const sidePadding = PADDING + widest;
 
   return (
     // Padded sideways so the outer ring of gap labels never clips.
     <svg
       className="octave-circle"
-      viewBox={`${-PADDING} ${top} ${SIZE + 2 * PADDING} ${bottom - top}`}
+      viewBox={`${-sidePadding} ${top} ${SIZE + 2 * sidePadding} ${bottom - top}`}
       role="group"
       aria-label={label}
     >
@@ -238,9 +250,11 @@ export function OctaveCircle({
 
       {/* Names outside the ring, wherever they are on their way round it. */}
       {names.map((name) => {
-        const [x, y] = at(name.cents, RADIUS + markRadius + NAME_OFFSET + NAME_ROW_SPACING * nameRowOf(name.key));
+        const radius = RADIUS + markRadius + NAME_OFFSET + NAME_ROW_SPACING * nameRowOf(name.key);
+        const [x, y] = at(name.cents, radius);
+        const sideways = ((x - CENTER) / radius) * overhang(name.text);
         return (
-          <text key={name.key} className="octave-circle-name" x={x} y={y} aria-hidden="true">
+          <text key={name.key} className="octave-circle-name" x={x + sideways} y={y} aria-hidden="true">
             {name.text}
           </text>
         );
@@ -377,6 +391,20 @@ const NAME_OFFSET = 18;
 
 /** Half the height of a name, at its 20px text. */
 const NAME_HALF_HEIGHT = 12;
+
+/** About how wide a name's letters and other characters (♯, ♭, /) are, at its 20px bold text. */
+const NAME_LETTER_WIDTH = 13;
+const NAME_SIGN_WIDTH = 8;
+
+/**
+ * How much wider than a single letter a name is on each side: how far to push
+ * it out sideways, beside the ring, so it clears its note. 0 for one letter.
+ */
+function nameOverhang(text: string): number {
+  const letters = text.match(/[A-Za-z]/g)?.length ?? 0;
+  const width = letters * NAME_LETTER_WIDTH + ([...text].length - letters) * NAME_SIGN_WIDTH;
+  return Math.max(0, (width - NAME_LETTER_WIDTH) / 2);
+}
 
 /** How far apart rows of names are, from one row's middle to the next. */
 const NAME_ROW_SPACING = 24;

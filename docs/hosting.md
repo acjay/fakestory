@@ -4,12 +4,12 @@
 
 The site is a static Cloudflare Worker: no server code, just the files `npm run build` produces in `dist/`, served by Cloudflare. [Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) connects it to GitHub:
 
-- **`main` deploys to production**, at `https://fakestory.music`, and also at `https://fakestory.alanjay1.workers.dev`. It's public, open to search engines, and holds only what's in the repository: the reader with the story committed in `content/`, and the demos. Pages name `https://fakestory.music` as their canonical address, so searches list that one.
+- **`main` deploys to production**, at `https://fakestory.music`, and also at `https://fakestory.alanjay1.workers.dev`. It's public, open to search engines, and holds only what's in the repository: the reader with the story (fetched at the commit `content.lock.json` pins, see below), and the demos. Pages name `https://fakestory.music` as their canonical address, so searches list that one.
 - **Every other branch gets a preview build** with its own URL, and pull requests get a comment linking to it. Previews are open to anyone with the link; they're kept out of search engines but aren't secret.
 
 The story is read a section at a time, each at its own address (e.g. `/hertz-and-cents/`). After `vite build`, `scripts/prerender.ts` writes each section's page, already drawn, to `dist/<section>/index.html`, so it shows before the site's script loads; once loaded, the script switches between sections without loading another file.
 
-Builds show the story committed in `content/story.json` (or the invented fixture before the first import). The Notion import runs on your own machine, and Cloudflare never gets a Notion token. Publishing a content change works like a code change: see [publishing.md](publishing.md).
+Builds show the story from a private repository, [acjay/fakestory-content](https://github.com/acjay/fakestory-content), so that everything in this one is code under its license: see [The story's content](#the-storys-content) below. Without access to it, a build shows the invented fixture, `src/fixture.ts`. The Notion import runs on your own machine, and Cloudflare never gets a Notion token. Publishing a content change works like a code change: see [publishing.md](publishing.md).
 
 ## What's in the repository
 
@@ -38,7 +38,7 @@ You need a Cloudflare account; the free plan is enough (see Costs below).
    - **Preview command:** `npx wrangler preview`, the default. It creates one named preview per branch, whose URL stays the same as the branch gets new commits. Worker Previews is in open beta; if it misbehaves, `npx wrangler versions upload` is the older, stable alternative (a new URL for every upload).
    - **Enable Preview builds:** on.
    - **Protect with Cloudflare Access:** optional. Leave it off for open previews, or turn it on to require sign-in (free for up to 50 users), then limit the policy to your email address.
-3. Don't add any build variables or secrets. The build doesn't need any; in particular, never add a Notion token.
+3. Add one build secret, `CONTENT_TOKEN`, as described in [The story's content](#the-storys-content). Never add a Notion token.
 4. Deploy. The first production build runs from `main`.
 
 ### 2. The production addresses
@@ -78,3 +78,27 @@ Everything here fits the free plans (as of November 2026; check Cloudflare's cur
 - **Access** (optional sign-in for previews): free for up to 50 users.
 
 The custom domain costs only its registration: Cloudflare's DNS, certificate and Custom Domains are free.
+
+## The story's content
+
+The story's text and images live in a private repository, [acjay/fakestory-content](https://github.com/acjay/fakestory-content), which isn't covered by this repository's license. `content.lock.json` pins the commit of it that builds use:
+
+```json
+{ "repository": "acjay/fakestory-content", "commit": "<full commit hash>" }
+```
+
+Before every build, `scripts/fetch-content.ts` downloads that commit's `story.json`, `story.md` and `images/` into `content/`, skipping it if `content/` already holds that commit. Run it yourself with `npm run content:pull`. `content/` isn't committed here. A local `npm run import:notion` replaces it, and the next build or `content:pull` puts the pinned story back.
+
+It reads the content repository with `CONTENT_TOKEN` if it's set, or else your GitHub CLI login (`gh auth token`). If it can't fetch the content, Cloudflare's builds fail, so they never publish stale content or the fixture; builds elsewhere carry on with a warning.
+
+**Setting up `CONTENT_TOKEN` (one time):**
+
+1. On GitHub, go to **Settings → Developer settings → Personal access tokens → Fine-grained tokens** and choose **Generate new token**.
+2. **Repository access:** _Only select repositories_, and choose `acjay/fakestory-content`.
+3. **Permissions:** _Contents_, **Read-only**. Nothing else.
+4. Pick an expiry, and generate the token.
+5. In the Cloudflare dashboard, open the `fakestory` Worker, then **Settings → Build → Variables and secrets**. Add `CONTENT_TOKEN` as a **secret** with the token as its value. It applies to production and preview builds.
+
+**Branches that already have a preview keep their own build settings.** Each branch's preview build copies **Previews Base** when it's first created, and keeps that copy: a variable added to Previews Base later doesn't reach it. For such a branch (e.g. `content/notion`), open the Worker's branch (the branch picker at the top of its page), then **Settings → Builds → Variables and secrets**, and add `CONTENT_TOKEN` there too. A build that's missing it fails with a message naming `CONTENT_TOKEN`, followed by the names of the environment variables it did get.
+
+When the token expires, builds fail with a message naming `CONTENT_TOKEN`. Make a new one the same way and replace the secret.

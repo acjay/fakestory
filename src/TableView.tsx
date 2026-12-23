@@ -29,7 +29,7 @@ export function TableView({ block }: { block: Block }) {
             <tr>
               {headerRow.cells.map((cell, index) => (
                 <th key={index} scope="col">
-                  <RichTextView values={cell} />
+                  <RichTextView values={cell} inTable />
                 </th>
               ))}
             </tr>
@@ -42,11 +42,11 @@ export function TableView({ block }: { block: Block }) {
               {row.cells.map((cell, index) =>
                 table.has_row_header && index === 0 ? (
                   <th key={index} scope="row">
-                    <RichTextView values={cell} />
+                    <RichTextView values={cell} inTable />
                   </th>
                 ) : (
                   <td key={index}>
-                    <RichTextView values={cell} />
+                    <RichTextView values={cell} inTable />
                   </td>
                 ),
               )}
