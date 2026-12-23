@@ -50,65 +50,25 @@ import {
 } from 'react';
 
 import { pageHref, START_PAGE } from './sectionPages';
-import type { OutlinePage, OutlinePart, PageReference, StoryOutline } from './storyOutline';
+import type { OutlinePage, OutlinePart, OutlinePosition, StoryOutline } from './storyOutline';
 
-/**
- * The page to show in the dropdown after stepping one page back or on from `at`, as the previous
- * and next buttons do in touch mode. Pages go in story order: each part's own page (index 0)
- * before its sections, crossing into the part before or after at either end of a part. Returns
- * null past either end of the story.
- */
-export function stepThroughMap(outline: StoryOutline, at: PageInDropdown, by: 1 | -1): PageInDropdown | null {
+/** The story map component. Takes the story's outline and the ID of the page being read. */
+export function StoryMap({ outline, currentPageId }: { outline: StoryOutline; currentPageId: string }): ReactElement {
   const { parts } = outline;
-  let { part } = at;
-  let page = at.page + by;
-  if (page < 0) {
-    part -= 1;
-    if (part < 0) {
-      return null;
-    }
-    page = parts[part].pages.length - 1;
-  } else if (page >= parts[part].pages.length) {
-    part += 1;
-    if (part >= parts.length) {
-      return null;
-    }
-    page = 0;
-  }
-  return { part, page };
-}
+  const currentPosition = outline.positionOf(currentPageId);
 
-/**
- * The story map component. Takes the story's outline, the ID of the page being read, and the
- * pages before and after it for the previous and next buttons (absent at either end of the
- * story). The page before the first part's own page is the opening page, which is not in the
- * outline, so the caller passes them.
- */
-export function StoryMap({
-  outline,
-  currentPageId,
-  previous,
-  next,
-}: {
-  outline: StoryOutline;
-  currentPageId: string;
-  previous?: PageReference;
-  next?: PageReference;
-}): ReactElement {
-  const { parts } = outline;
-  const currentPart = parts.find((part) => part.pages.some((page) => page.id === currentPageId));
-
-  // The current page's index in its part: 0 for the part's own page, 1 and up for its sections.
-  const currentPageIndexInPart = currentPart ? currentPart.pages.findIndex((page) => page.id === currentPageId) : -1;
+  // The current part's index in the row, and the current page's index in that part (0 for the
+  // part's own page, 1 and up for its sections). Both are -1 on the opening page.
+  const currentPartIndex = currentPosition?.part ?? -1;
+  const currentPageIndexInPart = currentPosition?.page ?? -1;
 
   // The current part's label for screen readers, on a section page: which section is being read.
-  const sectionCount = currentPart ? currentPart.pages.length - 1 : 0;
-  const currentSectionTitle = currentPart?.pages[currentPageIndexInPart]?.title;
-  const currentPartLabel = currentPart
-    ? `${currentPart.title}: you’re on ${currentSectionTitle}, ${currentPageIndexInPart} of ${sectionCount}`
-    : '';
-
-  const currentPartIndex = currentPart ? parts.indexOf(currentPart) : -1;
+  const sectionNumber = outline.sectionNumber(currentPageId);
+  const currentPartLabel =
+    currentPosition && sectionNumber
+      ? `${parts[currentPosition.part].title}: you’re on ${outline.pageAt(currentPosition).title}, ` +
+        `${sectionNumber.number} of ${sectionNumber.count}`
+      : '';
   const isHome = currentPageId === START_PAGE;
   const {
     listRef,
@@ -125,7 +85,7 @@ export function StoryMap({
   const { detectTouchMode, isTouchMode } = useTouchMode(listRef, closeStoryMap);
 
   // Whether the dropdown was opened by a tap: then the previous and next buttons step it through
-  // the pages (see stepThroughMap). Anything else that shows a page in it, a mouse or the
+  // the pages (see PagerButton). Anything else that shows a page in it, a mouse or the
   // keyboard, makes them links again.
   const [openedByTap, setOpenedByTap] = useState(false);
 
@@ -250,7 +210,7 @@ export function StoryMap({
       {/* Previous and next, fixed either side of the row, for paging through quickly. */}
       <PagerButton
         direction="previous"
-        linkTarget={previous}
+        currentPageId={currentPageId}
         outline={outline}
         pageToStepFrom={pageToStepFrom}
         onPointerDown={detectTouchMode}
@@ -290,7 +250,7 @@ export function StoryMap({
           </li>
 
           {parts.map((part, partIndex) => {
-            const isCurrent = part === currentPart;
+            const isCurrent = partIndex === currentPartIndex;
             const isUnderCursor = !isCurrent && partUnderCursor === partIndex;
 
             const isOpen = isCurrent || isUnderCursor;
@@ -384,7 +344,7 @@ export function StoryMap({
 
       <PagerButton
         direction="next"
-        linkTarget={next}
+        currentPageId={currentPageId}
         outline={outline}
         pageToStepFrom={pageToStepFrom}
         onPointerDown={detectTouchMode}
@@ -491,13 +451,8 @@ function openWidth(part: HTMLElement | undefined, pageCount: number): number {
 /** How far inside an opening part's right edge the pointer is kept, in pixels: about half a dot. */
 const POINTER_MARGIN = 12;
 
-/** The page shown in a dropdown. */
-type PageInDropdown = {
-  /** The part's index in the row. */
-  part: number;
-  /** The page's index in the part: 0 for the part's own page, 1 and up for its sections, one per dot. */
-  page: number;
-};
+/** The page shown in a dropdown, by its position in the parts: each part is a pill, and each section a dot. */
+type PageInDropdown = OutlinePosition;
 
 /** What `useStoryMapMenuState` gives the story map: the menu's state as last drawn, and ways to change it. */
 type StoryMapMenuState = {
@@ -568,7 +523,7 @@ type StoryMapMenuState = {
  * Takes the story's parts, and the index of the current part (-1 on the
  * opening page).
  */
-function useStoryMapMenuState(parts: OutlinePart[], currentPartIndex: number): StoryMapMenuState {
+function useStoryMapMenuState(parts: readonly OutlinePart[], currentPartIndex: number): StoryMapMenuState {
   const listRef = useRef<HTMLOListElement>(null);
   const currentPartItemRef = useRef<HTMLLIElement>(null);
 
@@ -1018,35 +973,39 @@ function useRowScrolling(
  *
  * - **As a link,** normally: it goes to the page before or after the one being read.
  * - **As a step,** in touch mode while a tap has opened a dropdown: it shows the page before or
- *   after in the dropdown instead, without leaving the page (see `stepThroughMap`).
+ *   after the dropdown's page in the dropdown instead, without leaving the page.
  *
- * At either end of the story, it is a disabled button.
+ * Both follow the story's reading order (see `StoryOutline.adjacentPage`). At either end of the
+ * story, it is a disabled button. Stepping stops before the opening page, which the map cannot
+ * show in a dropdown.
  *
- * Takes which button it is, the page to link to (absent at either end), the story's outline, the
- * page to step from (null unless a tap opened the dropdown), a pointer-down handler that records
- * touch mode, and a function that shows the page stepped to.
+ * Takes which button it is, the story's outline, the ID of the page being read, the page to step
+ * from (null unless a tap opened the dropdown), a pointer-down handler that records touch mode,
+ * and a function that shows the page stepped to.
  */
 function PagerButton({
   direction,
-  linkTarget,
   outline,
+  currentPageId,
   pageToStepFrom,
   onPointerDown,
   onStep,
 }: {
   direction: 'previous' | 'next';
-  linkTarget?: PageReference;
   outline: StoryOutline;
+  currentPageId: string;
   pageToStepFrom: PageInDropdown | null;
   onPointerDown: (event: ReactPointerEvent) => void;
   onStep: (to: PageInDropdown) => void;
 }): ReactElement {
   const label = direction === 'previous' ? 'Previous' : 'Next';
   const icon = <ChevronIcon direction={direction === 'previous' ? 'left' : 'right'} />;
+  const by = direction === 'previous' ? -1 : 1;
 
   if (pageToStepFrom) {
-    const stepTarget = stepThroughMap(outline, pageToStepFrom, direction === 'previous' ? -1 : 1);
-    if (!stepTarget) {
+    const stepTarget = outline.adjacentPage(outline.pageAt(pageToStepFrom).id, by);
+    const stepPosition = stepTarget ? outline.positionOf(stepTarget.id) : null;
+    if (!stepTarget || !stepPosition) {
       // Tapping it does nothing. It does not even move focus off the map, which would close the
       // map, turn this back into a link under the finger, and let the tap follow it.
       return (
@@ -1056,21 +1015,20 @@ function PagerButton({
       );
     }
 
-    const part = outline.parts[stepTarget.part];
-    const title = stepTarget.page === 0 ? part.title : part.pages[stepTarget.page].title;
     return (
       <button
         type="button"
         className="story-map-step"
-        aria-label={`Show ${label.toLowerCase()} in the map: ${title}`}
+        aria-label={`Show ${label.toLowerCase()} in the map: ${stepTarget.title}`}
         onPointerDown={onPointerDown}
-        onClick={() => onStep(stepTarget)}
+        onClick={() => onStep(stepPosition)}
       >
         {icon}
       </button>
     );
   }
 
+  const linkTarget = outline.adjacentPage(currentPageId, by);
   if (!linkTarget) {
     return (
       <span className="story-map-step is-disabled" aria-hidden="true">
