@@ -40,7 +40,7 @@ import {
 } from './sectionPages';
 import { SiteBackground, Splash } from './Splash';
 import { StoryMap } from './StoryMap';
-import { storyOutline, storyProgress, type StoryOutline } from './storyOutline';
+import { StoryOutline, type OutlinePage } from './storyOutline';
 import { PageProgressContext, type PageProgress } from './pageProgress';
 import { buildStoryLinks, StoryLinksProvider, type StoryLinks } from './storyLinks';
 
@@ -61,7 +61,7 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
   );
   const contents = useMemo(() => storyContents(story.blocks, links), [story.blocks, links]);
   const pages = useMemo(() => sectionPages(story.blocks, links, story.title), [story.blocks, links, story.title]);
-  const outline = useMemo(() => storyOutline(pages), [pages]);
+  const outline = useMemo(() => new StoryOutline(pages), [pages]);
   const pageOf = useMemo(() => pagesByAnchor([...pages, ...subpages], links), [pages, subpages, links]);
 
   // Sections left out (their part unreleased): links to them go to their part's page, with no place on it.
@@ -81,7 +81,6 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
   const view = viewOf(pageId, resolvedId ?? null, pages, subpages);
   const currentId = view.kind === 'section' || view.kind === 'subpage' ? view.page.id : OWN_PAGE_IDS[view.kind];
   const page = view.kind === 'section' ? view.page : null;
-  const index = page ? pages.indexOf(page) : -1;
 
   // The glossary's page lists where each term is used.
   const usages = useMemo(
@@ -153,7 +152,7 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
             hasGlossary={Object.keys(story.glossary).length > 0}
             subpages={subpages}
             homeHref="/"
-            progress={page ? storyProgress(outline, page.id) : undefined}
+            progress={page ? outline.progress(page.id) : undefined}
           />
 
           <InStoryContext.Provider value={true}>
@@ -177,12 +176,7 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
             ) : (
               <article>
                 {/* Where this page is in the story: its part, and what's before and after. */}
-                <StoryMap
-                  outline={outline}
-                  currentPageId={view.page.id}
-                  previous={pages[index - 1]}
-                  next={pages[index + 1]}
-                />
+                <StoryMap outline={outline} currentPageId={view.page.id} />
 
                 {view.page.id === START_PAGE && (
                   <div className="hero has-splash">
@@ -197,7 +191,11 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
                   </PageProgressContext.Provider>
                 </div>
 
-                <PageLinks previous={pages[index - 1]} next={pages[index + 1]} isStart={view.page.id === START_PAGE} />
+                <PageLinks
+                  previous={outline.adjacentPage(view.page.id, -1)}
+                  next={outline.adjacentPage(view.page.id, 1)}
+                  isStart={view.page.id === START_PAGE}
+                />
               </article>
             )}
           </InStoryContext.Provider>
@@ -294,7 +292,7 @@ function NotFound() {
  * the opening page, the way in: the next page alone, in the middle, gently
  * pulsing.
  */
-function PageLinks({ previous, next, isStart }: { previous?: SectionPage; next?: SectionPage; isStart: boolean }) {
+function PageLinks({ previous, next, isStart }: { previous?: OutlinePage; next?: OutlinePage; isStart: boolean }) {
   return (
     <nav className={`section-page-links${isStart ? ' is-start' : ''}`} aria-label="Sections">
       {previous ? (
@@ -392,11 +390,11 @@ function scrollToHash(): boolean {
 
 /** How far through its part's sections a page is, beside its title: none on a part's own page, or the opening page. */
 function progressOf(outline: StoryOutline, page: SectionPage): PageProgress | null {
-  const part = outline.parts.find((each) => each.pages.some((each) => each.id === page.id));
+  const sectionNumber = outline.sectionNumber(page.id);
   const first = page.blocks[0];
-  const index = part ? part.pages.findIndex((each) => each.id === page.id) : -1;
-  if (!part || index < 1 || !first?.type.startsWith('heading_')) {
+  if (!sectionNumber || !first?.type.startsWith('heading_')) {
     return null;
   }
-  return { blockId: first.id, label: `${index} of ${part.pages.length - 1}` };
+
+  return { blockId: first.id, label: `${sectionNumber.number} of ${sectionNumber.count}` };
 }
