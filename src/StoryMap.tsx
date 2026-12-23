@@ -10,7 +10,9 @@
  * line. Pointing at another dot shows that page, so you can see what's
  * before and after without leaving the page. By
  * touch, a tap does what pointing does; then the dropdown is the link to the
- * page (see `useTouch`).
+ * page (see `useTouch`). While a tap's dropdown is open, the previous and
+ * next buttons step it through the pages, rather than going to them, so you
+ * can browse the story by tapping (see `stepThroughMap`).
  *
  * The row scrolls sideways when it's wider than the window, as on phones,
  * by dragging (with a mouse too) or swiping. It rests with the part you're
@@ -67,6 +69,33 @@ export function storyProgress(parts: MapPart[], current: string): number {
 /** A page before or after this one, for the map's previous and next buttons. */
 export type PagerTarget = { href: string; title: string };
 
+/**
+ * The page a step back or on from `at` shows in the map: the pages in story order, each part's own
+ * page (0) before its sections, crossing into the part before or after. Null past either end.
+ */
+export function stepThroughMap(
+  parts: MapPart[],
+  at: { part: number; page: number },
+  by: 1 | -1,
+): { part: number; page: number } | null {
+  let { part } = at;
+  let page = at.page + by;
+  if (page < 0) {
+    part -= 1;
+    if (part < 0) {
+      return null;
+    }
+    page = parts[part].pages.length - 1;
+  } else if (page >= parts[part].pages.length) {
+    part += 1;
+    if (part >= parts.length) {
+      return null;
+    }
+    page = 0;
+  }
+  return { part, page };
+}
+
 export function StoryMap({
   parts,
   current,
@@ -96,6 +125,17 @@ export function StoryMap({
     close,
   } = useOpening(parts, currentPartIndex);
   const { noteInput, isTouch } = useTouch(listRef, close);
+
+  // Whether the dropdown was opened by a tap: then the previous and next buttons step it through
+  // the pages (see stepThroughMap). Anything else that shows a page in it, a mouse or the
+  // keyboard, makes them links again.
+  const [openedByTap, setOpenedByTap] = useState(false);
+  const show = (part: number, page: number, byTap = false) => {
+    setOpenedByTap(byTap);
+    showInDropdown(part, page);
+  };
+  const isTapBrowsing = openedByTap && pageInDropdown !== null;
+  const stepped = (by: 1 | -1) => (pageInDropdown ? stepThroughMap(parts, pageInDropdown, by) : null);
   const { scrollerRef, startDrag } = useScrolling(currentRef, current, close);
   const hasMoved = usePointerMoved();
 
@@ -195,14 +235,25 @@ export function StoryMap({
     if (isTouch()) {
       event.preventDefault();
       enter(partIndex, event.clientX, true);
-      showInDropdown(partIndex, pageIndex);
+      show(partIndex, pageIndex, true);
     }
   };
 
   return (
     <nav className="story-map" aria-label="Where you are in the story">
       {/* Previous and next, fixed either side of the row, for paging through quickly. */}
-      <PagerLink to={previous} label="Previous" icon={<ChevronIcon direction="left" />} />
+      {isTapBrowsing ? (
+        <PagerStep
+          to={stepped(-1)}
+          parts={parts}
+          label="Previous"
+          icon={<ChevronIcon direction="left" />}
+          onPointerDown={noteInput}
+          onStep={(to) => show(to.part, to.page, true)}
+        />
+      ) : (
+        <PagerLink to={previous} label="Previous" icon={<ChevronIcon direction="left" />} />
+      )}
 
       {/* Only the row takes the pointer, not the room left below it for dropdowns (see style.css). */}
       <div className="story-map-scroller" ref={scrollerRef} onPointerDown={startDrag}>
@@ -214,7 +265,9 @@ export function StoryMap({
           // A touch leaves when it lifts, before its tap lands: only a mouse closes the map by leaving.
           onPointerLeave={(event) => userIsMovingMouse(event) && close()}
           onBlur={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) {
+            // Focus going to a step button (by a tap, while browsing) keeps the map open.
+            const to = event.relatedTarget;
+            if (!event.currentTarget.contains(to) && !(to instanceof Element && to.closest('button.story-map-step'))) {
               close();
             }
           }}
@@ -250,7 +303,7 @@ export function StoryMap({
                 return;
               }
               enter(partIndex, event.clientX, false);
-              showInDropdown(partIndex, 0);
+              show(partIndex, 0);
             };
             return (
               <li
@@ -296,7 +349,7 @@ export function StoryMap({
                   onPointerEnter={pointAtTitle}
                   onPointerMove={pointAtTitle}
                   // A tap focuses it too, just before it lands: the tap opens it itself (see onClick).
-                  onFocus={() => !isTouch() && showInDropdown(partIndex, restingPage)}
+                  onFocus={() => !isTouch() && show(partIndex, restingPage)}
                   // Tapped, a part shows its dropdown, which has the links: at first on its resting page, then,
                   // tapped again, on its own page, which has no dot of its own.
                   onClick={(event) => tap(event, partIndex, pageInDropdown?.part === partIndex ? 0 : restingPage)}
@@ -311,7 +364,7 @@ export function StoryMap({
                     part={part}
                     pageIndex={dropdownPage}
                     current={current}
-                    onPoint={(pageIndex) => showInDropdown(partIndex, pageIndex)}
+                    onPoint={(pageIndex) => show(partIndex, pageIndex)}
                     userIsMovingMouse={userIsMovingMouse}
                     onTap={(event, pageIndex) => tap(event, partIndex, pageIndex)}
                   />
@@ -325,7 +378,18 @@ export function StoryMap({
         </ol>
       </div>
 
-      <PagerLink to={next} label="Next" icon={<ChevronIcon direction="right" />} />
+      {isTapBrowsing ? (
+        <PagerStep
+          to={stepped(1)}
+          parts={parts}
+          label="Next"
+          icon={<ChevronIcon direction="right" />}
+          onPointerDown={noteInput}
+          onStep={(to) => show(to.part, to.page, true)}
+        />
+      ) : (
+        <PagerLink to={next} label="Next" icon={<ChevronIcon direction="right" />} />
+      )}
     </nav>
   );
 }
@@ -610,7 +674,12 @@ function useTouch(listRef: RefObject<HTMLOListElement | null>, close: () => void
   closeRef.current = close;
   useEffect(() => {
     const closeIfOff = (event: PointerEvent) => {
-      if (event.pointerType === 'touch' && !listRef.current?.contains(event.target as Node)) {
+      // The previous and next buttons count as on the map: while a tap's dropdown is open, they
+      // step it, or at either end do nothing (closing the map there would turn a disabled button
+      // back into a link under the finger, and the tap would follow it).
+      const target = event.target as Element;
+      const isOnMap = listRef.current?.contains(target) || target.closest?.('.story-map-step');
+      if (event.pointerType === 'touch' && !isOnMap) {
         closeRef.current();
       }
     };
@@ -887,6 +956,47 @@ function PagerLink({ to, label, icon }: { to?: PagerTarget; label: string; icon:
     <a href={to.href} className="story-map-step" aria-label={`${label}: ${to.title}`} title={`${label}: ${to.title}`}>
       {icon}
     </a>
+  );
+}
+
+/**
+ * A previous or next button while a tap's dropdown is open: it shows the page before or after in
+ * the dropdown, rather than going there. Disabled past either end of the story.
+ */
+function PagerStep({
+  to,
+  parts,
+  label,
+  icon,
+  onPointerDown,
+  onStep,
+}: {
+  to: { part: number; page: number } | null;
+  parts: MapPart[];
+  label: string;
+  icon: ReactNode;
+  onPointerDown: (event: ReactPointerEvent) => void;
+  onStep: (to: { part: number; page: number }) => void;
+}) {
+  if (!to) {
+    // Tapping it does nothing: it doesn't even move focus off the map, which would close it.
+    return (
+      <span className="story-map-step is-disabled" aria-hidden="true" onMouseDown={(event) => event.preventDefault()}>
+        {icon}
+      </span>
+    );
+  }
+  const title = to.page === 0 ? parts[to.part].title : parts[to.part].pages[to.page].title;
+  return (
+    <button
+      type="button"
+      className="story-map-step"
+      aria-label={`Show ${label.toLowerCase()} in the map: ${title}`}
+      onPointerDown={onPointerDown}
+      onClick={() => onStep(to)}
+    >
+      {icon}
+    </button>
   );
 }
 

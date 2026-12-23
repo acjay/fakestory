@@ -1311,7 +1311,16 @@ button.header-menu-item.contents-top-parts {
   width: 22px;
   height: 22px;
 }
-a.story-map-step:hover {
+/* While a tap's dropdown is open, they're buttons that step it through the pages. */
+button.story-map-step {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+a.story-map-step:hover,
+button.story-map-step:hover {
   background: rgb(127 127 127 / 0.14);
 }
 .story-map-step.is-disabled {
