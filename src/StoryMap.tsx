@@ -6,8 +6,8 @@
  * It has two parts:
  *
  * - **The row of pills**, in the middle. Each pill is one part of the story.
- *   The part the reader is in is always expanded, showing its title. When a
- *   pill is expanded further, a dot appears for each section in the part, and
+ *   The part the reader is in is always open, showing its title. When a pill
+ *   is opened further, a dot appears for each section in the part, and
  *   a dropdown below it shows one page's title and first line.
  * - **Previous and next buttons**, on the left and right, which go to the
  *   page before or after the current one.
@@ -19,10 +19,10 @@
  * to see its sections without leaving the page. The map behaves differently
  * with a mouse and with touch:
  *
- * - **With a mouse,** browsing happens by hovering. Moving over a pill expands
+ * - **With a mouse,** browsing happens by hovering. Moving over a pill opens
  *   it, moving over its title or a dot shows that page in the dropdown, and
  *   clicking goes to the page.
- * - **With touch,** taps open things explicitly. Tapping a pill expands it and
+ * - **With touch,** taps open things explicitly. Tapping a pill opens it and
  *   opens its dropdown, tapping a dot shows that section, and tapping the
  *   dropdown goes to the page. While a dropdown is open, the previous and next
  *   buttons step it through the pages, instead of going to them. Tapping
@@ -31,7 +31,7 @@
  * The row scrolls sideways when it is wider than the window, as on phones.
  * The hooks below handle the details:
  *
- * - `useStoryMapMenuState`: which part is expanded, which page the dropdown
+ * - `useStoryMapMenuState`: which part is open, which page the dropdown
  *   shows, and keeping pills from sliding out from under the mouse.
  * - `useTouchMode`: whether the reader is using touch, and closing the map
  *   when they tap off it.
@@ -117,13 +117,13 @@ export function StoryMap({
     partUnderCursor,
     pageInDropdown,
     widthOf,
-    enter,
+    openPart,
     showInDropdown,
     closeDropdown,
-    focus,
-    close,
+    openPartFromKeyboard,
+    closeStoryMap,
   } = useStoryMapMenuState(parts, currentPartIndex);
-  const { detectTouchMode, isTouchMode } = useTouchMode(listRef, close);
+  const { detectTouchMode, isTouchMode } = useTouchMode(listRef, closeStoryMap);
 
   // Whether the dropdown was opened by a tap: then the previous and next buttons step it through
   // the pages (see stepThroughMap). Anything else that shows a page in it, a mouse or the
@@ -135,7 +135,7 @@ export function StoryMap({
   };
   const isTapBrowsing = openedByTap && pageInDropdown !== null;
   const stepped = (by: 1 | -1) => (pageInDropdown ? stepThroughMap(outline, pageInDropdown, by) : null);
-  const { scrollerRef, startDrag } = useRowScrolling(currentPartItemRef, currentPageId, close);
+  const { scrollerRef, handleRowPointerDown } = useRowScrolling(currentPartItemRef, currentPageId, closeStoryMap);
   const hasMoved = usePointerMoved();
 
   // The dropdown that was last closed by scrolling its part out of view. It opens again once the
@@ -147,12 +147,12 @@ export function StoryMap({
   }
 
   // Whether a pointer event comes from the reader moving a mouse (or pen). When the row scrolls,
-  // or parts expand, under a pointer that is not moving, the browser sends the same events for
+  // or parts open, under a pointer that is not moving, the browser sends the same events for
   // whatever is now under it, and those should not open anything.
   const userIsMovingMouse = (event: ReactPointerEvent) => event.pointerType !== 'touch' && hasMoved(event);
 
   // Keeps the dropdown inside the visible part of the row, sliding it left near the row's end (see
-  // placeDropdown). It is placed again whenever the row scrolls, and as parts expand and collapse,
+  // placeDropdown). It is placed again whenever the row scrolls, and as parts open and close,
   // since they grow and shrink over a moment, moving the row's end and the dropdown's tab.
   useLayoutEffect(() => {
     const scroller = scrollerRef.current;
@@ -186,7 +186,7 @@ export function StoryMap({
       const { tab, shown: nowShown } = shownNow();
       const leaving = tab && nowShown < tab.width / 2 && nowShown < shown;
       shown = nowShown;
-      // Only the dropdown closes. The part stays expanded, showing its title, so the reader can see
+      // Only the dropdown closes. The part stays open, showing its title, so the reader can see
       // where it went, and nothing moves under the pointer.
       if (leaving) {
         scrolledAway.current = pageInDropdown;
@@ -207,7 +207,7 @@ export function StoryMap({
   }, [pageInDropdown, partUnderCursor, scrollerRef]);
 
   // In touch mode, a part that a tap opens scrolls fully into view, clear of the fades at the
-  // row's ends, once it has grown to its expanded width. This does not happen with a mouse, as it
+  // row's ends, once it has grown to its open width. This does not happen with a mouse, as it
   // would move the row out from under the pointer.
   const tappedPart = pageInDropdown?.part;
   useEffect(() => {
@@ -234,10 +234,10 @@ export function StoryMap({
 
   // In touch mode, tapping a part's title or a dot does what pointing at it does with a mouse,
   // instead of following its link.
-  const tap = (event: MouseEvent, partIndex: number, pageIndex: number) => {
+  const handleTap = (event: MouseEvent, partIndex: number, pageIndex: number) => {
     if (isTouchMode()) {
       event.preventDefault();
-      enter(partIndex, event.clientX, true);
+      openPart(partIndex, event.clientX, true);
       show(partIndex, pageIndex, true);
     }
   };
@@ -259,19 +259,19 @@ export function StoryMap({
       )}
 
       {/* Only the row takes the pointer, not the room left below it for dropdowns (see style.css). */}
-      <div className="story-map-scroller" ref={scrollerRef} onPointerDown={startDrag}>
+      <div className="story-map-scroller" ref={scrollerRef} onPointerDown={handleRowPointerDown}>
         <ol
           ref={listRef}
           className="story-map-parts"
           onPointerDown={detectTouchMode}
           onKeyDown={detectTouchMode}
           // A touch leaves when it lifts, before its tap lands: only a mouse closes the map by leaving.
-          onPointerLeave={(event) => userIsMovingMouse(event) && close()}
+          onPointerLeave={(event) => userIsMovingMouse(event) && closeStoryMap()}
           onBlur={(event) => {
             // Focus going to a step button (by a tap, while browsing) keeps the map open.
             const to = event.relatedTarget;
             if (!event.currentTarget.contains(to) && !(to instanceof Element && to.closest('button.story-map-step'))) {
-              close();
+              closeStoryMap();
             }
           }}
         >
@@ -283,8 +283,8 @@ export function StoryMap({
               aria-label="The beginning"
               aria-current={isHome ? 'page' : undefined}
               draggable={false}
-              onPointerEnter={(event) => userIsMovingMouse(event) && close()}
-              onPointerMove={(event) => partUnderCursor !== null && userIsMovingMouse(event) && close()}
+              onPointerEnter={(event) => userIsMovingMouse(event) && closeStoryMap()}
+              onPointerMove={(event) => partUnderCursor !== null && userIsMovingMouse(event) && closeStoryMap()}
             >
               <HomeIcon />
             </a>
@@ -296,16 +296,16 @@ export function StoryMap({
 
             const isOpen = isCurrent || isUnderCursor;
 
-            // A dropdown shows only under a part that is expanded.
+            // A dropdown shows only under a part that is open.
             const dropdownPage = pageInDropdown?.part === partIndex && isOpen ? pageInDropdown.page : null;
             const restingPage = isCurrent ? currentPageIndexInPart : 0;
             const hasDots = part.pages.length > 1;
             // Pointing at the title shows the part's own page, which has no dot of its own.
-            const pointAtTitle = (event: ReactPointerEvent) => {
+            const handleTitlePointer = (event: ReactPointerEvent) => {
               if (dropdownPage === 0 || !userIsMovingMouse(event)) {
                 return;
               }
-              enter(partIndex, event.clientX, false);
+              openPart(partIndex, event.clientX, false);
               show(partIndex, 0);
             };
             return (
@@ -317,7 +317,7 @@ export function StoryMap({
                 className={`story-map-part${isCurrent ? ' is-current' : ''}${isUnderCursor ? ' is-under-cursor' : ''}${
                   dropdownPage !== null ? ' has-dropdown' : ''
                 }${dropdownPage !== null && hasDots ? ' has-dots' : ''}`}
-                // Other parts' widths are set here, so they can be held partly expanded (see
+                // Other parts' widths are set here, so they can be held partly open (see
                 // useStoryMapMenuState). The current part is as wide as its title, or as its dots once
                 // its tab opens to show them.
                 style={
@@ -325,20 +325,20 @@ export function StoryMap({
                     ? { minWidth: dropdownPage !== null ? dotsWidth(part.pages.length) : undefined }
                     : { width: widthOf(partIndex) }
                 }
-                // A touch expands a part only when it taps, since it may be about to swipe the row.
-                onPointerEnter={(event) => userIsMovingMouse(event) && enter(partIndex, event.clientX, false)}
-                // If the row scrolled a part under the pointer, moving the mouse on it expands it.
+                // A touch opens a part only when it taps, since it may be about to swipe the row.
+                onPointerEnter={(event) => userIsMovingMouse(event) && openPart(partIndex, event.clientX, false)}
+                // If the row scrolled a part under the pointer, moving the mouse on it opens it.
                 onPointerMove={(event) =>
-                  partUnderCursor !== partIndex && userIsMovingMouse(event) && enter(partIndex, event.clientX, false)
+                  partUnderCursor !== partIndex && userIsMovingMouse(event) && openPart(partIndex, event.clientX, false)
                 }
-                // From the keyboard, a part expands when it is focused. A tap expands it itself, in
+                // From the keyboard, a part opens when it is focused. A tap opens it itself, in
                 // its click handler.
-                onFocus={() => !isTouchMode() && focus(partIndex)}
+                onFocus={() => !isTouchMode() && openPartFromKeyboard(partIndex)}
               >
                 {/* The gap before each part belongs to it, so the pointer is always over a part. */}
                 <span className="story-map-gap" aria-hidden="true" />
 
-                {/* The part's title, a link to its own page, shown when the part is expanded. Pointing
+                {/* The part's title, a link to its own page, shown when the part is open. Pointing
                   at it opens the dropdown on the part's own page. The first tap opens the dropdown on
                   the page being read (in the current part) and a second tap on the part's own page. */}
                 <a
@@ -349,15 +349,15 @@ export function StoryMap({
                   aria-label={isCurrent && currentPageIndexInPart > 0 ? currentPartLabel : part.title}
                   aria-current={isCurrent && currentPageIndexInPart === 0 ? 'page' : undefined}
                   draggable={false}
-                  // These also expand the part, in case the pointer reached the title before the part's
+                  // These also open the part, in case the pointer reached the title before the part's
                   // own handler ran.
-                  onPointerEnter={pointAtTitle}
-                  onPointerMove={pointAtTitle}
+                  onPointerEnter={handleTitlePointer}
+                  onPointerMove={handleTitlePointer}
                   // A tap also focuses the title, just before its click. The click handler opens it.
                   onFocus={() => !isTouchMode() && show(partIndex, restingPage)}
                   // A tap opens the part's dropdown, which holds the link. The first tap shows its
                   // resting page, and a second tap shows the part's own page, which has no dot.
-                  onClick={(event) => tap(event, partIndex, pageInDropdown?.part === partIndex ? 0 : restingPage)}
+                  onClick={(event) => handleTap(event, partIndex, pageInDropdown?.part === partIndex ? 0 : restingPage)}
                 >
                   <span className="story-map-title">{part.title}</span>
                 </a>
@@ -371,7 +371,7 @@ export function StoryMap({
                     currentPageId={currentPageId}
                     onPoint={(pageIndex) => show(partIndex, pageIndex)}
                     userIsMovingMouse={userIsMovingMouse}
-                    onTap={(event, pageIndex) => tap(event, partIndex, pageIndex)}
+                    onTap={(event, pageIndex) => handleTap(event, partIndex, pageIndex)}
                   />
                 )}
                 {dropdownPage !== null && (
@@ -409,7 +409,7 @@ function HomeIcon(): ReactElement {
 }
 
 /**
- * The row of dots in an expanded part's tab, under its title: one for each of the part's sections
+ * The row of dots in an open part's tab, under its title: one for each of the part's sections
  * (not its own page, which its title links to). The dot for the page being read is filled.
  * Pointing at a dot, or tapping it, shows its page in the dropdown.
  */
@@ -455,7 +455,7 @@ function SectionDots({
 }
 
 /**
- * The dropdown under an expanded part: a link to one page, showing its title and first line, with
+ * The dropdown under an open part: a link to one page, showing its title and first line, with
  * a chevron to show that it goes there. For a part's own page, the part's title is already shown
  * above, so the dropdown shows only the first line.
  */
@@ -472,7 +472,7 @@ function PageDropdown({ page, isOwnPage }: { page: OutlinePage; isOwnPage: boole
   );
 }
 
-/** The width of a collapsed part, in pixels, as in style.css. */
+/** The width of a closed part, in pixels, as in style.css. */
 const CLOSED_WIDTH = 28;
 
 /** The space between parts, in pixels, as in style.css. */
@@ -484,16 +484,16 @@ function dotsWidth(pageCount: number): number {
 }
 
 /**
- * The width of an expanded part: the wider of its title (measured, since the title is laid out
- * invisibly, with its padding, even while the part is collapsed) and its row of dots, and never
- * narrower than a collapsed part.
+ * The width of an open part: the wider of its title (measured, since the title is laid out
+ * invisibly, with its padding, even while the part is closed) and its row of dots, and never
+ * narrower than a closed part.
  */
 function openWidth(part: HTMLElement | undefined, pageCount: number): number {
   const title = part?.querySelector<HTMLElement>('.story-map-title')?.offsetWidth ?? 0;
   return Math.max(CLOSED_WIDTH, title, dotsWidth(pageCount));
 }
 
-/** How far inside an expanding part's right edge the pointer is kept, in pixels: about half a dot. */
+/** How far inside an opening part's right edge the pointer is kept, in pixels: about half a dot. */
 const POINTER_MARGIN = 12;
 
 /** The page shown in a dropdown. */
@@ -504,58 +504,60 @@ type PageInDropdown = {
   page: number;
 };
 
-/** What `useStoryMapMenuState` gives the story map: the state as last drawn, and ways to change it. */
+/** What `useStoryMapMenuState` gives the story map: the menu's state as last drawn, and ways to change it. */
 type StoryMapMenuState = {
-  /** For the list of parts, in which the parts' widths are measured. */
+  /** Ref for the list of parts. */
   listRef: RefObject<HTMLOListElement | null>;
-  /** For the current part's list item (or the home link's, on the opening page). */
+  /** Ref for the current page's part, or for the home link on the opening page. */
   currentPartItemRef: RefObject<HTMLLIElement | null>;
   /**
-   * The index of the part that is expanded to show its title, besides the current part (which
-   * always shows its title), or null. Usually this is the part under the mouse, but a tap or
-   * keyboard focus sets it too. It stays set when the part's dropdown is scrolled out of view, so
-   * the part still shows its title.
+   * The index of the part under the cursor, opened to show its title, or null. A tap or keyboard
+   * focus also sets it.
    */
   partUnderCursor: number | null;
-  /** The page shown in the dropdown, or null when no dropdown is open. Its part is `partUnderCursor`. */
+  /** The page showing in the dropdown, or null when no dropdown shows. Its part is `partUnderCursor`. */
   pageInDropdown: PageInDropdown | null;
-  /** How wide to draw a part: expanded, held partly expanded as the mouse moves on, or collapsed. */
+  /**
+   * The width to draw a part at, which depends on the current state: open, held partly open as the
+   * mouse moves along the row, or closed.
+   */
   widthOf: (index: number) => number;
   /**
-   * Expands a part the pointer has moved onto, keeping it under the pointer (see
-   * `useStoryMapMenuState`). A tap holds no other parts open. The dropdown stays open only if it
-   * was this part's.
+   * Opens a part that the pointer has moved onto, or that was tapped. When the mouse moved onto it,
+   * the widths of the parts held open before it are adjusted to keep it under the mouse (see
+   * `useStoryMapMenuState`). The dropdown stays open only if it was already showing a page of this
+   * part.
    */
-  enter: (index: number, pointerX: number, isTap: boolean) => void;
-  /** Shows a page in a part's dropdown, expanding that part and collapsing any other. */
+  openPart: (index: number, pointerX: number, isTap: boolean) => void;
+  /** Shows a page in a part's dropdown, opening that part and closing any other. */
   showInDropdown: (part: number, page: number) => void;
-  /** Closes the dropdown, leaving its part expanded. */
+  /** Closes the dropdown, leaving its part open. */
   closeDropdown: () => void;
-  /** Expands a part focused from the keyboard. */
-  focus: (index: number) => void;
-  /** Closes everything: no part expanded but the current one, and no dropdown. */
-  close: () => void;
+  /** Opens a part that was focused from the keyboard. */
+  openPartFromKeyboard: (index: number) => void;
+  /** Closes the story map: no part is open except the current page's part, and no dropdown shows. */
+  closeStoryMap: () => void;
 };
 
 /**
  * A hook that manages the state of browsing the story map: which part is
- * expanded, how wide the other parts are drawn, and which page the dropdown
+ * open, how wide the other parts are drawn, and which page the dropdown
  * shows.
  *
  * ## Keeping parts under the mouse
  *
- * Expanding a part widens it, and collapsing one narrows it, which shifts every
- * part after it. So when the mouse moves right along the row, collapsing the
+ * Opening a part widens it, and closing one narrows it, which shifts every
+ * part after it. So when the mouse moves right along the row, closing the
  * part it left would pull the part it moved onto out from under it. To avoid
  * that:
  *
- * - A part the mouse leaves keeps its expanded width for a while, with its title
+ * - A part the mouse leaves keeps its open width for a while, with its title
  *   faded out ("held" open).
- * - Held parts before the newly expanded one narrow only as far as keeps the
+ * - Held parts before the newly opened one narrow only as far as keeps the
  *   pointer inside it, earliest first. The pointer may end up at its far end,
  *   but still on it.
- * - Parts after it collapse, which moves nothing under the pointer.
- * - Everything collapses when the mouse leaves the map.
+ * - Parts after it close, which moves nothing under the pointer.
+ * - Everything closes when the mouse leaves the map.
  *
  * ## The dropdown
  *
@@ -600,14 +602,14 @@ function useStoryMapMenuState(parts: OutlinePart[], currentPartIndex: number): S
     return index === cursorPartIndex ? openWidthOf(index) : (heldWidths.get(index) ?? CLOSED_WIDTH);
   };
 
-  const enter = (index: number, pointerX: number, isTap: boolean) => {
+  const openPart = (index: number, pointerX: number, isTap: boolean) => {
     const { partUnderCursor, held, pageInDropdown } = latest.current;
     const list = listRef.current;
     if (index === partUnderCursor || !list) {
       return;
     }
 
-    // The part the mouse moved off keeps its expanded width, and parts from this one on collapse.
+    // The part the mouse moved off keeps its open width, and parts from this one on close.
     // A tap is not moving along the row, so it holds nothing open.
     const widths = new Map(isTap ? [] : held);
     if (partUnderCursor !== null && partUnderCursor !== currentPartIndex) {
@@ -617,7 +619,7 @@ function useStoryMapMenuState(parts: OutlinePart[], currentPartIndex: number): S
       widths.delete(each);
     }
 
-    // Where this part's right edge will be once it is expanded, before anything narrows.
+    // Where this part's right edge will be once it is open, before anything narrows.
     let right = list.getBoundingClientRect().left;
     for (let each = 0; each < index; each++) {
       right += widthAt(each, index, widths) + PART_GAP;
@@ -647,9 +649,9 @@ function useStoryMapMenuState(parts: OutlinePart[], currentPartIndex: number): S
     });
   };
 
-  // Only one part is ever expanded besides the current one: the one whose page is in the dropdown.
-  // Showing a page in another part (from a tap, or focus, without moving onto it first) collapses
-  // whichever was expanded.
+  // Only one part is ever open besides the current one: the one whose page is in the dropdown.
+  // Showing a page in another part (from a tap, or focus, without moving onto it first) closes
+  // whichever was open.
   const closeDropdown = () => {
     if (latest.current.pageInDropdown) {
       update({ pageInDropdown: null });
@@ -664,14 +666,14 @@ function useStoryMapMenuState(parts: OutlinePart[], currentPartIndex: number): S
     update({ partUnderCursor: part, held: widths, pageInDropdown: { part, page } });
   };
 
-  // From the keyboard, a part simply expands.
-  const focus = (index: number) => {
+  // From the keyboard, a part simply opens.
+  const openPartFromKeyboard = (index: number) => {
     if (latest.current.partUnderCursor !== index) {
       update({ partUnderCursor: index });
     }
   };
 
-  const close = () => update(closed);
+  const closeStoryMap = () => update(closed);
 
   return {
     listRef,
@@ -679,11 +681,11 @@ function useStoryMapMenuState(parts: OutlinePart[], currentPartIndex: number): S
     partUnderCursor: drawn.partUnderCursor,
     pageInDropdown: drawn.pageInDropdown,
     widthOf: (index: number) => widthAt(index, drawn.partUnderCursor, drawn.held),
-    enter,
+    openPart,
     showInDropdown,
     closeDropdown,
-    focus,
-    close,
+    openPartFromKeyboard,
+    closeStoryMap,
   };
 }
 
@@ -708,7 +710,7 @@ type TouchMode = {
  *
  * Takes a ref to the map's list of parts, and a function that closes the map.
  */
-function useTouchMode(listRef: RefObject<HTMLOListElement | null>, close: () => void): TouchMode {
+function useTouchMode(listRef: RefObject<HTMLOListElement | null>, closeStoryMap: () => void): TouchMode {
   const isTouchModeRef = useRef(false);
 
   const detectTouchMode = (event: { type: string; pointerType?: string }) => {
@@ -716,8 +718,8 @@ function useTouchMode(listRef: RefObject<HTMLOListElement | null>, close: () => 
   };
 
   // Kept current, so the listener below does not need adding again each time the map redraws.
-  const closeRef = useRef(close);
-  closeRef.current = close;
+  const closeStoryMapRef = useRef(closeStoryMap);
+  closeStoryMapRef.current = closeStoryMap;
   useEffect(() => {
     const closeIfOff = (event: PointerEvent) => {
       // The previous and next buttons count as part of the map: while a tap's dropdown is open,
@@ -726,7 +728,7 @@ function useTouchMode(listRef: RefObject<HTMLOListElement | null>, close: () => 
       const target = event.target as Element;
       const isOnMap = listRef.current?.contains(target) || target.closest?.('.story-map-step');
       if (event.pointerType === 'touch' && !isOnMap) {
-        closeRef.current();
+        closeStoryMapRef.current();
       }
     };
     document.addEventListener('pointerdown', closeIfOff);
@@ -807,7 +809,7 @@ const SCROLL_HOME = 60;
 /** How far the current part rests from the row's ends, in pixels: clear of where they fade (see style.css). */
 const FADE_ROOM = 24;
 
-/** How long a part takes to grow to its expanded width, in milliseconds: as in style.css, plus a little. */
+/** How long a part takes to grow to its open width, in milliseconds: as in style.css, plus a little. */
 const OPENING_MS = 220;
 
 /** How far a pressed mouse moves, in pixels, before it is dragging the row rather than clicking. */
@@ -847,7 +849,7 @@ type RowScrolling = {
   /** For the element that scrolls sideways, around the list of parts. */
   scrollerRef: RefObject<HTMLDivElement | null>;
   /** A pointer-down handler for that element, which starts dragging the row with a mouse. */
-  startDrag: (event: ReactPointerEvent<HTMLDivElement>) => void;
+  handleRowPointerDown: (event: ReactPointerEvent<HTMLDivElement>) => void;
 };
 
 /**
@@ -869,11 +871,11 @@ type RowScrolling = {
 function useRowScrolling(
   currentPartItemRef: RefObject<HTMLLIElement | null>,
   currentPageId: string,
-  close: () => void,
+  closeStoryMap: () => void,
 ): RowScrolling {
   const scrollerRef = useRef<HTMLDivElement>(null);
 
-  // Where the row rests (its scroll position), when every part but the current one is collapsed.
+  // Where the row rests (its scroll position), when every part but the current one is closed.
   const home = useRef(0);
   useLayoutEffect(() => {
     const scroller = scrollerRef.current;
@@ -912,11 +914,11 @@ function useRowScrolling(
   }, [currentPartItemRef, currentPageId]);
 
   // Kept current, so the listeners below do not need adding again each time the map redraws.
-  const closeRef = useRef(close);
-  closeRef.current = close;
+  const closeStoryMapRef = useRef(closeStoryMap);
+  closeStoryMapRef.current = closeStoryMap;
 
   // Marks which ends of the row have more of it past the window's edge, so those edges fade (see
-  // style.css). Marked again as the row scrolls, and as parts expand and collapse.
+  // style.css). Marked again as the row scrolls, and as parts open and close.
   useEffect(() => {
     const scroller = scrollerRef.current;
     if (!scroller) {
@@ -953,7 +955,7 @@ function useRowScrolling(
     const pageMoved = () => {
       const away = Math.abs(scroller.scrollLeft - home.current) > 1;
       if (away && Math.abs(window.scrollY - pageAt) > SCROLL_HOME) {
-        closeRef.current();
+        closeStoryMapRef.current();
         scroller.scrollTo({ left: home.current, behavior: 'smooth' });
       }
     };
@@ -966,9 +968,9 @@ function useRowScrolling(
     };
   }, []);
 
-  // A mouse pressed on the row and moved drags it. It captures the pointer, so no part expands
+  // A mouse pressed on the row and moved drags it. It captures the pointer, so no part opens
   // under it during the drag.
-  const startDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+  const handleRowPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     const scroller = scrollerRef.current;
     if (
       event.pointerType !== 'mouse' ||
@@ -988,7 +990,7 @@ function useRowScrolling(
       if (!dragging && Math.abs(distance) > DRAG_START) {
         dragging = true;
         scroller.setPointerCapture(moved.pointerId);
-        closeRef.current();
+        closeStoryMapRef.current();
       }
       if (dragging) {
         scroller.scrollLeft = startLeft - distance;
@@ -1013,7 +1015,7 @@ function useRowScrolling(
     window.addEventListener('pointercancel', end);
   };
 
-  return { scrollerRef, startDrag };
+  return { scrollerRef, handleRowPointerDown };
 }
 
 /**
