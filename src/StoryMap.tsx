@@ -128,13 +128,7 @@ export function StoryMap({
   // the pages (see stepThroughMap). Anything else that shows a page in it, a mouse or the
   // keyboard, makes them links again.
   const [openedByTap, setOpenedByTap] = useState(false);
-  const show = (part: number, page: number, byTap = false) => {
-    setOpenedByTap(byTap);
-    showInDropdown(part, page);
-  };
 
-  // The page the previous and next buttons step from, or null when they are links (see PagerButton).
-  const pageToStepFrom = openedByTap ? pageInDropdown : null;
   const { scrollerRef, handleRowPointerDown } = useRowScrolling(currentPartItemRef, currentPageId, closeStoryMap);
   const hasMoved = usePointerMoved();
 
@@ -145,11 +139,6 @@ export function StoryMap({
   if (pageInDropdown || partUnderCursor !== scrolledAway.current?.part) {
     scrolledAway.current = null;
   }
-
-  // Whether a pointer event comes from the reader moving a mouse (or pen). When the row scrolls,
-  // or parts open, under a pointer that is not moving, the browser sends the same events for
-  // whatever is now under it, and those should not open anything.
-  const userIsMovingMouse = (event: ReactPointerEvent) => event.pointerType !== 'touch' && hasMoved(event);
 
   // Keeps the dropdown inside the visible part of the row, sliding it left near the row's end (see
   // placeDropdown). It is placed again whenever the row scrolls, and as parts open and close,
@@ -231,6 +220,20 @@ export function StoryMap({
     }, OPENING_MS);
     return () => clearTimeout(timer);
   }, [tappedPart, scrollerRef, isTouchMode]);
+
+  // Whether a pointer event comes from the reader moving a mouse (or pen). When the row scrolls,
+  // or parts open, under a pointer that is not moving, the browser sends the same events for
+  // whatever is now under it, and those should not open anything.
+  const userIsMovingMouse = (event: ReactPointerEvent) => event.pointerType !== 'touch' && hasMoved(event);
+
+  // Shows a page in the dropdown, and records whether a tap did it (see openedByTap).
+  const show = (part: number, page: number, byTap = false) => {
+    setOpenedByTap(byTap);
+    showInDropdown(part, page);
+  };
+
+  // The page the previous and next buttons step from, or null when they are links (see PagerButton).
+  const pageToStepFrom = openedByTap ? pageInDropdown : null;
 
   // In touch mode, tapping a part's title or a dot does what pointing at it does with a mouse,
   // instead of following its link.
