@@ -69,9 +69,10 @@ Automated checks ran in Chromium (Playwright) against `npx vite preview` of a fu
 
 ## Search engines
 
-| Check                                                               | Result                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The site is verified with search engines, and they have the sitemap | ⬜ For Alan: verify `fakestory.music` in [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters) (Cloudflare can add the DNS record Google asks for), then submit `https://fakestory.music/sitemap.xml` in each. They then report which pages are indexed, any crawl errors, and the searches that bring readers. `robots.txt` already names the sitemap. |
+| Check                                    | Result                                                                                                                                                                                                                          |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The site is verified with search engines | ✅ Alan verified `fakestory.music` as a whole-domain property in [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters) on 2026-12-24.                   |
+| Search engines have the sitemap          | ⬜ Submit `https://fakestory.music/sitemap.xml` in each, under Sitemaps, if it is not there yet. `robots.txt` already names it, so both should find it on their own in time; submitting it speeds that up and shows its status. |
 
 ## Recovery
 
