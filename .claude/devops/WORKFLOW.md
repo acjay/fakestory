@@ -22,6 +22,7 @@ Keep the header when editing such a document. Don't add it to documents a person
 - **Say what was verified, and how,** under a `## Verification` heading: the commands run, what was compared, and what each check found. Say plainly what wasn't verified, e.g. a browser that couldn't be tested here.
 - **Keep the description current.** When a later commit changes what the pull request does, update the description to match. Replace screenshots that no longer match what the pull request does, or say plainly which ones show an earlier state.
 - **Before a follow-up, check what actually merged.** A pull request can merge before its last commits are pushed. Compare `git log origin/<default>..origin/<branch>`. If commits were left behind, cherry-pick them onto a new branch from the default branch and open a follow-up pull request that says so.
+- **Leave shared workflow syncs to the user.** Pull requests from the `devops-sync` branch bring in changes to this workflow. Never merge one, or commit to its branch, unless the user asks: their review is what keeps a change to devops from reaching the project unseen.
 
 ## Review comments
 
@@ -75,7 +76,7 @@ Run the project's formatter, type checker and tests before every commit.
 ### Formatting
 
 - **Format with Prettier** (`npm run format`, which runs `prettier --write .`), and check it with `npm run format:check` before every commit.
-- **The shared settings** are single quotes and lines up to 120 characters wide (`.prettierrc.json`).
+- **The shared settings** are single quotes, no semicolons at the ends of statements, and lines up to 120 characters wide (`.prettierrc.json`).
 - **Leave generated files and lockfiles out** with `.prettierignore`, e.g. `dist/` and `package-lock.json`.
 - **A project in a language Prettier doesn't cover** uses that language's standard formatter, named in its Project settings.
 

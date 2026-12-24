@@ -77,7 +77,8 @@ These apply to every project, new or existing, that's missing them (see Code sty
    - Add the scripts to `package.json`: `"format": "prettier --write ."` and `"format:check": "prettier --check ."`.
    - Run `npm run format` once, in a commit of its own, so later diffs show only real changes.
 2. **The regex helpers**, for a TypeScript project:
-   - Copy `src/regex.ts`, and `tests/regex-examples.test.ts`.
+   - Copy `src/regex.ts`, and `tests/regex-examples.test-template.ts` as `tests/regex-examples.test.ts`.
+     - The template's name keeps it out of test runs: every project gets a copy of these templates in `.claude/skills/`, where Vitest would otherwise find it and fail.
    - The test uses Vitest, and looks for patterns in `src/` and `scripts/`; adjust those folders to the project's.
    - Run the tests. The test checks it finds at least one pattern with examples, so it fails until the project has one.
    - **If the project has no patterns yet,** add the files with the first one. Note in the pull request that the helpers come with it.
@@ -93,6 +94,16 @@ Fill in `CLAUDE.md`'s **Project settings**:
 - **Default branch**, and the **build, serve, format, type-check and test** commands.
   - With the Cloudflare Vite plugin, a build writes the app to `<dir>/client/` and the Worker beside it. `npx vite build --outDir <dir>` and `npx vite preview --outDir <dir> --port <port>` build and serve one, Worker included.
 - **With server code,** how to test it without the services it calls, or the secrets (see Verifying changes in the shared workflow): where its outbound URLs are, so a session can point them at a local mock.
+
+Then add the automatic sync, which opens a pull request when the shared files change:
+
+1. **Copy `templates/sync-devops.yml`** to `.github/workflows/sync-devops.yml`.
+2. **Check for required checks.** GitHub doesn't start a project's Actions checks by itself for a pull request opened this way. If merging requires a check or status that comes from Actions, add a step that sets the status on the `devops-sync` branch, marked as the project's own, or tell the user they'll need to approve its runs.
+3. **Leave `MODE: pull-request`** unless the user asks for direct commits to this project. Advise against those if the project handles user data.
+4. **Ask the user to allow its pull requests:** on GitHub, **Settings** → **Actions** → **General** → **Workflow permissions**, turn on **Allow GitHub Actions to create and approve pull requests**, and save.
+5. **Ask the user to have devops start it:** add the project to the `SYNC_TOKEN` token and the `SYNC_PROJECTS` variable, as devops's README describes. Without this, the sync only runs by hand, from the project's **Actions** tab.
+
+It can run once it's on the default branch.
 
 ### 5. Hosting
 
@@ -160,6 +171,7 @@ Give the user these steps with the values filled in. They're also in the project
 The project is set up when:
 
 - [ ] `CLAUDE.md` imports the shared workflow, and its Project settings are filled in.
+- [ ] `.github/workflows/sync-devops.yml` is in place, and the user knows to allow Actions to create pull requests, and to add the project to devops's `SYNC_TOKEN` and `SYNC_PROJECTS`.
 - [ ] `wrangler.jsonc`, `docs/hosting.md` and `.node-version` are in place, and the dry run passes.
 - [ ] With server code: it runs under `npm run dev`, its types are generated, `.dev.vars.example` lists the secrets, and the user knows to set them in Cloudflare.
 - [ ] Prettier is set up with the shared settings, and the code is formatted. In TypeScript, the regex helpers are in place, or will come with the first pattern.
