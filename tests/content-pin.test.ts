@@ -1,4 +1,4 @@
-import { mkdtempSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -7,6 +7,23 @@ import { describe, expect, it } from 'vitest'
 import { fetchedCommit, mustFetch, readPin, tarballUrl } from '../scripts/contentPin.ts'
 
 const COMMIT = '64a40dfd26a560b3a5727fff1409333a5579156d'
+
+/** A fetched content folder's record of its commit, beside the files named in `files`. */
+function contentFolderWith(files: string[]): string {
+  const folder = mkdtempSync(join(tmpdir(), 'content-'))
+  for (const name of files) {
+    if (name === 'images') {
+      mkdirSync(join(folder, name))
+    } else {
+      writeFileSync(join(folder, name), '')
+    }
+  }
+
+  const commitFile = join(folder, '.commit')
+  writeFileSync(commitFile, `${COMMIT}\n`)
+
+  return commitFile
+}
 
 /** A file with this text, in a folder of its own. */
 function fileWith(text: string): string {
@@ -37,7 +54,12 @@ describe('the content pin', () => {
   })
 
   it('remembers what content/ was fetched from', () => {
-    expect(fetchedCommit(fileWith(`${COMMIT}\n`))).toBe(COMMIT)
+    expect(fetchedCommit(contentFolderWith(['story.json', 'story.md', 'images']))).toBe(COMMIT)
+  })
+
+  it('forgets it when one of the content’s files is missing, so the next fetch downloads them again', () => {
+    expect(fetchedCommit(contentFolderWith(['story.md', 'images']))).toBeNull()
+    expect(fetchedCommit(contentFolderWith(['story.json', 'story.md']))).toBeNull()
   })
 })
 

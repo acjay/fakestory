@@ -8,7 +8,7 @@
  */
 
 import { existsSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 
 export const ROOT = join(import.meta.dirname, '..')
 export const LOCK_FILE = join(ROOT, 'content.lock.json')
@@ -45,9 +45,23 @@ export function readPin(file = LOCK_FILE): ContentPin | null {
   return { repository: pin.repository, commit: pin.commit }
 }
 
-/** The commit `content/` holds, as recorded when it was fetched, or null. */
+/**
+ * The commit `content/` holds, as recorded when it was fetched, or null.
+ *
+ * It is null as well when any of the content's files (`CONTENT_FILES`) is
+ * missing beside the record, for example after `story.json` was moved or
+ * deleted, so that the next fetch downloads the content again instead of
+ * leaving the build to fall back on the invented fixture.
+ */
 export function fetchedCommit(file = COMMIT_FILE): string | null {
-  return existsSync(file) ? readFileSync(file, 'utf8').trim() : null
+  if (!existsSync(file)) {
+    return null
+  }
+
+  const folder = dirname(file)
+  const isComplete = CONTENT_FILES.every((name) => existsSync(join(folder, name)))
+
+  return isComplete ? readFileSync(file, 'utf8').trim() : null
 }
 
 /**
