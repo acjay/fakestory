@@ -32,7 +32,7 @@ Open the local URL printed by Vite. The story isn't in this repository: builds a
 
 ## Hosting and preview builds
 
-The site runs on Cloudflare as a static Worker. `main` deploys to production, and every pull request gets its own preview build. Setup and day-to-day use are in [docs/hosting.md](docs/hosting.md).
+The site runs on Cloudflare as a static Worker. `main` deploys to production, and every pull request gets its own preview build. Setup and day-to-day use are in [docs/hosting.md](docs/hosting.md). Running it, from secrets and alerts to troubleshooting and costs, is in [docs/operations.md](docs/operations.md).
 
 ## Import from Notion
 

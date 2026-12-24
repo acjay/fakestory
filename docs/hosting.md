@@ -59,7 +59,7 @@ Cloudflare can only attach a domain to a Worker once the domain's DNS is on Clou
 4. **Deploy.** Merge to `main` (or re-run the latest production build). The deploy attaches `fakestory.music` to the Worker, and Cloudflare creates its DNS record and certificate. Until the domain is active in the account, production deploys fail; the site that's live stays as it was.
 5. **Optional: `www`.** To send `www.fakestory.music` to the same site, add a **Redirect Rule** for that zone: the dashboard's "Redirect from WWW to root" template, with a proxied DNS record for `www`.
 
-## Day to day## Day to day
+## Day to day
 
 - Open a pull request: Cloudflare builds it and comments with the preview URL.
 - Merge to `main`: production updates.
@@ -77,7 +77,7 @@ Everything here fits the free plans (as of November 2026; check Cloudflare's cur
 - **Builds:** 500 a month across the account, one at a time. Every push to a pull request branch is one build.
 - **Access** (optional sign-in for previews): free for up to 50 users.
 
-The custom domain costs only its registration: Cloudflare's DNS, certificate and Custom Domains are free.
+The custom domain costs only its registration: Cloudflare's DNS, certificate and Custom Domains are free. The domains' costs and renewal dates are in [operations.md](operations.md#costs-and-renewals).
 
 ## The story's content
 
