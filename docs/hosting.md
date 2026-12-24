@@ -59,7 +59,7 @@ Cloudflare can only attach a domain to a Worker once the domain's DNS is on Clou
 4. **Deploy.** Merge to `main` (or re-run the latest production build). The deploy attaches `fakestory.music` to the Worker, and Cloudflare creates its DNS record and certificate. Until the domain is active in the account, production deploys fail; the site that's live stays as it was.
 5. **Optional: `www`.** To send `www.fakestory.music` to the same site, add a **Redirect Rule** for that zone: the dashboard's "Redirect from WWW to root" template, with a proxied DNS record for `www`.
 
-## Day to day## Day to day
+## Day to day
 
 - Open a pull request: Cloudflare builds it and comments with the preview URL.
 - Merge to `main`: production updates.
