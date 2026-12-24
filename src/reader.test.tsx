@@ -158,7 +158,7 @@ describe('tables, callouts and synced blocks', () => {
     const paragraph: Block = { id: 'p', type: 'paragraph', paragraph: { rich_text: [text('Shared')] } }
 
     expect(render([{ id: 's', type: 'synced_block', synced_block: {}, children: [paragraph] }])).toContain(
-      '<div class="reading"><p>Shared</p></div>',
+      '<div class="reading" id="page-text" tabindex="-1"><p>Shared</p></div>',
     )
     expect(render([{ id: 's', type: 'synced_block', synced_block: {} }])).toContain('Synced block with no content')
   })
