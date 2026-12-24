@@ -9,6 +9,9 @@ import './standalone.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <DemoIndex origin={location.origin} view={viewFromParams(new URLSearchParams(location.search))} />
+    {/* The index is the page's main content, in a <main> landmark for screen readers. */}
+    <main>
+      <DemoIndex origin={location.origin} view={viewFromParams(new URLSearchParams(location.search))} />
+    </main>
   </StrictMode>,
 )
