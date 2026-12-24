@@ -22,7 +22,7 @@
 
 .interval-names-picker legend {
   padding: 0 6px;
-  color: var(--picker-color);
+  color: color-mix(in oklab, var(--picker-color) var(--demo-note-text-share), var(--demo-text));
   font-weight: 600;
 }
 

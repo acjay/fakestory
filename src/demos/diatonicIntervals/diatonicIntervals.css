@@ -169,12 +169,12 @@
 
 .interval-dial-axis-name.is-note2 {
   grid-area: top-name;
-  color: var(--note2-color);
+  color: color-mix(in oklab, var(--note2-color) var(--demo-note-text-share), var(--demo-text));
 }
 
 .interval-dial-axis-name.is-note1 {
   grid-area: left-name;
-  color: var(--note1-color);
+  color: color-mix(in oklab, var(--note1-color) var(--demo-note-text-share), var(--demo-text));
   writing-mode: vertical-rl;
   transform: rotate(180deg);
 }

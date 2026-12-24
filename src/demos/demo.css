@@ -18,6 +18,9 @@
   --demo-line-muted: #a3ada6;
   --demo-zero: #d4d6cf;
   --demo-error: #a4372b;
+  /* How much of a note's color goes into text drawn in it, mixed with --demo-text: the
+     colors are bright enough for rings and borders, but too faint for small text. */
+  --demo-note-text-share: 55%;
 
   color: var(--demo-text);
   font:
