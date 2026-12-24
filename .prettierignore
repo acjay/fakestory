@@ -2,3 +2,7 @@ package-lock.json
 dist/
 legacy-demos/
 content/
+
+# Copied from acjay/devops by sync.sh, and formatted there.
+.claude/devops/
+.claude/skills/
