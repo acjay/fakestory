@@ -67,6 +67,12 @@ Automated checks ran in Chromium (Playwright) against `npx vite preview` of a fu
 | Preview builds stay out of search             | ✅ They get a `robots.txt` that keeps search engines out (`scripts/robots.ts`).                                                                                                                                |
 | Story content is not public in the repository | ✅ It lives in the private `acjay/fakestory-content`; builds read it with a read-only token.                                                                                                                   |
 
+## Search engines
+
+| Check                                                               | Result                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The site is verified with search engines, and they have the sitemap | ⬜ For Alan: verify `fakestory.music` in [Google Search Console](https://search.google.com/search-console) and [Bing Webmaster Tools](https://www.bing.com/webmasters) (Cloudflare can add the DNS record Google asks for), then submit `https://fakestory.music/sitemap.xml` in each. They then report which pages are indexed, any crawl errors, and the searches that bring readers. `robots.txt` already names the sitemap. |
+
 ## Recovery
 
 | Check                                                                            | Result                                                                                                                                                                                                                                                                         |
