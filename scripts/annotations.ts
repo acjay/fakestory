@@ -24,8 +24,8 @@
  * (src/annotations.ts).
  */
 
-import { termId as slug } from '../src/annotations.ts';
-import type { Annotation, Block, RichText } from '../src/model.ts';
+import { termId as slug } from '../src/annotations.ts'
+import type { Annotation, Block, RichText } from '../src/model.ts'
 import {
   firstComments,
   indexBlocks,
@@ -34,8 +34,8 @@ import {
   removeLeadingCharacters,
   type MarkdownAnchor,
   type NotionComment,
-} from './anchors.ts';
-import { withExamples } from '../src/regex.ts';
+} from './anchors.ts'
+import { withExamples } from '../src/regex.ts'
 
 /** "Name:" or "Name (attributes):", at the start of a comment: a name of one to three words. */
 const HEAD_PATTERN = withExamples(
@@ -49,64 +49,64 @@ const HEAD_PATTERN = withExamples(
     },
     rejects: ['Nice!', 'Coming soon', 'Is this right? Not sure: ask.', 'A long name of words: no', '3 things: a, b'],
   },
-);
+)
 
 /** Read a comment's text as an annotation, or null if it's an ordinary comment. */
 export function parseAnnotation(runs: RichText[], block: string): Annotation | null {
-  const text = runs.map((run) => run.plain_text).join('');
-  const head = text.match(HEAD_PATTERN);
+  const text = runs.map((run) => run.plain_text).join('')
+  const head = text.match(HEAD_PATTERN)
   if (!head?.groups) {
-    return null;
+    return null
   }
 
-  const attributes = parseAttributes(head.groups.attributes ?? '');
+  const attributes = parseAttributes(head.groups.attributes ?? '')
   return {
     name: slug(head.groups.name),
     ...(Object.keys(attributes).length > 0 ? { attributes } : {}),
     body: removeLeadingCharacters(runs, head[0].length),
     block,
-  };
+  }
 }
 
 /** "sic; use: scale; also: mode, key" → { sic: true, use: "scale", also: "mode, key" }. */
 function parseAttributes(text: string): Record<string, string | true> {
-  const attributes: Record<string, string | true> = {};
+  const attributes: Record<string, string | true> = {}
 
   for (const part of text.split(';')) {
-    const [key, ...value] = part.split(':');
+    const [key, ...value] = part.split(':')
     if (!slug(key)) {
-      continue;
+      continue
     }
-    attributes[slug(key)] = value.length > 0 ? value.join(':').trim() : true;
+    attributes[slug(key)] = value.length > 0 ? value.join(':').trim() : true
   }
 
-  return attributes;
+  return attributes
 }
 
 /** A comment with the block it's on: the import fetches comments block by block. */
-export type BlockComment = NotionComment & { block_id: string };
+export type BlockComment = NotionComment & { block_id: string }
 
 /** Every annotation, by discussion ID. */
 export function selectAnnotations(comments: BlockComment[]): Record<string, Annotation> {
-  const blocks = new Map(comments.map((comment) => [normalizeId(comment.discussion_id), comment.block_id]));
-  const annotations: Record<string, Annotation> = {};
+  const blocks = new Map(comments.map((comment) => [normalizeId(comment.discussion_id), comment.block_id]))
+  const annotations: Record<string, Annotation> = {}
 
   for (const [id, comment] of firstComments(comments)) {
-    const annotation = parseAnnotation(comment.rich_text, blocks.get(id) ?? comment.block_id);
+    const annotation = parseAnnotation(comment.rich_text, blocks.get(id) ?? comment.block_id)
     if (annotation) {
-      annotations[id] = annotation;
+      annotations[id] = annotation
     }
   }
-  return annotations;
+  return annotations
 }
 
 export type AnchoredAnnotations = {
   /** A copy of the block tree, with each anchored run's `annotation_ids`. */
-  blocks: Block[];
+  blocks: Block[]
 
   /** Anchors that couldn't be placed, by ID only. */
-  problems: string[];
-};
+  problems: string[]
+}
 
 /**
  * Mark the words each annotation is anchored to. An annotation on a whole
@@ -118,18 +118,18 @@ export function anchorAnnotations(
   anchors: MarkdownAnchor[],
   annotations: Record<string, Annotation>,
 ): AnchoredAnnotations {
-  const tree = structuredClone(blocks);
-  const blocksById = indexBlocks(tree);
-  const problems: string[] = [];
+  const tree = structuredClone(blocks)
+  const blocksById = indexBlocks(tree)
+  const problems: string[] = []
 
   for (const anchor of anchors) {
     for (const id of anchor.discussionIds.filter((discussionId) => discussionId in annotations)) {
-      const problem = markAnchor(blocksById.get(anchor.blockId), anchor, id);
+      const problem = markAnchor(blocksById.get(anchor.blockId), anchor, id)
       if (problem) {
-        problems.push(`Annotation ${id} ("${annotations[id].name}") in block ${anchor.blockId}: ${problem}`);
+        problems.push(`Annotation ${id} ("${annotations[id].name}") in block ${anchor.blockId}: ${problem}`)
       }
     }
   }
 
-  return { blocks: tree, problems };
+  return { blocks: tree, problems }
 }

@@ -4,7 +4,7 @@
  * on its own, its sections left out, as in the contents menu.
  */
 
-import type { ContentsPart } from './contents';
+import type { ContentsPart } from './contents'
 
 export function ContentsPage({ parts, hrefFor }: { parts: ContentsPart[]; hrefFor: (anchor: string) => string }) {
   return (
@@ -38,5 +38,5 @@ export function ContentsPage({ parts, hrefFor }: { parts: ContentsPart[]; hrefFo
         </ol>
       </div>
     </article>
-  );
+  )
 }

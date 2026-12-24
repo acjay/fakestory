@@ -10,30 +10,30 @@
  * Notion, which can't draw past the embed's frame.
  */
 
-import { useContext } from 'react';
+import { useContext } from 'react'
 
-import { usePopup } from '../usePopup';
+import { usePopup } from '../usePopup'
 
-import { DEFAULT_TONE, TONE_LIMITS, toneStore } from '../audio/toneSettings';
-import { PROFILE_LABELS, type HarmonicProfile } from '../audio/voices';
-import { BaseToneField } from './BaseToneField';
-import { InStoryContext } from './inStory';
-import { useToneSettings } from './useToneSettings';
+import { DEFAULT_TONE, TONE_LIMITS, toneStore } from '../audio/toneSettings'
+import { PROFILE_LABELS, type HarmonicProfile } from '../audio/voices'
+import { BaseToneField } from './BaseToneField'
+import { InStoryContext } from './inStory'
+import { useToneSettings } from './useToneSettings'
 
 /** Short names for the button summary. */
-const PROFILE_NAMES: Record<HarmonicProfile, string> = { sawtooth: 'sawtooth', square: 'square', triangle: 'triangle' };
+const PROFILE_NAMES: Record<HarmonicProfile, string> = { sawtooth: 'sawtooth', square: 'square', triangle: 'triangle' }
 
 export function ToneSettingsControl() {
-  const tone = useToneSettings();
+  const tone = useToneSettings()
   // Closes on Escape or a click outside, like the story's footnotes.
-  const { open, setOpen, toggle, containerRef, popupId: id } = usePopup<HTMLDivElement>();
+  const { open, setOpen, toggle, containerRef, popupId: id } = usePopup<HTMLDivElement>()
 
   // In the story, the header's controls menu has these settings.
   if (useContext(InStoryContext)) {
-    return null;
+    return null
   }
 
-  const summary = `Tone settings: ${tone.baseFrequency} Hz, ${PROFILE_NAMES[tone.profile]}. Applies to every demo.`;
+  const summary = `Tone settings: ${tone.baseFrequency} Hz, ${PROFILE_NAMES[tone.profile]}. Applies to every demo.`
 
   return (
     <div className="tone-settings" ref={containerRef}>
@@ -60,7 +60,7 @@ export function ToneSettingsControl() {
         </div>
       )}
     </div>
-  );
+  )
 }
 
 /**
@@ -69,13 +69,13 @@ export function ToneSettingsControl() {
  * site header's controls menu.
  */
 export function ToneSettingsFields({ onDone }: { onDone?: () => void }) {
-  const tone = useToneSettings();
-  const store = toneStore();
+  const tone = useToneSettings()
+  const store = toneStore()
 
   const isDefault =
     tone.baseFrequency === DEFAULT_TONE.baseFrequency &&
     tone.profile === DEFAULT_TONE.profile &&
-    tone.partials === DEFAULT_TONE.partials;
+    tone.partials === DEFAULT_TONE.partials
 
   return (
     <>
@@ -130,5 +130,5 @@ export function ToneSettingsFields({ onDone }: { onDone?: () => void }) {
         </span>
       </div>
     </>
-  );
+  )
 }

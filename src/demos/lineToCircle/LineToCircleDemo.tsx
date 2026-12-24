@@ -8,15 +8,15 @@
  * it; on the line and the circle, it's ringed where it is, and plays at once.
  */
 
-import { useMemo, useRef, useState, type CSSProperties } from 'react';
+import { useMemo, useRef, useState, type CSSProperties } from 'react'
 
-import { DemoError } from '../DemoError';
-import { DemoHeader } from '../DemoHeader';
-import { NoteDot } from '../pitchHelix/PitchHelixDemo';
-import { StepControls } from '../StepControls';
-import { useEased } from '../useEased';
-import { useNotePlayer } from '../useNotePlayer';
-import { NoteLabel, NoteLetterTitle } from '../views/NoteLabel';
+import { DemoError } from '../DemoError'
+import { DemoHeader } from '../DemoHeader'
+import { NoteDot } from '../pitchHelix/PitchHelixDemo'
+import { StepControls } from '../StepControls'
+import { useEased } from '../useEased'
+import { useNotePlayer } from '../useNotePlayer'
+import { NoteLabel, NoteLetterTitle } from '../views/NoteLabel'
 import {
   captionsFromParams,
   circleTurn,
@@ -29,103 +29,103 @@ import {
   type MorphNote,
   type Placed,
   type Shape,
-} from './model';
+} from './model'
 
-import '../demo.css';
-import '../pitchHelix/pitchHelix.css';
-import './lineToCircle.css';
-import { Chevron } from '../Chevron';
+import '../demo.css'
+import '../pitchHelix/pitchHelix.css'
+import './lineToCircle.css'
+import { Chevron } from '../Chevron'
 
 /** How long a change of shape takes, from one step to the next. */
-const STEP_MS = 1600;
+const STEP_MS = 1600
 
 /** How long the helix takes to turn from one note to the next. */
-const TURN_MS = 450;
+const TURN_MS = 450
 
 /** The helix step, the only one the helix turns in for a note. */
-const HELIX_STEP = 1;
-const CIRCLE_STEP = 2;
+const HELIX_STEP = 1
+const CIRCLE_STEP = 2
 
 /** The notes' marks, at the helix's middle (smaller farther away), and on the circle, as in its demos. */
-const MARK_RADIUS = 14;
-const CIRCLE_MARK_RADIUS = 17;
+const MARK_RADIUS = 14
+const CIRCLE_MARK_RADIUS = 17
 
 /**
  * How far the strand reaches past α0 and α3, in cents, with an arrowhead at
  * each end, as on the number line: past the notes' marks, it carries on.
  */
-const STRAND_REACH = 250;
+const STRAND_REACH = 250
 
 /** The arrowheads' length and half width, as on the number line. */
-const ARROW_LENGTH = 14;
-const ARROW_HALF_WIDTH = 7;
+const ARROW_LENGTH = 14
+const ARROW_HALF_WIDTH = 7
 
 /** The view: wide enough for the number line and its arrowheads. */
-const HALF_WIDTH = 340;
+const HALF_WIDTH = 340
 
 /**
  * The view's height, up and down from its middle, for each shape: just the
  * line's, the helix's in perspective, then the circle's. It changes with the
  * shape, so neither the line nor the circle sits in empty space.
  */
-const LINE_HALF_HEIGHT = 40;
-const HELIX_HALF_HEIGHT = 250;
-const CIRCLE_HALF_HEIGHT = 140;
+const LINE_HALF_HEIGHT = 40
+const HELIX_HALF_HEIGHT = 250
+const CIRCLE_HALF_HEIGHT = 140
 
 /** How many 10-cent steps of the strand are drawn at one thickness. */
-const STEPS_PER_LENGTH = 6;
+const STEPS_PER_LENGTH = 6
 
 export function LineToCircleDemo({ params, title }: { params: URLSearchParams; title: string }) {
-  const [captions] = useState(() => captionsFromParams(params));
-  const { tone, playing, error, play } = useNotePlayer();
-  const notes = useMemo(() => morphNotes(tone.baseFrequency), [tone.baseFrequency]);
+  const [captions] = useState(() => captionsFromParams(params))
+  const { tone, playing, error, play } = useNotePlayer()
+  const notes = useMemo(() => morphNotes(tone.baseFrequency), [tone.baseFrequency])
 
-  const [step, setStep] = useState(0);
-  const [index, setIndex] = useState(() => notes.findIndex((each) => each.id === 'α1'));
-  const chosen = notes[index];
-  const below = notes[index - 1];
-  const above = notes[index + 1];
+  const [step, setStep] = useState(0)
+  const [index, setIndex] = useState(() => notes.findIndex((each) => each.id === 'α1'))
+  const chosen = notes[index]
+  const below = notes[index - 1]
+  const above = notes[index + 1]
 
   // Which note faces the viewer, by its cents: the chosen note, except on the circle, which
   // turns once to put α at the top and then stays still while the notes are stepped through.
-  const [turnTarget, setTurnTarget] = useState(chosen.cents);
+  const [turnTarget, setTurnTarget] = useState(chosen.cents)
 
   // A note to play once the helix has turned to it.
-  const playOnArrival = useRef<MorphNote | null>(null);
+  const playOnArrival = useRef<MorphNote | null>(null)
 
-  const stage = useEased(step, STEP_MS);
+  const stage = useEased(step, STEP_MS)
   const turnedTo = useEased(turnTarget, TURN_MS, () => {
-    const arrived = playOnArrival.current;
-    playOnArrival.current = null;
+    const arrived = playOnArrival.current
+    playOnArrival.current = null
     if (arrived) {
-      playNote(arrived);
+      playNote(arrived)
     }
-  });
+  })
 
   function playNote(each: MorphNote) {
-    void play(each.hertz, { id: each.id, text: `Playing ${each.label}` });
+    void play(each.hertz, { id: each.id, text: `Playing ${each.label}` })
   }
 
   function choose(next: MorphNote) {
-    setIndex(notes.indexOf(next));
+    setIndex(notes.indexOf(next))
 
     // On the helix, turn to it, then play it; elsewhere, play it now.
     if (step === HELIX_STEP && next.cents !== turnTarget) {
-      playOnArrival.current = next;
-      setTurnTarget(next.cents);
+      playOnArrival.current = next
+      setTurnTarget(next.cents)
     } else {
-      playOnArrival.current = null;
+      playOnArrival.current = null
       if (step !== CIRCLE_STEP) {
-        setTurnTarget(next.cents);
+        setTurnTarget(next.cents)
       }
-      playNote(next);
+      playNote(next)
     }
   }
 
   function goToStep(next: number) {
-    playOnArrival.current = null;
-    setStep(next);
-    setTurnTarget(next === CIRCLE_STEP ? circleTurn(turnTarget) : chosen.cents);
+    playOnArrival.current = null
+    setStep(next)
+    setTurnTarget(next === CIRCLE_STEP ? circleTurn(turnTarget) : chosen.cents)
   }
 
   return (
@@ -175,7 +175,7 @@ export function LineToCircleDemo({ params, title }: { params: URLSearchParams; t
 
       <DemoError error={error} />
     </div>
-  );
+  )
 }
 
 /** Each step's drawing, for screen readers. */
@@ -183,7 +183,7 @@ const LABELS = [
   'α, β and γ from α0 to α3 on a number line, lowest on the left.',
   'The number line wound up into a helix, one turn per octave: every octave of α, β and γ lines up in its own column.',
   'The helix flattened into the octave circle, seen from above: each pitch class’s octaves merged into one point, α at the top, then γ, then β, clockwise.',
-];
+]
 
 /** The curve, in whatever shape it's in: its strand, a column for each pitch class, and the notes. */
 function Morph({
@@ -195,26 +195,26 @@ function Morph({
   label,
   onChoose,
 }: {
-  notes: MorphNote[];
-  shape: Shape;
-  turnedTo: number;
-  chosen: MorphNote;
-  playingId: string | null;
-  label: string;
-  onChoose: (note: MorphNote) => void;
+  notes: MorphNote[]
+  shape: Shape
+  turnedTo: number
+  chosen: MorphNote
+  playingId: string | null
+  label: string
+  onChoose: (note: MorphNote) => void
 }) {
-  const at = (cents: number) => place(cents, turnedTo, shape);
+  const at = (cents: number) => place(cents, turnedTo, shape)
 
   // The strand: short steps along the curve, split where it passes behind and comes back to the
   // front, and into short lengths, each as thick as perspective makes it there.
-  const strands: { points: string; isBack: boolean; scale: number; steps: number }[] = [];
+  const strands: { points: string; isBack: boolean; scale: number; steps: number }[] = []
   for (let cents = LOWEST_CENTS - STRAND_REACH; cents <= HIGHEST_CENTS + STRAND_REACH; cents += 10) {
-    const point = at(cents);
-    const xy = `${point.x.toFixed(1)},${point.y.toFixed(1)}`;
-    const last = strands.at(-1);
+    const point = at(cents)
+    const xy = `${point.x.toFixed(1)},${point.y.toFixed(1)}`
+    const last = strands.at(-1)
     if (last?.isBack === point.isBack && last.steps < STEPS_PER_LENGTH) {
-      last.points += ` ${xy}`;
-      last.steps++;
+      last.points += ` ${xy}`
+      last.steps++
     } else {
       // Joined to the last point, so the strand has no gaps.
       strands.push({
@@ -222,26 +222,26 @@ function Morph({
         isBack: point.isBack,
         scale: point.scale,
         steps: 1,
-      });
+      })
     }
   }
 
   // A column for each pitch class, from its lowest note to its highest: coming in as the line
   // winds up, and shrinking to nothing as the helix flattens.
-  const helixness = shape.wind * (1 - shape.flatten);
+  const helixness = shape.wind * (1 - shape.flatten)
   const columns = [...new Set(notes.map((each) => each.pitchClass))].map((pitchClass) => {
-    const its = notes.filter((each) => each.pitchClass === pitchClass);
-    return { key: pitchClass, color: its[0].color.css, bottom: at(its[0].cents), top: at(its.at(-1)!.cents) };
-  });
+    const its = notes.filter((each) => each.pitchClass === pitchClass)
+    return { key: pitchClass, color: its[0].color.css, bottom: at(its[0].cents), top: at(its.at(-1)!.cents) }
+  })
 
   // The notes, farthest first, so nearer ones are drawn over them; the chosen one last among
   // equals, so it's on top once its octaves merge.
   const shown = notes
     .map((each) => ({ note: each, ...at(each.cents) }))
-    .sort((a, b) => a.nearness - b.nearness || Number(a.note === chosen) - Number(b.note === chosen));
+    .sort((a, b) => a.nearness - b.nearness || Number(a.note === chosen) - Number(b.note === chosen))
 
   // Named by pitch class alone once the octaves have mostly merged.
-  const byPitchClass = shape.flatten > 0.5;
+  const byPitchClass = shape.flatten > 0.5
 
   const strand = (isBack: boolean) =>
     strands
@@ -253,7 +253,7 @@ function Morph({
           points={each.points}
           strokeWidth={(2 * each.scale).toFixed(2)}
         />
-      ));
+      ))
   const column = (isBack: boolean) =>
     helixness > 0 &&
     columns
@@ -269,37 +269,37 @@ function Morph({
           stroke={each.color}
           opacity={helixness * (0.3 + 0.25 * each.bottom.depth)}
         />
-      ));
+      ))
 
   // An arrowhead at each end of the strand, pointing on along it: gone once it's a circle, which has no ends.
   const arrowheads = [LOWEST_CENTS - STRAND_REACH, HIGHEST_CENTS + STRAND_REACH].map((end, i) => {
-    const tip = at(end);
-    const back = at(end + (i === 0 ? 10 : -10));
-    const length = Math.hypot(tip.x - back.x, tip.y - back.y) || 1;
-    const [alongX, alongY] = [(tip.x - back.x) / length, (tip.y - back.y) / length];
-    const [baseX, baseY] = [tip.x - alongX * ARROW_LENGTH * tip.scale, tip.y - alongY * ARROW_LENGTH * tip.scale];
-    const [sideX, sideY] = [-alongY * ARROW_HALF_WIDTH * tip.scale, alongX * ARROW_HALF_WIDTH * tip.scale];
+    const tip = at(end)
+    const back = at(end + (i === 0 ? 10 : -10))
+    const length = Math.hypot(tip.x - back.x, tip.y - back.y) || 1
+    const [alongX, alongY] = [(tip.x - back.x) / length, (tip.y - back.y) / length]
+    const [baseX, baseY] = [tip.x - alongX * ARROW_LENGTH * tip.scale, tip.y - alongY * ARROW_LENGTH * tip.scale]
+    const [sideX, sideY] = [-alongY * ARROW_HALF_WIDTH * tip.scale, alongX * ARROW_HALF_WIDTH * tip.scale]
     const points = [
       [tip.x, tip.y],
       [baseX + sideX, baseY + sideY],
       [baseX - sideX, baseY - sideY],
-    ];
-    return { isBack: tip.isBack, points: points.map((point) => point.map((n) => n.toFixed(1)).join(',')).join(' ') };
-  });
+    ]
+    return { isBack: tip.isBack, points: points.map((point) => point.map((n) => n.toFixed(1)).join(',')).join(' ') }
+  })
   const arrowhead = (isBack: boolean) =>
     shape.flatten < 1 &&
     arrowheads
       .filter((each) => each.isBack === isBack)
-      .map((each, i) => <polygon key={i} className="line-to-circle-arrowhead" points={each.points} />);
+      .map((each, i) => <polygon key={i} className="line-to-circle-arrowhead" points={each.points} />)
 
   // Never less than what's drawn, e.g. the line as it lifts, slanting, before it's wound up.
-  const drawnHalfHeight = Math.max(...shown.map((each) => Math.abs(each.y) + MARK_RADIUS * each.scale + 8));
+  const drawnHalfHeight = Math.max(...shown.map((each) => Math.abs(each.y) + MARK_RADIUS * each.scale + 8))
   const halfHeight = Math.max(
     drawnHalfHeight,
     LINE_HALF_HEIGHT +
       (HELIX_HALF_HEIGHT - LINE_HALF_HEIGHT) * shape.lift +
       (CIRCLE_HALF_HEIGHT - HELIX_HALF_HEIGHT) * shape.flatten,
-  );
+  )
 
   return (
     <svg
@@ -320,15 +320,15 @@ function Morph({
       {arrowhead(false)}
       {shown.filter((each) => !each.isBack).map(noteMark)}
     </svg>
-  );
+  )
 
   function noteMark({ note: each, x, y, scale, depth }: { note: MorphNote } & Placed) {
-    const radius = (MARK_RADIUS + (CIRCLE_MARK_RADIUS - MARK_RADIUS) * shape.flatten) * scale;
-    const isChosen = each === chosen;
-    const name = byPitchClass ? each.pitchClass : each.label;
+    const radius = (MARK_RADIUS + (CIRCLE_MARK_RADIUS - MARK_RADIUS) * shape.flatten) * scale
+    const isChosen = each === chosen
+    const name = byPitchClass ? each.pitchClass : each.label
 
     // Fainter toward the back of the helix; all clear on the line and the circle.
-    const opacity = 1 - helixness * 0.6 * ((1 - depth / Math.max(shape.wind, 0.001)) / 2);
+    const opacity = 1 - helixness * 0.6 * ((1 - depth / Math.max(shape.wind, 0.001)) / 2)
 
     return (
       <g key={each.id} className="pitch-helix-note" opacity={opacity} onClick={() => onChoose(each)}>
@@ -347,6 +347,6 @@ function Morph({
           style={{ fontSize: `${(radius * 0.85).toFixed(1)}px` }}
         />
       </g>
-    );
+    )
   }
 }

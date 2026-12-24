@@ -5,12 +5,12 @@
  * outline, so it hints at the direction without drawing the eye.
  */
 
-const ROTATION = { right: 0, down: 90, left: 180, up: 270 };
+const ROTATION = { right: 0, down: 90, left: 180, up: 270 }
 
 export function Chevron({ direction }: { direction: keyof typeof ROTATION }) {
   return (
     <svg className="dial-chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
       <polyline points="7 2 10 8 7 14" transform={`rotate(${ROTATION[direction]} 8 8)`} />
     </svg>
-  );
+  )
 }

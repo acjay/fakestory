@@ -5,8 +5,8 @@
  * the number line and the scale generator, so steps look and work the same.
  */
 
-import { MathText } from './MathText';
-import { Chevron } from './Chevron';
+import { MathText } from './MathText'
+import { Chevron } from './Chevron'
 
 export function StepControls({
   step,
@@ -15,14 +15,14 @@ export function StepControls({
   onStep,
 }: {
   /** The current step, from 0. */
-  step: number;
+  step: number
 
-  stepCount: number;
+  stepCount: number
 
   /** What the current step says, without its number. */
-  caption: string;
+  caption: string
 
-  onStep: (step: number) => void;
+  onStep: (step: number) => void
 }) {
   return (
     <div className="demo-steps">
@@ -58,5 +58,5 @@ export function StepControls({
         <MathText text={caption} />
       </output>
     </div>
-  );
+  )
 }

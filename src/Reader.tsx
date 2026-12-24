@@ -1,45 +1,45 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react'
 
-import { Blocks } from './BlockView';
-import { SiteBackground } from './Splash';
-import { useUnreleased } from './unreleased';
-import { storyContents } from './contents';
-import { ContentsMenu } from './ContentsMenu';
-import { ControlsMenu } from './ControlsMenu';
-import { InStoryContext } from './demos/inStory';
-import { type AlternateView } from './HeaderLinks';
-import { CONTENTS_PAGE, GLOSSARY_PAGE, pageHref, sectionPages, START_PAGE } from './sectionPages';
-import type { ContentsPart } from './contents';
-import type { Story, Subpage } from './model';
-import { ReferencesProvider } from './references';
-import { buildStoryLinks, StoryLinksProvider } from './storyLinks';
+import { Blocks } from './BlockView'
+import { SiteBackground } from './Splash'
+import { useUnreleased } from './unreleased'
+import { storyContents } from './contents'
+import { ContentsMenu } from './ContentsMenu'
+import { ControlsMenu } from './ControlsMenu'
+import { InStoryContext } from './demos/inStory'
+import { type AlternateView } from './HeaderLinks'
+import { CONTENTS_PAGE, GLOSSARY_PAGE, pageHref, sectionPages, START_PAGE } from './sectionPages'
+import type { ContentsPart } from './contents'
+import type { Story, Subpage } from './model'
+import { ReferencesProvider } from './references'
+import { buildStoryLinks, StoryLinksProvider } from './storyLinks'
 
 /**
  * The full page: site header, title, and the story's blocks.
  */
 /** Where readers can support the project. */
-const SUPPORT_URL = 'https://ko-fi.com/acjay';
+const SUPPORT_URL = 'https://ko-fi.com/acjay'
 
 export function Reader({ story: fullStory }: { story: Story }) {
   // Unreleased parts: their sections hidden, unless ?unreleased (see unreleased.ts).
-  const story = useUnreleased(fullStory);
+  const story = useUnreleased(fullStory)
 
   // Links within the story, resolved once for the whole page.
-  const links = useMemo(() => buildStoryLinks(story.blocks), [story.blocks]);
-  const contents = useMemo(() => storyContents(story.blocks, links), [story.blocks, links]);
+  const links = useMemo(() => buildStoryLinks(story.blocks), [story.blocks])
+  const contents = useMemo(() => storyContents(story.blocks, links), [story.blocks, links])
 
   // Opened at a place in the story (e.g. /#hertz-and-cents): go there, now that it's drawn.
   useEffect(() => {
-    const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
-    target?.scrollIntoView();
-  }, []);
+    const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null
+    target?.scrollIntoView()
+  }, [])
 
   // The section under the header, for the link to read it a section at a time.
   const pageIds = useMemo(
     () => sectionPages(story.blocks, links, story.title).map((page) => page.id),
     [story.blocks, links, story.title],
-  );
-  const currentPage = useSectionUnderHeader(pageIds);
+  )
+  const currentPage = useSectionUnderHeader(pageIds)
 
   return (
     <ReferencesProvider value={{ glossary: story.glossary, footnotes: story.footnotes }}>
@@ -71,11 +71,11 @@ export function Reader({ story: fullStory }: { story: Story }) {
         </main>
       </StoryLinksProvider>
     </ReferencesProvider>
-  );
+  )
 }
 
 /** The year the story's copyright starts. */
-const COPYRIGHT_YEAR = 2026;
+const COPYRIGHT_YEAR = 2026
 
 /**
  * The foot of every page: who the story belongs to. The site's code is open
@@ -89,7 +89,7 @@ export function SiteFooter() {
         <a href="https://github.com/acjay/fakestory">The site’s code</a> is open source, under the MIT License.
       </p>
     </footer>
-  );
+  )
 }
 
 /**
@@ -106,26 +106,26 @@ export function SiteHeader({
   homeHref,
   progress,
 }: {
-  contents: ContentsPart[];
-  hrefFor?: (anchor: string) => string;
+  contents: ContentsPart[]
+  hrefFor?: (anchor: string) => string
 
   /** The heading of the page being read, if any, for the contents menu to mark. */
-  current?: string | null;
+  current?: string | null
 
   /** The other way of reading the story, linked from the foot of the contents menu. */
-  alternate?: AlternateView;
+  alternate?: AlternateView
 
   /** Whether the story has a glossary, linked from the foot of the contents menu too. */
-  hasGlossary?: boolean;
+  hasGlossary?: boolean
 
   /** Pages embedded in the story's page (e.g. "About…"), linked from the foot of the contents menu, after the glossary. */
-  subpages?: Pick<Subpage, 'id' | 'title'>[];
+  subpages?: Pick<Subpage, 'id' | 'title'>[]
 
   /** Where the brand goes: the opening page, or (by default) the top of this one. */
-  homeHref?: string;
+  homeHref?: string
 
   /** Reading a section at a time: how far through the story this page is, 0 to 1, shown as the header's bottom edge. */
-  progress?: number;
+  progress?: number
 }) {
   return (
     <header className={`site-header${progress === undefined ? '' : ' has-progress'}`}>
@@ -166,7 +166,7 @@ export function SiteHeader({
         </div>
       )}
     </header>
-  );
+  )
 }
 
 /**
@@ -174,36 +174,36 @@ export function SiteHeader({
  * the header (or the opening, above the first). Updated as the page scrolls.
  */
 function useSectionUnderHeader(pageIds: string[]): string {
-  const [current, setCurrent] = useState(pageIds[0] ?? START_PAGE);
+  const [current, setCurrent] = useState(pageIds[0] ?? START_PAGE)
 
   useEffect(() => {
-    let frame = 0;
+    let frame = 0
     const update = () => {
-      frame = 0;
-      const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0;
-      let found = pageIds[0] ?? START_PAGE;
+      frame = 0
+      const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0
+      let found = pageIds[0] ?? START_PAGE
       for (const id of pageIds) {
-        const heading = document.getElementById(id);
+        const heading = document.getElementById(id)
         // A little below the header counts, so a heading just jumped to is "under" it.
         if (heading && heading.getBoundingClientRect().top <= headerBottom + 40) {
-          found = id;
+          found = id
         }
       }
-      setCurrent(found);
-    };
+      setCurrent(found)
+    }
     const onScroll = () => {
-      frame ||= requestAnimationFrame(update);
-    };
+      frame ||= requestAnimationFrame(update)
+    }
 
-    update();
-    addEventListener('scroll', onScroll, { passive: true });
+    update()
+    addEventListener('scroll', onScroll, { passive: true })
     return () => {
-      removeEventListener('scroll', onScroll);
-      cancelAnimationFrame(frame);
-    };
-  }, [pageIds]);
+      removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(frame)
+    }
+  }, [pageIds])
 
-  return current;
+  return current
 }
 
 /** A heart, from Lucide (ISC). */
@@ -220,5 +220,5 @@ function SupportIcon() {
     >
       <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
     </svg>
-  );
+  )
 }

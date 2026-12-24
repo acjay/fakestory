@@ -12,27 +12,27 @@
  * Octaves are kept separate (see `notes.ts`), following the demo design model.
  */
 
-import { CENTS_PER_OCTAVE, foldIntoOctave, ratioToCents } from './pitch';
+import { CENTS_PER_OCTAVE, foldIntoOctave, ratioToCents } from './pitch'
 
 export type PitchClass = {
   /** Stable identifier, e.g. "pythagorean:2" or "12-tet:7". */
-  id: string;
+  id: string
 
   /** Display name without an octave, e.g. "γ" or "7". */
-  name: string;
+  name: string
 
   /** How many generator steps from the first pitch class (α is 0). */
-  index: number;
+  index: number
 
   /** Frequency ratio above the base, within one octave: [1, 2). */
-  ratio: number;
+  ratio: number
 
   /** The same, in cents: [0, 1200). */
-  cents: number;
-};
+  cents: number
+}
 
 /** A perfect fifth: the "happy interval". */
-export const PERFECT_FIFTH = 3 / 2;
+export const PERFECT_FIFTH = 3 / 2
 
 /**
  * Names for Pythagorean pitch classes, in stacking order: α is the base, β is
@@ -63,10 +63,10 @@ export const GREEK_NAMES = [
   'χ',
   'ψ',
   'ω',
-];
+]
 
 /** The size of the Pythagorean comma: twelve fifths minus seven octaves, about 23.46¢. */
-export const PYTHAGOREAN_COMMA_CENTS = 12 * ratioToCents(PERFECT_FIFTH) - 7 * CENTS_PER_OCTAVE;
+export const PYTHAGOREAN_COMMA_CENTS = 12 * ratioToCents(PERFECT_FIFTH) - 7 * CENTS_PER_OCTAVE
 
 /**
  * The first `count` Pythagorean pitch classes, in the order they're
@@ -74,7 +74,7 @@ export const PYTHAGOREAN_COMMA_CENTS = 12 * ratioToCents(PERFECT_FIFTH) - 7 * CE
  */
 export function pythagoreanPitchClasses(count: number): PitchClass[] {
   return Array.from({ length: count }, (_, index) => {
-    const { ratio } = foldIntoOctave(PERFECT_FIFTH ** index);
+    const { ratio } = foldIntoOctave(PERFECT_FIFTH ** index)
 
     return {
       id: `pythagorean:${index}`,
@@ -82,12 +82,12 @@ export function pythagoreanPitchClasses(count: number): PitchClass[] {
       index,
       ratio,
       cents: ratioToCents(ratio),
-    };
-  });
+    }
+  })
 }
 
 /** The mark for a pitch class reached by fifths down from α, e.g. "β⁻": a superscript minus. */
-export const DOWN = '⁻';
+export const DOWN = '⁻'
 
 /**
  * One Pythagorean pitch class by its place in the stack of fifths, folded
@@ -95,8 +95,8 @@ export const DOWN = '⁻';
  * two fifths down, and so on.
  */
 export function pythagoreanPitchClass(index: number): PitchClass {
-  const { ratio } = foldIntoOctave(PERFECT_FIFTH ** index);
-  const letter = GREEK_NAMES[Math.abs(index)];
+  const { ratio } = foldIntoOctave(PERFECT_FIFTH ** index)
+  const letter = GREEK_NAMES[Math.abs(index)]
 
   return {
     id: `pythagorean:${index}`,
@@ -104,7 +104,7 @@ export function pythagoreanPitchClass(index: number): PitchClass {
     index,
     ratio,
     cents: ratioToCents(ratio),
-  };
+  }
 }
 
 /**
@@ -112,8 +112,8 @@ export function pythagoreanPitchClass(index: number): PitchClass {
  * indexes wrap, so step `divisions` is the same pitch class as step 0.
  */
 export function equalTemperamentPitchClass(step: number, divisions = 12): PitchClass {
-  const index = ((step % divisions) + divisions) % divisions;
-  const cents = (index * CENTS_PER_OCTAVE) / divisions;
+  const index = ((step % divisions) + divisions) % divisions
+  const cents = (index * CENTS_PER_OCTAVE) / divisions
 
   return {
     id: `${divisions}-tet:${index}`,
@@ -121,11 +121,11 @@ export function equalTemperamentPitchClass(step: number, divisions = 12): PitchC
     index,
     ratio: 2 ** (index / divisions),
     cents,
-  };
+  }
 }
 
 export function equalTemperamentPitchClasses(divisions = 12): PitchClass[] {
-  return Array.from({ length: divisions }, (_, step) => equalTemperamentPitchClass(step, divisions));
+  return Array.from({ length: divisions }, (_, step) => equalTemperamentPitchClass(step, divisions))
 }
 
 /**
@@ -134,24 +134,24 @@ export function equalTemperamentPitchClasses(divisions = 12): PitchClass[] {
  * (an octave above). The gaps always add up to 1200 cents.
  */
 export function gapsBetween(pitchClasses: PitchClass[]): { from: PitchClass; cents: number }[] {
-  const sorted = [...pitchClasses].sort((a, b) => a.cents - b.cents);
+  const sorted = [...pitchClasses].sort((a, b) => a.cents - b.cents)
 
   return sorted.map((from, i) => {
-    const nextCents = i + 1 < sorted.length ? sorted[i + 1].cents : sorted[0].cents + CENTS_PER_OCTAVE;
-    return { from, cents: nextCents - from.cents };
-  });
+    const nextCents = i + 1 < sorted.length ? sorted[i + 1].cents : sorted[0].cents + CENTS_PER_OCTAVE
+    return { from, cents: nextCents - from.cents }
+  })
 }
 
 export type GapStatistics = {
-  biggest: number;
-  smallest: number;
+  biggest: number
+  smallest: number
 
   /** How many different gap sizes there are, to the nearest cent. */
-  sizes: number;
+  sizes: number
 
   /** Sample standard deviation of the gaps, in cents (0 for a single gap). */
-  standardDeviation: number;
-};
+  standardDeviation: number
+}
 
 /**
  * How evenly a set of pitch classes divides the octave. As more fifths are
@@ -159,14 +159,14 @@ export type GapStatistics = {
  * into just two sizes: the most even divisions.
  */
 export function gapStatistics(pitchClasses: PitchClass[]): GapStatistics {
-  const gaps = gapsBetween(pitchClasses).map((gap) => gap.cents);
-  const mean = gaps.reduce((sum, gap) => sum + gap, 0) / gaps.length;
-  const variance = gaps.length > 1 ? gaps.reduce((sum, gap) => sum + (gap - mean) ** 2, 0) / (gaps.length - 1) : 0;
+  const gaps = gapsBetween(pitchClasses).map((gap) => gap.cents)
+  const mean = gaps.reduce((sum, gap) => sum + gap, 0) / gaps.length
+  const variance = gaps.length > 1 ? gaps.reduce((sum, gap) => sum + (gap - mean) ** 2, 0) / (gaps.length - 1) : 0
 
   return {
     biggest: Math.max(...gaps),
     smallest: Math.min(...gaps),
     sizes: new Set(gaps.map((gap) => Math.round(gap))).size,
     standardDeviation: Math.sqrt(variance),
-  };
+  }
 }

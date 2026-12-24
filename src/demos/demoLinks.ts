@@ -5,22 +5,22 @@
  * to embed.
  */
 
-import { DEMOS, TITLE_PARAMETER, type DemoEntry } from './registry';
+import { DEMOS, TITLE_PARAMETER, type DemoEntry } from './registry'
 
 export type DemoLink = {
   /** The demo it's a page of, e.g. "scale-generator", and that demo's name. */
-  slug: string;
-  demoTitle: string;
+  slug: string
+  demoTitle: string
 
   /** The variant's name, or none for the demo's own page. */
-  variantName?: string;
+  variantName?: string
 
   /** When it went live (or its URL last changed), YYYY-MM-DD. */
-  released: string;
+  released: string
 
   /** Its path, as written (unencoded, e.g. with spaces in captions). */
-  path: string;
-};
+  path: string
+}
 
 /** A demo's links: its own page, then its variants, in the registry's order. */
 export function linksOf(slug: string, demo: DemoEntry): DemoLink[] {
@@ -33,30 +33,30 @@ export function linksOf(slug: string, demo: DemoEntry): DemoLink[] {
       released: variant.released,
       path: `/demos/${slug}/?${variant.title ? `${variant.query}&${TITLE_PARAMETER}=${variant.title}` : variant.query}`,
     })),
-  ];
+  ]
 }
 
 /** Every link, newest first; those released the same day in the registry's order. */
 export function newestLinks(demos: Record<string, DemoEntry> = DEMOS): DemoLink[] {
-  const links = Object.entries(demos).flatMap(([slug, demo]) => linksOf(slug, demo));
+  const links = Object.entries(demos).flatMap(([slug, demo]) => linksOf(slug, demo))
   return links
     .map((link, order) => ({ link, order }))
     .sort((a, b) => b.link.released.localeCompare(a.link.released) || a.order - b.order)
-    .map(({ link }) => link);
+    .map(({ link }) => link)
 }
 
 /** Links grouped by the day they were released, newest day first. */
 export function linksByDay(links: DemoLink[] = newestLinks()): { day: string; links: DemoLink[] }[] {
-  const days: { day: string; links: DemoLink[] }[] = [];
+  const days: { day: string; links: DemoLink[] }[] = []
   for (const link of links) {
-    const last = days.at(-1);
+    const last = days.at(-1)
     if (last?.day === link.released) {
-      last.links.push(link);
+      last.links.push(link)
     } else {
-      days.push({ day: link.released, links: [link] });
+      days.push({ day: link.released, links: [link] })
     }
   }
-  return days;
+  return days
 }
 
 /** "2026-12-02" → "December 2, 2026". */
@@ -66,5 +66,5 @@ export function formatDay(day: string): string {
     day: 'numeric',
     year: 'numeric',
     timeZone: 'UTC',
-  });
+  })
 }

@@ -7,16 +7,16 @@
  * the story (see the embed contract).
  */
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react'
 
-import { isSoundOn } from '../../audio/toneSettings';
-import { audioEngine, AudioUnavailableError, type Sound } from '../../audio/engine';
-import type { Articulation, HarmonicProfile, Voice } from '../../audio/voices';
-import { NumberField } from '../NumberField';
-import { DemoError } from '../DemoError';
-import { DemoHeader } from '../DemoHeader';
-import { useToneSettings } from '../useToneSettings';
-import { WaveformPlot } from '../views/WaveformPlot';
+import { isSoundOn } from '../../audio/toneSettings'
+import { audioEngine, AudioUnavailableError, type Sound } from '../../audio/engine'
+import type { Articulation, HarmonicProfile, Voice } from '../../audio/voices'
+import { NumberField } from '../NumberField'
+import { DemoError } from '../DemoError'
+import { DemoHeader } from '../DemoHeader'
+import { useToneSettings } from '../useToneSettings'
+import { WaveformPlot } from '../views/WaveformPlot'
 import {
   activePreset,
   COLLAPSED_ROWS,
@@ -37,132 +37,132 @@ import {
   settingsFromParams,
   soloVoice,
   type HarmonicToneSettings,
-} from './model';
+} from './model'
 
-import '../demo.css';
-import './harmonicTone.css';
+import '../demo.css'
+import './harmonicTone.css'
 
-type Playback = { mode: 'idle' } | { mode: 'tone' } | { mode: 'continuous' } | { mode: 'solo'; harmonic: number };
+type Playback = { mode: 'idle' } | { mode: 'tone' } | { mode: 'continuous' } | { mode: 'solo'; harmonic: number }
 
 export function HarmonicToneDemo({ params, title }: { params: URLSearchParams; title: string }) {
-  const tone = useToneSettings();
-  const [settings, setSettings] = useState<HarmonicToneSettings>(() => settingsFromParams(params, tone));
-  const [showAllRows, setShowAllRows] = useState(() => settings.enabled.slice(COLLAPSED_ROWS).some(Boolean));
-  const [playback, setPlayback] = useState<Playback>({ mode: 'idle' });
-  const [error, setError] = useState<string | null>(null);
+  const tone = useToneSettings()
+  const [settings, setSettings] = useState<HarmonicToneSettings>(() => settingsFromParams(params, tone))
+  const [showAllRows, setShowAllRows] = useState(() => settings.enabled.slice(COLLAPSED_ROWS).some(Boolean))
+  const [playback, setPlayback] = useState<Playback>({ mode: 'idle' })
+  const [error, setError] = useState<string | null>(null)
 
   // Each instance is its own "demo" to the engine, so starting another demo stops this one.
-  const owner = useId();
-  const sound = useRef<Sound | null>(null);
+  const owner = useId()
+  const sound = useRef<Sound | null>(null)
 
-  const { fundamental, profile, enabled } = settings;
-  const levels = profileLevels(profile);
-  const preset = activePreset(enabled);
-  const rowCount = showAllRows ? MAX_HARMONICS : COLLAPSED_ROWS;
+  const { fundamental, profile, enabled } = settings
+  const levels = profileLevels(profile)
+  const preset = activePreset(enabled)
+  const rowCount = showAllRows ? MAX_HARMONICS : COLLAPSED_ROWS
 
   // Follow the reader's shared tone settings, except where the embed URL
   // fixes a value.
   // (The query string, not the params object: the object can be recreated
   // on every render of the story, which would wipe the reader's changes.)
-  const query = params.toString();
-  const isFirstRender = useRef(true);
+  const query = params.toString()
+  const isFirstRender = useRef(true)
   useEffect(() => {
     if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
+      isFirstRender.current = false
+      return
     }
-    const fixed = fixedByUrl(new URLSearchParams(query));
+    const fixed = fixedByUrl(new URLSearchParams(query))
     setSettings((current) => ({
       ...current,
       fundamental: fixed.fundamental ?? tone.baseFrequency,
       profile: fixed.profile ?? tone.profile,
-    }));
-  }, [tone.baseFrequency, tone.profile, query]);
+    }))
+  }, [tone.baseFrequency, tone.profile, query])
 
   // While sustaining, follow every change to the controls.
   useEffect(() => {
     if (playback.mode === 'continuous' || playback.mode === 'solo') {
-      sound.current?.update([fundamental], currentVoice(settings, playback));
+      sound.current?.update([fundamental], currentVoice(settings, playback))
     }
-  }, [settings, playback, fundamental]);
+  }, [settings, playback, fundamental])
 
   // Stop when the demo goes away.
-  useEffect(() => () => sound.current?.stop(), []);
+  useEffect(() => () => sound.current?.stop(), [])
 
   // --- Playback -------------------------------------------------------------
 
   /** Start a sound, and return to idle when it ends (however it ends). */
   async function start(voice: Voice, next: Playback, articulation: Articulation = 'sustain') {
-    sound.current?.stop();
-    setError(null);
+    sound.current?.stop()
+    setError(null)
 
     // Muted from the controls.
     if (!isSoundOn()) {
-      return;
+      return
     }
 
     try {
-      const started = await audioEngine().play([fundamental], { owner, voice, articulation });
-      sound.current = started;
-      setPlayback(next);
+      const started = await audioEngine().play([fundamental], { owner, voice, articulation })
+      sound.current = started
+      setPlayback(next)
 
-      await started.finished;
+      await started.finished
       if (sound.current === started) {
-        sound.current = null;
-        setPlayback({ mode: 'idle' });
+        sound.current = null
+        setPlayback({ mode: 'idle' })
       }
     } catch (caught) {
-      sound.current = null;
-      setPlayback({ mode: 'idle' });
-      setError(caught instanceof AudioUnavailableError ? caught.message : 'Audio could not start.');
+      sound.current = null
+      setPlayback({ mode: 'idle' })
+      setError(caught instanceof AudioUnavailableError ? caught.message : 'Audio could not start.')
     }
   }
 
   /** Switch what's sustaining, smoothly if something already is. */
   function sustain(next: Playback) {
-    const isSustaining = playback.mode === 'continuous' || playback.mode === 'solo';
+    const isSustaining = playback.mode === 'continuous' || playback.mode === 'solo'
     if (isSustaining && sound.current) {
-      setPlayback(next);
-      return;
+      setPlayback(next)
+      return
     }
-    void start(currentVoice(settings, next), next);
+    void start(currentVoice(settings, next), next)
   }
 
   function stop() {
-    sound.current?.stop();
+    sound.current?.stop()
   }
 
   // A one-second struck tone: each harmonic dies away at its own rate.
-  const playTone = () => void start(mixVoice(settings), { mode: 'tone' }, 'struck');
+  const playTone = () => void start(mixVoice(settings), { mode: 'tone' }, 'struck')
 
-  const toggleContinuous = () => (playback.mode === 'continuous' ? stop() : sustain({ mode: 'continuous' }));
+  const toggleContinuous = () => (playback.mode === 'continuous' ? stop() : sustain({ mode: 'continuous' }))
 
   const toggleSolo = (harmonic: number) =>
-    playback.mode === 'solo' && playback.harmonic === harmonic ? stop() : sustain({ mode: 'solo', harmonic });
+    playback.mode === 'solo' && playback.harmonic === harmonic ? stop() : sustain({ mode: 'solo', harmonic })
 
   // --- Settings -------------------------------------------------------------
 
-  const update = (change: Partial<HarmonicToneSettings>) => setSettings((current) => ({ ...current, ...change }));
+  const update = (change: Partial<HarmonicToneSettings>) => setSettings((current) => ({ ...current, ...change }))
 
   const setFundamental = (value: number) => {
     if (Number.isFinite(value)) {
-      update({ fundamental: Math.min(MAX_FUNDAMENTAL, Math.max(MIN_FUNDAMENTAL, Math.round(value))) });
+      update({ fundamental: Math.min(MAX_FUNDAMENTAL, Math.max(MIN_FUNDAMENTAL, Math.round(value))) })
     }
-  };
+  }
 
   const choosePreset = (through: number) => {
-    update({ enabled: enabledThrough(through) });
+    update({ enabled: enabledThrough(through) })
     if (through > COLLAPSED_ROWS) {
-      setShowAllRows(true);
+      setShowAllRows(true)
     }
-  };
+  }
 
-  const toggleHarmonic = (index: number) => update({ enabled: enabled.map((on, i) => (i === index ? !on : on)) });
+  const toggleHarmonic = (index: number) => update({ enabled: enabled.map((on, i) => (i === index ? !on : on)) })
 
   // --- View -----------------------------------------------------------------
 
-  const enabledCount = enabled.filter(Boolean).length;
-  const highestEnabled = enabled.lastIndexOf(true) + 1;
+  const enabledCount = enabled.filter(Boolean).length
+  const highestEnabled = enabled.lastIndexOf(true) + 1
 
   return (
     <div className="demo harmonic-tone">
@@ -264,10 +264,10 @@ export function HarmonicToneDemo({ params, title }: { params: URLSearchParams; t
 
       <ol className="harmonic-rows">
         {levels.slice(0, rowCount).map((level, index) => {
-          const harmonic = index + 1;
-          const isOn = enabled[index];
-          const isSolo = playback.mode === 'solo' && playback.harmonic === harmonic;
-          const frequency = fundamental * harmonic;
+          const harmonic = index + 1
+          const isOn = enabled[index]
+          const isSolo = playback.mode === 'solo' && playback.harmonic === harmonic
+          const frequency = fundamental * harmonic
 
           return (
             <li key={harmonic} className={`harmonic-row${isOn ? '' : ' harmonic-row-off'}`}>
@@ -302,7 +302,7 @@ export function HarmonicToneDemo({ params, title }: { params: URLSearchParams; t
                 {isSolo ? '■' : 'Solo'}
               </button>
             </li>
-          );
+          )
         })}
       </ol>
 
@@ -312,9 +312,9 @@ export function HarmonicToneDemo({ params, title }: { params: URLSearchParams; t
         </button>
       )}
     </div>
-  );
+  )
 }
 
 function currentVoice(settings: HarmonicToneSettings, playback: Playback): Voice {
-  return playback.mode === 'solo' ? soloVoice(settings, playback.harmonic) : mixVoice(settings);
+  return playback.mode === 'solo' ? soloVoice(settings, playback.harmonic) : mixVoice(settings)
 }

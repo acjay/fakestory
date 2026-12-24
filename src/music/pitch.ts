@@ -7,18 +7,18 @@
  */
 
 /** The default base frequency: α1. High enough to sound on small speakers. */
-export const DEFAULT_BASE_FREQUENCY = 200;
+export const DEFAULT_BASE_FREQUENCY = 200
 
 /** An octave is a frequency ratio of 2, which is 1200 cents. */
-export const CENTS_PER_OCTAVE = 1200;
+export const CENTS_PER_OCTAVE = 1200
 
 /** The size of a frequency ratio in cents: 1200 per doubling, logarithmic. */
 export function ratioToCents(ratio: number): number {
-  return CENTS_PER_OCTAVE * Math.log2(ratio);
+  return CENTS_PER_OCTAVE * Math.log2(ratio)
 }
 
 export function centsToRatio(cents: number): number {
-  return 2 ** (cents / CENTS_PER_OCTAVE);
+  return 2 ** (cents / CENTS_PER_OCTAVE)
 }
 
 /**
@@ -29,23 +29,23 @@ export function centsToRatio(cents: number): number {
  *   foldIntoOctave(0.75) → { ratio: 1.5, octaves: -1 }    (β, one octave down)
  */
 export function foldIntoOctave(ratio: number): { ratio: number; octaves: number } {
-  const octaves = Math.floor(Math.log2(ratio));
-  let folded = ratio / 2 ** octaves;
+  const octaves = Math.floor(Math.log2(ratio))
+  let folded = ratio / 2 ** octaves
 
   // Guard against floating-point drift right at an octave boundary.
   if (folded >= 2) {
-    return { ratio: folded / 2, octaves: octaves + 1 };
+    return { ratio: folded / 2, octaves: octaves + 1 }
   }
   if (folded < 1) {
-    folded *= 2;
-    return { ratio: folded, octaves: octaves - 1 };
+    folded *= 2
+    return { ratio: folded, octaves: octaves - 1 }
   }
 
-  return { ratio: folded, octaves };
+  return { ratio: folded, octaves }
 }
 
 /** Wrap a cents value into one octave, [0, 1200). */
 export function foldCents(cents: number): number {
-  const wrapped = cents % CENTS_PER_OCTAVE;
-  return wrapped < 0 ? wrapped + CENTS_PER_OCTAVE : wrapped;
+  const wrapped = cents % CENTS_PER_OCTAVE
+  return wrapped < 0 ? wrapped + CENTS_PER_OCTAVE : wrapped
 }

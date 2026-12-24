@@ -8,134 +8,134 @@
  * when others appear, e.g. in a step-through.
  */
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type RefObject } from 'react';
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type MouseEvent, type RefObject } from 'react'
 
-import type { PitchColor } from '../../music/colors';
-import { spokenDistance } from '../../music/pitchDistances';
-import { NoteLabel, NoteLetterTitle } from './NoteLabel';
-import { ScrollBox } from '../ScrollBox';
+import type { PitchColor } from '../../music/colors'
+import { spokenDistance } from '../../music/pitchDistances'
+import { NoteLabel, NoteLetterTitle } from './NoteLabel'
+import { ScrollBox } from '../ScrollBox'
 
 // The shared demo styles first, so this view's own come after them.
-import '../demo.css';
-import './NumberLine.css';
+import '../demo.css'
+import './NumberLine.css'
 
 export type LineMark = {
-  id: string;
-  label: string;
+  id: string
+  label: string
 
   /** Where it sits, in the same units as `domain`. */
-  position: number;
+  position: number
 
   /** Printed under the line, e.g. "702¢" or "0.585 oct". */
-  value: string;
+  value: string
 
-  color: PitchColor;
+  color: PitchColor
 
   /** Sliding into place: drawn on top of the notes it passes. */
-  isMoving?: boolean;
+  isMoving?: boolean
 
   /** Drawn in gray, e.g. notes outside the scale in view. */
-  isFaded?: boolean;
+  isFaded?: boolean
 
   /**
    * When it first appears, it fades in after this many milliseconds, so a
    * step's new notes can arrive one after another.
    */
-  enterDelay?: number;
-};
+  enterDelay?: number
+}
 
 type Props = {
   /** The notes to draw, in order along the line. */
-  marks: LineMark[];
+  marks: LineMark[]
 
   /** The positions of the line's two ends. */
-  domain: [number, number];
+  domain: [number, number]
 
   /**
    * Labels for the gap from each mark to the next, e.g. "+204¢"; one fewer
    * than the marks. A label can take two lines, split with "\n", e.g.
    * "Whole\nstep". Omit for no arcs.
    */
-  gaps?: string[];
+  gaps?: string[]
 
   /**
    * The marks the gap arcs run between, by ID, in order: e.g. a scale's
    * notes, skipping others drawn between them. By default, every mark.
    */
-  gapIds?: string[];
+  gapIds?: string[]
 
   /** When the arcs first appear, they fade in after this many milliseconds, e.g. once new notes are in. */
-  gapsEnterDelay?: number;
+  gapsEnterDelay?: number
 
   /**
    * The notes on their own, without the line: its axis, ticks and values
    * fade away, and the notes and arcs stay where they are.
    */
-  bare?: boolean;
+  bare?: boolean
 
   /**
    * Arcs from one position to another, labeled with the interval: how a
    * step-through's new notes got there. `to` can be partway, while a note
    * slides into place.
    */
-  moves?: { id: string; from: number; to: number; label: string }[];
+  moves?: { id: string; from: number; to: number; label: string }[]
 
   /** Leave room under the line for `moves`, so it doesn't jump when they appear. */
-  reserveMoveSpace?: boolean;
+  reserveMoveSpace?: boolean
 
   /**
    * A stretch of the line to highlight, e.g. the home octave, in the line's
    * units, drawn as a thin band in `color` along the axis.
    */
-  band?: { from: number; to: number; color: string; label: string };
+  band?: { from: number; to: number; color: string; label: string }
 
   /**
    * Every position the line will ever show, including marks still to come in
    * a step-through. The line is made wide enough for the closest pair.
    */
-  allPositions: number[];
+  allPositions: number[]
 
   /** Fit the container's width, even if the closest marks overlap, instead of scrolling. */
-  fits?: boolean;
+  fits?: boolean
 
   /** The note currently sounding, if any, drawn highlighted. */
-  playingId?: string | null;
+  playingId?: string | null
 
   /** Notes to ring, by label, e.g. to point out the one added. */
-  ringed?: string[];
+  ringed?: string[]
 
-  onActivate?: (mark: LineMark) => void;
+  onActivate?: (mark: LineMark) => void
 
   /** Describes the whole line for screen readers. */
-  label: string;
-};
+  label: string
+}
 
-const MARK_RADIUS = 15;
-const MARGIN = 40;
-const LINE_Y = 72;
+const MARK_RADIUS = 15
+const MARGIN = 40
+const LINE_Y = 72
 
 /** Where the line's arrowheads point to, from each edge, and their size. */
-const AXIS_END = 4;
-const ARROW_LENGTH = 14;
-const ARROW_HALF_WIDTH = 7;
+const AXIS_END = 4
+const ARROW_LENGTH = 14
+const ARROW_HALF_WIDTH = 7
 
 /** Half the height of the highlighted band along the line. */
-const BAND_HALF_HEIGHT = 5;
+const BAND_HALF_HEIGHT = 5
 
 /** The closest two marks may be, in pixels, before the line scrolls instead. */
-const MIN_SPACING = 36;
+const MIN_SPACING = 36
 
 /** Width of the line before it's measured (e.g. when rendered on the server). */
-const DEFAULT_WIDTH = 600;
+const DEFAULT_WIDTH = 600
 
 /** Roughly how wide a label is, in pixels, at the line's 12px text: its longest line. */
-const labelWidth = (text: string) => Math.max(...text.split('\n').map((line) => line.length)) * 6.5 + 2;
+const labelWidth = (text: string) => Math.max(...text.split('\n').map((line) => line.length)) * 6.5 + 2
 
 /** The space between a gap label's lines, in pixels. */
-const GAP_LINE_HEIGHT = 14;
+const GAP_LINE_HEIGHT = 14
 
 /** Lower rows for labels that would overlap their neighbor's, in pixels. */
-const STAGGER = 14;
+const STAGGER = 14
 
 export function NumberLine({
   marks,
@@ -155,23 +155,23 @@ export function NumberLine({
   label,
 }: Props) {
   // An id for the arrowhead, unique to this line (useId's colons aren't valid in url()).
-  const arrowId = `number-line-arrow-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
+  const arrowId = `number-line-arrow-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
 
   // Drawn at the container's real width, so text stays full size on any
   // screen, but never so narrow that the closest marks overlap, unless told to fit.
-  const [containerRef, containerWidth] = useWidth();
-  const [low, high] = domain;
-  const span = high - low || 1;
+  const [containerRef, containerWidth] = useWidth()
+  const [low, high] = domain
+  const span = high - low || 1
   const width = fits
     ? containerWidth
-    : Math.max(containerWidth, 2 * MARGIN + (span / closestGap(allPositions, span)) * MIN_SPACING);
-  const x = (position: number) => MARGIN + ((position - low) / span) * (width - 2 * MARGIN);
+    : Math.max(containerWidth, 2 * MARGIN + (span / closestGap(allPositions, span)) * MIN_SPACING)
+  const x = (position: number) => MARGIN + ((position - low) / span) * (width - 2 * MARGIN)
 
   // Value labels that would run into the previous one drop to a second row.
-  const valueRows = staggered(marks.map((mark) => ({ x: x(mark.position), width: labelWidth(mark.value) })));
+  const valueRows = staggered(marks.map((mark) => ({ x: x(mark.position), width: labelWidth(mark.value) })))
 
   // The marks the arcs run between: all of them, or the ones named.
-  const gapMarks = gapIds ? gapIds.map((id) => marks.find((mark) => mark.id === id)!) : marks;
+  const gapMarks = gapIds ? gapIds.map((id) => marks.find((mark) => mark.id === id)!) : marks
   const gapRows = gaps
     ? staggered(
         gaps.map((gap, i) => ({
@@ -179,24 +179,24 @@ export function NumberLine({
           width: labelWidth(gap),
         })),
       )
-    : [];
+    : []
 
-  const valuesBottom = LINE_Y + 20 + Math.max(0, ...valueRows) * STAGGER;
-  const arcTop = valuesBottom + 12;
+  const valuesBottom = LINE_Y + 20 + Math.max(0, ...valueRows) * STAGGER
+  const arcTop = valuesBottom + 12
 
   // Bare, the arcs rise into the line's space, just under the notes, and the
   // view shrinks by as much, so no gap is left where the line was.
-  const bareRise = bare ? arcTop - LINE_Y : 0;
-  const hasArcs = Boolean(gaps) || moves.length > 0 || reserveMoveSpace;
-  const twoLineGaps = gaps?.some((gap) => gap.includes('\n')) ?? false;
+  const bareRise = bare ? arcTop - LINE_Y : 0
+  const hasArcs = Boolean(gaps) || moves.length > 0 || reserveMoveSpace
+  const twoLineGaps = gaps?.some((gap) => gap.includes('\n')) ?? false
   const height = hasArcs
     ? arcTop + 46 + Math.max(0, ...gapRows) * STAGGER + (twoLineGaps ? GAP_LINE_HEIGHT : 0)
-    : valuesBottom + 16;
+    : valuesBottom + 16
 
   const activate = (mark: LineMark, event: MouseEvent | KeyboardEvent) => {
-    event.preventDefault();
-    onActivate?.(mark);
-  };
+    event.preventDefault()
+    onActivate?.(mark)
+  }
 
   return (
     // Scrolls sideways on narrow screens rather than shrinking the labels past reading.
@@ -256,10 +256,10 @@ export function NumberLine({
         <g className="number-line-gaps" style={{ transform: `translateY(${-bareRise}px)` }}>
           {gaps &&
             gapMarks.slice(0, -1).map((mark, i) => {
-              const next = gapMarks[i + 1];
-              const from = x(mark.position) + 4;
-              const to = x(next.position) - 4;
-              const middle = (from + to) / 2;
+              const next = gapMarks[i + 1]
+              const from = x(mark.position) + 4
+              const to = x(next.position) - 4
+              const middle = (from + to) / 2
 
               return (
                 <g
@@ -281,20 +281,20 @@ export function NumberLine({
                     ))}
                   </text>
                 </g>
-              );
+              )
             })}
         </g>
 
         {/* Move arcs: from the note a new note came from, to where it is now. */}
         {moves.map((move) => {
-          const direction = Math.sign(move.to - move.from);
-          const from = x(move.from) + 4 * direction;
-          const to = x(move.to) - 4 * direction;
-          const middle = (from + to) / 2;
+          const direction = Math.sign(move.to - move.from)
+          const from = x(move.from) + 4 * direction
+          const to = x(move.to) - 4 * direction
+          const middle = (from + to) / 2
 
           // Too short to draw yet, at the very start of a slide.
           if (direction === 0 || (to - from) * direction < 8) {
-            return null;
+            return null
           }
 
           return (
@@ -308,20 +308,20 @@ export function NumberLine({
                 {move.label}
               </text>
             </g>
-          );
+          )
         })}
 
         {/* Notes, with any that are sliding drawn last, so they pass over the others. */}
         {drawingOrder(marks).map(({ mark, index: i }) => {
-          const markX = x(mark.position);
-          const markY = LINE_Y - 30;
-          const isPlaying = mark.id === playingId;
+          const markX = x(mark.position)
+          const markY = LINE_Y - 30
+          const isPlaying = mark.id === playingId
           const classes = [
             'number-line-note',
             isPlaying && 'number-line-note-playing',
             mark.isFaded && 'number-line-note-faded',
             mark.enterDelay !== undefined && 'number-line-entering',
-          ];
+          ]
 
           return (
             <g
@@ -335,7 +335,7 @@ export function NumberLine({
               onClick={(event) => activate(mark, event)}
               onKeyDown={(event) => {
                 if (event.key === 'Enter' || event.key === ' ') {
-                  activate(mark, event);
+                  activate(mark, event)
                 }
               }}
             >
@@ -362,18 +362,18 @@ export function NumberLine({
                 {mark.value}
               </text>
             </g>
-          );
+          )
         })}
       </svg>
     </ScrollBox>
-  );
+  )
 }
 
 /** The smallest distance between neighboring positions, but at least 1/40 of the span, so the line stays a sensible width. */
 function closestGap(positions: number[], span: number): number {
-  const sorted = [...new Set(positions)].sort((a, b) => a - b);
-  const gaps = sorted.slice(1).map((position, i) => position - sorted[i]);
-  return Math.max(span / 40, Math.min(span, ...gaps));
+  const sorted = [...new Set(positions)].sort((a, b) => a - b)
+  const gaps = sorted.slice(1).map((position, i) => position - sorted[i])
+  return Math.max(span / 40, Math.min(span, ...gaps))
 }
 
 /**
@@ -382,41 +382,41 @@ function closestGap(positions: number[], span: number): number {
  * that would overlap the one before it, 2 where notes crowd closer still.
  */
 function staggered(labels: { x: number; width: number }[]): number[] {
-  const lastOnRow: { x: number; width: number }[] = [];
+  const lastOnRow: { x: number; width: number }[] = []
   const overlaps = (a: { x: number; width: number }, b: { x: number; width: number }) =>
-    a.x - b.x < (a.width + b.width) / 2 + 4;
+    a.x - b.x < (a.width + b.width) / 2 + 4
 
   return labels.map((current) => {
-    let row = 0;
+    let row = 0
     while (lastOnRow[row] && overlaps(current, lastOnRow[row])) {
-      row++;
+      row++
     }
-    lastOnRow[row] = current;
-    return row;
-  });
+    lastOnRow[row] = current
+    return row
+  })
 }
 
 /** The width of an element, kept up to date as it resizes. */
 function useWidth(): [RefObject<HTMLDivElement | null>, number] {
-  const ref = useRef<HTMLDivElement | null>(null);
-  const [width, setWidth] = useState(DEFAULT_WIDTH);
+  const ref = useRef<HTMLDivElement | null>(null)
+  const [width, setWidth] = useState(DEFAULT_WIDTH)
 
   useEffect(() => {
-    const element = ref.current;
+    const element = ref.current
     if (!element || typeof ResizeObserver === 'undefined') {
-      return;
+      return
     }
 
-    const observer = new ResizeObserver(([entry]) => setWidth(Math.floor(entry.contentRect.width)));
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
+    const observer = new ResizeObserver(([entry]) => setWidth(Math.floor(entry.contentRect.width)))
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
 
-  return [ref, width];
+  return [ref, width]
 }
 
 /** The marks with their original indexes, moving ones last. */
 function drawingOrder(marks: LineMark[]): { mark: LineMark; index: number }[] {
-  const indexed = marks.map((mark, index) => ({ mark, index }));
-  return [...indexed.filter(({ mark }) => !mark.isMoving), ...indexed.filter(({ mark }) => mark.isMoving)];
+  const indexed = marks.map((mark, index) => ({ mark, index }))
+  return [...indexed.filter(({ mark }) => !mark.isMoving), ...indexed.filter(({ mark }) => mark.isMoving)]
 }

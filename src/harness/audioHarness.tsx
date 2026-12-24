@@ -7,29 +7,29 @@
  * tabs. Not part of the site: `npm run build` only builds index.html.
  */
 
-import { StrictMode, useRef, useState } from 'react';
-import { createRoot } from 'react-dom/client';
+import { StrictMode, useRef, useState } from 'react'
+import { createRoot } from 'react-dom/client'
 
-import { audioEngine, AudioUnavailableError, type Sound } from '../audio/engine';
-import { DEFAULT_VOICE, type HarmonicProfile, type Voice } from '../audio/voices';
-import { note, noteFrequency, noteLabel } from '../music/notes';
-import { DEFAULT_BASE_FREQUENCY } from '../music/pitch';
-import { pythagoreanPitchClasses } from '../music/pitchClasses';
+import { audioEngine, AudioUnavailableError, type Sound } from '../audio/engine'
+import { DEFAULT_VOICE, type HarmonicProfile, type Voice } from '../audio/voices'
+import { note, noteFrequency, noteLabel } from '../music/notes'
+import { DEFAULT_BASE_FREQUENCY } from '../music/pitch'
+import { pythagoreanPitchClasses } from '../music/pitchClasses'
 
-type VoiceChoice = HarmonicProfile | 'pluck';
+type VoiceChoice = HarmonicProfile | 'pluck'
 
 function voiceFor(choice: VoiceChoice, partials: number): Voice {
-  return choice === 'pluck' ? { kind: 'pluck' } : { kind: 'harmonic', profile: choice, partials };
+  return choice === 'pluck' ? { kind: 'pluck' } : { kind: 'harmonic', profile: choice, partials }
 }
 
 function Harness() {
-  const [baseFrequency, setBaseFrequency] = useState(DEFAULT_BASE_FREQUENCY);
+  const [baseFrequency, setBaseFrequency] = useState(DEFAULT_BASE_FREQUENCY)
   const [voiceChoice, setVoiceChoice] = useState<VoiceChoice>(
     DEFAULT_VOICE.kind === 'harmonic' ? DEFAULT_VOICE.profile : 'pluck',
-  );
-  const [partials, setPartials] = useState(16);
+  )
+  const [partials, setPartials] = useState(16)
 
-  const voice = voiceFor(voiceChoice, partials);
+  const voice = voiceFor(voiceChoice, partials)
 
   return (
     <main style={{ font: '16px/1.5 system-ui, sans-serif', maxWidth: 720, margin: '32px auto', padding: '0 16px' }}>
@@ -93,33 +93,33 @@ function Harness() {
         </button>
       </p>
     </main>
-  );
+  )
 }
 
 function DemoPanel({ owner, baseFrequency, voice }: { owner: string; baseFrequency: number; voice: Voice }) {
-  const [status, setStatus] = useState('Silent');
-  const current = useRef<Sound | null>(null);
+  const [status, setStatus] = useState('Silent')
+  const current = useRef<Sound | null>(null)
 
-  const [α, β, γ] = pythagoreanPitchClasses(3);
-  const α1 = note(α);
-  const β1 = note(β);
-  const γ1 = note(γ);
-  const hz = (n: typeof α1) => Math.round(noteFrequency(n, baseFrequency) * 100) / 100;
+  const [α, β, γ] = pythagoreanPitchClasses(3)
+  const α1 = note(α)
+  const β1 = note(β)
+  const γ1 = note(γ)
+  const hz = (n: typeof α1) => Math.round(noteFrequency(n, baseFrequency) * 100) / 100
 
   async function play(label: string, frequencies: number[], duration?: number) {
     try {
-      current.current?.stop();
-      const sound = await audioEngine().play(frequencies, { owner, voice, duration });
-      current.current = sound;
-      setStatus(`Playing ${label}`);
+      current.current?.stop()
+      const sound = await audioEngine().play(frequencies, { owner, voice, duration })
+      current.current = sound
+      setStatus(`Playing ${label}`)
 
-      await sound.finished;
+      await sound.finished
       if (current.current === sound) {
-        current.current = null;
-        setStatus('Silent');
+        current.current = null
+        setStatus('Silent')
       }
     } catch (error) {
-      setStatus(error instanceof AudioUnavailableError ? error.message : 'Something went wrong starting audio.');
+      setStatus(error instanceof AudioUnavailableError ? error.message : 'Something went wrong starting audio.')
     }
   }
 
@@ -145,11 +145,11 @@ function DemoPanel({ owner, baseFrequency, voice }: { owner: string; baseFrequen
         {status}
       </p>
     </fieldset>
-  );
+  )
 }
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Harness />
   </StrictMode>,
-);
+)

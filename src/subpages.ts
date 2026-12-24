@@ -9,14 +9,14 @@
  * their content along with the story's, as the subpage block's children.
  */
 
-import type { Block, Story, Subpage } from './model';
-import { buildStoryLinks, slugify } from './storyLinks';
-import { isSubpageBlock, subpageTitle } from './subpageBlocks';
+import type { Block, Story, Subpage } from './model'
+import { buildStoryLinks, slugify } from './storyLinks'
+import { isSubpageBlock, subpageTitle } from './subpageBlocks'
 
-export { isSubpageBlock, subpageTitle };
+export { isSubpageBlock, subpageTitle }
 
 /** Addresses taken by the site's own pages and folders, which a subpage can't use. */
-const RESERVED = new Set(['all', 'demos', 'glossary', 'contents', '404', 'start', 'assets']);
+const RESERVED = new Set(['all', 'demos', 'glossary', 'contents', '404', 'start', 'assets'])
 
 /**
  * The story without its subpages, and the subpages on their own. Their IDs
@@ -25,39 +25,39 @@ const RESERVED = new Set(['all', 'demos', 'glossary', 'contents', '404', 'start'
  */
 export function withSubpages(story: Story): Story {
   if (story.subpages || !story.blocks.some(isSubpageBlock)) {
-    return story;
+    return story
   }
 
-  const blocks = story.blocks.filter((block) => !isSubpageBlock(block));
-  const taken = new Set([...RESERVED, ...headingAnchors(blocks)]);
-  const subpages: Subpage[] = [];
+  const blocks = story.blocks.filter((block) => !isSubpageBlock(block))
+  const taken = new Set([...RESERVED, ...headingAnchors(blocks)])
+  const subpages: Subpage[] = []
 
   for (const block of story.blocks.filter(isSubpageBlock)) {
-    const title = subpageTitle(block);
-    let id = slugify(title);
+    const title = subpageTitle(block)
+    let id = slugify(title)
     for (let n = 2; taken.has(id); n++) {
-      id = `${slugify(title)}-${n}`;
+      id = `${slugify(title)}-${n}`
     }
-    taken.add(id);
-    subpages.push({ id, title, blocks: block.children ?? [] });
+    taken.add(id)
+    subpages.push({ id, title, blocks: block.children ?? [] })
   }
 
-  return { ...story, blocks, subpages };
+  return { ...story, blocks, subpages }
 }
 
 /** Every heading's anchor in a tree. */
 function headingAnchors(blocks: Block[]): string[] {
-  const links = buildStoryLinks(blocks);
-  const anchors: string[] = [];
+  const links = buildStoryLinks(blocks)
+  const anchors: string[] = []
   const visit = (list: Block[]) => {
     for (const block of list) {
-      const anchor = block.type.startsWith('heading_') ? links.anchorFor(block.id) : undefined;
+      const anchor = block.type.startsWith('heading_') ? links.anchorFor(block.id) : undefined
       if (anchor) {
-        anchors.push(anchor);
+        anchors.push(anchor)
       }
-      visit(block.children ?? []);
+      visit(block.children ?? [])
     }
-  };
-  visit(blocks);
-  return anchors;
+  }
+  visit(blocks)
+  return anchors
 }

@@ -18,58 +18,58 @@
  * interval moving to its inversion.
  */
 
-import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
+import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 
-import { prefersReducedMotion } from '../../motion';
-import { Chevron } from '../Chevron';
-import { intervalBetween, LETTERS } from '../intervalNames/model';
+import { prefersReducedMotion } from '../../motion'
+import { Chevron } from '../Chevron'
+import { intervalBetween, LETTERS } from '../intervalNames/model'
 
 /** The letter `by` places from this one, wrapping round. */
-const shifted = (letter: string, by: number) => LETTERS[(LETTERS.indexOf(letter) + by + 7) % 7];
+const shifted = (letter: string, by: number) => LETTERS[(LETTERS.indexOf(letter) + by + 7) % 7]
 
 /**
  * A shrunk axis shows the current letter and its neighbors, but draws three more each side,
  * out of sight, so its letters can slide by up to three (as far as a letter ever is, round
  * the seven) without a gap showing.
  */
-const SHOWN = 1;
-const HIDDEN = 3;
-const OFFSETS = Array.from({ length: 2 * (SHOWN + HIDDEN) + 1 }, (_, i) => i - SHOWN - HIDDEN);
+const SHOWN = 1
+const HIDDEN = 3
+const OFFSETS = Array.from({ length: 2 * (SHOWN + HIDDEN) + 1 }, (_, i) => i - SHOWN - HIDDEN)
 
 /** How long the letters and rings take to slide (matches the rings' transition in the CSS). */
-const SLIDE_MS = 220;
+const SLIDE_MS = 220
 
 /** The shortest way from one letter to another, round the seven: −3 to 3. */
-const stepsBetween = (from: string, to: string) => ((LETTERS.indexOf(to) - LETTERS.indexOf(from) + 10) % 7) - 3;
+const stepsBetween = (from: string, to: string) => ((LETTERS.indexOf(to) - LETTERS.indexOf(from) + 10) % 7) - 3
 
 /** A letter on an axis, as drawn: whether it's in view, and whether it's the current one. */
-type AxisItem = { key: string; letter: string; isShown: boolean; isCurrent: boolean };
+type AxisItem = { key: string; letter: string; isShown: boolean; isCurrent: boolean }
 
 const short = (first: string, second: string) =>
-  intervalBetween({ letter: first, accidentals: 0 }, { letter: second, accidentals: 0 }).short;
+  intervalBetween({ letter: first, accidentals: 0 }, { letter: second, accidentals: 0 }).short
 
 export function IntervalDial({
   letters: [first, second],
   colors,
   onChange,
 }: {
-  letters: [string, string];
+  letters: [string, string]
   /** Note 1's color, then note 2's, as on the circle. */
-  colors: string[];
-  onChange: (letters: [string, string]) => void;
+  colors: string[]
+  onChange: (letters: [string, string]) => void
 }) {
   // Which axes show all seven letters, rather than the current one and its neighbors.
-  const [expanded, setExpanded] = useState({ 1: false, 2: false });
+  const [expanded, setExpanded] = useState({ 1: false, 2: false })
 
-  const move = (rows: number, columns: number) => onChange([shifted(first, rows), shifted(second, columns)]);
-  const choose = (note: 1 | 2, letter: string) => onChange(note === 1 ? [letter, second] : [first, letter]);
+  const move = (rows: number, columns: number) => onChange([shifted(first, rows), shifted(second, columns)])
+  const choose = (note: 1 | 2, letter: string) => onChange(note === 1 ? [letter, second] : [first, letter])
 
   /**
    * An axis's letters, in order: all seven, A to G, or the current one between its neighbors
    * (and more out of sight, to slide in).
    */
   const itemsOn = (note: 1 | 2): AxisItem[] => {
-    const letter = note === 1 ? first : second;
+    const letter = note === 1 ? first : second
     return expanded[note]
       ? LETTERS.map((each) => ({ key: each, letter: each, isShown: true, isCurrent: each === letter }))
       : OFFSETS.map((by) => ({
@@ -77,35 +77,35 @@ export function IntervalDial({
           letter: shifted(letter, by),
           isShown: Math.abs(by) <= SHOWN,
           isCurrent: by === 0,
-        }));
-  };
+        }))
+  }
 
   /** Where the ring sits among the letters in view: in the middle when shrunk; at the letter when expanded. */
-  const markerAt = (note: 1 | 2) => (expanded[note] ? LETTERS.indexOf(note === 1 ? first : second) : SHOWN);
+  const markerAt = (note: 1 | 2) => (expanded[note] ? LETTERS.indexOf(note === 1 ? first : second) : SHOWN)
 
   /** How far the strip of letters is pulled back, in letters, to put the ones in view in the window. */
-  const hiddenBefore = (note: 1 | 2) => (expanded[note] ? 0 : HIDDEN);
+  const hiddenBefore = (note: 1 | 2) => (expanded[note] ? 0 : HIDDEN)
 
   // The slide: on a shrunk axis, its letters (and the body's rows or columns) start where they
   // were and slide into place; the rings, moved by the CSS, slide on their own.
-  const dial = useRef<HTMLDivElement>(null);
-  const previous = useRef<[string, string]>([first, second]);
+  const dial = useRef<HTMLDivElement>(null)
+  const previous = useRef<[string, string]>([first, second])
   useLayoutEffect(() => {
-    const [wasFirst, wasSecond] = previous.current;
-    previous.current = [first, second];
-    const element = dial.current;
+    const [wasFirst, wasSecond] = previous.current
+    previous.current = [first, second]
+    const element = dial.current
     if (!element || prefersReducedMotion() || (wasFirst === first && wasSecond === second)) {
-      return;
+      return
     }
 
-    const style = getComputedStyle(element);
-    const width = parseFloat(style.getPropertyValue('--cell-width'));
-    const height = parseFloat(style.getPropertyValue('--cell-height'));
-    const rows = expanded[1] ? 0 : stepsBetween(wasFirst, first);
-    const columns = expanded[2] ? 0 : stepsBetween(wasSecond, second);
+    const style = getComputedStyle(element)
+    const width = parseFloat(style.getPropertyValue('--cell-width'))
+    const height = parseFloat(style.getPropertyValue('--cell-height'))
+    const rows = expanded[1] ? 0 : stepsBetween(wasFirst, first)
+    const columns = expanded[2] ? 0 : stepsBetween(wasSecond, second)
 
     const slide = (selector: string, x: number, y: number, baseX: number, baseY: number) => {
-      if (x === 0 && y === 0) return;
+      if (x === 0 && y === 0) return
       element
         .querySelector<HTMLElement>(selector)
         ?.animate(
@@ -114,37 +114,37 @@ export function IntervalDial({
             { transform: `translate(${baseX}px, ${baseY}px)` },
           ],
           { duration: SLIDE_MS, easing: 'ease-in-out' },
-        );
-    };
-    slide('.is-note2 .interval-dial-strip', columns * width, 0, -hiddenBefore(2) * width, 0);
-    slide('.is-note1 .interval-dial-strip', 0, rows * height, 0, -hiddenBefore(1) * height);
+        )
+    }
+    slide('.is-note2 .interval-dial-strip', columns * width, 0, -hiddenBefore(2) * width, 0)
+    slide('.is-note1 .interval-dial-strip', 0, rows * height, 0, -hiddenBefore(1) * height)
     slide(
       '.interval-dial-body .interval-dial-strip',
       columns * width,
       rows * height,
       -hiddenBefore(2) * width,
       -hiddenBefore(1) * height,
-    );
-  }, [first, second]);
+    )
+  }, [first, second])
 
   const onKeyDown = (event: KeyboardEvent) => {
-    const step = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[event.key];
+    const step = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[event.key]
     if (step) {
-      event.preventDefault();
-      move(step[0], step[1]);
+      event.preventDefault()
+      move(step[0], step[1])
     }
-  };
+  }
 
   /**
    * One axis as a dial of its own: an arrow, its letters (the current one ringed), an arrow;
    * then, outside the track, the toggle between three letters and all seven.
    */
   const axis = (note: 1 | 2) => {
-    const letter = note === 1 ? first : second;
-    const which = note === 1 ? 'bottom' : 'top';
-    const shift = (by: number) => (note === 1 ? move(by, 0) : move(0, by));
-    const [back, on] = note === 1 ? (['up', 'down'] as const) : (['left', 'right'] as const);
-    const isExpanded = expanded[note];
+    const letter = note === 1 ? first : second
+    const which = note === 1 ? 'bottom' : 'top'
+    const shift = (by: number) => (note === 1 ? move(by, 0) : move(0, by))
+    const [back, on] = note === 1 ? (['up', 'down'] as const) : (['left', 'right'] as const)
+    const isExpanded = expanded[note]
     return (
       <div className={`interval-dial-axis-wrap is-note${note}`}>
         <div
@@ -215,13 +215,13 @@ export function IntervalDial({
           <span aria-hidden="true">{isExpanded ? '−' : '+'}</span>
         </button>
       </div>
-    );
-  };
+    )
+  }
 
-  const rows = itemsOn(1);
-  const columns = itemsOn(2);
-  const shownRows = rows.filter((item) => item.isShown).length;
-  const shownColumns = columns.filter((item) => item.isShown).length;
+  const rows = itemsOn(1)
+  const columns = itemsOn(2)
+  const shownRows = rows.filter((item) => item.isShown).length
+  const shownColumns = columns.filter((item) => item.isShown).length
 
   return (
     <div className="interval-dial-scroll">
@@ -265,8 +265,8 @@ export function IntervalDial({
             <div className="interval-dial-strip" style={stripStyle(hiddenBefore(2), hiddenBefore(1))}>
               {rows.flatMap((row) =>
                 columns.map((column) => {
-                  const name = short(row.letter, column.letter);
-                  const key = `${row.key}-${column.key}`;
+                  const name = short(row.letter, column.letter)
+                  const key = `${row.key}-${column.key}`
                   if (row.isCurrent && column.isCurrent) {
                     return (
                       <output
@@ -276,10 +276,10 @@ export function IntervalDial({
                       >
                         {name}
                       </output>
-                    );
+                    )
                   }
                   // Out of sight, waiting to slide in: not for clicking, tabbing to or reading out.
-                  const isShown = row.isShown && column.isShown;
+                  const isShown = row.isShown && column.isShown
                   return (
                     <button
                       key={key}
@@ -292,7 +292,7 @@ export function IntervalDial({
                     >
                       {name}
                     </button>
-                  );
+                  )
                 }),
               )}
             </div>
@@ -301,15 +301,15 @@ export function IntervalDial({
         </div>
       </div>
     </div>
-  );
+  )
 }
 
 /** A strip of letters or cells, pulled back so the ones in view are in its window. */
 const stripStyle = (columns: number, rows: number): CSSProperties => ({
   transform: `translate(calc(var(--cell-width) * ${-columns}), calc(var(--cell-height) * ${-rows}))`,
-});
+})
 
 /** The ring over the current letter or interval, by its place among the ones in view. */
 const markerStyle = (column: number, row: number): CSSProperties => ({
   transform: `translate(calc(var(--cell-width) * ${column}), calc(var(--cell-height) * ${row}))`,
-});
+})

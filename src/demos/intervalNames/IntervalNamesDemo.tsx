@@ -10,14 +10,14 @@
  * or flat at most: a choice of three, ♭, ♮ or ♯, rather than the dial.
  */
 
-import { useState, type CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react'
 
-import { DemoError } from '../DemoError';
-import { DemoHeader } from '../DemoHeader';
-import { useNotePlayer } from '../useNotePlayer';
-import { useTimers } from '../useTimers';
-import { OctaveCircle, type CircleNote } from '../views/OctaveCircle';
-import { fifthsNotes, letterName } from '../sharps/model';
+import { DemoError } from '../DemoError'
+import { DemoHeader } from '../DemoHeader'
+import { useNotePlayer } from '../useNotePlayer'
+import { useTimers } from '../useTimers'
+import { OctaveCircle, type CircleNote } from '../views/OctaveCircle'
+import { fifthsNotes, letterName } from '../sharps/model'
 import {
   accidentalName,
   fifthsFromF,
@@ -27,63 +27,63 @@ import {
   notesFromParams,
   spell,
   type SpelledNote,
-} from './model';
+} from './model'
 
-import '../demo.css';
-import '../diatonicNames/diatonicNames.css';
-import './intervalNames.css';
-import { Chevron } from '../Chevron';
+import '../demo.css'
+import '../diatonicNames/diatonicNames.css'
+import './intervalNames.css'
+import { Chevron } from '../Chevron'
 
 /** What the two notes are called: the interval goes from the bottom one up to the top one. */
-const NOTE_NAMES = ['Bottom note', 'Top note'];
+const NOTE_NAMES = ['Bottom note', 'Top note']
 
 /** Each note's color: its picker's edge, and its ring on the circle. */
-const COLORS = ['#e8590c', '#1c7ed6'];
+const COLORS = ['#e8590c', '#1c7ed6']
 
 /** The seven natural notes, always on the circle, by their places in the fifths from F. */
-const NATURALS = [0, 1, 2, 3, 4, 5, 6];
+const NATURALS = [0, 1, 2, 3, 4, 5, 6]
 
 /** The time between the notes when the interval plays, then together. */
-const NOTE_MS = 700;
+const NOTE_MS = 700
 
 /** The choices with one sharp or flat at most, left to right. */
-const SINGLE_ACCIDENTALS = [-1, 0, 1];
+const SINGLE_ACCIDENTALS = [-1, 0, 1]
 
 export function IntervalNamesDemo({ params, title }: { params: URLSearchParams; title: string }) {
-  const [chosen, setChosen] = useState(() => notesFromParams(params));
-  const { tone, playing, error, play } = useNotePlayer();
-  const sequence = useTimers();
+  const [chosen, setChosen] = useState(() => notesFromParams(params))
+  const { tone, playing, error, play } = useNotePlayer()
+  const sequence = useTimers()
 
-  const interval = intervalBetween(chosen[0], chosen[1]);
-  const fifths = chosen.map(fifthsFromF);
-  const notes = fifthsNotes([...new Set([...NATURALS, ...fifths])]);
-  const [first, second] = fifths.map((each) => notes.find((note) => note.fifths === each)!);
+  const interval = intervalBetween(chosen[0], chosen[1])
+  const fifths = chosen.map(fifthsFromF)
+  const notes = fifthsNotes([...new Set([...NATURALS, ...fifths])])
+  const [first, second] = fifths.map((each) => notes.find((note) => note.fifths === each)!)
 
   function choose(index: number, note: SpelledNote) {
-    sequence.clear();
-    setChosen((current) => current.map((each, i) => (i === index ? note : each)) as [SpelledNote, SpelledNote]);
+    sequence.clear()
+    setChosen((current) => current.map((each, i) => (i === index ? note : each)) as [SpelledNote, SpelledNote])
   }
 
-  const frequencyOf = (cents: number) => tone.baseFrequency * 2 ** (cents / 1200);
+  const frequencyOf = (cents: number) => tone.baseFrequency * 2 ** (cents / 1200)
 
   function playNote(note: CircleNote) {
-    void play(frequencyOf(note.cents), { id: note.id, text: `Playing ${letterName(fifthsOf(note))}` });
+    void play(frequencyOf(note.cents), { id: note.id, text: `Playing ${letterName(fifthsOf(note))}` })
   }
-  const fifthsOf = (note: CircleNote) => notes.find((each) => each.id === note.id)?.fifths ?? 0;
+  const fifthsOf = (note: CircleNote) => notes.find((each) => each.id === note.id)?.fifths ?? 0
 
   /** The first note, the second the interval above it, then both together. */
   function playInterval() {
-    sequence.clear();
-    const low = frequencyOf(first.cents);
-    const high = low * 2 ** (interval.cents / 1200);
-    const text = `Playing ${spell(chosen[0])} and ${spell(chosen[1])}`;
+    sequence.clear()
+    const low = frequencyOf(first.cents)
+    const high = low * 2 ** (interval.cents / 1200)
+    const text = `Playing ${spell(chosen[0])} and ${spell(chosen[1])}`
 
-    sequence.at(0, () => void play(low, { id: first.id, text }));
-    sequence.at(NOTE_MS, () => void play(high, { id: second.id, text }));
-    sequence.at(2 * NOTE_MS, () => void play([low, high], { id: 'both', ids: [first.id, second.id], text }));
+    sequence.at(0, () => void play(low, { id: first.id, text }))
+    sequence.at(NOTE_MS, () => void play(high, { id: second.id, text }))
+    sequence.at(2 * NOTE_MS, () => void play([low, high], { id: 'both', ids: [first.id, second.id], text }))
   }
 
-  const cents = Math.round(interval.cents);
+  const cents = Math.round(interval.cents)
 
   return (
     <div className="demo diatonic-names-demo interval-names-demo">
@@ -135,7 +135,7 @@ export function IntervalNamesDemo({ params, title }: { params: URLSearchParams; 
         />
       </div>
     </div>
-  );
+  )
 }
 
 /**
@@ -149,11 +149,11 @@ export function NotePicker({
   singleAccidental,
   onChange,
 }: {
-  label: string;
-  color: string;
-  note: SpelledNote;
-  singleAccidental: boolean;
-  onChange: (note: SpelledNote) => void;
+  label: string
+  color: string
+  note: SpelledNote
+  singleAccidental: boolean
+  onChange: (note: SpelledNote) => void
 }) {
   return (
     <fieldset className="interval-names-picker" style={{ '--picker-color': color } as CSSProperties}>
@@ -189,7 +189,7 @@ export function NotePicker({
         />
       )}
     </fieldset>
-  );
+  )
 }
 
 /**
@@ -202,11 +202,11 @@ function LetterDial({
   letter,
   onChange,
 }: {
-  label: string;
-  letter: string;
-  onChange: (letter: string) => void;
+  label: string
+  letter: string
+  onChange: (letter: string) => void
 }) {
-  const shifted = (by: number) => LETTERS[(LETTERS.indexOf(letter) + by + LETTERS.length) % LETTERS.length];
+  const shifted = (by: number) => LETTERS[(LETTERS.indexOf(letter) + by + LETTERS.length) % LETTERS.length]
   const side = (direction: -1 | 1) => (
     <button
       type="button"
@@ -218,7 +218,7 @@ function LetterDial({
       <span className="letter-dial-neighbor">{shifted(direction)}</span>
       {direction > 0 && <Chevron direction="right" />}
     </button>
-  );
+  )
 
   return (
     <div className="step-dial accidental-dial letter-dial" role="group" aria-label={label}>
@@ -228,7 +228,7 @@ function LetterDial({
       </output>
       {side(1)}
     </div>
-  );
+  )
 }
 
 /**
@@ -242,13 +242,13 @@ function AccidentalDial({
   accidentals,
   onChange,
 }: {
-  label: string;
-  accidentals: number;
-  onChange: (accidentals: number) => void;
+  label: string
+  accidentals: number
+  onChange: (accidentals: number) => void
 }) {
   const side = (direction: -1 | 1) => {
-    const next = accidentals + direction;
-    const available = Math.abs(next) <= MAX_ACCIDENTALS;
+    const next = accidentals + direction
+    const available = Math.abs(next) <= MAX_ACCIDENTALS
     return (
       <button
         type="button"
@@ -261,8 +261,8 @@ function AccidentalDial({
         {available && <AccidentalSign accidentals={next} />}
         {direction > 0 && <Chevron direction="right" />}
       </button>
-    );
-  };
+    )
+  }
 
   return (
     <div className="step-dial accidental-dial" role="group" aria-label={label}>
@@ -272,7 +272,7 @@ function AccidentalDial({
       </output>
       {side(1)}
     </div>
-  );
+  )
 }
 
 /**
@@ -280,12 +280,12 @@ function AccidentalDial({
  * The sign is what matters, so it's drawn large and the count small beside it.
  */
 function AccidentalSign({ accidentals }: { accidentals: number }) {
-  const count = Math.abs(accidentals);
-  const sign = count === 0 ? '♮' : accidentals > 0 ? '♯' : '♭';
+  const count = Math.abs(accidentals)
+  const sign = count === 0 ? '♮' : accidentals > 0 ? '♯' : '♭'
   return (
     <span className="accidental-sign">
       {count > 1 && <span className="accidental-sign-count">{count}×</span>}
       <span className="accidental-sign-symbol">{sign}</span>
     </span>
-  );
+  )
 }

@@ -12,8 +12,8 @@
  * specificity and the cascade works as it did.
  */
 
-import type { AtRule, Plugin, Rule } from 'postcss';
-import { withExamples } from '../src/regex.ts';
+import type { AtRule, Plugin, Rule } from 'postcss'
+import { withExamples } from '../src/regex.ts'
 
 /** A media query for dark mode alone: the only kind this plugin rewrites. */
 const DARK_QUERY = withExamples(/^\(\s*prefers-color-scheme:\s*dark\s*\)$/, {
@@ -22,42 +22,42 @@ const DARK_QUERY = withExamples(/^\(\s*prefers-color-scheme:\s*dark\s*\)$/, {
     '( prefers-color-scheme:dark )': '( prefers-color-scheme:dark )',
   },
   rejects: ['(prefers-color-scheme: light)', 'screen and (prefers-color-scheme: dark)', '(max-width: 640px)'],
-});
+})
 
 export function themeChoice(): Plugin {
   return {
     postcssPlugin: 'theme-choice',
     Once(root) {
-      const blocks: AtRule[] = [];
+      const blocks: AtRule[] = []
       root.walkAtRules('media', (atRule) => {
         if (DARK_QUERY.test(atRule.params.trim())) {
-          blocks.push(atRule);
+          blocks.push(atRule)
         }
-      });
+      })
 
       for (const block of blocks) {
         // Chosen dark: the same rules, outside the media query.
-        const chosen = block.clone();
-        chosen.walkRules((rule) => scope(rule, "[data-theme='dark']"));
-        block.after(chosen.nodes);
+        const chosen = block.clone()
+        chosen.walkRules((rule) => scope(rule, "[data-theme='dark']"))
+        block.after(chosen.nodes)
 
         // System dark, unless light was chosen.
-        block.walkRules((rule) => scope(rule, ":not([data-theme='light'])"));
+        block.walkRules((rule) => scope(rule, ":not([data-theme='light'])"))
       }
     },
-  };
+  }
 }
 
 /** Limit a rule to pages whose <html> matches `condition`, e.g. "[data-theme='dark']". */
 function scope(rule: Rule, condition: string) {
   // Rules inside keyframes are steps, not selectors.
   if (rule.parent?.type === 'atrule' && /keyframes$/i.test((rule.parent as AtRule).name)) {
-    return;
+    return
   }
 
   rule.selectors = rule.selectors.map((selector) =>
     selector.startsWith(':root')
       ? `:root:where(${condition})${selector.slice(':root'.length)}`
       : `:where(:root${condition}) ${selector}`,
-  );
+  )
 }

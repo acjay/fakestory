@@ -1,16 +1,16 @@
-import postcss from 'postcss';
-import { describe, expect, it } from 'vitest';
+import postcss from 'postcss'
+import { describe, expect, it } from 'vitest'
 
-import { themeChoice } from '../scripts/postcss-theme-choice.ts';
+import { themeChoice } from '../scripts/postcss-theme-choice.ts'
 
-const transform = (css: string) => postcss([themeChoice()]).process(css, { from: undefined }).css;
-const squash = (css: string) => css.replace(/\s+/g, ' ').trim();
+const transform = (css: string) => postcss([themeChoice()]).process(css, { from: undefined }).css
+const squash = (css: string) => css.replace(/\s+/g, ' ').trim()
 
 describe('the theme-choice stylesheet plugin', () => {
   it('keeps system dark mode unless light is chosen, and adds chosen dark', () => {
     const css = transform(
       'a { color: green; } @media (prefers-color-scheme: dark) { :root { --x: 1; } a, p b { color: lime; } }',
-    );
+    )
 
     expect(squash(css)).toBe(
       squash(`a { color: green; }
@@ -20,13 +20,13 @@ describe('the theme-choice stylesheet plugin', () => {
         }
         :root:where([data-theme='dark']) { --x: 1; }
         :where(:root[data-theme='dark']) a, :where(:root[data-theme='dark']) p b { color: lime; }`),
-    );
-  });
+    )
+  })
 
   it('leaves other media queries alone', () => {
     const css =
-      '@media (max-width: 640px) { a { color: red; } } @media (prefers-color-scheme: light) { a { color: blue; } }';
+      '@media (max-width: 640px) { a { color: red; } } @media (prefers-color-scheme: light) { a { color: blue; } }'
 
-    expect(transform(css)).toBe(css);
-  });
-});
+    expect(transform(css)).toBe(css)
+  })
+})

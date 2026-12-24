@@ -8,14 +8,14 @@
  * Explanations stay in the story (see the embed contract).
  */
 
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 
-import { audioEngine, AudioUnavailableError, type Sound } from '../../audio/engine';
-import { isSoundOn } from '../../audio/toneSettings';
-import { PROFILE_LABELS, type HarmonicProfile, type Voice } from '../../audio/voices';
-import { DemoError } from '../DemoError';
-import { DemoHeader } from '../DemoHeader';
-import { NumberField } from '../NumberField';
+import { audioEngine, AudioUnavailableError, type Sound } from '../../audio/engine'
+import { isSoundOn } from '../../audio/toneSettings'
+import { PROFILE_LABELS, type HarmonicProfile, type Voice } from '../../audio/voices'
+import { DemoError } from '../DemoError'
+import { DemoHeader } from '../DemoHeader'
+import { NumberField } from '../NumberField'
 import {
   activePreset,
   clampRatio,
@@ -34,122 +34,122 @@ import {
   type CompatibilitySettings,
   type Harmonic,
   type Note,
-} from './model';
+} from './model'
 
-import '../demo.css';
-import './harmonicCompatibility.css';
+import '../demo.css'
+import './harmonicCompatibility.css'
 
-type Playback = 'idle' | 'pair' | 'root' | 'second' | 'continuous';
+type Playback = 'idle' | 'pair' | 'root' | 'second' | 'continuous'
 
 /** In a pair, the second note starts this long after the root, in milliseconds. */
-const PAIR_GAP = 250;
+const PAIR_GAP = 250
 
-const voiceOf = (profile: HarmonicProfile): Voice => ({ kind: 'harmonic', profile, partials: HARMONICS });
+const voiceOf = (profile: HarmonicProfile): Voice => ({ kind: 'harmonic', profile, partials: HARMONICS })
 
 export function HarmonicCompatibilityDemo({ params, title }: { params: URLSearchParams; title: string }) {
-  const [settings, setSettings] = useState<CompatibilitySettings>(() => settingsFromParams(params));
-  const [playback, setPlayback] = useState<Playback>('idle');
-  const [inspected, setInspected] = useState<Harmonic | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [settings, setSettings] = useState<CompatibilitySettings>(() => settingsFromParams(params))
+  const [playback, setPlayback] = useState<Playback>('idle')
+  const [inspected, setInspected] = useState<Harmonic | null>(null)
+  const [error, setError] = useState<string | null>(null)
 
   // Each instance is its own "demo" to the engine, so starting another demo stops this one.
-  const id = useId();
-  const sounds = useRef<Partial<Record<Note, Sound>>>({});
-  const run = useRef(0);
-  const pairTimer = useRef(0);
+  const id = useId()
+  const sounds = useRef<Partial<Record<Note, Sound>>>({})
+  const run = useRef(0)
+  const pairTimer = useRef(0)
 
   function stopSounds() {
-    run.current++;
-    clearTimeout(pairTimer.current);
-    Object.values(sounds.current).forEach((sound) => sound?.stop());
-    sounds.current = {};
+    run.current++
+    clearTimeout(pairTimer.current)
+    Object.values(sounds.current).forEach((sound) => sound?.stop())
+    sounds.current = {}
   }
 
   // Stop when the demo goes away.
-  useEffect(() => () => stopSounds(), []);
+  useEffect(() => () => stopSounds(), [])
 
   // While playing continuously, follow every change.
   useEffect(() => {
     if (playback === 'continuous') {
       for (const note of ['root', 'second'] as const) {
-        sounds.current[note]?.update([fundamental(settings, note)], voiceOf(settings.profiles[note]));
+        sounds.current[note]?.update([fundamental(settings, note)], voiceOf(settings.profiles[note]))
       }
     }
-  }, [settings, playback]);
+  }, [settings, playback])
 
   // --- Playback -------------------------------------------------------------
 
   /** Play some notes: struck, or sustained until stopped; then back to idle once they've all ended. */
   async function play(next: Playback) {
-    stopSounds();
-    setError(null);
+    stopSounds()
+    setError(null)
     if (!isSoundOn()) {
-      setPlayback('idle');
-      return;
+      setPlayback('idle')
+      return
     }
 
-    const thisRun = run.current;
-    const notes: Note[] = next === 'root' ? ['root'] : next === 'second' ? ['second'] : ['root', 'second'];
-    const articulation = next === 'continuous' ? 'sustain' : 'struck';
+    const thisRun = run.current
+    const notes: Note[] = next === 'root' ? ['root'] : next === 'second' ? ['second'] : ['root', 'second']
+    const articulation = next === 'continuous' ? 'sustain' : 'struck'
 
     const start = async (note: Note) => {
       const sound = await audioEngine().play([fundamental(settings, note)], {
         owner: id,
         voice: voiceOf(settings.profiles[note]),
         articulation,
-      });
+      })
       if (thisRun !== run.current) {
-        sound.stop();
-        return;
+        sound.stop()
+        return
       }
-      sounds.current[note] = sound;
-      await sound.finished;
-    };
+      sounds.current[note] = sound
+      await sound.finished
+    }
 
     try {
-      setPlayback(next);
-      const playing = [start(notes[0])];
+      setPlayback(next)
+      const playing = [start(notes[0])]
       if (notes[1]) {
         // A pair: the second note a moment after the root, so both are heard, then together.
-        const delay = next === 'pair' ? PAIR_GAP : 0;
+        const delay = next === 'pair' ? PAIR_GAP : 0
         playing.push(
           new Promise<void>((resolve, reject) => {
-            pairTimer.current = window.setTimeout(() => start(notes[1]).then(resolve, reject), delay);
+            pairTimer.current = window.setTimeout(() => start(notes[1]).then(resolve, reject), delay)
           }),
-        );
+        )
       }
-      await Promise.all(playing);
+      await Promise.all(playing)
     } catch (caught) {
-      setError(caught instanceof AudioUnavailableError ? caught.message : 'Audio could not start.');
+      setError(caught instanceof AudioUnavailableError ? caught.message : 'Audio could not start.')
     }
 
     if (thisRun === run.current) {
-      sounds.current = {};
-      setPlayback('idle');
+      sounds.current = {}
+      setPlayback('idle')
     }
   }
 
   function stop() {
-    stopSounds();
-    setPlayback('idle');
+    stopSounds()
+    setPlayback('idle')
   }
 
   // --- Settings -------------------------------------------------------------
 
   function update(change: Partial<CompatibilitySettings>) {
-    setSettings((current) => ({ ...current, ...change }));
-    setInspected(null);
+    setSettings((current) => ({ ...current, ...change }))
+    setInspected(null)
   }
 
   function setProfile(note: Note, profile: HarmonicProfile) {
-    update({ profiles: { ...settings.profiles, [note]: profile } });
+    update({ profiles: { ...settings.profiles, [note]: profile } })
   }
 
   // --- View -----------------------------------------------------------------
 
-  const preset = activePreset(settings.ratio);
-  const shared = sharedFrequencies(settings);
-  const isSounding = (mode: Playback) => (playback === mode ? ' is-sounding' : '');
+  const preset = activePreset(settings.ratio)
+  const shared = sharedFrequencies(settings)
+  const isSounding = (mode: Playback) => (playback === mode ? ' is-sounding' : '')
 
   return (
     <div className="demo harmonic-compatibility">
@@ -269,7 +269,7 @@ export function HarmonicCompatibilityDemo({ params, title }: { params: URLSearch
         </p>
       </section>
     </div>
-  );
+  )
 }
 
 function ProfileSelect({
@@ -277,9 +277,9 @@ function ProfileSelect({
   value,
   onChange,
 }: {
-  label: string;
-  value: HarmonicProfile;
-  onChange: (profile: HarmonicProfile) => void;
+  label: string
+  value: HarmonicProfile
+  onChange: (profile: HarmonicProfile) => void
 }) {
   return (
     <select aria-label={label} value={value} onChange={(event) => onChange(event.target.value as HarmonicProfile)}>
@@ -289,29 +289,29 @@ function ProfileSelect({
         </option>
       ))}
     </select>
-  );
+  )
 }
 
 function formatRatio(ratio: number): string {
-  return String(Number(ratio.toFixed(4)));
+  return String(Number(ratio.toFixed(4)))
 }
 
 function describe(harmonic: Harmonic): string {
-  const note = harmonic.note === 'root' ? 'Root' : '2nd note';
-  const amplitude = Number(Math.abs(harmonic.amplitude).toFixed(3));
-  return `${note} · harmonic ${harmonic.n} · ${formatHertz(harmonic.frequency)} Hz · amplitude ${amplitude}`;
+  const note = harmonic.note === 'root' ? 'Root' : '2nd note'
+  const amplitude = Number(Math.abs(harmonic.amplitude).toFixed(3))
+  return `${note} · harmonic ${harmonic.n} · ${formatHertz(harmonic.frequency)} Hz · amplitude ${amplitude}`
 }
 
 // ---------------------------------------------------------------------------
 // The spectrum
 // ---------------------------------------------------------------------------
 
-const HEIGHT = 330;
+const HEIGHT = 330
 const ROWS = {
   root: { label: 20, base: 132 },
   second: { label: 168, base: 280 },
-};
-const STEM = 95;
+}
+const STEM = 95
 
 /**
  * Both notes' harmonics as stems on one linear frequency scale, the root's
@@ -323,30 +323,30 @@ function Spectrum({
   shared,
   onInspect,
 }: {
-  settings: CompatibilitySettings;
-  shared: number[];
-  onInspect: (harmonic: Harmonic) => void;
+  settings: CompatibilitySettings
+  shared: number[]
+  onInspect: (harmonic: Harmonic) => void
 }) {
   // Drawn at the container's own width, so text keeps its shape.
-  const box = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(640);
+  const box = useRef<HTMLDivElement>(null)
+  const [width, setWidth] = useState(640)
   useBrowserLayoutEffect(() => {
-    const element = box.current;
+    const element = box.current
     if (!element) {
-      return;
+      return
     }
-    const measure = () => setWidth(Math.max(280, Math.round(element.getBoundingClientRect().width)));
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
+    const measure = () => setWidth(Math.max(280, Math.round(element.getBoundingClientRect().width)))
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
 
-  const left = 6;
-  const right = width - 6;
-  const highest = HARMONICS * settings.root * Math.max(1, settings.ratio);
-  const x = (frequency: number) => left + ((right - left) * frequency) / highest;
-  const ticks = width < 500 ? 4 : 8;
+  const left = 6
+  const right = width - 6
+  const highest = HARMONICS * settings.root * Math.max(1, settings.ratio)
+  const x = (frequency: number) => left + ((right - left) * frequency) / highest
+  const ticks = width < 500 ? 4 : 8
 
   return (
     <div ref={box}>
@@ -381,7 +381,7 @@ function Spectrum({
         ))}
 
         {Array.from({ length: ticks + 1 }, (_, i) => {
-          const at = left + ((right - left) * i) / ticks;
+          const at = left + ((right - left) * i) / ticks
           return (
             <g key={i}>
               <line
@@ -400,14 +400,14 @@ function Spectrum({
                 {formatHertz((highest * i) / ticks)}
               </text>
             </g>
-          );
+          )
         })}
         <text className="compatibility-tick" x={right} y={HEIGHT - 2} textAnchor="end">
           Frequency (Hz)
         </text>
 
         {(['root', 'second'] as const).map((note) => {
-          const row = ROWS[note];
+          const row = ROWS[note]
           return (
             <g key={note} className={`compatibility-note is-${note}`}>
               <text className="compatibility-row-label" x={left} y={row.label}>
@@ -415,8 +415,8 @@ function Spectrum({
               </text>
               <line className="compatibility-base" x1={left} x2={right} y1={row.base} y2={row.base} />
               {harmonicsOf(settings, note).map((harmonic) => {
-                const at = x(harmonic.frequency);
-                const top = row.base - Math.abs(harmonic.amplitude) * STEM;
+                const at = x(harmonic.frequency)
+                const top = row.base - Math.abs(harmonic.amplitude) * STEM
                 return (
                   <g
                     key={harmonic.n}
@@ -428,8 +428,8 @@ function Spectrum({
                     onFocus={() => onInspect(harmonic)}
                     onKeyDown={(event) => {
                       if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault();
-                        onInspect(harmonic);
+                        event.preventDefault()
+                        onInspect(harmonic)
                       }
                     }}
                   >
@@ -445,15 +445,15 @@ function Spectrum({
                       y2={Math.min(top, row.base - 24)}
                     />
                   </g>
-                );
+                )
               })}
             </g>
-          );
+          )
         })}
       </svg>
     </div>
-  );
+  )
 }
 
 /** A layout effect in the browser; nothing on the server, where React warns about them. */
-const useBrowserLayoutEffect = typeof window === 'undefined' ? () => {} : useLayoutEffect;
+const useBrowserLayoutEffect = typeof window === 'undefined' ? () => {} : useLayoutEffect

@@ -5,13 +5,13 @@
  * itself renders HTML, which SVG text can't hold.)
  */
 
-import type { SVGProps } from 'react';
+import type { SVGProps } from 'react'
 
-import { greekLetterTitle } from '../../greekLetters';
-import { withExamples } from '../../regex';
+import { greekLetterTitle } from '../../greekLetters'
+import { withExamples } from '../../regex'
 
 // KaTeX's fonts, for pages that show no other math.
-import 'katex/dist/katex.min.css';
+import 'katex/dist/katex.min.css'
 
 /**
  * A note's name, split into its letter, a superscript minus if it's counted
@@ -26,16 +26,16 @@ const NOTE_NAME = withExamples(/^(?<letter>\p{Script=Greek})(?<down>⁻?)(?<octa
     'γ⁻1': { letter: 'γ', down: '⁻', octave: '1' },
   },
   rejects: ['7', 'β-', 'β1x', 'β⁻⁻'],
-});
+})
 
 export function NoteLabel({ name, ...text }: { name: string } & SVGProps<SVGTextElement>) {
-  const groups = name.match(NOTE_NAME)?.groups;
+  const groups = name.match(NOTE_NAME)?.groups
 
   // Anything else, e.g. a scale degree's number, in the label's own font.
   if (!groups) {
-    return <text {...text}>{name}</text>;
+    return <text {...text}>{name}</text>
   }
-  const { letter, down, octave } = groups;
+  const { letter, down, octave } = groups
 
   return (
     <text {...text}>
@@ -54,7 +54,7 @@ export function NoteLabel({ name, ...text }: { name: string } & SVGProps<SVGText
         </tspan>
       )}
     </text>
-  );
+  )
 }
 
 /**
@@ -64,6 +64,6 @@ export function NoteLabel({ name, ...text }: { name: string } & SVGProps<SVGText
  * show a tooltip of its own.
  */
 export function NoteLetterTitle({ name }: { name: string }) {
-  const title = greekLetterTitle(name.match(/^\p{Script=Greek}/u)?.[0] ?? '');
-  return title ? <title>{title}</title> : null;
+  const title = greekLetterTitle(name.match(/^\p{Script=Greek}/u)?.[0] ?? '')
+  return title ? <title>{title}</title> : null
 }

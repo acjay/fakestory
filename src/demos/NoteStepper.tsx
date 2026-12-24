@@ -5,13 +5,13 @@
  * the control reads as part of the same picture.
  */
 
-import { useId, type CSSProperties } from 'react';
+import { useId, type CSSProperties } from 'react'
 
-import type { PitchColor } from '../music/colors';
-import { MathText } from './MathText';
-import { Chevron } from './Chevron';
+import type { PitchColor } from '../music/colors'
+import { MathText } from './MathText'
+import { Chevron } from './Chevron'
 
-export type StepperNote = { label: string; color: PitchColor };
+export type StepperNote = { label: string; color: PitchColor }
 
 export function NoteStepper({
   label,
@@ -22,19 +22,19 @@ export function NoteStepper({
   describe = (note) => note.label,
 }: {
   /** What the stepper chooses, e.g. "Diatonic scale starting note". */
-  label: string;
+  label: string
 
-  previous: StepperNote;
-  current: StepperNote;
-  next: StepperNote;
+  previous: StepperNote
+  current: StepperNote
+  next: StepperNote
 
   /** Step back (-1) or on (1). */
-  onStep: (direction: -1 | 1) => void;
+  onStep: (direction: -1 | 1) => void
 
   /** What choosing a note does, for its button's screen-reader label, e.g. "Start on γ". */
-  describe?: (note: StepperNote) => string;
+  describe?: (note: StepperNote) => string
 }) {
-  const labelId = useId();
+  const labelId = useId()
 
   return (
     <div className="note-stepper" role="group" aria-labelledby={labelId}>
@@ -55,7 +55,7 @@ export function NoteStepper({
         </button>
       </div>
     </div>
-  );
+  )
 }
 
 /** A note as its colored circle, with its name in it. */
@@ -67,5 +67,5 @@ function NoteDot({ note, isCurrent = false }: { note: StepperNote; isCurrent?: b
     >
       <MathText text={note.label} />
     </span>
-  );
+  )
 }

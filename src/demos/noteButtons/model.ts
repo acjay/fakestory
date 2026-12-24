@@ -10,24 +10,24 @@
  * `|` separates buttons; `,` joins the notes one button plays.
  */
 
-import { colorForCents, type PitchColor } from '../../music/colors';
-import { DEFAULT_BASE_FREQUENCY, ratioToCents } from '../../music/pitch';
-import { noteCents, noteFrequency, noteLabel, noteRatio, parseNote, type Note } from '../../music/notes';
+import { colorForCents, type PitchColor } from '../../music/colors'
+import { DEFAULT_BASE_FREQUENCY, ratioToCents } from '../../music/pitch'
+import { noteCents, noteFrequency, noteLabel, noteRatio, parseNote, type Note } from '../../music/notes'
 
 export type NoteButton = {
   /** E.g. "α1" or "α1 & γ1", which is also the button's identity. */
-  label: string;
+  label: string
 
-  notes: { name: string; note: Note; color: PitchColor }[];
-};
+  notes: { name: string; note: Note; color: PitchColor }[]
+}
 
 /** Without parameters: one button for the base tone, α1. */
-export const DEFAULT_BUTTONS = 'α1';
+export const DEFAULT_BUTTONS = 'α1'
 
 /** The buttons from the embed URL. Unknown note names are skipped, and so are buttons left empty. */
 export function buttonsFromParams(params: URLSearchParams): NoteButton[] {
-  const buttons = parseButtons(params.get('buttons') ?? '');
-  return buttons.length > 0 ? buttons : parseButtons(DEFAULT_BUTTONS);
+  const buttons = parseButtons(params.get('buttons') ?? '')
+  return buttons.length > 0 ? buttons : parseButtons(DEFAULT_BUTTONS)
 }
 
 function parseButtons(text: string): NoteButton[] {
@@ -41,22 +41,22 @@ function parseButtons(text: string): NoteButton[] {
         .map((parsed) => ({ name: noteLabel(parsed), note: parsed, color: colorForCents(parsed.pitchClass.cents) })),
     )
     .filter((notes) => notes.length > 0)
-    .map((notes) => ({ label: notes.map((n) => n.name).join(' & '), notes }));
+    .map((notes) => ({ label: notes.map((n) => n.name).join(' & '), notes }))
 }
 
 export function frequenciesOf(button: NoteButton, baseFrequency = DEFAULT_BASE_FREQUENCY): number[] {
-  return button.notes.map((n) => noteFrequency(n.note, baseFrequency));
+  return button.notes.map((n) => noteFrequency(n.note, baseFrequency))
 }
 
 /** What's under each button's notes, from `?label=cents`: its hertz (default), or for several notes the span from lowest to highest in cents. */
 export function labelKindFromParams(params: URLSearchParams): 'hertz' | 'cents' {
-  return params.get('label') === 'cents' ? 'cents' : 'hertz';
+  return params.get('label') === 'cents' ? 'cents' : 'hertz'
 }
 
 /** How far the button's highest note is above its lowest, in cents. */
 export function centsSpan(button: NoteButton): number {
-  const cents = button.notes.map((n) => noteCents(n.note));
-  return Math.max(...cents) - Math.min(...cents);
+  const cents = button.notes.map((n) => noteCents(n.note))
+  return Math.max(...cents) - Math.min(...cents)
 }
 
 /**
@@ -65,22 +65,22 @@ export function centsSpan(button: NoteButton): number {
  * fifths that isn't perfect.
  */
 export function isOddSpan(button: NoteButton, buttons: NoteButton[]): boolean {
-  const spans = buttons.map(centsSpan);
-  const span = centsSpan(button);
-  const same = (a: number, b: number) => Math.abs(a - b) <= 1;
+  const spans = buttons.map(centsSpan)
+  const span = centsSpan(button)
+  const same = (a: number, b: number) => Math.abs(a - b) <= 1
   const usual = spans.reduce((best, each) =>
     spans.filter((other) => same(other, each)).length > spans.filter((other) => same(other, best)).length ? each : best,
-  );
-  return spans.filter((other) => same(other, usual)).length > 1 && !same(span, usual);
+  )
+  return spans.filter((other) => same(other, usual)).length > 1 && !same(span, usual)
 }
 
 /** "200 Hz", or "200 + 225 Hz" for notes played together. */
 export function hertzLabel(button: NoteButton, baseFrequency = DEFAULT_BASE_FREQUENCY): string {
   const hertz = frequenciesOf(button, baseFrequency).map((frequency) => {
-    const rounded = Math.round(frequency * 10) / 10;
-    return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
-  });
-  return `${hertz.join(' + ')} Hz`;
+    const rounded = Math.round(frequency * 10) / 10
+    return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1)
+  })
+  return `${hertz.join(' + ')} Hz`
 }
 
 // --- Interval grid ---------------------------------------------------------
@@ -99,45 +99,45 @@ export function hertzLabel(button: NoteButton, baseFrequency = DEFAULT_BASE_FREQ
  */
 export function gridFromParams(params: URLSearchParams): Note[] | null {
   if (!params.has('grid')) {
-    return null;
+    return null
   }
 
   const notes = gridNames(params)
     .map((name) => parseNote(OCTAVE_GIVEN.test(name) ? name : `${name}1`))
-    .filter((parsed): parsed is Note => parsed !== null);
-  return notes.length > 0 ? notes : null;
+    .filter((parsed): parsed is Note => parsed !== null)
+  return notes.length > 0 ? notes : null
 }
 
 /** Whether the grid's notes are named with their octaves, `?grid=α0,β0,α1`, and so stay where they are. */
 export function gridHasOctaves(params: URLSearchParams): boolean {
-  const names = gridNames(params);
-  return names.length > 0 && names.every((name) => OCTAVE_GIVEN.test(name));
+  const names = gridNames(params)
+  return names.length > 0 && names.every((name) => OCTAVE_GIVEN.test(name))
 }
 
 /** What each cell of the grid shows, from `?cells=play`: the interval (default), or just a play button. */
 export function gridCellsFromParams(params: URLSearchParams): 'interval' | 'play' {
-  return params.get('cells') === 'play' ? 'play' : 'interval';
+  return params.get('cells') === 'play' ? 'play' : 'interval'
 }
 
 function gridNames(params: URLSearchParams): string[] {
   return (params.get('grid') ?? '')
     .split(',')
     .map((name) => name.trim())
-    .filter(Boolean);
+    .filter(Boolean)
 }
 
 /** A note name that ends in its octave, e.g. "α0" or "β-1", not "α". */
-const OCTAVE_GIVEN = /\d$/;
+const OCTAVE_GIVEN = /\d$/
 
 export type GridCell = {
-  button: NoteButton;
+  button: NoteButton
 
   /** The interval's size, from the first note up to the second. */
-  cents: number;
+  cents: number
 
   /** And as a frequency ratio, e.g. "3:2". */
-  ratio: string;
-};
+  ratio: string
+}
 
 /**
  * The cell for a pair: the second note above the first, within an octave (or
@@ -145,34 +145,34 @@ export type GridCell = {
  * they are, lower first, or one note alone with itself.
  */
 export function gridCell(first: Note, second: Note, { asGiven = false } = {}): GridCell {
-  const above = second.pitchClass.cents > first.pitchClass.cents ? second : { ...second, octave: second.octave + 1 };
+  const above = second.pitchClass.cents > first.pitchClass.cents ? second : { ...second, octave: second.octave + 1 }
   const pair = !asGiven
     ? [first, above]
     : noteLabel(first) === noteLabel(second)
       ? [first]
-      : [first, second].sort((a, b) => noteRatio(a) - noteRatio(b));
+      : [first, second].sort((a, b) => noteRatio(a) - noteRatio(b))
 
   const notes = pair.map((parsed) => ({
     name: noteLabel(parsed),
     note: parsed,
     color: colorForCents(parsed.pitchClass.cents),
-  }));
+  }))
 
-  const ratio = noteRatio(pair[pair.length - 1]) / noteRatio(pair[0]);
+  const ratio = noteRatio(pair[pair.length - 1]) / noteRatio(pair[0])
   return {
     button: { label: notes.map((n) => n.name).join(' & '), notes },
     cents: ratioToCents(ratio),
     ratio: ratioLabel(ratio),
-  };
+  }
 }
 
 /** A ratio as the smallest whole numbers that make it, "3:2" for 1.5. Pythagorean ratios are exact fractions. */
 export function ratioLabel(ratio: number): string {
   for (let denominator = 1; denominator <= 100_000; denominator++) {
-    const numerator = Math.round(ratio * denominator);
+    const numerator = Math.round(ratio * denominator)
     if (Math.abs(numerator / denominator - ratio) < 1e-9) {
-      return `${numerator}:${denominator}`;
+      return `${numerator}:${denominator}`
     }
   }
-  return ratio.toFixed(4);
+  return ratio.toFixed(4)
 }

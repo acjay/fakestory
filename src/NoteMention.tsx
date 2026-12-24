@@ -8,35 +8,35 @@
  * that note, and is shown as written, superscript and all.
  */
 
-import { MathExpression } from './MathExpression';
-import { noteToLatex, type RatioStep } from './music/noteMath';
-import { noteFrequency, parseNote } from './music/notes';
-import { useNotePlayer } from './demos/useNotePlayer';
+import { MathExpression } from './MathExpression'
+import { noteToLatex, type RatioStep } from './music/noteMath'
+import { noteFrequency, parseNote } from './music/notes'
+import { useNotePlayer } from './demos/useNotePlayer'
 
 export function NoteMention({
   name,
   expression,
   steps = [],
 }: {
-  name: string;
-  expression: string;
-  steps?: RatioStep[];
+  name: string
+  expression: string
+  steps?: RatioStep[]
 }) {
-  const { tone, playing, play } = useNotePlayer();
-  const note = parseNote(name);
+  const { tone, playing, play } = useNotePlayer()
+  const note = parseNote(name)
   if (!note) {
-    return <MathExpression expression={expression} />;
+    return <MathExpression expression={expression} />
   }
 
   const frequency = steps.reduce(
     (current, [above, below]) => (current * above) / below,
     noteFrequency(note, tone.baseFrequency),
-  );
-  const isPlaying = playing !== null;
+  )
+  const isPlaying = playing !== null
 
   // What's played, for screen readers and the status: "α1", or "α1 raised by 4:3, then 3:2".
   const spoken =
-    steps.length > 0 ? `${name} raised by ${steps.map(([above, below]) => `${above}:${below}`).join(', then ')}` : name;
+    steps.length > 0 ? `${name} raised by ${steps.map(([above, below]) => `${above}:${below}`).join(', then ')}` : name
 
   return (
     <button
@@ -50,5 +50,5 @@ export function NoteMention({
           written; one reached by ratios as written. */}
       <MathExpression expression={steps.length > 0 ? expression : noteToLatex(name)} />
     </button>
-  );
+  )
 }

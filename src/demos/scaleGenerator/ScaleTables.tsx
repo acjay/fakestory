@@ -4,20 +4,20 @@
  * the scale's notes; or the gaps for every size so far.
  */
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react'
 
-import { formatDistance, spokenDistance, type PitchUnits } from '../../music/pitchDistances';
-import { usePitchUnits } from '../../pitchUnits';
-import { MathText } from '../MathText';
-import { ScrollBox } from '../ScrollBox';
-import type { CircleNote } from '../views/OctaveCircle';
-import { noteRows, pythagoreanDiatonicCents, statisticsTable } from './model';
+import { formatDistance, spokenDistance, type PitchUnits } from '../../music/pitchDistances'
+import { usePitchUnits } from '../../pitchUnits'
+import { MathText } from '../MathText'
+import { ScrollBox } from '../ScrollBox'
+import type { CircleNote } from '../views/OctaveCircle'
+import { noteRows, pythagoreanDiatonicCents, statisticsTable } from './model'
 
 /** Our diatonic scale picked from the chromatic notes, each note's gap from the start and from the one before. */
 export function DiatonicScaleTable({ scale }: { scale: { note: CircleNote; cents: number }[] }) {
-  const units = usePitchUnits();
-  const number = (cents: number) => formatDistance(cents, units, { withUnit: false });
-  const spoken = (cents: number) => spokenDistance(formatDistance(Math.abs(cents), units));
+  const units = usePitchUnits()
+  const number = (cents: number) => formatDistance(cents, units, { withUnit: false })
+  const spoken = (cents: number) => spokenDistance(formatDistance(Math.abs(cents), units))
 
   return (
     <div className="scale-generator-statistics is-notes">
@@ -50,19 +50,19 @@ export function DiatonicScaleTable({ scale }: { scale: { note: CircleNote; cents
           </thead>
           <tbody>
             {scale.map(({ note, cents }, index) => {
-              const gap = index === 0 ? null : cents - scale[index - 1].cents;
-              const difference = Math.round(cents - NORMAL_DIATONIC[index]);
+              const gap = index === 0 ? null : cents - scale[index - 1].cents
+              const difference = Math.round(cents - NORMAL_DIATONIC[index])
               const noteName = (
                 <th scope="row">
                   <span className="scale-note-swatch" style={{ background: note.color.css }} aria-hidden="true" />
                   <MathText text={note.label} />
                 </th>
-              );
+              )
 
               // Each gap, from the start and from the note before, with how far it is from
               // Pythagorean tuning beside it, where it differs.
-              const pythagoreanGap = index === 0 ? 0 : NORMAL_DIATONIC[index] - NORMAL_DIATONIC[index - 1];
-              const gapDifference = gap === null ? 0 : Math.round(gap - pythagoreanGap);
+              const pythagoreanGap = index === 0 ? 0 : NORMAL_DIATONIC[index] - NORMAL_DIATONIC[index - 1]
+              const gapDifference = gap === null ? 0 : Math.round(gap - pythagoreanGap)
               return (
                 <tr key={index}>
                   {noteName}
@@ -79,7 +79,7 @@ export function DiatonicScaleTable({ scale }: { scale: { note: CircleNote; cents
                     title={`The gap between the ${ordinal(index)} and ${ordinal(index + 1)} note is now ${spoken(gapDifference)} ${gapDifference < 0 ? 'narrower' : 'wider'} than in Pythagorean tuning`}
                   />
                 </tr>
-              );
+              )
             })}
           </tbody>
         </table>
@@ -88,7 +88,7 @@ export function DiatonicScaleTable({ scale }: { scale: { note: CircleNote; cents
         ±: how far each differs from Pythagorean tuning, our original diatonic scale.
       </p>
     </div>
-  );
+  )
 }
 
 /**
@@ -97,7 +97,7 @@ export function DiatonicScaleTable({ scale }: { scale: { note: CircleNote; cents
  * every note it will reach.
  */
 export function NotesTable({ size, slots, newestId }: { size: number; slots: number; newestId: string | null }) {
-  const units = usePitchUnits();
+  const units = usePitchUnits()
 
   return (
     <div className="scale-generator-statistics is-notes">
@@ -120,7 +120,7 @@ export function NotesTable({ size, slots, newestId }: { size: number; slots: num
                 </thead>
                 <tbody>
                   {column.rows.map((row) => {
-                    const isNewest = row.id === newestId;
+                    const isNewest = row.id === newestId
                     return (
                       <tr
                         key={row.id}
@@ -137,7 +137,7 @@ export function NotesTable({ size, slots, newestId }: { size: number; slots: num
                         </th>
                         <td>{formatDistance(row.cents, units, { withUnit: false })}</td>
                       </tr>
-                    );
+                    )
                   })}
                 </tbody>
               </table>
@@ -164,23 +164,23 @@ export function NotesTable({ size, slots, newestId }: { size: number; slots: num
         ))}
       </div>
     </div>
-  );
+  )
 }
 
 /** The gaps for every size of scale so far, the current one kept in view. */
 export function GapsTable({ size }: { size: number }) {
-  const units = usePitchUnits();
-  const number = (cents: number) => formatDistance(cents, units, { withUnit: false });
+  const units = usePitchUnits()
+  const number = (cents: number) => formatDistance(cents, units, { withUnit: false })
 
   // Keep the current size's row in view, scrolling only the table's own box.
-  const tableScroll = useRef<HTMLDivElement>(null);
+  const tableScroll = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    const box = tableScroll.current;
-    const row = box?.querySelector<HTMLElement>('tr.is-current');
+    const box = tableScroll.current
+    const row = box?.querySelector<HTMLElement>('tr.is-current')
     if (box && row) {
-      box.scrollTop = Math.max(0, row.offsetTop + row.offsetHeight - box.clientHeight);
+      box.scrollTop = Math.max(0, row.offsetTop + row.offsetHeight - box.clientHeight)
     }
-  }, [size]);
+  }, [size])
 
   return (
     <div className="scale-generator-statistics">
@@ -219,27 +219,27 @@ export function GapsTable({ size }: { size: number }) {
         </table>
       </ScrollBox>
     </div>
-  );
+  )
 }
 
 /** The usual diatonic scale, in cents above its first note, to compare with. */
-export const NORMAL_DIATONIC = pythagoreanDiatonicCents();
+export const NORMAL_DIATONIC = pythagoreanDiatonicCents()
 
 /** Past this many notes, the notes table splits into two halves side by side. */
-const MAX_NOTES_IN_ONE_COLUMN = 7;
+const MAX_NOTES_IN_ONE_COLUMN = 7
 
 /**
  * The notes table's rows, as one column or two halves (the first half
  * longer), and how many empty rows each needs below to fill `slots`.
  */
 function notesColumns<T>(rows: T[], slots: number): { rows: T[]; toCome: number }[] {
-  const columnCount = slots > MAX_NOTES_IN_ONE_COLUMN ? 2 : 1;
-  const perColumn = Math.ceil(slots / columnCount);
+  const columnCount = slots > MAX_NOTES_IN_ONE_COLUMN ? 2 : 1
+  const perColumn = Math.ceil(slots / columnCount)
 
   return Array.from({ length: columnCount }, (_, index) => {
-    const columnRows = rows.slice(index * perColumn, (index + 1) * perColumn);
-    return { rows: columnRows, toCome: perColumn - columnRows.length };
-  });
+    const columnRows = rows.slice(index * perColumn, (index + 1) * perColumn)
+    return { rows: columnRows, toCome: perColumn - columnRows.length }
+  })
 }
 
 /**
@@ -249,16 +249,16 @@ function notesColumns<T>(rows: T[], slots: number): { rows: T[]; toCome: number 
  */
 function Offset({ cents, units, title }: { cents: number; units: PitchUnits; title: string }) {
   if (cents === 0) {
-    return <td className="scale-offset" />;
+    return <td className="scale-offset" />
   }
   return (
     <td className="scale-offset is-off" title={title}>
       {formatDistance(cents, units, { signed: true, withUnit: false })}
     </td>
-  );
+  )
 }
 
 /** 1 → "1st", 2 → "2nd", 3 → "3rd", 4 → "4th": the scale's notes, up to the 8th. */
 function ordinal(n: number): string {
-  return `${n}${{ 1: 'st', 2: 'nd', 3: 'rd' }[n] ?? 'th'}`;
+  return `${n}${{ 1: 'st', 2: 'nd', 3: 'rd' }[n] ?? 'th'}`
 }

@@ -9,55 +9,55 @@
  * Shift or Ctrl/⌘, as elsewhere.
  */
 
-import { useState, type KeyboardEvent, type MouseEvent } from 'react';
+import { useState, type KeyboardEvent, type MouseEvent } from 'react'
 
-import { formatDistance, spokenDistance } from '../../music/pitchDistances';
-import { usePitchUnits } from '../../pitchUnits';
-import { DemoError } from '../DemoError';
-import { DemoHeader } from '../DemoHeader';
-import { OCTAVE_SHORTCUTS, frequencyFor, octaveFor } from '../scaleGenerator/model';
-import { useNotePlayer } from '../useNotePlayer';
-import { NoteLabel, NoteLetterTitle } from '../views/NoteLabel';
-import { FIFTH_CENTS, fifthsNotes, fifthsSteps, sizeFromParams, type FifthsNote } from './model';
+import { formatDistance, spokenDistance } from '../../music/pitchDistances'
+import { usePitchUnits } from '../../pitchUnits'
+import { DemoError } from '../DemoError'
+import { DemoHeader } from '../DemoHeader'
+import { OCTAVE_SHORTCUTS, frequencyFor, octaveFor } from '../scaleGenerator/model'
+import { useNotePlayer } from '../useNotePlayer'
+import { NoteLabel, NoteLetterTitle } from '../views/NoteLabel'
+import { FIFTH_CENTS, fifthsNotes, fifthsSteps, sizeFromParams, type FifthsNote } from './model'
 
-import '../demo.css';
-import '../views/OctaveCircle.css';
-import './circleOfFifths.css';
+import '../demo.css'
+import '../views/OctaveCircle.css'
+import './circleOfFifths.css'
 
-const SIZE = 360;
+const SIZE = 360
 
 /** Room around the circle for the step labels. */
-const PADDING = 22;
-const CENTER = SIZE / 2;
-const RADIUS = 130;
-const MARK_RADIUS = 22;
+const PADDING = 22
+const CENTER = SIZE / 2
+const RADIUS = 130
+const MARK_RADIUS = 22
 
 /** With many notes (e.g. all 12), smaller marks, and labels further out, so nothing crowds. */
-const CROWDED = 8;
-const CROWDED_MARK_RADIUS = 17;
-const CROWDED_STEP_OFFSET = 36;
+const CROWDED = 8
+const CROWDED_MARK_RADIUS = 17
+const CROWDED_STEP_OFFSET = 36
 
 /** How far outside the notes' circle the step labels sit. */
-const STEP_OFFSET = 24;
+const STEP_OFFSET = 24
 
 /** Where the nth of `count` places around the circle is: the first at the top, then clockwise. */
 function place(index: number, count: number, radius = RADIUS): [number, number] {
-  const angle = (index / count) * 2 * Math.PI - Math.PI / 2;
-  return [CENTER + radius * Math.cos(angle), CENTER + radius * Math.sin(angle)];
+  const angle = (index / count) * 2 * Math.PI - Math.PI / 2
+  return [CENTER + radius * Math.cos(angle), CENTER + radius * Math.sin(angle)]
 }
 
 export function CircleOfFifthsDemo({ params, title }: { params: URLSearchParams; title: string }) {
-  const [notes] = useState(() => fifthsNotes(sizeFromParams(params)));
-  const steps = fifthsSteps(notes);
-  const isCrowded = notes.length > CROWDED;
-  const markRadius = isCrowded ? CROWDED_MARK_RADIUS : MARK_RADIUS;
-  const stepOffset = isCrowded ? CROWDED_STEP_OFFSET : STEP_OFFSET;
-  const { tone, playing, error, play } = useNotePlayer();
-  const units = usePitchUnits();
+  const [notes] = useState(() => fifthsNotes(sizeFromParams(params)))
+  const steps = fifthsSteps(notes)
+  const isCrowded = notes.length > CROWDED
+  const markRadius = isCrowded ? CROWDED_MARK_RADIUS : MARK_RADIUS
+  const stepOffset = isCrowded ? CROWDED_STEP_OFFSET : STEP_OFFSET
+  const { tone, playing, error, play } = useNotePlayer()
+  const units = usePitchUnits()
 
   function playNote(note: FifthsNote, event: MouseEvent | KeyboardEvent) {
-    const octave = octaveFor(0, { shift: event.shiftKey, down: event.ctrlKey || event.metaKey });
-    void play(frequencyFor(note.cents, octave, tone.baseFrequency), { id: note.id, text: `Playing ${note.label}` });
+    const octave = octaveFor(0, { shift: event.shiftKey, down: event.ctrlKey || event.metaKey })
+    void play(frequencyFor(note.cents, octave, tone.baseFrequency), { id: note.id, text: `Playing ${note.label}` })
   }
 
   return (
@@ -73,8 +73,8 @@ export function CircleOfFifthsDemo({ params, title }: { params: URLSearchParams;
       >
         {/* The distance from each note to the next, between them, a little outside, clear of the notes. */}
         {steps.map((step, index) => {
-          const [x, y] = place(index + 0.5, notes.length, RADIUS + stepOffset);
-          const isFifth = Math.abs(step.cents - FIFTH_CENTS) < 1;
+          const [x, y] = place(index + 0.5, notes.length, RADIUS + stepOffset)
+          const isFifth = Math.abs(step.cents - FIFTH_CENTS) < 1
           return (
             <text
               key={step.from.id}
@@ -85,12 +85,12 @@ export function CircleOfFifthsDemo({ params, title }: { params: URLSearchParams;
             >
               {formatDistance(step.cents, units, { signed: true })}
             </text>
-          );
+          )
         })}
 
         {notes.map((note, index) => {
-          const [x, y] = place(index, notes.length);
-          const isPlaying = playing?.id === note.id;
+          const [x, y] = place(index, notes.length)
+          const isPlaying = playing?.id === note.id
           return (
             <g
               key={note.id}
@@ -102,8 +102,8 @@ export function CircleOfFifthsDemo({ params, title }: { params: URLSearchParams;
               onClick={(event) => playNote(note, event)}
               onKeyDown={(event) => {
                 if (event.key === 'Enter' || event.key === ' ') {
-                  event.preventDefault();
-                  playNote(note, event);
+                  event.preventDefault()
+                  playNote(note, event)
                 }
               }}
             >
@@ -120,11 +120,11 @@ export function CircleOfFifthsDemo({ params, title }: { params: URLSearchParams;
                 className="octave-circle-label"
               />
             </g>
-          );
+          )
         })}
       </svg>
 
       <DemoError error={error} />
     </div>
-  );
+  )
 }

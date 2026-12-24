@@ -3,19 +3,19 @@
 // allows no inline scripts.
 try {
   // Light or dark (see src/theme.ts).
-  var theme = localStorage.getItem('fakestory-theme');
+  var theme = localStorage.getItem('fakestory-theme')
   if (theme === 'light' || theme === 'dark') {
-    document.documentElement.dataset.theme = theme;
+    document.documentElement.dataset.theme = theme
   }
 
   // The background behind the pages, drawn into them, hidden if it's turned off (see src/background.ts).
   if (localStorage.getItem('fakestory-background') === 'off') {
-    document.documentElement.dataset.background = 'off';
+    document.documentElement.dataset.background = 'off'
   }
 
   // Pitch distances in cents rather than octaves (see src/pitchUnits.ts): the pages have both.
   if (localStorage.getItem('fakestory-pitch-units') === 'cents') {
-    document.documentElement.dataset.pitchUnits = 'cents';
+    document.documentElement.dataset.pitchUnits = 'cents'
   }
 } catch (error) {
   // Storage blocked: the defaults.

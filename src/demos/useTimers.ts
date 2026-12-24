@@ -5,21 +5,21 @@
  * plays from the click that started it, as browsers require.
  */
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react'
 
 export function useTimers() {
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([])
 
-  const clear = () => timers.current.splice(0).forEach(clearTimeout);
-  useEffect(() => clear, []);
+  const clear = () => timers.current.splice(0).forEach(clearTimeout)
+  useEffect(() => clear, [])
 
   const at = (ms: number, action: () => void) => {
     if (ms === 0) {
-      action();
+      action()
     } else {
-      timers.current.push(setTimeout(action, ms));
+      timers.current.push(setTimeout(action, ms))
     }
-  };
+  }
 
-  return { at, clear };
+  return { at, clear }
 }

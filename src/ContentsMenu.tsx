@@ -8,40 +8,40 @@
  * read in its part's sections.
  */
 
-import { useState } from 'react';
+import { useState } from 'react'
 
-import type { ContentsPart } from './contents';
-import { MenuLinks } from './HeaderLinks';
-import { HeaderMenu } from './HeaderMenu';
+import type { ContentsPart } from './contents'
+import { MenuLinks } from './HeaderLinks'
+import { HeaderMenu } from './HeaderMenu'
 
 /** A link below the table of contents and the parts, e.g. to the other way of reading the story, or the glossary. */
-export type ContentsFooter = { href: string; label: string };
+export type ContentsFooter = { href: string; label: string }
 
 type ContentsProps = {
-  parts: ContentsPart[];
+  parts: ContentsPart[]
 
   /** Where a heading is, by its anchor: on this page by default, or e.g. on its own page. */
-  hrefFor?: (anchor: string) => string;
+  hrefFor?: (anchor: string) => string
 
   /** The anchor of the page being read, if it's one of the headings: its part and it are marked. */
-  current?: string | null;
+  current?: string | null
 
-  footer?: ContentsFooter[];
+  footer?: ContentsFooter[]
 
   /** The full table of contents' page, if there is one. */
-  contentsHref?: string;
-};
+  contentsHref?: string
+}
 
 export function ContentsMenu(props: ContentsProps) {
   return (
     <HeaderMenu label="Menu" icon={<ContentsIcon />}>
       {(close) => <ContentsPanel {...props} onJump={close} />}
     </HeaderMenu>
-  );
+  )
 }
 
 /** Which level of the menu is showing: the top, the parts, or one part's sections (by its index). */
-type View = 'top' | 'parts' | number;
+type View = 'top' | 'parts' | number
 
 /** The menu's panel. */
 export function ContentsPanel({
@@ -53,23 +53,23 @@ export function ContentsPanel({
   contentsHref,
   initialView = 'top',
 }: ContentsProps & { onJump?: () => void; initialView?: View }) {
-  const [view, setView] = useState<View>(initialView);
+  const [view, setView] = useState<View>(initialView)
 
   // The part being read, if any: marked among the parts.
   const currentPart = parts.findIndex(
     (part) => part.anchor === current || part.sections.some((section) => section.anchor === current),
-  );
+  )
   // Unreleased parts, and parts without sections, go straight to their page.
-  const canOpen = (index: number) => parts[index].sections.length > 0 && !parts[index].unreleased;
+  const canOpen = (index: number) => parts[index].sections.length > 0 && !parts[index].unreleased
 
   // The current page's link is marked, for sight and for screen readers.
   const marked = (anchor: string) => ({
     className: `header-menu-item${anchor === current ? ' is-current' : ''}`,
     'aria-current': anchor === current ? ('page' as const) : undefined,
-  });
+  })
 
   if (typeof view === 'number') {
-    const part = parts[view];
+    const part = parts[view]
     return (
       <nav aria-label={`Sections of ${part.title}`}>
         <button type="button" className="header-menu-item contents-back" onClick={() => setView('parts')}>
@@ -94,7 +94,7 @@ export function ContentsPanel({
           ))}
         </ul>
       </nav>
-    );
+    )
   }
 
   if (view === 'parts') {
@@ -105,9 +105,9 @@ export function ContentsPanel({
         </button>
         <ul className="header-menu-list">
           {parts.map((each, index) => {
-            const here = index === currentPart;
+            const here = index === currentPart
             // The part being read: marked, and said, as "you're here".
-            const hereMark = here && <span className="contents-here" aria-hidden="true" title="You’re here" />;
+            const hereMark = here && <span className="contents-here" aria-hidden="true" title="You’re here" />
             return (
               <li key={each.anchor}>
                 {canOpen(index) ? (
@@ -135,11 +135,11 @@ export function ContentsPanel({
                   </a>
                 )}
               </li>
-            );
+            )
           })}
         </ul>
       </nav>
-    );
+    )
   }
 
   return (
@@ -176,7 +176,7 @@ export function ContentsPanel({
       )}
       <MenuLinks onFollow={onJump} />
     </nav>
-  );
+  )
 }
 
 /** A bulleted list, from Lucide's "list" (ISC). */
@@ -198,5 +198,5 @@ function ContentsIcon() {
       <path d="M8 18h13" />
       <path d="M8 6h13" />
     </svg>
-  );
+  )
 }

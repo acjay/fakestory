@@ -36,108 +36,108 @@ import {
   type RichText,
   type Story,
   type StoredStory,
-} from './model.ts';
-import { dynamicProblem } from './music/dynamicNumbers.ts';
-import { singular } from './plurals.ts';
+} from './model.ts'
+import { dynamicProblem } from './music/dynamicNumbers.ts'
+import { singular } from './plurals.ts'
 
 /** The story to render, and anything in its annotations that doesn't work, by ID only. */
-export type Interpreted = { story: Story; problems: string[] };
+export type Interpreted = { story: Story; problems: string[] }
 
 export function interpretAnnotations(stored: StoredStory): Interpreted {
-  const { title, annotations } = stored;
+  const { title, annotations } = stored
 
   // A snapshot from before annotations already has its footnotes and glossary.
   if (!annotations) {
     return {
       story: { title, blocks: stored.blocks, glossary: stored.glossary ?? {}, footnotes: stored.footnotes ?? {} },
       problems: [],
-    };
+    }
   }
 
-  const blocks = structuredClone(stored.blocks);
-  const anchored = anchoredRuns(blocks);
-  const problems: string[] = [];
-  const footnotes: Record<string, RichText[]> = {};
-  const glossary = new GlossaryBuilder(problems);
+  const blocks = structuredClone(stored.blocks)
+  const anchored = anchoredRuns(blocks)
+  const problems: string[] = []
+  const footnotes: Record<string, RichText[]> = {}
+  const glossary = new GlossaryBuilder(problems)
 
   // In story order, so e.g. the glossary's earlier term keeps a contested name.
-  const ids = [...new Set([...anchored.keys(), ...Object.keys(annotations)])].filter((id) => id in annotations);
+  const ids = [...new Set([...anchored.keys(), ...Object.keys(annotations)])].filter((id) => id in annotations)
 
   for (const id of ids) {
-    const annotation = annotations[id];
-    const runs = anchored.get(id) ?? [];
-    const text = runs.map((run) => run.plain_text).join('');
-    const label = `${titleCase(annotation.name)} ${id} in block ${annotation.block}`;
+    const annotation = annotations[id]
+    const runs = anchored.get(id) ?? []
+    const text = runs.map((run) => run.plain_text).join('')
+    const label = `${titleCase(annotation.name)} ${id} in block ${annotation.block}`
 
-    const needsWords = ['footnote', 'dynamic', 'glossary', 'units'].includes(annotation.name);
+    const needsWords = ['footnote', 'dynamic', 'glossary', 'units'].includes(annotation.name)
     if (needsWords && runs.length === 0) {
-      problems.push(`${label}: no anchored text found in the page Markdown.`);
-      continue;
+      problems.push(`${label}: no anchored text found in the page Markdown.`)
+      continue
     }
 
     switch (annotation.name) {
       case 'footnote': {
-        const problem = mark(runs, 'footnote', id);
+        const problem = mark(runs, 'footnote', id)
         if (problem) {
-          problems.push(`${label}: ${problem}`);
+          problems.push(`${label}: ${problem}`)
         } else {
-          footnotes[id] = annotation.body;
+          footnotes[id] = annotation.body
         }
-        break;
+        break
       }
 
       case 'dynamic': {
-        const expression = plainText(annotation.body).trim();
-        const problem = dynamicProblem(text, expression) ?? mark(runs, 'dynamic', expression);
+        const expression = plainText(annotation.body).trim()
+        const problem = dynamicProblem(text, expression) ?? mark(runs, 'dynamic', expression)
         if (problem) {
-          problems.push(`${label}: ${problem}`);
+          problems.push(`${label}: ${problem}`)
         }
-        break;
+        break
       }
 
       case 'units': {
-        const choice = plainText(annotation.body).trim().toLowerCase() as PitchUnitsMark;
+        const choice = plainText(annotation.body).trim().toLowerCase() as PitchUnitsMark
         const problem = PITCH_UNITS_MARKS.includes(choice)
           ? mark(runs, 'units', choice)
-          : `"${choice}" isn't one of ${PITCH_UNITS_MARKS.map((each) => `"${each}"`).join(', ')}.`;
+          : `"${choice}" isn't one of ${PITCH_UNITS_MARKS.map((each) => `"${each}"`).join(', ')}.`
         if (problem) {
-          problems.push(`${label}: ${problem}`);
+          problems.push(`${label}: ${problem}`)
         }
-        break;
+        break
       }
 
       case 'glossary':
-        glossary.add(label, text, annotation);
-        break;
+        glossary.add(label, text, annotation)
+        break
 
       case 'unreleased': {
-        const heading = blocks.find((block) => sameId(block.id, annotation.block));
+        const heading = blocks.find((block) => sameId(block.id, annotation.block))
         if (!heading || (heading.type !== 'heading_1' && heading.type !== 'heading_2')) {
-          problems.push(`${label}: not on a part's or a section's heading.`);
+          problems.push(`${label}: not on a part's or a section's heading.`)
         } else {
-          heading.unreleased = true;
+          heading.unreleased = true
         }
-        break;
+        break
       }
 
       case 'flatten': {
-        const heading = blocks.find((block) => sameId(block.id, annotation.block));
+        const heading = blocks.find((block) => sameId(block.id, annotation.block))
         if (!heading || heading.type !== 'heading_1') {
-          problems.push(`${label}: not on a part's heading.`);
+          problems.push(`${label}: not on a part's heading.`)
         } else {
-          heading.flatten = true;
+          heading.flatten = true
         }
-        break;
+        break
       }
     }
   }
 
-  return { story: { title, blocks, glossary: glossary.entries, footnotes }, problems };
+  return { story: { title, blocks, glossary: glossary.entries, footnotes }, problems }
 }
 
 /** The story to render, ignoring problems: the import has already reported them. */
 export function storyFrom(stored: StoredStory): Story {
-  return interpretAnnotations(stored).story;
+  return interpretAnnotations(stored).story
 }
 
 // ---------------------------------------------------------------------------
@@ -149,18 +149,18 @@ function anchoredRuns(blocks: Block[], found = new Map<string, RichText[]>()): M
   for (const block of blocks) {
     for (const run of textRuns(block)) {
       for (const id of run.annotation_ids ?? []) {
-        found.set(id, [...(found.get(id) ?? []), run]);
+        found.set(id, [...(found.get(id) ?? []), run])
       }
     }
-    anchoredRuns(block.children ?? [], found);
+    anchoredRuns(block.children ?? [], found)
   }
-  return found;
+  return found
 }
 
 /** A block's own text: its rich text, or a table row's cells. */
 function textRuns(block: Block): RichText[] {
-  const data = block[block.type] as { rich_text?: RichText[]; cells?: RichText[][] } | undefined;
-  return [...(data?.rich_text ?? []), ...(data?.cells?.flat() ?? [])];
+  const data = block[block.type] as { rich_text?: RichText[]; cells?: RichText[][] } | undefined
+  return [...(data?.rich_text ?? []), ...(data?.cells?.flat() ?? [])]
 }
 
 /** Set a footnote, dynamic number or units mark on its runs, unless one of the same kind is already there. */
@@ -169,16 +169,16 @@ function mark<Key extends 'footnote' | 'dynamic' | 'units'>(
   key: Key,
   value: NonNullable<RichText[Key]>,
 ): string | null {
-  const existing = runs.find((run) => run[key] && run[key] !== value)?.[key];
+  const existing = runs.find((run) => run[key] && run[key] !== value)?.[key]
   if (existing) {
-    const kind = { footnote: 'footnote', dynamic: 'dynamic number', units: 'units mark' }[key];
-    return `overlaps ${kind} ${existing}; kept the earlier one.`;
+    const kind = { footnote: 'footnote', dynamic: 'dynamic number', units: 'units mark' }[key]
+    return `overlaps ${kind} ${existing}; kept the earlier one.`
   }
 
   for (const run of runs) {
-    run[key] = value;
+    run[key] = value
   }
-  return null;
+  return null
 }
 
 // ---------------------------------------------------------------------------
@@ -191,43 +191,43 @@ function mark<Key extends 'footnote' | 'dynamic' | 'units'>(
  * belong to one term only, so a use of it can't be ambiguous.
  */
 class GlossaryBuilder {
-  readonly entries: Record<string, GlossaryEntry> = {};
+  readonly entries: Record<string, GlossaryEntry> = {}
 
   /** Every name in use, as an ID ("perfect-fifth"). */
-  private readonly taken = new Set<string>();
+  private readonly taken = new Set<string>()
 
-  private readonly problems: string[];
+  private readonly problems: string[]
 
   constructor(problems: string[]) {
-    this.problems = problems;
+    this.problems = problems
   }
 
   add(label: string, words: string, { attributes = {}, body, block }: Annotation) {
-    const verbatim = attributes.sic === true;
-    const anchored = words.trim();
-    const use = typeof attributes.use === 'string' ? attributes.use.trim() : '';
-    const name = use || (verbatim ? anchored : singular(anchored));
-    const id = termId(name);
+    const verbatim = attributes.sic === true
+    const anchored = words.trim()
+    const use = typeof attributes.use === 'string' ? attributes.use.trim() : ''
+    const name = use || (verbatim ? anchored : singular(anchored))
+    const id = termId(name)
 
     // With "use:", the anchored words are another name, unless they're just its plural.
-    const isSameName = termId(verbatim ? anchored : singular(anchored)) === id;
+    const isSameName = termId(verbatim ? anchored : singular(anchored)) === id
     const synonyms = [
       ...(isSameName ? [] : [anchored]),
       ...listAttribute(attributes.also).filter((synonym) => termId(synonym) !== termId(anchored)),
-    ];
+    ]
 
     if (!id) {
-      this.problems.push(`${label}: its name has no words.`);
-      return;
+      this.problems.push(`${label}: its name has no words.`)
+      return
     }
-    const clashes = [name, ...synonyms].map(termId).filter((key) => this.taken.has(key));
+    const clashes = [name, ...synonyms].map(termId).filter((key) => this.taken.has(key))
     if (clashes.length > 0) {
-      this.problems.push(`${label}: ${clashes.length === 1 ? 'a name is' : 'names are'} already used by another term.`);
-      return;
+      this.problems.push(`${label}: ${clashes.length === 1 ? 'a name is' : 'names are'} already used by another term.`)
+      return
     }
 
     for (const key of [name, ...synonyms].map(termId)) {
-      this.taken.add(key);
+      this.taken.add(key)
     }
     this.entries[id] = {
       name,
@@ -235,7 +235,7 @@ class GlossaryBuilder {
       introducedIn: block,
       ...(synonyms.length > 0 ? { synonyms } : {}),
       ...(verbatim ? { verbatim } : {}),
-    };
+    }
   }
 }
 
@@ -246,7 +246,7 @@ export function listAttribute(value: string | true | undefined): string[] {
         .split(',')
         .map((each) => each.trim())
         .filter(Boolean)
-    : [];
+    : []
 }
 
 /** A term's ID, or an annotation's name: its words, lowercased and joined with hyphens, e.g. "perfect-fifth". */
@@ -255,7 +255,7 @@ export function termId(name: string): string {
     .toLowerCase()
     .normalize('NFKD')
     .replace(/[^\p{L}\p{N}]+/gu, '-')
-    .replace(/^-|-$/g, '');
+    .replace(/^-|-$/g, '')
 }
 
 // ---------------------------------------------------------------------------
@@ -263,16 +263,16 @@ export function termId(name: string): string {
 // ---------------------------------------------------------------------------
 
 function plainText(runs: RichText[]): string {
-  return runs.map((run) => run.plain_text).join('');
+  return runs.map((run) => run.plain_text).join('')
 }
 
 /** "demo-link" → "Demo link", for problems. */
 function titleCase(name: string): string {
-  const words = name.replace(/-/g, ' ');
-  return words.charAt(0).toUpperCase() + words.slice(1);
+  const words = name.replace(/-/g, ' ')
+  return words.charAt(0).toUpperCase() + words.slice(1)
 }
 
 /** Notion IDs appear both with and without dashes. */
 function sameId(a: string, b: string): boolean {
-  return a.replace(/-/g, '').toLowerCase() === b.replace(/-/g, '').toLowerCase();
+  return a.replace(/-/g, '').toLowerCase() === b.replace(/-/g, '').toLowerCase()
 }

@@ -8,12 +8,12 @@
  * Explanations stay in the story (see the embed contract).
  */
 
-import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 
-import { audioEngine, AudioUnavailableError, type Sound } from '../../audio/engine';
-import { isSoundOn } from '../../audio/toneSettings';
-import type { Voice } from '../../audio/voices';
-import { DemoHeader } from '../DemoHeader';
+import { audioEngine, AudioUnavailableError, type Sound } from '../../audio/engine'
+import { isSoundOn } from '../../audio/toneSettings'
+import type { Voice } from '../../audio/voices'
+import { DemoHeader } from '../DemoHeader'
 import {
   changeWave,
   DURATION,
@@ -26,51 +26,51 @@ import {
   WINDOW,
   type PureToneSettings,
   type Segment,
-} from './model';
+} from './model'
 
-import '../demo.css';
-import './pureTone.css';
+import '../demo.css'
+import './pureTone.css'
 
 /** A pure tone: the fundamental alone. */
-const SINE: Voice = { kind: 'partials', amplitudes: [1] };
+const SINE: Voice = { kind: 'partials', amplitudes: [1] }
 
-type Playback = 'idle' | 'playing' | 'finished';
+type Playback = 'idle' | 'playing' | 'finished'
 
 export function PureToneDemo({ params, title }: { params: URLSearchParams; title: string }) {
-  const [settings, setSettings] = useState<PureToneSettings>(() => settingsFromParams(params));
-  const [wave, setWave] = useState<Segment[]>(() => startWave(settings));
-  const [elapsed, setElapsed] = useState(0);
-  const [playback, setPlayback] = useState<Playback>('idle');
-  const [silent, setSilent] = useState<string | null>(null);
+  const [settings, setSettings] = useState<PureToneSettings>(() => settingsFromParams(params))
+  const [wave, setWave] = useState<Segment[]>(() => startWave(settings))
+  const [elapsed, setElapsed] = useState(0)
+  const [playback, setPlayback] = useState<Playback>('idle')
+  const [silent, setSilent] = useState<string | null>(null)
 
-  const id = useId();
-  const sound = useRef<Sound | null>(null);
-  const startedAt = useRef(0);
-  const frame = useRef(0);
-  const run = useRef(0);
+  const id = useId()
+  const sound = useRef<Sound | null>(null)
+  const startedAt = useRef(0)
+  const frame = useRef(0)
+  const run = useRef(0)
 
   /** Seconds into the sweep, now. */
-  const sweepTime = () => Math.min(DURATION, (performance.now() - startedAt.current) / 1000);
+  const sweepTime = () => Math.min(DURATION, (performance.now() - startedAt.current) / 1000)
 
   function stopSound() {
-    cancelAnimationFrame(frame.current);
-    sound.current?.stop();
-    sound.current = null;
+    cancelAnimationFrame(frame.current)
+    sound.current?.stop()
+    sound.current = null
   }
 
   // Stop when the demo goes away.
-  useEffect(() => () => stopSound(), []);
+  useEffect(() => () => stopSound(), [])
 
   async function play() {
-    const thisRun = ++run.current;
-    stopSound();
-    setWave(startWave(settings));
-    setElapsed(0);
-    setSilent(null);
+    const thisRun = ++run.current
+    stopSound()
+    setWave(startWave(settings))
+    setElapsed(0)
+    setSilent(null)
 
     // The sound, if it's on and the browser allows it; the sweep plays either way.
     if (!isSoundOn()) {
-      setSilent('Sound is off, so only the graph plays.');
+      setSilent('Sound is off, so only the graph plays.')
     } else {
       try {
         const started = await audioEngine().play([settings.frequency], {
@@ -78,60 +78,60 @@ export function PureToneDemo({ params, title }: { params: URLSearchParams; title
           voice: SINE,
           duration: DURATION,
           level: settings.amplitude,
-        });
+        })
         if (thisRun !== run.current) {
-          started.stop();
-          return;
+          started.stop()
+          return
         }
-        sound.current = started;
+        sound.current = started
       } catch (caught) {
-        setSilent(caught instanceof AudioUnavailableError ? caught.message : 'Sound is unavailable here.');
+        setSilent(caught instanceof AudioUnavailableError ? caught.message : 'Sound is unavailable here.')
       }
     }
 
-    startedAt.current = performance.now();
-    setPlayback('playing');
+    startedAt.current = performance.now()
+    setPlayback('playing')
 
     const tick = () => {
       if (thisRun !== run.current) {
-        return;
+        return
       }
-      const time = sweepTime();
-      setElapsed(time);
+      const time = sweepTime()
+      setElapsed(time)
       if (time >= DURATION) {
-        sound.current = null;
-        setPlayback('finished');
-        return;
+        sound.current = null
+        setPlayback('finished')
+        return
       }
-      frame.current = requestAnimationFrame(tick);
-    };
-    frame.current = requestAnimationFrame(tick);
+      frame.current = requestAnimationFrame(tick)
+    }
+    frame.current = requestAnimationFrame(tick)
   }
 
   function stop() {
-    run.current++;
-    stopSound();
-    setPlayback('idle');
-    setElapsed(0);
-    setWave(startWave(settings));
+    run.current++
+    stopSound()
+    setPlayback('idle')
+    setElapsed(0)
+    setWave(startWave(settings))
   }
 
   /** A slider moved: while playing, the rest of the wave changes; otherwise it starts over. */
   function change(update: Partial<PureToneSettings>) {
-    const next = { ...settings, ...update };
-    setSettings(next);
+    const next = { ...settings, ...update }
+    setSettings(next)
 
     if (playback === 'playing') {
-      setWave((current) => changeWave(current, sweepTime(), next));
-      sound.current?.update([next.frequency], SINE, next.amplitude);
+      setWave((current) => changeWave(current, sweepTime(), next))
+      sound.current?.update([next.frequency], SINE, next.amplitude)
     } else {
-      setPlayback('idle');
-      setElapsed(0);
-      setWave(startWave(next));
+      setPlayback('idle')
+      setElapsed(0)
+      setWave(startWave(next))
     }
   }
 
-  const amplitudePercent = Math.round(settings.amplitude * 100);
+  const amplitudePercent = Math.round(settings.amplitude * 100)
 
   return (
     <div className="demo pure-tone">
@@ -197,15 +197,15 @@ export function PureToneDemo({ params, title }: { params: URLSearchParams; title
 
       {silent && playback === 'playing' && <p className="demo-status">{silent}</p>}
     </div>
-  );
+  )
 }
 
 // ---------------------------------------------------------------------------
 // The graph
 // ---------------------------------------------------------------------------
 
-const HEIGHT = 200;
-const MARGIN = { left: 36, right: 14, top: 14, bottom: 28 };
+const HEIGHT = 200
+const MARGIN = { left: 36, right: 14, top: 14, bottom: 28 }
 
 /**
  * The waveform over its 50 ms: the part already played in the line color,
@@ -213,46 +213,46 @@ const MARGIN = { left: 36, right: 14, top: 14, bottom: 28 };
  */
 function SweepPlot({ wave, elapsed, settings }: { wave: Segment[]; elapsed: number; settings: PureToneSettings }) {
   // Drawn at the container's own width, so text and the cursor keep their shape.
-  const box = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(600);
+  const box = useRef<HTMLDivElement>(null)
+  const [width, setWidth] = useState(600)
   useBrowserLayoutEffect(() => {
-    const element = box.current;
+    const element = box.current
     if (!element) {
-      return;
+      return
     }
-    const measure = () => setWidth(Math.max(240, Math.round(element.getBoundingClientRect().width)));
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
+    const measure = () => setWidth(Math.max(240, Math.round(element.getBoundingClientRect().width)))
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(element)
+    return () => observer.disconnect()
+  }, [])
 
-  const left = MARGIN.left;
-  const right = width - MARGIN.right;
-  const top = MARGIN.top;
-  const bottom = HEIGHT - MARGIN.bottom;
-  const middle = (top + bottom) / 2;
-  const scale = (bottom - top) / 2;
+  const left = MARGIN.left
+  const right = width - MARGIN.right
+  const top = MARGIN.top
+  const bottom = HEIGHT - MARGIN.bottom
+  const middle = (top + bottom) / 2
+  const scale = (bottom - top) / 2
 
-  const x = (time: number) => left + ((right - left) * time) / DURATION;
-  const y = (value: number) => middle - value * scale;
+  const x = (time: number) => left + ((right - left) * time) / DURATION
+  const y = (value: number) => middle - value * scale
 
   // About 24 points per cycle, at the highest frequency the wave reaches.
-  const highest = Math.max(...wave.map((segment) => segment.frequency));
-  const pointsPerSecond = Math.min(600, Math.max(80, (highest * WINDOW * 24) / DURATION));
+  const highest = Math.max(...wave.map((segment) => segment.frequency))
+  const pointsPerSecond = Math.min(600, Math.max(80, (highest * WINDOW * 24) / DURATION))
 
   const path = (from: number, to: number) => {
     if (to <= from) {
-      return '';
+      return ''
     }
-    const count = Math.max(2, Math.ceil((to - from) * pointsPerSecond));
+    const count = Math.max(2, Math.ceil((to - from) * pointsPerSecond))
     return Array.from({ length: count + 1 }, (_, i) => {
-      const time = from + ((to - from) * i) / count;
-      return `${x(time).toFixed(1)},${y(waveValue(wave, time)).toFixed(1)}`;
-    }).join(' ');
-  };
+      const time = from + ((to - from) * i) / count
+      return `${x(time).toFixed(1)},${y(waveValue(wave, time)).toFixed(1)}`
+    }).join(' ')
+  }
 
-  const milliseconds = [0, 10, 20, 30, 40, 50];
+  const milliseconds = [0, 10, 20, 30, 40, 50]
 
   return (
     <figure className="pure-tone-plot">
@@ -270,7 +270,7 @@ function SweepPlot({ wave, elapsed, settings }: { wave: Segment[]; elapsed: numb
           }
         >
           {milliseconds.map((ms) => {
-            const at = x((ms / 1000) * (DURATION / WINDOW));
+            const at = x((ms / 1000) * (DURATION / WINDOW))
             return (
               <g key={ms}>
                 <line className="pure-tone-grid" x1={at} x2={at} y1={top} y2={bottom} />
@@ -278,7 +278,7 @@ function SweepPlot({ wave, elapsed, settings }: { wave: Segment[]; elapsed: numb
                   {ms}
                 </text>
               </g>
-            );
+            )
           })}
           {[-1, -0.5, 0, 0.5, 1].map((value) => (
             <g key={value}>
@@ -306,8 +306,8 @@ function SweepPlot({ wave, elapsed, settings }: { wave: Segment[]; elapsed: numb
       </div>
       <p className="pure-tone-axis">Waveform time (milliseconds)</p>
     </figure>
-  );
+  )
 }
 
 /** A layout effect in the browser; nothing on the server, where React warns about them. */
-const useBrowserLayoutEffect = typeof window === 'undefined' ? () => {} : useLayoutEffect;
+const useBrowserLayoutEffect = typeof window === 'undefined' ? () => {} : useLayoutEffect

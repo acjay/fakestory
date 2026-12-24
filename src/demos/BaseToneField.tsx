@@ -4,16 +4,16 @@
  * Changes apply everywhere at once (see toneSettings.ts).
  */
 
-import { useId } from 'react';
+import { useId } from 'react'
 
-import { formatBase, TONE_LIMITS, toneStore } from '../audio/toneSettings';
-import { NumberField } from './NumberField';
-import { useToneSettings } from './useToneSettings';
+import { formatBase, TONE_LIMITS, toneStore } from '../audio/toneSettings'
+import { NumberField } from './NumberField'
+import { useToneSettings } from './useToneSettings'
 
 export function BaseToneField({ label = 'Base (α1)' }: { label?: string }) {
-  const tone = useToneSettings();
-  const store = toneStore();
-  const id = useId();
+  const tone = useToneSettings()
+  const store = toneStore()
+  const id = useId()
 
   return (
     <span className="tone-settings-frequency">
@@ -39,5 +39,5 @@ export function BaseToneField({ label = 'Base (α1)' }: { label?: string }) {
         Hz
       </span>
     </span>
-  );
+  )
 }

@@ -9,7 +9,7 @@
  * preview too.
  */
 
-import type { Plugin } from 'vite';
+import type { Plugin } from 'vite'
 
 export const PREVIEW_ROBOTS = `# A preview build: search engines stay out, so only the production site
 # (https://fakestory.music) is found in searches.
@@ -28,11 +28,11 @@ Allow: /
 
 User-agent: *
 Disallow: /
-`;
+`
 
 /** Whether this build is a preview: a Cloudflare build of any branch but `main`. */
 export function isPreviewBuild(branch = process.env.WORKERS_CI_BRANCH): boolean {
-  return Boolean(branch) && branch !== 'main';
+  return Boolean(branch) && branch !== 'main'
 }
 
 /** On a preview build, replace robots.txt with one that keeps search engines out. */
@@ -44,8 +44,8 @@ export function previewRobots(): Plugin {
     generateBundle() {
       if (isPreviewBuild()) {
         // Emitted files take the place of the copy from public/.
-        this.emitFile({ type: 'asset', fileName: 'robots.txt', source: PREVIEW_ROBOTS });
+        this.emitFile({ type: 'asset', fileName: 'robots.txt', source: PREVIEW_ROBOTS })
       }
     },
-  };
+  }
 }

@@ -9,38 +9,38 @@
  * one number, the cents at the front (`viewCents`), so they can't drift apart.
  */
 
-import { colorForCents, type PitchColor } from '../../music/colors';
-import { CENTS_PER_OCTAVE, ratioToCents } from '../../music/pitch';
-import { pythagoreanPitchClasses } from '../../music/pitchClasses';
-import { note, noteFrequency, noteLabel, parseNote, type Note } from '../../music/notes';
+import { colorForCents, type PitchColor } from '../../music/colors'
+import { CENTS_PER_OCTAVE, ratioToCents } from '../../music/pitch'
+import { pythagoreanPitchClasses } from '../../music/pitchClasses'
+import { note, noteFrequency, noteLabel, parseNote, type Note } from '../../music/notes'
 
 /** Scales the helix can show: α, β and γ alone, the pentatonic (default), diatonic and chromatic. */
-const SIZES = [3, 5, 7, 12];
-const DEFAULT_SIZE = 5;
+const SIZES = [3, 5, 7, 12]
+const DEFAULT_SIZE = 5
 
 /** The limits of hearing, roughly: no note outside them. */
-export const LOWEST_HERTZ = 20;
-export const HIGHEST_HERTZ = 20000;
+export const LOWEST_HERTZ = 20
+export const HIGHEST_HERTZ = 20000
 
 export type HelixNote = {
-  id: string;
+  id: string
 
   /** E.g. "γ1". */
-  label: string;
+  label: string
 
   /** Cents above the base tone (α1): its height on the helix, and, folded, its angle. */
-  cents: number;
-  hertz: number;
-  color: PitchColor;
+  cents: number
+  hertz: number
+  color: PitchColor
 
   /** The pitch class's name, e.g. "γ": the column it's in. */
-  pitchClass: string;
-};
+  pitchClass: string
+}
 
 /** How many notes per octave, from `?size=7`: 3, 5, 7 or 12. Anything else gives 5. */
 export function sizeFromParams(params: URLSearchParams): number {
-  const size = Number(params.get('size'));
-  return SIZES.includes(size) ? size : DEFAULT_SIZE;
+  const size = Number(params.get('size'))
+  return SIZES.includes(size) ? size : DEFAULT_SIZE
 }
 
 /**
@@ -49,28 +49,28 @@ export function sizeFromParams(params: URLSearchParams): number {
  * pitch, in the octaves whose notes fall between the limits of hearing.
  */
 export function helixNotes(size: number, baseFrequency: number): HelixNote[] {
-  const pitchClasses = pythagoreanPitchClasses(size);
+  const pitchClasses = pythagoreanPitchClasses(size)
 
   // Enough octaves either side of the base to reach both limits, whatever it is.
-  const lowestOctave = Math.floor(Math.log2(LOWEST_HERTZ / baseFrequency)) + 1;
-  const highestOctave = Math.ceil(Math.log2(HIGHEST_HERTZ / baseFrequency)) + 1;
+  const lowestOctave = Math.floor(Math.log2(LOWEST_HERTZ / baseFrequency)) + 1
+  const highestOctave = Math.ceil(Math.log2(HIGHEST_HERTZ / baseFrequency)) + 1
 
-  const notes: HelixNote[] = [];
+  const notes: HelixNote[] = []
   for (let octave = lowestOctave; octave <= highestOctave; octave++) {
     for (const pitchClass of pitchClasses) {
-      const each = note(pitchClass, octave);
-      const hertz = noteFrequency(each, baseFrequency);
+      const each = note(pitchClass, octave)
+      const hertz = noteFrequency(each, baseFrequency)
       if (hertz >= LOWEST_HERTZ && hertz <= HIGHEST_HERTZ) {
-        notes.push(describe(each, hertz, baseFrequency));
+        notes.push(describe(each, hertz, baseFrequency))
       }
     }
   }
 
-  return notes.sort((a, b) => a.cents - b.cents);
+  return notes.sort((a, b) => a.cents - b.cents)
 }
 
 function describe(each: Note, hertz: number, baseFrequency: number): HelixNote {
-  const cents = ratioToCents(hertz / baseFrequency);
+  const cents = ratioToCents(hertz / baseFrequency)
   return {
     id: noteLabel(each),
     label: noteLabel(each),
@@ -78,7 +78,7 @@ function describe(each: Note, hertz: number, baseFrequency: number): HelixNote {
     hertz,
     color: colorForCents(cents),
     pitchClass: each.pitchClass.name,
-  };
+  }
 }
 
 /**
@@ -87,20 +87,20 @@ function describe(each: Note, hertz: number, baseFrequency: number): HelixNote {
  * nearest note to it, if the base tone puts α1 out of hearing too).
  */
 export function startIndexFromParams(params: URLSearchParams, notes: HelixNote[]): number {
-  const asked = parseNote(params.get('start')?.trim() ?? '');
-  const index = asked ? notes.findIndex((each) => each.label === noteLabel(asked)) : -1;
-  return index === -1 ? nearestIndex(notes, 0) : index;
+  const asked = parseNote(params.get('start')?.trim() ?? '')
+  const index = asked ? notes.findIndex((each) => each.label === noteLabel(asked)) : -1
+  return index === -1 ? nearestIndex(notes, 0) : index
 }
 
 /** The note nearest some cents above the base, e.g. to keep the place when the base tone changes. */
 export function nearestIndex(notes: HelixNote[], cents: number): number {
-  let best = 0;
+  let best = 0
   notes.forEach((each, index) => {
     if (Math.abs(each.cents - cents) < Math.abs(notes[best].cents - cents)) {
-      best = index;
+      best = index
     }
-  });
-  return best;
+  })
+  return best
 }
 
 // ---------------------------------------------------------------------------
@@ -108,29 +108,29 @@ export function nearestIndex(notes: HelixNote[], cents: number): number {
 // ---------------------------------------------------------------------------
 
 /** The helix's radius, and how tall one turn (an octave) is, in the view's units. */
-export const RADIUS = 120;
-export const OCTAVE_HEIGHT = 150;
+export const RADIUS = 120
+export const OCTAVE_HEIGHT = 150
 
 /** How far the view looks down on the helix: enough to see its turns as ellipses. */
-const TILT = (20 * Math.PI) / 180;
+const TILT = (20 * Math.PI) / 180
 
 /** How far the eye is from the front note: near enough that the back of the helix looks smaller. */
-export const EYE_DISTANCE = 3.5 * RADIUS;
+export const EYE_DISTANCE = 3.5 * RADIUS
 
 /** How far up and down from the front note the view reaches, in octaves, fading out past the first. */
-export const REACH = 1.35;
+export const REACH = 1.35
 
 export type Placed = {
   /** Across the view from its middle, and up it from the front note (y grows downward, as in SVG). */
-  x: number;
-  y: number;
+  x: number
+  y: number
 
   /** How far to the front: 1 at the very front, -1 at the very back. */
-  depth: number;
+  depth: number
 
   /** How much bigger or smaller things there look than at the front note, by perspective. */
-  scale: number;
-};
+  scale: number
+}
 
 /**
  * Where a pitch is drawn, with `viewCents` at the front: around the helix by
@@ -145,16 +145,16 @@ export type Placed = {
  */
 export function place(cents: number, viewCents: number, heightCents = cents): Placed {
   // Where it is in the helix's own space: across, up and toward the viewer, from the front note.
-  const turn = ((cents - viewCents) / CENTS_PER_OCTAVE) * 2 * Math.PI;
-  const depth = Math.cos(turn);
-  const across = -RADIUS * Math.sin(turn);
-  const up = ((heightCents - viewCents) / CENTS_PER_OCTAVE) * OCTAVE_HEIGHT;
-  const toward = (depth - 1) * RADIUS;
+  const turn = ((cents - viewCents) / CENTS_PER_OCTAVE) * 2 * Math.PI
+  const depth = Math.cos(turn)
+  const across = -RADIUS * Math.sin(turn)
+  const up = ((heightCents - viewCents) / CENTS_PER_OCTAVE) * OCTAVE_HEIGHT
+  const toward = (depth - 1) * RADIUS
 
   // Seen from the eye, tilted to look down, then nearer things drawn bigger.
-  const upInView = up * Math.cos(TILT) - toward * Math.sin(TILT);
-  const towardInView = toward * Math.cos(TILT) + up * Math.sin(TILT);
-  const scale = EYE_DISTANCE / (EYE_DISTANCE - towardInView);
+  const upInView = up * Math.cos(TILT) - toward * Math.sin(TILT)
+  const towardInView = toward * Math.cos(TILT) + up * Math.sin(TILT)
+  const scale = EYE_DISTANCE / (EYE_DISTANCE - towardInView)
 
-  return { x: across * scale, y: -upInView * scale, depth, scale };
+  return { x: across * scale, y: -upInView * scale, depth, scale }
 }

@@ -1,29 +1,29 @@
-import type { Block, RichText, Story } from './model';
+import type { Block, RichText, Story } from './model'
 
 // Entirely invented copy: this is not a snapshot of the author's unpublished work.
-type TextOptions = Pick<RichText, 'href' | 'annotations' | 'footnote'>;
+type TextOptions = Pick<RichText, 'href' | 'annotations' | 'footnote'>
 
 const text = (plain_text: string, options: TextOptions = {}): RichText => ({
   type: 'text',
   plain_text,
   ...options,
-});
+})
 const equation = (expression: string): RichText => ({
   type: 'equation',
   plain_text: expression,
   equation: { expression },
-});
+})
 const row = (id: string, cells: string[]): Block => ({
   id,
   type: 'table_row',
   table_row: { cells: cells.map((cell) => [text(cell)]) },
-});
+})
 const block = (id: string, type: string, rich_text: RichText[], children?: Block[]): Block => ({
   id,
   type,
   [type]: { rich_text },
   ...(children ? { has_children: true, children } : {}),
-});
+})
 export const fixture: Story = {
   title: 'The Fake Story of Music',
   glossary: {
@@ -144,4 +144,4 @@ export const fixture: Story = {
       ),
     ]),
   ],
-};
+}

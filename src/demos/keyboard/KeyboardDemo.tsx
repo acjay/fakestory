@@ -9,53 +9,53 @@
  * Explanations stay in the story (see the embed contract).
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react'
 
-import { DemoError } from '../DemoError';
-import { DemoHeader } from '../DemoHeader';
-import { useNotePlayer } from '../useNotePlayer';
-import { BLACK_KEYS, blackKeyCenter, frequencyOf, scaleFromParams, SCALES, WHITE_KEYS, type Key } from './model';
+import { DemoError } from '../DemoError'
+import { DemoHeader } from '../DemoHeader'
+import { useNotePlayer } from '../useNotePlayer'
+import { BLACK_KEYS, blackKeyCenter, frequencyOf, scaleFromParams, SCALES, WHITE_KEYS, type Key } from './model'
 
-import '../demo.css';
-import './keyboard.css';
+import '../demo.css'
+import './keyboard.css'
 
 export function KeyboardDemo({ params, title }: { params: URLSearchParams; title: string }) {
-  const scale = SCALES[scaleFromParams(params)];
-  const { playing, error, play, stop } = useNotePlayer();
-  const [isPlayingScale, setIsPlayingScale] = useState(false);
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const scale = SCALES[scaleFromParams(params)]
+  const { playing, error, play, stop } = useNotePlayer()
+  const [isPlayingScale, setIsPlayingScale] = useState(false)
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([])
 
   function clearTimers() {
-    timers.current.forEach(clearTimeout);
-    timers.current = [];
+    timers.current.forEach(clearTimeout)
+    timers.current = []
   }
 
   // Stop the scale's notes to come when the demo goes away.
-  useEffect(() => clearTimers, []);
+  useEffect(() => clearTimers, [])
 
   function playKey(key: Key) {
-    void play(frequencyOf(key), { id: key.id, text: `Playing ${key.name}` });
+    void play(frequencyOf(key), { id: key.id, text: `Playing ${key.name}` })
   }
 
   function playScale() {
-    clearTimers();
-    setIsPlayingScale(true);
+    clearTimers()
+    setIsPlayingScale(true)
 
     scale.keys.forEach((key, index) => {
       // The first note right away, from the click, so browsers allow the sound.
       if (index === 0) {
-        playKey(key);
+        playKey(key)
       } else {
-        timers.current.push(setTimeout(() => playKey(key), index * scale.noteMs));
+        timers.current.push(setTimeout(() => playKey(key), index * scale.noteMs))
       }
-    });
-    timers.current.push(setTimeout(() => setIsPlayingScale(false), scale.keys.length * scale.noteMs));
+    })
+    timers.current.push(setTimeout(() => setIsPlayingScale(false), scale.keys.length * scale.noteMs))
   }
 
   function stopScale() {
-    clearTimers();
-    stop();
-    setIsPlayingScale(false);
+    clearTimers()
+    stop()
+    setIsPlayingScale(false)
   }
 
   const keyProps = (key: Key) => ({
@@ -63,7 +63,7 @@ export function KeyboardDemo({ params, title }: { params: URLSearchParams; title
     'aria-label': key.name,
     'aria-pressed': playing?.id === key.id,
     onClick: () => playKey(key),
-  });
+  })
 
   return (
     <div className="demo keyboard-demo">
@@ -106,5 +106,5 @@ export function KeyboardDemo({ params, title }: { params: URLSearchParams; title
 
       <DemoError error={error} />
     </div>
-  );
+  )
 }

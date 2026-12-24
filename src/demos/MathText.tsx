@@ -7,16 +7,16 @@
  * octaves to γ" unless they chose cents (see pitchUnits.ts).
  */
 
-import { Fragment } from 'react';
+import { Fragment } from 'react'
 
-import { withGreekLetterTitles } from '../greekLetters';
-import { MathExpression } from '../MathExpression';
-import { noteToLatex, splitNotes } from '../music/noteMath';
-import { textInUnits } from '../music/pitchDistances';
-import { usePitchUnits } from '../pitchUnits';
+import { withGreekLetterTitles } from '../greekLetters'
+import { MathExpression } from '../MathExpression'
+import { noteToLatex, splitNotes } from '../music/noteMath'
+import { textInUnits } from '../music/pitchDistances'
+import { usePitchUnits } from '../pitchUnits'
 
 export function MathText({ text }: { text: string }) {
-  const units = usePitchUnits();
+  const units = usePitchUnits()
 
   return (
     <>
@@ -28,5 +28,5 @@ export function MathText({ text }: { text: string }) {
         ),
       )}
     </>
-  );
+  )
 }

@@ -13,7 +13,7 @@
  * subtask 06.
  */
 
-import type { Block, StoredStory } from '../src/model.ts';
+import type { Block, StoredStory } from '../src/model.ts'
 
 /** Fields every Notion block carries that the reader never uses. */
 const BOOKKEEPING = new Set([
@@ -26,24 +26,24 @@ const BOOKKEEPING = new Set([
   'in_trash',
   'archived',
   'request_id',
-]);
+])
 
 export function publishedStory<S extends StoredStory>(story: S): S {
-  return { ...story, blocks: story.blocks.map(publishedBlock) };
+  return { ...story, blocks: story.blocks.map(publishedBlock) }
 }
 
 function publishedBlock(block: Block): Block {
-  const published: Block = { id: block.id, type: block.type };
+  const published: Block = { id: block.id, type: block.type }
 
   for (const [key, value] of Object.entries(block)) {
     if (key === 'id' || key === 'type' || BOOKKEEPING.has(key)) {
-      continue;
+      continue
     }
 
-    published[key] = key === 'children' ? (value as Block[]).map(publishedBlock) : withoutSignedLinks(value);
+    published[key] = key === 'children' ? (value as Block[]).map(publishedBlock) : withoutSignedLinks(value)
   }
 
-  return published;
+  return published
 }
 
 /**
@@ -55,37 +55,37 @@ function publishedBlock(block: Block): Block {
  */
 function withoutSignedLinks(value: unknown): unknown {
   if (Array.isArray(value)) {
-    return value.map(withoutSignedLinks);
+    return value.map(withoutSignedLinks)
   }
   if (typeof value !== 'object' || value === null) {
-    return value;
+    return value
   }
 
-  const entries = Object.entries(value);
-  const hasExpiry = entries.some(([key]) => key === 'expiry_time');
+  const entries = Object.entries(value)
+  const hasExpiry = entries.some(([key]) => key === 'expiry_time')
   const isExpiring = (key: string, inner: unknown) =>
-    (hasExpiry && (key === 'url' || key === 'expiry_time')) || (key === 'url' && isSignedUrl(inner));
+    (hasExpiry && (key === 'url' || key === 'expiry_time')) || (key === 'url' && isSignedUrl(inner))
 
   return Object.fromEntries(
     entries.filter(([key, inner]) => !isExpiring(key, inner)).map(([key, inner]) => [key, withoutSignedLinks(inner)]),
-  );
+  )
 }
 
 /** Whether a value is a signed download link, e.g. to Notion's file storage on Amazon S3. */
 export function isSignedUrl(value: unknown): boolean {
   if (typeof value !== 'string') {
-    return false;
+    return false
   }
 
   try {
-    const params = new URL(value).searchParams;
-    return ['X-Amz-Signature', 'X-Amz-Credential', 'X-Amz-Security-Token'].some((name) => params.has(name));
+    const params = new URL(value).searchParams
+    return ['X-Amz-Signature', 'X-Amz-Credential', 'X-Amz-Security-Token'].some((name) => params.has(name))
   } catch {
-    return false;
+    return false
   }
 }
 
 /** The snapshot as committed: stable, readable JSON with a trailing newline. */
 export function serializeStory(story: StoredStory): string {
-  return `${JSON.stringify(publishedStory(story), null, 2)}\n`;
+  return `${JSON.stringify(publishedStory(story), null, 2)}\n`
 }
