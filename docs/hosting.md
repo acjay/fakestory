@@ -77,7 +77,7 @@ Everything here fits the free plans (as of November 2026; check Cloudflare's cur
 - **Builds:** 500 a month across the account, one at a time. Every push to a pull request branch is one build.
 - **Access** (optional sign-in for previews): free for up to 50 users.
 
-The custom domain costs only its registration: Cloudflare's DNS, certificate and Custom Domains are free. The domains' costs and renewal dates are in [operations.md](operations.md#costs-and-renewals).
+The custom domain costs only its registration: Cloudflare's DNS, certificate and Custom Domains are free.
 
 ## The story's content
 
