@@ -1,3 +1,5 @@
+import { useEffect, useRef, useState, type RefObject } from 'react'
+
 import type { Block, RichText } from './model'
 import { RichTextView } from './RichTextView'
 
@@ -13,8 +15,10 @@ type TableData = {
  * The first row becomes a header row when the table has a column header, and
  * each row's first cell becomes a row header when it has a row header.
  */
-export function TableView({ block }: { block: Block }) {
+export function TableView({ block }: { block: Block }): React.JSX.Element {
   const table = (block.table ?? {}) as TableData
+  const wrapperRef = useRef<HTMLDivElement>(null)
+  const isScrollable = useIsScrollable(wrapperRef)
   const rows = (block.children ?? []).map((row) => ({ id: row.id, cells: cellsOf(row) }))
 
   const headerRow = table.has_column_header ? rows[0] : undefined
@@ -22,7 +26,15 @@ export function TableView({ block }: { block: Block }) {
 
   return (
     // The wrapper scrolls sideways on narrow screens instead of squeezing columns.
-    <div className="table-wrapper">
+    // While it does, it takes keyboard focus, so the arrow keys can scroll it,
+    // and screen readers name it.
+    <div
+      ref={wrapperRef}
+      className="table-wrapper"
+      tabIndex={isScrollable ? 0 : undefined}
+      role={isScrollable ? 'region' : undefined}
+      aria-label={isScrollable ? 'Table, scrolls sideways' : undefined}
+    >
       <table>
         {headerRow && (
           <thead>
@@ -60,4 +72,34 @@ export function TableView({ block }: { block: Block }) {
 
 function cellsOf(row: Block): RichText[][] {
   return ((row.table_row ?? {}) as { cells?: RichText[][] }).cells ?? []
+}
+
+/**
+ * Whether the element in `ref` is wider inside than it is on screen, so it
+ * scrolls sideways. It is checked again whenever the element changes size,
+ * e.g. when a phone turns. It is false until the element has been drawn,
+ * including in prerendered pages.
+ */
+function useIsScrollable(ref: RefObject<HTMLDivElement | null>): boolean {
+  const [isScrollable, setIsScrollable] = useState(false)
+
+  useEffect(() => {
+    const element = ref.current
+    if (!element) {
+      return
+    }
+
+    const update = (): void => setIsScrollable(element.scrollWidth > element.clientWidth)
+    update()
+
+    const observer = new ResizeObserver(update)
+    observer.observe(element)
+    if (element.firstElementChild) {
+      observer.observe(element.firstElementChild)
+    }
+
+    return () => observer.disconnect()
+  }, [ref])
+
+  return isScrollable
 }
