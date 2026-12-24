@@ -6,16 +6,16 @@
  *   npm run render:markdown
  */
 
-import { readFile, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { readFile, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
 
-import { storyFrom } from '../src/annotations.ts';
-import type { StoredStory } from '../src/model.ts';
-import { renderStoryMarkdown } from './markdown.ts';
+import { storyFrom } from '../src/annotations.ts'
+import type { StoredStory } from '../src/model.ts'
+import { renderStoryMarkdown } from './markdown.ts'
 
-const content = join(import.meta.dirname, '..', 'content');
+const content = join(import.meta.dirname, '..', 'content')
 
-const stored = JSON.parse(await readFile(join(content, 'story.json'), 'utf8')) as StoredStory;
-await writeFile(join(content, 'story.md'), renderStoryMarkdown(storyFrom(stored)));
+const stored = JSON.parse(await readFile(join(content, 'story.json'), 'utf8')) as StoredStory
+await writeFile(join(content, 'story.md'), renderStoryMarkdown(storyFrom(stored)))
 
-console.log('Wrote content/story.md');
+console.log('Wrote content/story.md')

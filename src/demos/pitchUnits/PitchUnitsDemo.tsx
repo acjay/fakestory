@@ -9,29 +9,29 @@
  * Explanations stay in the story (see the embed contract).
  */
 
-import { useId } from 'react';
+import { useId } from 'react'
 
-import { formatDistance, type PitchUnits } from '../../music/pitchDistances';
-import { ratioToCents } from '../../music/pitch';
-import { PERFECT_FIFTH } from '../../music/pitchClasses';
-import { setPitchUnits, usePitchUnits } from '../../pitchUnits';
-import { DemoHeader } from '../DemoHeader';
-import { MathText } from '../MathText';
+import { formatDistance, type PitchUnits } from '../../music/pitchDistances'
+import { ratioToCents } from '../../music/pitch'
+import { PERFECT_FIFTH } from '../../music/pitchClasses'
+import { setPitchUnits, usePitchUnits } from '../../pitchUnits'
+import { DemoHeader } from '../DemoHeader'
+import { MathText } from '../MathText'
 
-import '../demo.css';
-import './pitchUnits.css';
+import '../demo.css'
+import './pitchUnits.css'
 
 /** Our happy interval, α1 up to β1, the example for each choice. */
-const FIFTH_CENTS = ratioToCents(PERFECT_FIFTH);
+const FIFTH_CENTS = ratioToCents(PERFECT_FIFTH)
 
 const CHOICES: { units: PitchUnits; label: string }[] = [
   { units: 'octaves', label: 'Octaves' },
   { units: 'cents', label: 'Cents' },
-];
+]
 
 export function PitchUnitsDemo({ title }: { params: URLSearchParams; title: string }) {
-  const chosen = usePitchUnits();
-  const name = useId();
+  const chosen = usePitchUnits()
+  const name = useId()
 
   return (
     <div className="demo pitch-units">
@@ -40,7 +40,7 @@ export function PitchUnitsDemo({ title }: { params: URLSearchParams; title: stri
       <div className="pitch-units-options" role="radiogroup" aria-label="Pitch distance">
         {CHOICES.map(({ units, label }) => {
           // Spelled out, as the story reads: "0.585 octaves", "702 cents".
-          const example = formatDistance(FIFTH_CENTS, units).replace('¢', ' cents').replace(' oct', ' octaves');
+          const example = formatDistance(FIFTH_CENTS, units).replace('¢', ' cents').replace(' oct', ' octaves')
           return (
             <label key={units} className={`pitch-units-option${chosen === units ? ' is-chosen' : ''}`}>
               <input type="radio" name={name} checked={chosen === units} onChange={() => setPitchUnits(units)} />
@@ -53,9 +53,9 @@ export function PitchUnitsDemo({ title }: { params: URLSearchParams; title: stri
                 </span>
               </span>
             </label>
-          );
+          )
         })}
       </div>
     </div>
-  );
+  )
 }

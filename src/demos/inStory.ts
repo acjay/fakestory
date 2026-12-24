@@ -4,6 +4,6 @@
  * demos leave out their own ♪ button.
  */
 
-import { createContext } from 'react';
+import { createContext } from 'react'
 
-export const InStoryContext = createContext(false);
+export const InStoryContext = createContext(false)

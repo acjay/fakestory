@@ -4,11 +4,11 @@
  * and a switch for unreleased sections.
  */
 
-import { REVEAL_PARAMETER, revealsUnreleased } from './unreleased';
+import { REVEAL_PARAMETER, revealsUnreleased } from './unreleased'
 
 /** On a preview build, its pull request (see scripts/previewLink.ts). */
 // Only the site's build defines it; elsewhere (e.g. the prerender step), there's none.
-export const PREVIEW_LINK = typeof __PREVIEW_LINK__ === 'undefined' ? null : __PREVIEW_LINK__;
+export const PREVIEW_LINK = typeof __PREVIEW_LINK__ === 'undefined' ? null : __PREVIEW_LINK__
 
 /**
  * Unreleased sections, on or off, like the controls menu's sound switch. It
@@ -17,18 +17,18 @@ export const PREVIEW_LINK = typeof __PREVIEW_LINK__ === 'undefined' ? null : __P
  * the tab (see unreleased.ts).
  */
 export function UnreleasedSwitch() {
-  const shown = revealsUnreleased();
+  const shown = revealsUnreleased()
 
   const show = (on: boolean) => {
     if (on === shown) {
-      return;
+      return
     }
     // The address's other parameters stay; this one becomes "unreleased" or "unreleased=0".
-    const others = new URLSearchParams(location.search);
-    others.delete(REVEAL_PARAMETER);
-    const search = [others.toString(), on ? REVEAL_PARAMETER : `${REVEAL_PARAMETER}=0`].filter(Boolean).join('&');
-    location.assign(`${location.pathname}?${search}${location.hash}`);
-  };
+    const others = new URLSearchParams(location.search)
+    others.delete(REVEAL_PARAMETER)
+    const search = [others.toString(), on ? REVEAL_PARAMETER : `${REVEAL_PARAMETER}=0`].filter(Boolean).join('&')
+    location.assign(`${location.pathname}?${search}${location.hash}`)
+  }
 
   return (
     // In the demos' styles, as the controls menu is, for the same On and Off buttons.
@@ -44,5 +44,5 @@ export function UnreleasedSwitch() {
         ))}
       </div>
     </div>
-  );
+  )
 }

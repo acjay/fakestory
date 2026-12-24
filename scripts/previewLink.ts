@@ -7,38 +7,38 @@
  * none.
  */
 
-export type PreviewLink = { url: string; label: string };
+export type PreviewLink = { url: string; label: string }
 
-const REPOSITORY = 'acjay/fakestory';
+const REPOSITORY = 'acjay/fakestory'
 
 export async function previewLink(): Promise<PreviewLink | null> {
-  const branch = process.env.WORKERS_CI_BRANCH;
+  const branch = process.env.WORKERS_CI_BRANCH
   if (!branch || branch === 'main') {
-    return null;
+    return null
   }
 
   const search: PreviewLink = {
     url: `https://github.com/${REPOSITORY}/pulls?q=${encodeURIComponent(`is:pr head:${branch}`)}`,
     label: 'Pull requests for this branch',
-  };
+  }
 
   try {
-    const owner = REPOSITORY.split('/')[0];
+    const owner = REPOSITORY.split('/')[0]
     const response = await fetch(
       `https://api.github.com/repos/${REPOSITORY}/pulls?state=all&per_page=1&head=${owner}:${encodeURIComponent(branch)}`,
       {
         headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'fakestory-build' },
         signal: AbortSignal.timeout(4000),
       },
-    );
+    )
     if (!response.ok) {
-      return search;
+      return search
     }
 
     // The newest first, if the branch has had more than one.
-    const [pull] = (await response.json()) as { number: number; html_url: string }[];
-    return pull ? { url: pull.html_url, label: `Pull request #${pull.number}` } : search;
+    const [pull] = (await response.json()) as { number: number; html_url: string }[]
+    return pull ? { url: pull.html_url, label: `Pull request #${pull.number}` } : search
   } catch {
-    return search;
+    return search
   }
 }

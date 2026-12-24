@@ -11,5 +11,5 @@ export function PitchDistance({ inCents, inOctaves }: { inCents: string; inOctav
       <span className="pitch-in-octaves">{inOctaves}</span>
       <span className="pitch-in-cents">{inCents}</span>
     </span>
-  );
+  )
 }

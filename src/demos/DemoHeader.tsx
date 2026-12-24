@@ -6,10 +6,10 @@
  * registry.ts).
  */
 
-import type { ReactNode } from 'react';
+import type { ReactNode } from 'react'
 
-import { MathText } from './MathText';
-import { ToneSettingsControl } from './ToneSettingsControl';
+import { MathText } from './MathText'
+import { ToneSettingsControl } from './ToneSettingsControl'
 
 export function DemoHeader({ title, children }: { title: string; children?: ReactNode }) {
   return (
@@ -22,5 +22,5 @@ export function DemoHeader({ title, children }: { title: string; children?: Reac
         <ToneSettingsControl />
       </div>
     </div>
-  );
+  )
 }

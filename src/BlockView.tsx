@@ -1,14 +1,14 @@
-import { UNRELEASED_BLOCK, isLeftOut, REVEAL_PARAMETER, type UnreleasedData } from './unreleased';
-import { demoFromUrl } from './demos/registry';
-import { MathExpression } from './MathExpression';
-import type { Block, RichText } from './model';
-import { NotionIcon } from './NotionIcon';
-import { WithoutTerms } from './glossary';
-import { RichTextView } from './RichTextView';
-import { storyImageUrl } from './storyImages';
-import { useStoryLinks } from './storyLinks';
-import { usePageProgress } from './pageProgress';
-import { TableView } from './TableView';
+import { UNRELEASED_BLOCK, isLeftOut, REVEAL_PARAMETER, type UnreleasedData } from './unreleased'
+import { demoFromUrl } from './demos/registry'
+import { MathExpression } from './MathExpression'
+import type { Block, RichText } from './model'
+import { NotionIcon } from './NotionIcon'
+import { WithoutTerms } from './glossary'
+import { RichTextView } from './RichTextView'
+import { storyImageUrl } from './storyImages'
+import { useStoryLinks } from './storyLinks'
+import { usePageProgress } from './pageProgress'
+import { TableView } from './TableView'
 
 /**
  * Renders a list of sibling blocks.
@@ -23,18 +23,18 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
     <>
       {groupListItems(blocks).map((group) => {
         if (group.kind === 'block') {
-          return <BlockView key={group.block.id} block={group.block} />;
+          return <BlockView key={group.block.id} block={group.block} />
         }
 
         if (group.kind === 'numbered_list_item') {
-          const { start, type } = numbering(group.items[0]);
+          const { start, type } = numbering(group.items[0])
           return (
             <ol key={group.items[0].id} start={start} type={type}>
               {group.items.map((item, index) => (
                 <BlockView key={item.id} block={item} listValue={index > 0 ? numbering(item).start : undefined} />
               ))}
             </ol>
-          );
+          )
         }
 
         return (
@@ -43,16 +43,16 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
               <BlockView key={item.id} block={item} />
             ))}
           </ul>
-        );
+        )
       })}
     </>
-  );
+  )
 }
 
-const LIST_ITEM_TYPES = ['bulleted_list_item', 'numbered_list_item'] as const;
+const LIST_ITEM_TYPES = ['bulleted_list_item', 'numbered_list_item'] as const
 
 /** Notion's list formats, as an <ol>'s `type`. */
-const LIST_FORMATS: Record<string, 'a' | 'i'> = { letters: 'a', roman: 'i' };
+const LIST_FORMATS: Record<string, 'a' | 'i'> = { letters: 'a', roman: 'i' }
 
 /**
  * The number Notion gives a numbered list item, if other than 1 (on a list's first item, where
@@ -60,36 +60,36 @@ const LIST_FORMATS: Record<string, 'a' | 'i'> = { letters: 'a', roman: 'i' };
  * or roman.
  */
 function numbering(block: Block): { start?: number; type?: 'a' | 'i' } {
-  const item = block.numbered_list_item as { list_start_index?: unknown; list_format?: unknown } | undefined;
+  const item = block.numbered_list_item as { list_start_index?: unknown; list_format?: unknown } | undefined
   const start =
-    typeof item?.list_start_index === 'number' && item.list_start_index !== 1 ? item.list_start_index : undefined;
-  return { start, type: LIST_FORMATS[String(item?.list_format)] };
+    typeof item?.list_start_index === 'number' && item.list_start_index !== 1 ? item.list_start_index : undefined
+  return { start, type: LIST_FORMATS[String(item?.list_format)] }
 }
-type ListItemType = (typeof LIST_ITEM_TYPES)[number];
+type ListItemType = (typeof LIST_ITEM_TYPES)[number]
 
-type BlockGroup = { kind: 'block'; block: Block } | { kind: ListItemType; items: Block[] };
+type BlockGroup = { kind: 'block'; block: Block } | { kind: ListItemType; items: Block[] }
 
 /** Group runs of consecutive list items of the same type; other blocks stay single. */
 function groupListItems(blocks: Block[]): BlockGroup[] {
-  const groups: BlockGroup[] = [];
+  const groups: BlockGroup[] = []
 
   for (const block of blocks) {
-    const listType = LIST_ITEM_TYPES.find((type) => type === block.type);
-    const last = groups.at(-1);
+    const listType = LIST_ITEM_TYPES.find((type) => type === block.type)
+    const last = groups.at(-1)
 
     if (!listType) {
-      groups.push({ kind: 'block', block });
+      groups.push({ kind: 'block', block })
     } else if (last && last.kind === listType) {
       // An item with a start number of its own stays in the list, numbered with it (see
       // `listValue`): after moving items around in Notion, items mid-list can keep start
       // numbers, often the very number they'd get anyway, and a new list there would add a gap.
-      last.items.push(block);
+      last.items.push(block)
     } else {
-      groups.push({ kind: listType, items: [block] });
+      groups.push({ kind: listType, items: [block] })
     }
   }
 
-  return groups;
+  return groups
 }
 
 /**
@@ -98,8 +98,8 @@ function groupListItems(blocks: Block[]): BlockGroup[] {
  */
 /** `listValue`: the number a numbered list item shows, where it doesn't follow on from the one before. */
 export function BlockView({ block, listValue }: { block: Block; listValue?: number }) {
-  const anchor = useStoryLinks().anchorFor(block.id);
-  const rendered = <BlockContent block={block} anchor={anchor} listValue={listValue} />;
+  const anchor = useStoryLinks().anchorFor(block.id)
+  const rendered = <BlockContent block={block} anchor={anchor} listValue={listValue} />
 
   // A block a link points to (other than a heading, which carries its own
   // anchor, or a list item, which must stay inside its list) gets one around it.
@@ -108,23 +108,23 @@ export function BlockView({ block, listValue }: { block: Block; listValue?: numb
       <div id={anchor} className="block-anchor">
         {rendered}
       </div>
-    );
+    )
   }
-  return rendered;
+  return rendered
 }
 
 function BlockContent({ block, anchor, listValue }: { block: Block; anchor: string | undefined; listValue?: number }) {
   // The page's title line also says how far into its part the page is, at its right.
-  const progress = usePageProgress(block.id);
+  const progress = usePageProgress(block.id)
 
   // A section left out (unreleased): its heading is only for the table of contents.
   if (isLeftOut(block)) {
-    return null;
+    return null
   }
 
-  const data = typeData(block);
-  const richText = (data.rich_text as RichText[] | undefined) ?? [];
-  const hasText = richText.length > 0;
+  const data = typeData(block)
+  const richText = (data.rich_text as RichText[] | undefined) ?? []
+  const hasText = richText.length > 0
   // Glossary terms open from the text, but not from headings.
   const text = block.type.startsWith('heading_') ? (
     <WithoutTerms>
@@ -132,8 +132,8 @@ function BlockContent({ block, anchor, listValue }: { block: Block; anchor: stri
     </WithoutTerms>
   ) : (
     <RichTextView values={richText} />
-  );
-  const children = block.children?.length ? <Blocks blocks={block.children} /> : null;
+  )
+  const children = block.children?.length ? <Blocks blocks={block.children} /> : null
 
   const headingText = progress ? (
     <>
@@ -142,8 +142,8 @@ function BlockContent({ block, anchor, listValue }: { block: Block; anchor: stri
     </>
   ) : (
     text
-  );
-  const headingClass = progress ? 'has-page-progress' : undefined;
+  )
+  const headingClass = progress ? 'has-page-progress' : undefined
 
   switch (block.type) {
     // The page title is the only <h1>, so Notion headings start at <h2>.
@@ -155,7 +155,7 @@ function BlockContent({ block, anchor, listValue }: { block: Block; anchor: stri
           </h2>
           {children}
         </section>
-      );
+      )
 
     case 'heading_2':
       return (
@@ -165,7 +165,7 @@ function BlockContent({ block, anchor, listValue }: { block: Block; anchor: stri
           </h3>
           {children}
         </>
-      );
+      )
 
     case 'heading_3':
       return (
@@ -175,7 +175,7 @@ function BlockContent({ block, anchor, listValue }: { block: Block; anchor: stri
           </h4>
           {children}
         </>
-      );
+      )
 
     case 'paragraph':
       return (
@@ -183,7 +183,7 @@ function BlockContent({ block, anchor, listValue }: { block: Block; anchor: stri
           <p>{text}</p>
           {children}
         </>
-      );
+      )
 
     // Always inside the <ul>/<ol> that `Blocks` wraps around them. Nested
     // items arrive as children, so they become a nested list.
@@ -194,7 +194,7 @@ function BlockContent({ block, anchor, listValue }: { block: Block; anchor: stri
           {text}
           {children}
         </li>
-      );
+      )
 
     case 'quote':
       return (
@@ -202,14 +202,14 @@ function BlockContent({ block, anchor, listValue }: { block: Block; anchor: stri
           {text}
           {children}
         </blockquote>
-      );
+      )
 
     // A highlighted aside, with an optional icon: an emoji, or one of Notion's
     // own icons, drawn here. Image icons aren't shown: they'd mean loading
     // files from Notion.
     case 'callout': {
-      const icon = data.icon as { type?: string; emoji?: string; icon?: { name: string; color?: string } } | undefined;
-      const color = typeof data.color === 'string' ? data.color : 'default';
+      const icon = data.icon as { type?: string; emoji?: string; icon?: { name: string; color?: string } } | undefined
+      const color = typeof data.color === 'string' ? data.color : 'default'
 
       return (
         <aside className="callout" data-color={color}>
@@ -224,17 +224,17 @@ function BlockContent({ block, anchor, listValue }: { block: Block; anchor: stri
             {children}
           </div>
         </aside>
-      );
+      )
     }
 
     case UNRELEASED_BLOCK:
-      return <UnreleasedCallout data={data as UnreleasedData} />;
+      return <UnreleasedCallout data={data as UnreleasedData} />
 
     case 'table':
-      return <TableView block={block} />;
+      return <TableView block={block} />
 
     case 'image':
-      return <ImageView data={data} />;
+      return <ImageView data={data} />
 
     // Content shared between several places in Notion. Its children are the
     // shared content, so it renders as if they were written here. If they're
@@ -247,35 +247,35 @@ function BlockContent({ block, anchor, listValue }: { block: Block; anchor: stri
             Synced block with no content
           </div>
         )
-      );
+      )
 
     case 'column_list':
       return (
         <div className="columns" style={{ '--column-widths': columnWidths(block) } as React.CSSProperties}>
           {children}
         </div>
-      );
+      )
 
     case 'column':
-      return <div className="column">{children}</div>;
+      return <div className="column">{children}</div>
 
     case 'equation':
-      return <MathExpression expression={String(data.expression ?? '')} display />;
+      return <MathExpression expression={String(data.expression ?? '')} display />
 
     case 'divider':
-      return <hr />;
+      return <hr />
 
     // Our own demos render directly. Any other embed is never loaded from
     // content: it shows a placeholder until its demo is rebuilt here.
     case 'embed': {
-      const demo = demoFromUrl(typeof data.url === 'string' ? data.url : undefined);
+      const demo = demoFromUrl(typeof data.url === 'string' ? data.url : undefined)
       return demo ? (
         <div className="demo-embed">
           <demo.Demo params={demo.params} title={demo.title} />
         </div>
       ) : (
         <DemoPlaceholder />
-      );
+      )
     }
 
     default:
@@ -284,13 +284,13 @@ function BlockContent({ block, anchor, listValue }: { block: Block; anchor: stri
           Unsupported block: {block.type}
           {children}
         </div>
-      );
+      )
   }
 }
 
 /** The type-specific payload, e.g. `block.paragraph` for a paragraph. */
 function typeData(block: Block): Record<string, unknown> {
-  return (block[block.type] ?? {}) as Record<string, unknown>;
+  return (block[block.type] ?? {}) as Record<string, unknown>
 }
 
 function DemoPlaceholder() {
@@ -301,7 +301,7 @@ function DemoPlaceholder() {
       <p>A future home for sound and interaction.</p>
       <span className="embed-placeholder-status">Not yet implemented</span>
     </div>
-  );
+  )
 }
 
 /**
@@ -310,15 +310,15 @@ function DemoPlaceholder() {
  * alternative. An image that isn't available locally gets a visible notice.
  */
 function ImageView({ data }: { data: Record<string, unknown> }) {
-  const caption = (data.caption as RichText[] | undefined) ?? [];
-  const url = data.type === 'local' && typeof data.path === 'string' ? storyImageUrl(data.path) : undefined;
+  const caption = (data.caption as RichText[] | undefined) ?? []
+  const url = data.type === 'local' && typeof data.path === 'string' ? storyImageUrl(data.path) : undefined
 
   if (!url) {
     return (
       <div className="unsupported" role="note">
         Image not available: run the import to download it
       </div>
-    );
+    )
   }
 
   return (
@@ -330,7 +330,7 @@ function ImageView({ data }: { data: Record<string, unknown> }) {
         </figcaption>
       )}
     </figure>
-  );
+  )
 }
 
 /**
@@ -368,7 +368,7 @@ function UnreleasedCallout({ data }: { data: UnreleasedData }) {
         )}
       </div>
     </aside>
-  );
+  )
 }
 
 /**
@@ -376,10 +376,10 @@ function UnreleasedCallout({ data }: { data: UnreleasedData }) {
  * them (as fractions of the row), or evenly when it gives none.
  */
 function columnWidths(block: Block): string {
-  const columns = (block.children ?? []).filter((child) => child.type === 'column');
+  const columns = (block.children ?? []).filter((child) => child.type === 'column')
   const ratio = (column: Block) => {
-    const value = (column.column as { width_ratio?: unknown } | undefined)?.width_ratio;
-    return typeof value === 'number' && value > 0 ? value : 1 / columns.length;
-  };
-  return columns.map((column) => `minmax(0, ${Math.round(ratio(column) * 1000) / 1000}fr)`).join(' ');
+    const value = (column.column as { width_ratio?: unknown } | undefined)?.width_ratio
+    return typeof value === 'number' && value > 0 ? value : 1 / columns.length
+  }
+  return columns.map((column) => `minmax(0, ${Math.round(ratio(column) * 1000) / 1000}fr)`).join(' ')
 }

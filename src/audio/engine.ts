@@ -24,48 +24,48 @@ import {
   type Articulation,
   type Envelope,
   type Voice,
-} from './voices';
+} from './voices'
 
 /** How long the fade out takes when a sound is stopped early, in seconds. */
-const STOP_FADE = 0.03;
+const STOP_FADE = 0.03
 
 /** Start slightly in the future, so the first scheduled values aren't missed. */
-const SCHEDULE_AHEAD = 0.01;
+const SCHEDULE_AHEAD = 0.01
 
 /** Time constant for gliding to new values in `update`, in seconds. */
-const GLIDE = 0.012;
+const GLIDE = 0.012
 
-const CHANNEL_NAME = 'fakestory-audio';
+const CHANNEL_NAME = 'fakestory-audio'
 
 /** Thrown when sound can't start: no Web Audio, or the browser blocked it. */
 export class AudioUnavailableError extends Error {}
 
 export type PlayOptions = {
   /** Which demo is playing, so other demos' sounds can be stopped. */
-  owner: string;
+  owner: string
 
-  voice?: Voice;
+  voice?: Voice
 
   /** Seconds. Harmonic voices sustain until stopped if omitted; plucks always fade on their own. */
-  duration?: number;
+  duration?: number
 
   /**
    * How a harmonic voice is played: steady (`sustain`, the default) or like
    * a struck string (`struck`), each harmonic dying away at its own rate.
    * A struck sound lasts `duration`, 1 second by default.
    */
-  articulation?: Articulation;
+  articulation?: Articulation
 
   /**
    * How loud, from 0 (silent) to 1 (the even loudness every sound plays at,
    * the default). For a demo of amplitude itself.
    */
-  level?: number;
-};
+  level?: number
+}
 
 /** A playing sound. */
 export type Sound = {
-  stop(): void;
+  stop(): void
 
   /**
    * Change a sustained sound while it plays, e.g. as the reader drags a
@@ -74,68 +74,68 @@ export type Sound = {
    * `level` changes the sound's level too (see `PlayOptions.level`); if
    * omitted, it stays as it was.
    */
-  update(frequencies: number[], voice: Voice, level?: number): void;
+  update(frequencies: number[], voice: Voice, level?: number): void
 
   /** Resolves once the sound has fully ended, whether stopped or finished. */
-  finished: Promise<void>;
-};
+  finished: Promise<void>
+}
 
-type ActiveSound = Sound & { owner: string };
+type ActiveSound = Sound & { owner: string }
 
 /** The subset of BroadcastChannel the engine uses. */
-type Channel = Pick<BroadcastChannel, 'postMessage' | 'addEventListener'>;
+type Channel = Pick<BroadcastChannel, 'postMessage' | 'addEventListener'>
 
-type StartedMessage = { type: 'started'; engine: string };
+type StartedMessage = { type: 'started'; engine: string }
 
 export type AudioEngineOptions = {
   /** Creates the AudioContext. Defaults to the browser's, if there is one. */
-  createContext?: (() => AudioContext) | null;
+  createContext?: (() => AudioContext) | null
 
   /** Where to listen for `visibilitychange`. Defaults to `document`. */
-  document?: Pick<Document, 'addEventListener' | 'visibilityState'> | null;
+  document?: Pick<Document, 'addEventListener' | 'visibilityState'> | null
 
   /** Where to listen for `pagehide`. Defaults to `window`. */
-  window?: Pick<Window, 'addEventListener'> | null;
+  window?: Pick<Window, 'addEventListener'> | null
 
   /** For coordinating with other embeds. Defaults to a BroadcastChannel. */
-  channel?: Channel | null;
-};
+  channel?: Channel | null
+}
 
 export class AudioEngine {
-  private context: AudioContext | null = null;
+  private context: AudioContext | null = null
 
   /** Where every sound goes: a limiter in front of the speakers (see `limiterFor`). */
-  private output: AudioNode | null = null;
-  private readonly sounds = new Set<ActiveSound>();
-  private readonly id = Math.random().toString(36).slice(2);
-  private readonly createContext: (() => AudioContext) | null;
-  private readonly channel: Channel | null;
+  private output: AudioNode | null = null
+  private readonly sounds = new Set<ActiveSound>()
+  private readonly id = Math.random().toString(36).slice(2)
+  private readonly createContext: (() => AudioContext) | null
+  private readonly channel: Channel | null
 
   constructor(options: AudioEngineOptions = {}) {
-    this.createContext = options.createContext !== undefined ? options.createContext : browserContextFactory();
-    this.channel = options.channel !== undefined ? options.channel : browserChannel();
+    this.createContext = options.createContext !== undefined ? options.createContext : browserContextFactory()
+    this.channel = options.channel !== undefined ? options.channel : browserChannel()
 
     // Stop when the reader switches tabs or leaves the page.
-    const doc = options.document !== undefined ? options.document : globalThis.document;
+    const doc = options.document !== undefined ? options.document : globalThis.document
     doc?.addEventListener('visibilitychange', () => {
       if (doc.visibilityState === 'hidden') {
-        this.stopAll();
+        this.stopAll()
       }
-    });
+    })
 
-    const win = options.window !== undefined ? options.window : globalThis.window;
+    const win = options.window !== undefined ? options.window : globalThis.window
     win?.addEventListener('pagehide', () => {
-      this.stopAll();
-      void this.context?.suspend();
-    });
+      this.stopAll()
+      void this.context?.suspend()
+    })
 
     // Another embed started a sound: stop ours.
     this.channel?.addEventListener('message', (event) => {
-      const message = (event as MessageEvent<StartedMessage>).data;
+      const message = (event as MessageEvent<StartedMessage>).data
       if (message?.type === 'started' && message.engine !== this.id) {
-        this.stopAll();
+        this.stopAll()
       }
-    });
+    })
   }
 
   /**
@@ -146,55 +146,55 @@ export class AudioEngine {
     frequencies: number[],
     { owner, voice = DEFAULT_VOICE, duration, articulation = 'sustain', level = 1 }: PlayOptions,
   ): Promise<Sound> {
-    const context = await this.readyContext();
+    const context = await this.readyContext()
 
     // One demo at a time.
     for (const sound of this.sounds) {
       if (sound.owner !== owner) {
-        sound.stop();
+        sound.stop()
       }
     }
-    this.channel?.postMessage({ type: 'started', engine: this.id } satisfies StartedMessage);
+    this.channel?.postMessage({ type: 'started', engine: this.id } satisfies StartedMessage)
 
-    const start = context.currentTime + SCHEDULE_AHEAD;
+    const start = context.currentTime + SCHEDULE_AHEAD
 
     // One gain for everything sounding together, so a chord as a whole is
     // as loud as a single note, and every voice sounds equally loud.
-    const envelope = envelopeFor(voice, articulation, duration);
-    let currentLevel = clampLevel(level);
+    const envelope = envelopeFor(voice, articulation, duration)
+    let currentLevel = clampLevel(level)
     const scale =
       loudnessScale(
         frequencies.flatMap((frequency) => partialsOf(voice, frequency)),
         envelope.kind === 'struck' ? 'struck' : 'sustain',
         envelope.kind === 'struck' ? envelope.duration : undefined,
-      ) * currentLevel;
+      ) * currentLevel
     const notes = frequencies.map((frequency) =>
       this.startNote(context, frequency, voice, scale, start, envelope, duration),
-    );
-    const oscillators = notes.flatMap((n) => n.partials.map((partial) => partial.oscillator));
+    )
+    const oscillators = notes.flatMap((n) => n.partials.map((partial) => partial.oscillator))
 
-    let resolveFinished!: () => void;
-    const finished = new Promise<void>((resolve) => (resolveFinished = resolve));
+    let resolveFinished!: () => void
+    const finished = new Promise<void>((resolve) => (resolveFinished = resolve))
 
     // Once every oscillator has ended, disconnect everything.
-    let remaining = oscillators.length;
+    let remaining = oscillators.length
     for (const oscillator of oscillators) {
       oscillator.onended = () => {
-        remaining--;
+        remaining--
         if (remaining > 0) {
-          return;
+          return
         }
 
         for (const n of notes) {
-          n.envelope.disconnect();
+          n.envelope.disconnect()
           for (const partial of n.partials) {
-            partial.oscillator.disconnect();
-            partial.gain.disconnect();
+            partial.oscillator.disconnect()
+            partial.gain.disconnect()
           }
         }
-        this.sounds.delete(sound);
-        resolveFinished();
-      };
+        this.sounds.delete(sound)
+        resolveFinished()
+      }
     }
 
     const sound: ActiveSound = {
@@ -202,13 +202,13 @@ export class AudioEngine {
       finished,
 
       stop: () => {
-        const now = context.currentTime;
+        const now = context.currentTime
         for (const n of notes) {
-          fadeOut(n.envelope.gain, now);
+          fadeOut(n.envelope.gain, now)
         }
         for (const oscillator of oscillators) {
           try {
-            oscillator.stop(now + STOP_FADE + 0.01);
+            oscillator.stop(now + STOP_FADE + 0.01)
           } catch {
             // Already stopped.
           }
@@ -216,39 +216,39 @@ export class AudioEngine {
       },
 
       update: (newFrequencies, newVoice, newLevel) => {
-        const now = context.currentTime;
-        currentLevel = newLevel === undefined ? currentLevel : clampLevel(newLevel);
+        const now = context.currentTime
+        currentLevel = newLevel === undefined ? currentLevel : clampLevel(newLevel)
         const newScale =
-          loudnessScale(newFrequencies.flatMap((frequency) => partialsOf(newVoice, frequency))) * currentLevel;
+          loudnessScale(newFrequencies.flatMap((frequency) => partialsOf(newVoice, frequency))) * currentLevel
 
         notes.forEach((n, i) => {
-          const frequency = newFrequencies[i];
+          const frequency = newFrequencies[i]
           if (frequency === undefined) {
-            return;
+            return
           }
 
-          const partials = partialsOf(newVoice, frequency);
+          const partials = partialsOf(newVoice, frequency)
           n.partials.forEach((partial, p) => {
-            partial.oscillator.frequency.setTargetAtTime(partials[p]?.frequency ?? frequency * (p + 1), now, GLIDE);
-            partial.gain.gain.setTargetAtTime((partials[p]?.amplitude ?? 0) * newScale, now, GLIDE);
-          });
-        });
+            partial.oscillator.frequency.setTargetAtTime(partials[p]?.frequency ?? frequency * (p + 1), now, GLIDE)
+            partial.gain.gain.setTargetAtTime((partials[p]?.amplitude ?? 0) * newScale, now, GLIDE)
+          })
+        })
       },
-    };
-
-    this.sounds.add(sound);
-    if (oscillators.length === 0) {
-      this.sounds.delete(sound);
-      resolveFinished();
     }
 
-    return sound;
+    this.sounds.add(sound)
+    if (oscillators.length === 0) {
+      this.sounds.delete(sound)
+      resolveFinished()
+    }
+
+    return sound
   }
 
   /** Stop every sound this engine is playing. */
   stopAll(): void {
     for (const sound of this.sounds) {
-      sound.stop();
+      sound.stop()
     }
   }
 
@@ -256,7 +256,7 @@ export class AudioEngine {
   stopOwner(owner: string): void {
     for (const sound of this.sounds) {
       if (sound.owner === owner) {
-        sound.stop();
+        sound.stop()
       }
     }
   }
@@ -264,19 +264,19 @@ export class AudioEngine {
   /** Create or resume the AudioContext, or explain why sound can't start. */
   private async readyContext(): Promise<AudioContext> {
     if (!this.createContext) {
-      throw new AudioUnavailableError('Audio is unavailable in this browser.');
+      throw new AudioUnavailableError('Audio is unavailable in this browser.')
     }
 
-    this.context ??= this.createContext();
-    this.output ??= limiterFor(this.context);
+    this.context ??= this.createContext()
+    this.output ??= limiterFor(this.context)
     if (this.context.state === 'suspended') {
-      await this.context.resume();
+      await this.context.resume()
     }
     if (this.context.state !== 'running') {
-      throw new AudioUnavailableError('Audio could not start. Please allow sound in your browser.');
+      throw new AudioUnavailableError('Audio could not start. Please allow sound in your browser.')
     }
 
-    return this.context;
+    return this.context
   }
 
   /**
@@ -294,41 +294,41 @@ export class AudioEngine {
     shape: Envelope,
     duration: number | undefined,
   ) {
-    const envelope = context.createGain();
-    envelope.connect(this.output ?? context.destination);
+    const envelope = context.createGain()
+    envelope.connect(this.output ?? context.destination)
 
     const partials = partialsOf(voice, frequency).map((partial) => {
-      const oscillator = context.createOscillator();
-      const gain = context.createGain();
+      const oscillator = context.createOscillator()
+      const gain = context.createGain()
 
-      oscillator.type = 'sine';
-      oscillator.frequency.value = partial.frequency;
+      oscillator.type = 'sine'
+      oscillator.frequency.value = partial.frequency
 
       // Negative amplitudes (the triangle recipe) flip the partial's phase.
-      const level = partial.amplitude * scale;
+      const level = partial.amplitude * scale
       if (shape.kind === 'struck') {
         // Each partial gets its own strike and decay.
-        scheduleStruckPartial(gain.gain, level, partial.decay, start, shape);
+        scheduleStruckPartial(gain.gain, level, partial.decay, start, shape)
       } else {
-        gain.gain.value = level;
+        gain.gain.value = level
       }
 
-      oscillator.connect(gain);
-      gain.connect(envelope);
-      return { oscillator, gain };
-    });
+      oscillator.connect(gain)
+      gain.connect(envelope)
+      return { oscillator, gain }
+    })
 
     // Shape the volume over time, from silence up to full and back.
-    const end = scheduleEnvelope(envelope.gain, shape, start, duration);
+    const end = scheduleEnvelope(envelope.gain, shape, start, duration)
 
     for (const { oscillator } of partials) {
-      oscillator.start(start);
+      oscillator.start(start)
       if (end !== undefined) {
-        oscillator.stop(end + 0.01);
+        oscillator.stop(end + 0.01)
       }
     }
 
-    return { envelope, partials };
+    return { envelope, partials }
   }
 }
 
@@ -345,30 +345,30 @@ function scheduleEnvelope(
   // Struck notes shape each harmonic separately (scheduleStruckPartial);
   // the note as a whole just plays at full level until it ends.
   if (envelope.kind === 'struck') {
-    param.setValueAtTime(1, start);
-    return start + envelope.duration;
+    param.setValueAtTime(1, start)
+    return start + envelope.duration
   }
 
-  param.setValueAtTime(0, start);
-  param.linearRampToValueAtTime(1, start + envelope.attack);
+  param.setValueAtTime(0, start)
+  param.linearRampToValueAtTime(1, start + envelope.attack)
 
   if (envelope.kind === 'pluck') {
     // Strike, quick partial decay, then a long fade to silence.
-    param.exponentialRampToValueAtTime(0.6, start + 0.03);
-    param.exponentialRampToValueAtTime(0.3, start + 0.1);
-    param.setTargetAtTime(0, start + 0.1, (envelope.duration - 0.1) / 5);
-    return start + envelope.duration;
+    param.exponentialRampToValueAtTime(0.6, start + 0.03)
+    param.exponentialRampToValueAtTime(0.3, start + 0.1)
+    param.setTargetAtTime(0, start + 0.1, (envelope.duration - 0.1) / 5)
+    return start + envelope.duration
   }
 
   if (duration !== undefined) {
     // Hold, then fade out by the end of the duration.
-    const releaseStart = Math.max(start + envelope.attack, start + duration - envelope.release);
-    param.setValueAtTime(1, releaseStart);
-    param.linearRampToValueAtTime(0, start + duration);
-    return start + duration;
+    const releaseStart = Math.max(start + envelope.attack, start + duration - envelope.release)
+    param.setValueAtTime(1, releaseStart)
+    param.linearRampToValueAtTime(0, start + duration)
+    return start + duration
   }
 
-  return undefined;
+  return undefined
 }
 
 /**
@@ -383,20 +383,20 @@ function scheduleStruckPartial(
   start: number,
   { attack, boost, settle, release, duration }: Extract<Envelope, { kind: 'struck' }>,
 ): void {
-  param.setValueAtTime(0, start);
+  param.setValueAtTime(0, start)
   if (level === 0) {
-    return;
+    return
   }
 
-  const releaseStart = duration - release;
+  const releaseStart = duration - release
 
-  param.linearRampToValueAtTime(level * boost, start + attack);
-  param.exponentialRampToValueAtTime(level * Math.exp(-(settle - attack) / tau), start + settle);
-  param.setTargetAtTime(0, start + settle, tau);
+  param.linearRampToValueAtTime(level * boost, start + attack)
+  param.exponentialRampToValueAtTime(level * Math.exp(-(settle - attack) / tau), start + settle)
+  param.setTargetAtTime(0, start + settle, tau)
 
   // Pick up the decay where it will be, then fade out linearly.
-  param.setValueAtTime(level * Math.exp(-(releaseStart - attack) / tau), start + releaseStart);
-  param.linearRampToValueAtTime(0, start + duration);
+  param.setValueAtTime(level * Math.exp(-(releaseStart - attack) / tau), start + releaseStart)
+  param.linearRampToValueAtTime(0, start + duration)
 }
 
 /**
@@ -407,52 +407,52 @@ function scheduleStruckPartial(
  */
 function limiterFor(context: AudioContext): AudioNode {
   if (!context.createDynamicsCompressor) {
-    return context.destination;
+    return context.destination
   }
 
-  const limiter = context.createDynamicsCompressor();
-  limiter.threshold.value = -3;
-  limiter.knee.value = 3;
-  limiter.ratio.value = 20;
-  limiter.attack.value = 0.002;
-  limiter.release.value = 0.1;
-  limiter.connect(context.destination);
-  return limiter;
+  const limiter = context.createDynamicsCompressor()
+  limiter.threshold.value = -3
+  limiter.knee.value = 3
+  limiter.ratio.value = 20
+  limiter.attack.value = 0.002
+  limiter.release.value = 0.1
+  limiter.connect(context.destination)
+  return limiter
 }
 
 /** Fade a gain to silence from wherever it is now, without a click. */
 function fadeOut(param: AudioParam, now: number): void {
   if (param.cancelAndHoldAtTime) {
-    param.cancelAndHoldAtTime(now);
+    param.cancelAndHoldAtTime(now)
   } else {
     // Older browsers: hold the current value, then ramp from it.
-    const current = param.value;
-    param.cancelScheduledValues(now);
-    param.setValueAtTime(current, now);
+    const current = param.value
+    param.cancelScheduledValues(now)
+    param.setValueAtTime(current, now)
   }
-  param.linearRampToValueAtTime(0, now + STOP_FADE);
+  param.linearRampToValueAtTime(0, now + STOP_FADE)
 }
 
 function browserContextFactory(): (() => AudioContext) | null {
   const Context =
-    globalThis.AudioContext ?? (globalThis as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    globalThis.AudioContext ?? (globalThis as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
 
-  return Context ? () => new Context() : null;
+  return Context ? () => new Context() : null
 }
 
 function browserChannel(): Channel | null {
-  return typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel(CHANNEL_NAME);
+  return typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel(CHANNEL_NAME)
 }
 
-let sharedEngine: AudioEngine | null = null;
+let sharedEngine: AudioEngine | null = null
 
 /** The one engine for this page, created on first use. */
 export function audioEngine(): AudioEngine {
-  sharedEngine ??= new AudioEngine();
-  return sharedEngine;
+  sharedEngine ??= new AudioEngine()
+  return sharedEngine
 }
 
 /** A level within 0 to 1. */
 function clampLevel(level: number): number {
-  return Math.min(1, Math.max(0, Number.isFinite(level) ? level : 1));
+  return Math.min(1, Math.max(0, Number.isFinite(level) ? level : 1))
 }

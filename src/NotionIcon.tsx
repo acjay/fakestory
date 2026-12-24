@@ -12,7 +12,7 @@
 const ICONS: Record<string, string> = {
   // Lucide's "split": a path that splits in two, the arrowheads well apart.
   branch: 'M16 3h5v5 M8 3H3v5 M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3 M15 9 L21 3',
-};
+}
 
 /** Notion's icon colors. */
 const COLORS: Record<string, string> = {
@@ -25,12 +25,12 @@ const COLORS: Record<string, string> = {
   purple: '#9065b0',
   pink: '#c14c8a',
   red: '#d44c47',
-};
+}
 
 export function NotionIcon({ name, color = 'gray' }: { name: string; color?: string }) {
-  const path = ICONS[name];
+  const path = ICONS[name]
   if (!path) {
-    return null;
+    return null
   }
 
   return (
@@ -46,5 +46,5 @@ export function NotionIcon({ name, color = 'gray' }: { name: string; color?: str
         />
       </svg>
     </span>
-  );
+  )
 }

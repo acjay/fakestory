@@ -9,8 +9,8 @@
  * text's style ("600Hz" at 200 Hz becomes "825Hz" at 275 Hz).
  */
 
-import { DEFAULT_BASE_FREQUENCY } from './pitch.ts';
-import { withExamples } from '../regex.ts';
+import { DEFAULT_BASE_FREQUENCY } from './pitch.ts'
+import { withExamples } from '../regex.ts'
 
 /**
  * The intervals an expression can name, each in three tunings:
@@ -35,7 +35,7 @@ const NAMED_INTERVALS: Record<string, { fifths: number; just: number; semitones:
   'major sixth': { fifths: 3, just: 5 / 3, semitones: 9 },
   'minor seventh': { fifths: -2, just: 9 / 5, semitones: 10 },
   'major seventh': { fifths: 5, just: 15 / 8, semitones: 11 },
-};
+}
 
 /** The tunings an interval can be named in, by the words for them. */
 const TUNINGS: Record<string, 'pythagorean' | 'just' | '12tet'> = {
@@ -45,7 +45,7 @@ const TUNINGS: Record<string, 'pythagorean' | 'just' | '12tet'> = {
   '12tet': '12tet',
   '12-tet': '12tet',
   'equal-tempered': '12tet',
-};
+}
 
 /**
  * The intervals that need no tuning, being the same in Pythagorean tuning
@@ -57,7 +57,7 @@ const UNTUNED: Record<string, number> = {
   octave: 2,
   'perfect fifth': 3 / 2,
   'perfect fourth': 4 / 3,
-};
+}
 
 /** The intervals an expression can use, by name, as frequency ratios: each tuning of each named interval, and the untuned ones. */
 export const INTERVALS: Record<string, number> = {
@@ -68,7 +68,7 @@ export const INTERVALS: Record<string, number> = {
       ...Object.entries(NAMED_INTERVALS).map(([name, interval]) => [`${word} ${name}`, tuned(interval, tuning)]),
     ]),
   ),
-};
+}
 
 /** An interval's ratio in a tuning. */
 function tuned(
@@ -78,25 +78,25 @@ function tuned(
   switch (tuning) {
     case 'pythagorean': {
       // Stack the fifths, then bring the result within the octave above.
-      let ratio = 1.5 ** interval.fifths;
-      while (ratio >= 2) ratio /= 2;
-      while (ratio < 1) ratio *= 2;
-      return ratio;
+      let ratio = 1.5 ** interval.fifths
+      while (ratio >= 2) ratio /= 2
+      while (ratio < 1) ratio *= 2
+      return ratio
     }
     case 'just':
-      return interval.just;
+      return interval.just
     case '12tet':
-      return 2 ** (interval.semitones / 12);
+      return 2 ** (interval.semitones / 12)
   }
 }
 
-const BASE = 'base tone';
+const BASE = 'base tone'
 
 /** A sign between an expression's terms, and the spaces around it. */
 const SIGN = withExamples(/\s*(?<sign>[+−]|-(?!tet|tempered))\s*/, {
   matches: { 'base tone + octave': { sign: '+' }, 'base tone − 2 fifths': { sign: '−' }, 'a-b': { sign: '-' } },
   rejects: ['base tone', 'octave', '12-tet major third', 'equal-tempered fifth'],
-});
+})
 
 /** A term after a sign: a count, if any, then the interval, in the singular. */
 const TERM = withExamples(/^(?:(?<count>\d+)\s+)?(?<interval>.+?)s?$/, {
@@ -108,7 +108,7 @@ const TERM = withExamples(/^(?:(?<count>\d+)\s+)?(?<interval>.+?)s?$/, {
     '2 just major thirds': { count: '2', interval: 'just major third' },
   },
   rejects: [''],
-});
+})
 
 /**
  * The frequency ratio to the base tone an expression describes, or null if
@@ -117,25 +117,25 @@ const TERM = withExamples(/^(?:(?<count>\d+)\s+)?(?<interval>.+?)s?$/, {
  * Pythagorean major second" (9/8) or "base tone + just major third" (5/4).
  */
 export function expressionRatio(expression: string): number | null {
-  const result = parseExpression(expression);
-  return 'ratio' in result ? result.ratio : null;
+  const result = parseExpression(expression)
+  return 'ratio' in result ? result.ratio : null
 }
 
 /** An expression's ratio, or what's wrong with it. */
 function parseExpression(expression: string): { ratio: number } | { problem: string } {
-  const unknown = { problem: `"${expression}" isn't an expression we understand (e.g. "base tone + octave").` };
+  const unknown = { problem: `"${expression}" isn't an expression we understand (e.g. "base tone + octave").` }
 
   // Split at each sign, keeping the signs: ["base tone", "+", "octave"].
-  const terms = expression.trim().toLowerCase().split(SIGN);
+  const terms = expression.trim().toLowerCase().split(SIGN)
   if (terms[0] !== BASE) {
-    return unknown;
+    return unknown
   }
 
-  let ratio = 1;
+  let ratio = 1
   for (let i = 1; i < terms.length; i += 2) {
-    const sign = terms[i] === '+' ? 1 : -1;
-    const term = terms[i + 1]?.match(TERM)?.groups;
-    const interval = term ? INTERVALS[term.interval] : undefined;
+    const sign = terms[i] === '+' ? 1 : -1
+    const term = terms[i + 1]?.match(TERM)?.groups
+    const interval = term ? INTERVALS[term.interval] : undefined
 
     // An interval that differs between tunings, named without one: say which it could be.
     if (term && interval === undefined && term.interval in NAMED_INTERVALS) {
@@ -143,22 +143,22 @@ function parseExpression(expression: string): { ratio: number } | { problem: str
         problem:
           `"${term.interval}" in "${expression}" needs a tuning: ` +
           `e.g. "Pythagorean ${term.interval}", "just ${term.interval}" or "12tet ${term.interval}".`,
-      };
+      }
     }
     if (!term || interval === undefined) {
-      return unknown;
+      return unknown
     }
-    ratio *= interval ** (sign * Number(term.count ?? 1));
+    ratio *= interval ** (sign * Number(term.count ?? 1))
   }
 
-  return { ratio };
+  return { ratio }
 }
 
 /** The first number in some text, e.g. "200" in "200Hz", with where it is. */
 const NUMBER = withExamples(/\d+(?:\.\d+)?/, {
   matches: { '200Hz': '200', 'at 206.3 Hz': '206.3', 'α2 is 400': '2' },
   rejects: ['Hz', 'octave'],
-});
+})
 
 /**
  * The text with its number replaced by the frequency for this base tone,
@@ -166,13 +166,13 @@ const NUMBER = withExamples(/\d+(?:\.\d+)?/, {
  * → "206.3 Hz". Text without a number is returned unchanged.
  */
 export function withFrequency(text: string, ratio: number, baseFrequency: number): string {
-  return text.replace(NUMBER, formatFrequency(baseFrequency * ratio));
+  return text.replace(NUMBER, formatFrequency(baseFrequency * ratio))
 }
 
 /** Whole numbers where exact, otherwise one decimal place. */
 export function formatFrequency(hertz: number): string {
-  const rounded = Math.round(hertz * 10) / 10;
-  return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
+  const rounded = Math.round(hertz * 10) / 10
+  return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1)
 }
 
 /**
@@ -180,19 +180,19 @@ export function formatFrequency(hertz: number): string {
  * e.g. "base tone + octave" on "400Hz". A problem description, or null.
  */
 export function dynamicProblem(text: string, expression: string): string | null {
-  const parsed = parseExpression(expression);
+  const parsed = parseExpression(expression)
   if ('problem' in parsed) {
-    return parsed.problem;
+    return parsed.problem
   }
-  const { ratio } = parsed;
+  const { ratio } = parsed
 
-  const number = text.match(NUMBER)?.[0];
+  const number = text.match(NUMBER)?.[0]
   if (number === undefined) {
-    return `the marked text has no number.`;
+    return `the marked text has no number.`
   }
 
-  const expected = formatFrequency(DEFAULT_BASE_FREQUENCY * ratio);
+  const expected = formatFrequency(DEFAULT_BASE_FREQUENCY * ratio)
   return Number(number) === Number(expected)
     ? null
-    : `the text says ${number}, but "${expression}" is ${expected} at the default base tone.`;
+    : `the text says ${number}, but "${expression}" is ${expected} at the default base tone.`
 }

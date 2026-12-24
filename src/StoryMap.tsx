@@ -47,29 +47,29 @@ import {
   type PointerEvent as ReactPointerEvent,
   type ReactElement,
   type RefObject,
-} from 'react';
+} from 'react'
 
-import { pageHref, START_PAGE } from './sectionPages';
-import type { OutlinePage, OutlinePart, OutlinePosition, StoryOutline } from './storyOutline';
+import { pageHref, START_PAGE } from './sectionPages'
+import type { OutlinePage, OutlinePart, OutlinePosition, StoryOutline } from './storyOutline'
 
 /** The story map component. Takes the story's outline and the ID of the page being read. */
 export function StoryMap({ outline, currentPageId }: { outline: StoryOutline; currentPageId: string }): ReactElement {
-  const { parts } = outline;
-  const currentPosition = outline.positionOf(currentPageId);
+  const { parts } = outline
+  const currentPosition = outline.positionOf(currentPageId)
 
   // The current part's index in the row, and the current page's index in that part (0 for the
   // part's own page, 1 and up for its sections). Both are -1 on the opening page.
-  const currentPartIndex = currentPosition?.part ?? -1;
-  const currentPageIndexInPart = currentPosition?.page ?? -1;
+  const currentPartIndex = currentPosition?.part ?? -1
+  const currentPageIndexInPart = currentPosition?.page ?? -1
 
   // The current part's label for screen readers, on a section page: which section is being read.
-  const sectionNumber = outline.sectionNumber(currentPageId);
+  const sectionNumber = outline.sectionNumber(currentPageId)
   const currentPartLabel =
     currentPosition && sectionNumber
       ? `${parts[currentPosition.part].title}: you’re on ${outline.pageAt(currentPosition).title}, ` +
         `${sectionNumber.number} of ${sectionNumber.count}`
-      : '';
-  const isHome = currentPageId === START_PAGE;
+      : ''
+  const isHome = currentPageId === START_PAGE
   const {
     listRef,
     currentPartItemRef,
@@ -81,129 +81,129 @@ export function StoryMap({ outline, currentPageId }: { outline: StoryOutline; cu
     closeDropdown,
     openPartFromKeyboard,
     closeStoryMap,
-  } = useStoryMapMenuState(parts, currentPartIndex);
-  const { detectTouchMode, isTouchMode } = useTouchMode(listRef, closeStoryMap);
+  } = useStoryMapMenuState(parts, currentPartIndex)
+  const { detectTouchMode, isTouchMode } = useTouchMode(listRef, closeStoryMap)
 
   // Whether the dropdown was opened by a tap: then the previous and next buttons step it through
   // the pages (see PagerButton). Anything else that shows a page in it, a mouse or the
   // keyboard, makes them links again.
-  const [openedByTap, setOpenedByTap] = useState(false);
+  const [openedByTap, setOpenedByTap] = useState(false)
 
-  const { scrollerRef, handleRowPointerDown } = useRowScrolling(currentPartItemRef, currentPageId, closeStoryMap);
-  const hasMoved = usePointerMoved();
+  const { scrollerRef, handleRowPointerDown } = useRowScrolling(currentPartItemRef, currentPageId, closeStoryMap)
+  const hasMoved = usePointerMoved()
 
   // The dropdown that was last closed by scrolling its part out of view. It opens again once the
   // part is fully back in view, if that part is still the one open. It is forgotten as soon as
   // anything else opens, or the map closes.
-  const scrolledAway = useRef<{ part: number; page: number } | null>(null);
+  const scrolledAway = useRef<{ part: number; page: number } | null>(null)
   if (pageInDropdown || partUnderCursor !== scrolledAway.current?.part) {
-    scrolledAway.current = null;
+    scrolledAway.current = null
   }
 
   // Keeps the dropdown inside the visible part of the row, sliding it left near the row's end (see
   // placeDropdown). It is placed again whenever the row scrolls, and as parts open and close,
   // since they grow and shrink over a moment, moving the row's end and the dropdown's tab.
   useLayoutEffect(() => {
-    const scroller = scrollerRef.current;
+    const scroller = scrollerRef.current
     if (!scroller) {
-      return;
+      return
     }
-    const place = () => placeDropdown(scroller);
-    place();
+    const place = () => placeDropdown(scroller)
+    place()
 
     // When the open part is scrolled mostly out of view, its dropdown closes: the reader is looking
     // along the row then, and the dropdown would be cut off. This only happens while the part is
     // going out of view, not coming into it (as a tapped part does, see below), so the visible
     // width is tracked from when the dropdown opened, and it closes only once that width shrinks.
     const shownNow = () => {
-      const tab = scroller.querySelector('.story-map-part.has-dropdown')?.getBoundingClientRect();
-      const view = scroller.getBoundingClientRect();
-      return { tab, shown: tab ? Math.min(tab.right, view.right) - Math.max(tab.left, view.left) : Infinity };
-    };
-    let shown = shownNow().shown;
+      const tab = scroller.querySelector('.story-map-part.has-dropdown')?.getBoundingClientRect()
+      const view = scroller.getBoundingClientRect()
+      return { tab, shown: tab ? Math.min(tab.right, view.right) - Math.max(tab.left, view.left) : Infinity }
+    }
+    let shown = shownNow().shown
     const scrolled = () => {
-      const away = scrolledAway.current;
+      const away = scrolledAway.current
       if (away) {
-        const part = scroller.querySelectorAll('.story-map-part')[away.part]?.getBoundingClientRect();
-        const view = scroller.getBoundingClientRect();
+        const part = scroller.querySelectorAll('.story-map-part')[away.part]?.getBoundingClientRect()
+        const view = scroller.getBoundingClientRect()
         if (part && part.left >= view.left - 0.5 && part.right <= view.right + 0.5) {
-          showInDropdown(away.part, away.page);
+          showInDropdown(away.part, away.page)
         }
-        return;
+        return
       }
 
-      const { tab, shown: nowShown } = shownNow();
-      const leaving = tab && nowShown < tab.width / 2 && nowShown < shown;
-      shown = nowShown;
+      const { tab, shown: nowShown } = shownNow()
+      const leaving = tab && nowShown < tab.width / 2 && nowShown < shown
+      shown = nowShown
       // Only the dropdown closes. The part stays open, showing its title, so the reader can see
       // where it went, and nothing moves under the pointer.
       if (leaving) {
-        scrolledAway.current = pageInDropdown;
-        closeDropdown();
-        return;
+        scrolledAway.current = pageInDropdown
+        closeDropdown()
+        return
       }
-      place();
-    };
-    scroller.addEventListener('scroll', scrolled, { passive: true });
+      place()
+    }
+    scroller.addEventListener('scroll', scrolled, { passive: true })
 
-    const resized = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(place);
-    scroller.querySelectorAll('.story-map-parts, .story-map-dropdown').forEach((element) => resized?.observe(element));
+    const resized = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(place)
+    scroller.querySelectorAll('.story-map-parts, .story-map-dropdown').forEach((element) => resized?.observe(element))
 
     return () => {
-      scroller.removeEventListener('scroll', scrolled);
-      resized?.disconnect();
-    };
-  }, [pageInDropdown, partUnderCursor, scrollerRef]);
+      scroller.removeEventListener('scroll', scrolled)
+      resized?.disconnect()
+    }
+  }, [pageInDropdown, partUnderCursor, scrollerRef])
 
   // In touch mode, a part that a tap opens scrolls fully into view, clear of the fades at the
   // row's ends, once it has grown to its open width. This does not happen with a mouse, as it
   // would move the row out from under the pointer.
-  const tappedPart = pageInDropdown?.part;
+  const tappedPart = pageInDropdown?.part
   useEffect(() => {
-    const scroller = scrollerRef.current;
+    const scroller = scrollerRef.current
     if (!scroller || tappedPart === undefined || !isTouchMode()) {
-      return;
+      return
     }
     const timer = setTimeout(() => {
-      const tab = scroller.querySelector('.story-map-part.has-dropdown')?.getBoundingClientRect();
+      const tab = scroller.querySelector('.story-map-part.has-dropdown')?.getBoundingClientRect()
       if (!tab) {
-        return;
+        return
       }
-      const view = scroller.getBoundingClientRect();
-      const left = view.left + FADE_ROOM;
-      const right = view.left + scroller.clientWidth - FADE_ROOM;
+      const view = scroller.getBoundingClientRect()
+      const left = view.left + FADE_ROOM
+      const right = view.left + scroller.clientWidth - FADE_ROOM
       // Bring its right end into view, but never push its left end out of view.
-      const by = tab.left < left ? tab.left - left : Math.min(Math.max(0, tab.right - right), tab.left - left);
+      const by = tab.left < left ? tab.left - left : Math.min(Math.max(0, tab.right - right), tab.left - left)
       if (Math.abs(by) > 1) {
-        scroller.scrollBy({ left: by, behavior: 'smooth' });
+        scroller.scrollBy({ left: by, behavior: 'smooth' })
       }
-    }, OPENING_MS);
-    return () => clearTimeout(timer);
-  }, [tappedPart, scrollerRef, isTouchMode]);
+    }, OPENING_MS)
+    return () => clearTimeout(timer)
+  }, [tappedPart, scrollerRef, isTouchMode])
 
   // Whether a pointer event comes from the reader moving a mouse (or pen). When the row scrolls,
   // or parts open, under a pointer that is not moving, the browser sends the same events for
   // whatever is now under it, and those should not open anything.
-  const userIsMovingMouse = (event: ReactPointerEvent) => event.pointerType !== 'touch' && hasMoved(event);
+  const userIsMovingMouse = (event: ReactPointerEvent) => event.pointerType !== 'touch' && hasMoved(event)
 
   // Shows a page in the dropdown, and records whether a tap did it (see openedByTap).
   const show = (part: number, page: number, byTap = false) => {
-    setOpenedByTap(byTap);
-    showInDropdown(part, page);
-  };
+    setOpenedByTap(byTap)
+    showInDropdown(part, page)
+  }
 
   // The page the previous and next buttons step from, or null when they are links (see PagerButton).
-  const pageToStepFrom = openedByTap ? pageInDropdown : null;
+  const pageToStepFrom = openedByTap ? pageInDropdown : null
 
   // In touch mode, tapping a part's title or a dot does what pointing at it does with a mouse,
   // instead of following its link.
   const handleTap = (event: MouseEvent, partIndex: number, pageIndex: number) => {
     if (isTouchMode()) {
-      event.preventDefault();
-      openPart(partIndex, event.clientX, true);
-      show(partIndex, pageIndex, true);
+      event.preventDefault()
+      openPart(partIndex, event.clientX, true)
+      show(partIndex, pageIndex, true)
     }
-  };
+  }
 
   return (
     <nav className="story-map" aria-label="Where you are in the story">
@@ -228,9 +228,9 @@ export function StoryMap({ outline, currentPageId }: { outline: StoryOutline; cu
           onPointerLeave={(event) => userIsMovingMouse(event) && closeStoryMap()}
           onBlur={(event) => {
             // Focus going to a step button (by a tap, while browsing) keeps the map open.
-            const to = event.relatedTarget;
+            const to = event.relatedTarget
             if (!event.currentTarget.contains(to) && !(to instanceof Element && to.closest('button.story-map-step'))) {
-              closeStoryMap();
+              closeStoryMap()
             }
           }}
         >
@@ -250,23 +250,23 @@ export function StoryMap({ outline, currentPageId }: { outline: StoryOutline; cu
           </li>
 
           {parts.map((part, partIndex) => {
-            const isCurrent = partIndex === currentPartIndex;
-            const isUnderCursor = !isCurrent && partUnderCursor === partIndex;
+            const isCurrent = partIndex === currentPartIndex
+            const isUnderCursor = !isCurrent && partUnderCursor === partIndex
 
-            const isOpen = isCurrent || isUnderCursor;
+            const isOpen = isCurrent || isUnderCursor
 
             // A dropdown shows only under a part that is open.
-            const dropdownPage = pageInDropdown?.part === partIndex && isOpen ? pageInDropdown.page : null;
-            const restingPage = isCurrent ? currentPageIndexInPart : 0;
-            const hasDots = part.pages.length > 1;
+            const dropdownPage = pageInDropdown?.part === partIndex && isOpen ? pageInDropdown.page : null
+            const restingPage = isCurrent ? currentPageIndexInPart : 0
+            const hasDots = part.pages.length > 1
             // Pointing at the title shows the part's own page, which has no dot of its own.
             const handleTitlePointer = (event: ReactPointerEvent) => {
               if (dropdownPage === 0 || !userIsMovingMouse(event)) {
-                return;
+                return
               }
-              openPart(partIndex, event.clientX, false);
-              show(partIndex, 0);
-            };
+              openPart(partIndex, event.clientX, false)
+              show(partIndex, 0)
+            }
             return (
               <li
                 key={part.pages[0].id}
@@ -337,7 +337,7 @@ export function StoryMap({ outline, currentPageId }: { outline: StoryOutline; cu
                   <PageDropdown page={part.pages[dropdownPage]} isOwnPage={dropdownPage === 0} />
                 )}
               </li>
-            );
+            )
           })}
         </ol>
       </div>
@@ -351,7 +351,7 @@ export function StoryMap({ outline, currentPageId }: { outline: StoryOutline; cu
         onStep={(to) => show(to.part, to.page, true)}
       />
     </nav>
-  );
+  )
 }
 
 /** A house icon, for the link to the opening page. */
@@ -360,7 +360,7 @@ function HomeIcon(): ReactElement {
     <svg className="story-map-home-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
       <path d="M2.5 7.5 8 3l5.5 4.5M4 6.5V13h3V9.5h2V13h3V6.5" />
     </svg>
-  );
+  )
 }
 
 /**
@@ -376,12 +376,12 @@ function SectionDots({
   userIsMovingMouse,
   onTap,
 }: {
-  part: OutlinePart;
-  pageIndex: number;
-  currentPageId: string;
-  onPoint: (pageIndex: number) => void;
-  userIsMovingMouse: (event: ReactPointerEvent) => boolean;
-  onTap: (event: MouseEvent, pageIndex: number) => void;
+  part: OutlinePart
+  pageIndex: number
+  currentPageId: string
+  onPoint: (pageIndex: number) => void
+  userIsMovingMouse: (event: ReactPointerEvent) => boolean
+  onTap: (event: MouseEvent, pageIndex: number) => void
 }): ReactElement {
   return (
     <span className="story-map-dots">
@@ -406,7 +406,7 @@ function SectionDots({
           ),
       )}
     </span>
-  );
+  )
 }
 
 /**
@@ -424,18 +424,18 @@ function PageDropdown({ page, isOwnPage }: { page: OutlinePage; isOwnPage: boole
         <ChevronIcon direction="right" />
       </span>
     </a>
-  );
+  )
 }
 
 /** The width of a closed part, in pixels, as in style.css. */
-const CLOSED_WIDTH = 28;
+const CLOSED_WIDTH = 28
 
 /** The space between parts, in pixels, as in style.css. */
-const PART_GAP = 6;
+const PART_GAP = 6
 
 /** The width of a part's row of dots, including the space at either end, as in style.css. */
 function dotsWidth(pageCount: number): number {
-  return pageCount > 1 ? (pageCount - 1) * 16 + 2 * 8 : 0;
+  return pageCount > 1 ? (pageCount - 1) * 16 + 2 * 8 : 0
 }
 
 /**
@@ -444,50 +444,50 @@ function dotsWidth(pageCount: number): number {
  * narrower than a closed part.
  */
 function openWidth(part: HTMLElement | undefined, pageCount: number): number {
-  const title = part?.querySelector<HTMLElement>('.story-map-title')?.offsetWidth ?? 0;
-  return Math.max(CLOSED_WIDTH, title, dotsWidth(pageCount));
+  const title = part?.querySelector<HTMLElement>('.story-map-title')?.offsetWidth ?? 0
+  return Math.max(CLOSED_WIDTH, title, dotsWidth(pageCount))
 }
 
 /** How far inside an opening part's right edge the pointer is kept, in pixels: about half a dot. */
-const POINTER_MARGIN = 12;
+const POINTER_MARGIN = 12
 
 /** The page shown in a dropdown, by its position in the parts: each part is a pill, and each section a dot. */
-type PageInDropdown = OutlinePosition;
+type PageInDropdown = OutlinePosition
 
 /** What `useStoryMapMenuState` gives the story map: the menu's state as last drawn, and ways to change it. */
 type StoryMapMenuState = {
   /** Ref for the list of parts. */
-  listRef: RefObject<HTMLOListElement | null>;
+  listRef: RefObject<HTMLOListElement | null>
   /** Ref for the current page's part, or for the home link on the opening page. */
-  currentPartItemRef: RefObject<HTMLLIElement | null>;
+  currentPartItemRef: RefObject<HTMLLIElement | null>
   /**
    * The index of the part under the cursor, opened to show its title, or null. A tap or keyboard
    * focus also sets it.
    */
-  partUnderCursor: number | null;
+  partUnderCursor: number | null
   /** The page showing in the dropdown, or null when no dropdown shows. Its part is `partUnderCursor`. */
-  pageInDropdown: PageInDropdown | null;
+  pageInDropdown: PageInDropdown | null
   /**
    * The width to draw a part at, which depends on the current state: open, held partly open as the
    * mouse moves along the row, or closed.
    */
-  widthOf: (index: number) => number;
+  widthOf: (index: number) => number
   /**
    * Opens a part that the pointer has moved onto, or that was tapped. When the mouse moved onto it,
    * the widths of the parts held open before it are adjusted to keep it under the mouse (see
    * `useStoryMapMenuState`). The dropdown stays open only if it was already showing a page of this
    * part.
    */
-  openPart: (index: number, pointerX: number, isTap: boolean) => void;
+  openPart: (index: number, pointerX: number, isTap: boolean) => void
   /** Shows a page in a part's dropdown, opening that part and closing any other. */
-  showInDropdown: (part: number, page: number) => void;
+  showInDropdown: (part: number, page: number) => void
   /** Closes the dropdown, leaving its part open. */
-  closeDropdown: () => void;
+  closeDropdown: () => void
   /** Opens a part that was focused from the keyboard. */
-  openPartFromKeyboard: (index: number) => void;
+  openPartFromKeyboard: (index: number) => void
   /** Closes the story map: no part is open except the current page's part, and no dropdown shows. */
-  closeStoryMap: () => void;
-};
+  closeStoryMap: () => void
+}
 
 /**
  * A hook that manages the state of browsing the story map: which part is
@@ -524,71 +524,71 @@ type StoryMapMenuState = {
  * opening page).
  */
 function useStoryMapMenuState(parts: readonly OutlinePart[], currentPartIndex: number): StoryMapMenuState {
-  const listRef = useRef<HTMLOListElement>(null);
-  const currentPartItemRef = useRef<HTMLLIElement>(null);
+  const listRef = useRef<HTMLOListElement>(null)
+  const currentPartItemRef = useRef<HTMLLIElement>(null)
 
   type State = {
-    partUnderCursor: number | null;
+    partUnderCursor: number | null
     /** The widths of parts held open as the mouse moves on along the row, by part index. */
-    held: ReadonlyMap<number, number>;
-    pageInDropdown: PageInDropdown | null;
-  };
-  const closed: State = { partUnderCursor: null, held: new Map(), pageInDropdown: null };
-  const latest = useRef<State>(closed);
-  const [drawn, setDrawn] = useState<State>(closed);
+    held: ReadonlyMap<number, number>
+    pageInDropdown: PageInDropdown | null
+  }
+  const closed: State = { partUnderCursor: null, held: new Map(), pageInDropdown: null }
+  const latest = useRef<State>(closed)
+  const [drawn, setDrawn] = useState<State>(closed)
   const update = (changes: Partial<State>) => {
-    latest.current = { ...latest.current, ...changes };
-    setDrawn(latest.current);
-  };
+    latest.current = { ...latest.current, ...changes }
+    setDrawn(latest.current)
+  }
 
   const partElement = (index: number) =>
-    listRef.current?.querySelectorAll<HTMLElement>('.story-map-part')[index] ?? undefined;
-  const openWidthOf = (index: number) => openWidth(partElement(index), parts[index].pages.length);
+    listRef.current?.querySelectorAll<HTMLElement>('.story-map-part')[index] ?? undefined
+  const openWidthOf = (index: number) => openWidth(partElement(index), parts[index].pages.length)
 
   const widthAt = (index: number, cursorPartIndex: number | null, heldWidths: ReadonlyMap<number, number>) => {
     if (index === currentPartIndex) {
-      return currentPartItemRef.current?.offsetWidth ?? 0;
+      return currentPartItemRef.current?.offsetWidth ?? 0
     }
-    return index === cursorPartIndex ? openWidthOf(index) : (heldWidths.get(index) ?? CLOSED_WIDTH);
-  };
+    return index === cursorPartIndex ? openWidthOf(index) : (heldWidths.get(index) ?? CLOSED_WIDTH)
+  }
 
   const openPart = (index: number, pointerX: number, isTap: boolean) => {
-    const { partUnderCursor, held, pageInDropdown } = latest.current;
-    const list = listRef.current;
+    const { partUnderCursor, held, pageInDropdown } = latest.current
+    const list = listRef.current
     if (index === partUnderCursor || !list) {
-      return;
+      return
     }
 
     // The part the mouse moved off keeps its open width, and parts from this one on close.
     // A tap is not moving along the row, so it holds nothing open.
-    const widths = new Map(isTap ? [] : held);
+    const widths = new Map(isTap ? [] : held)
     if (partUnderCursor !== null && partUnderCursor !== currentPartIndex) {
-      widths.set(partUnderCursor, openWidthOf(partUnderCursor));
+      widths.set(partUnderCursor, openWidthOf(partUnderCursor))
     }
     for (const each of [...widths.keys()].filter((each) => each >= index)) {
-      widths.delete(each);
+      widths.delete(each)
     }
 
     // Where this part's right edge will be once it is open, before anything narrows.
-    let right = list.getBoundingClientRect().left;
+    let right = list.getBoundingClientRect().left
     for (let each = 0; each < index; each++) {
-      right += widthAt(each, index, widths) + PART_GAP;
+      right += widthAt(each, index, widths) + PART_GAP
     }
-    right += widthAt(index, index, widths);
+    right += widthAt(index, index, widths)
 
     // Narrow the held parts before it, earliest first, only as far as keeps the pointer inside it.
-    let room = right - pointerX - POINTER_MARGIN;
+    let room = right - pointerX - POINTER_MARGIN
     for (let each = 0; each < index && room > 0; each++) {
-      const width = widths.get(each);
+      const width = widths.get(each)
       if (width === undefined) {
-        continue;
+        continue
       }
-      const narrower = Math.max(CLOSED_WIDTH, width - room);
-      room -= width - narrower;
+      const narrower = Math.max(CLOSED_WIDTH, width - room)
+      room -= width - narrower
       if (narrower === CLOSED_WIDTH) {
-        widths.delete(each);
+        widths.delete(each)
       } else {
-        widths.set(each, narrower);
+        widths.set(each, narrower)
       }
     }
 
@@ -596,34 +596,34 @@ function useStoryMapMenuState(parts: readonly OutlinePart[], currentPartIndex: n
       partUnderCursor: index,
       held: widths,
       pageInDropdown: pageInDropdown?.part === index ? pageInDropdown : null,
-    });
-  };
+    })
+  }
 
   // Only one part is ever open besides the current one: the one whose page is in the dropdown.
   // Showing a page in another part (from a tap, or focus, without moving onto it first) closes
   // whichever was open.
   const closeDropdown = () => {
     if (latest.current.pageInDropdown) {
-      update({ pageInDropdown: null });
+      update({ pageInDropdown: null })
     }
-  };
+  }
   const showInDropdown = (part: number, page: number) => {
-    const { partUnderCursor, held } = latest.current;
-    const widths = new Map(held);
+    const { partUnderCursor, held } = latest.current
+    const widths = new Map(held)
     if (partUnderCursor !== null && partUnderCursor !== part) {
-      widths.delete(partUnderCursor);
+      widths.delete(partUnderCursor)
     }
-    update({ partUnderCursor: part, held: widths, pageInDropdown: { part, page } });
-  };
+    update({ partUnderCursor: part, held: widths, pageInDropdown: { part, page } })
+  }
 
   // From the keyboard, a part simply opens.
   const openPartFromKeyboard = (index: number) => {
     if (latest.current.partUnderCursor !== index) {
-      update({ partUnderCursor: index });
+      update({ partUnderCursor: index })
     }
-  };
+  }
 
-  const closeStoryMap = () => update(closed);
+  const closeStoryMap = () => update(closed)
 
   return {
     listRef,
@@ -636,7 +636,7 @@ function useStoryMapMenuState(parts: readonly OutlinePart[], currentPartIndex: n
     closeDropdown,
     openPartFromKeyboard,
     closeStoryMap,
-  };
+  }
 }
 
 /** What `useTouchMode` gives the story map. */
@@ -645,10 +645,10 @@ type TouchMode = {
    * An event handler for the start of any input on the map (pointer down or key down), which
    * records whether that input is a touch.
    */
-  detectTouchMode: (event: { type: string; pointerType?: string }) => void;
+  detectTouchMode: (event: { type: string; pointerType?: string }) => void
   /** Whether the latest input on the map was a touch, so the click it ends in is a tap. */
-  isTouchMode: () => boolean;
-};
+  isTouchMode: () => boolean
+}
 
 /**
  * A hook that tracks whether the reader is using touch, which changes how the map behaves (see the
@@ -661,41 +661,41 @@ type TouchMode = {
  * Takes a ref to the map's list of parts, and a function that closes the map.
  */
 function useTouchMode(listRef: RefObject<HTMLOListElement | null>, closeStoryMap: () => void): TouchMode {
-  const isTouchModeRef = useRef(false);
+  const isTouchModeRef = useRef(false)
 
   const detectTouchMode = (event: { type: string; pointerType?: string }) => {
-    isTouchModeRef.current = event.type === 'pointerdown' && event.pointerType === 'touch';
-  };
+    isTouchModeRef.current = event.type === 'pointerdown' && event.pointerType === 'touch'
+  }
 
   // Kept current, so the listener below does not need adding again each time the map redraws.
-  const closeStoryMapRef = useRef(closeStoryMap);
-  closeStoryMapRef.current = closeStoryMap;
+  const closeStoryMapRef = useRef(closeStoryMap)
+  closeStoryMapRef.current = closeStoryMap
   useEffect(() => {
     const closeIfOff = (event: PointerEvent) => {
       // The previous and next buttons count as part of the map: while a tap's dropdown is open,
       // they step it, or at either end of the story do nothing. Closing the map there would turn a
       // disabled button back into a link under the finger, and the tap would follow it.
-      const target = event.target as Element;
-      const isOnMap = listRef.current?.contains(target) || target.closest?.('.story-map-step');
+      const target = event.target as Element
+      const isOnMap = listRef.current?.contains(target) || target.closest?.('.story-map-step')
       if (event.pointerType === 'touch' && !isOnMap) {
-        closeStoryMapRef.current();
+        closeStoryMapRef.current()
       }
-    };
-    document.addEventListener('pointerdown', closeIfOff);
-    return () => document.removeEventListener('pointerdown', closeIfOff);
-  }, [listRef]);
+    }
+    document.addEventListener('pointerdown', closeIfOff)
+    return () => document.removeEventListener('pointerdown', closeIfOff)
+  }, [listRef])
 
-  return { detectTouchMode, isTouchMode: () => isTouchModeRef.current };
+  return { detectTouchMode, isTouchMode: () => isTouchModeRef.current }
 }
 
 /**
  * How far a dropdown is kept from the row's right edge (where the next button is), in pixels:
  * just enough that its outline is not clipped.
  */
-const DROPDOWN_MARGIN = 2;
+const DROPDOWN_MARGIN = 2
 
 /** The radius of a dropdown's top corners, in pixels, where they are clear of its tab. */
-const DROPDOWN_CORNER = 10;
+const DROPDOWN_CORNER = 10
 
 /**
  * Places the open dropdown, by setting CSS variables on it.
@@ -708,62 +708,62 @@ const DROPDOWN_CORNER = 10;
  * Where it has slid clear of the tab, its top corner is rounded.
  */
 function placeDropdown(scroller: HTMLElement): void {
-  placeCurrentDropdown(scroller);
-  slideDropdown(scroller);
+  placeCurrentDropdown(scroller)
+  slideDropdown(scroller)
 }
 
 /** Sets the minimum width of the current part's dropdown (see `placeDropdown`). */
 function placeCurrentDropdown(scroller: HTMLElement): void {
-  const part = scroller.querySelector<HTMLElement>('.story-map-part.is-current');
+  const part = scroller.querySelector<HTMLElement>('.story-map-part.is-current')
   if (!part) {
-    return;
+    return
   }
-  const partBox = part.getBoundingClientRect();
-  const visibleRight = scroller.getBoundingClientRect().left + scroller.clientWidth - DROPDOWN_MARGIN;
+  const partBox = part.getBoundingClientRect()
+  const visibleRight = scroller.getBoundingClientRect().left + scroller.clientWidth - DROPDOWN_MARGIN
 
   // At least as wide as the part, but no wider than the window leaves room for.
-  part.style.setProperty('--dropdown-min-width', `${Math.min(partBox.width + 14, visibleRight - partBox.left)}px`);
+  part.style.setProperty('--dropdown-min-width', `${Math.min(partBox.width + 14, visibleRight - partBox.left)}px`)
 }
 
 /** Limits the open dropdown's width, and slides it left near the row's end (see `placeDropdown`). */
 function slideDropdown(scroller: HTMLElement): void {
-  const dropdown = scroller.querySelector<HTMLElement>('.story-map-dropdown');
+  const dropdown = scroller.querySelector<HTMLElement>('.story-map-dropdown')
   if (!dropdown) {
-    return;
+    return
   }
 
   // Measure where it would be without sliding, limited to the width of the visible row.
-  const scrollerBox = scroller.getBoundingClientRect();
-  const visibleLeft = scrollerBox.left + DROPDOWN_MARGIN;
-  const visibleRight = scrollerBox.left + scroller.clientWidth - DROPDOWN_MARGIN;
-  dropdown.style.setProperty('--dropdown-shift', '0px');
-  dropdown.style.setProperty('--dropdown-max-width', `${visibleRight - visibleLeft}px`);
-  const box = dropdown.getBoundingClientRect();
-  const tab = dropdown.parentElement!.getBoundingClientRect();
+  const scrollerBox = scroller.getBoundingClientRect()
+  const visibleLeft = scrollerBox.left + DROPDOWN_MARGIN
+  const visibleRight = scrollerBox.left + scroller.clientWidth - DROPDOWN_MARGIN
+  dropdown.style.setProperty('--dropdown-shift', '0px')
+  dropdown.style.setProperty('--dropdown-max-width', `${visibleRight - visibleLeft}px`)
+  const box = dropdown.getBoundingClientRect()
+  const tab = dropdown.parentElement!.getBoundingClientRect()
 
   // Slide it back inside the visible row, but not past its tab, and not with its left end past the row's.
   const shift = Math.min(
     Math.max(0, box.right - visibleRight),
     Math.max(0, box.right - tab.right),
     Math.max(0, box.left - visibleLeft),
-  );
+  )
 
-  dropdown.style.setProperty('--dropdown-shift', `${shift}px`);
-  dropdown.style.setProperty('--dropdown-corner-start', `${Math.min(DROPDOWN_CORNER, shift)}px`);
-  dropdown.style.setProperty('--dropdown-corner-end', `${Math.min(DROPDOWN_CORNER, box.right - shift - tab.right)}px`);
+  dropdown.style.setProperty('--dropdown-shift', `${shift}px`)
+  dropdown.style.setProperty('--dropdown-corner-start', `${Math.min(DROPDOWN_CORNER, shift)}px`)
+  dropdown.style.setProperty('--dropdown-corner-end', `${Math.min(DROPDOWN_CORNER, box.right - shift - tab.right)}px`)
 }
 
 /** How far the page scrolls, in pixels, before the row goes back to where it rests. */
-const SCROLL_HOME = 60;
+const SCROLL_HOME = 60
 
 /** How far the current part rests from the row's ends, in pixels: clear of where they fade (see style.css). */
-const FADE_ROOM = 24;
+const FADE_ROOM = 24
 
 /** How long a part takes to grow to its open width, in milliseconds: as in style.css, plus a little. */
-const OPENING_MS = 220;
+const OPENING_MS = 220
 
 /** How far a pressed mouse moves, in pixels, before it is dragging the row rather than clicking. */
-const DRAG_START = 5;
+const DRAG_START = 5
 
 /**
  * A hook that returns a test for whether a pointer event comes from the
@@ -776,31 +776,31 @@ const DRAG_START = 5;
  * as movement only if the pointer is somewhere other than where it last was.
  */
 function usePointerMoved(): (event: ReactPointerEvent) => boolean {
-  const last = useRef<{ x: number; y: number } | null>(null);
-  const before = useRef<{ x: number; y: number } | null>(null);
+  const last = useRef<{ x: number; y: number } | null>(null)
+  const before = useRef<{ x: number; y: number } | null>(null)
 
   useEffect(() => {
     const moved = (event: PointerEvent) => {
-      before.current = last.current;
-      last.current = { x: event.clientX, y: event.clientY };
-    };
-    window.addEventListener('pointermove', moved, { capture: true, passive: true });
-    return () => window.removeEventListener('pointermove', moved, { capture: true });
-  }, []);
+      before.current = last.current
+      last.current = { x: event.clientX, y: event.clientY }
+    }
+    window.addEventListener('pointermove', moved, { capture: true, passive: true })
+    return () => window.removeEventListener('pointermove', moved, { capture: true })
+  }, [])
 
   return (event: ReactPointerEvent) => {
-    const from = event.type === 'pointermove' ? before.current : last.current;
-    return !from || event.clientX !== from.x || event.clientY !== from.y;
-  };
+    const from = event.type === 'pointermove' ? before.current : last.current
+    return !from || event.clientX !== from.x || event.clientY !== from.y
+  }
 }
 
 /** What `useRowScrolling` gives the story map. */
 type RowScrolling = {
   /** For the element that scrolls sideways, around the list of parts. */
-  scrollerRef: RefObject<HTMLDivElement | null>;
+  scrollerRef: RefObject<HTMLDivElement | null>
   /** A pointer-down handler for that element, which starts dragging the row with a mouse. */
-  handleRowPointerDown: (event: ReactPointerEvent<HTMLDivElement>) => void;
-};
+  handleRowPointerDown: (event: ReactPointerEvent<HTMLDivElement>) => void
+}
 
 /**
  * A hook that scrolls the story map's row of pills sideways, for when the row
@@ -823,149 +823,149 @@ function useRowScrolling(
   currentPageId: string,
   closeStoryMap: () => void,
 ): RowScrolling {
-  const scrollerRef = useRef<HTMLDivElement>(null);
+  const scrollerRef = useRef<HTMLDivElement>(null)
 
   // Where the row rests (its scroll position), when every part but the current one is closed.
-  const home = useRef(0);
+  const home = useRef(0)
   useLayoutEffect(() => {
-    const scroller = scrollerRef.current;
-    const part = currentPartItemRef.current;
+    const scroller = scrollerRef.current
+    const part = currentPartItemRef.current
     if (!scroller) {
-      return;
+      return
     }
 
     const findHome = () => {
       if (!part) {
-        return 0;
+        return 0
       }
       // Where an element is, measured from the row's start; and where the text's edges are in the window.
       const fromStart = (element: Element) =>
-        element.getBoundingClientRect().left - scroller.getBoundingClientRect().left + scroller.scrollLeft;
-      const start = parseFloat(getComputedStyle(scroller).paddingLeft);
-      const end = scroller.clientWidth - start;
+        element.getBoundingClientRect().left - scroller.getBoundingClientRect().left + scroller.scrollLeft
+      const start = parseFloat(getComputedStyle(scroller).paddingLeft)
+      const end = scroller.clientWidth - start
 
       // At the start of the row, if the current part fits there clear of the fade at the row's end.
       // Otherwise just clear of the fade at the row's start, since there is more of the row before
       // the part then.
-      const partAt = fromStart(part);
+      const partAt = fromStart(part)
       if (partAt + part.offsetWidth <= end - FADE_ROOM) {
-        return 0;
+        return 0
       }
-      return Math.min(Math.max(0, partAt - start - FADE_ROOM), scroller.scrollWidth - scroller.clientWidth);
-    };
-    home.current = findHome();
-    scroller.scrollLeft = home.current;
+      return Math.min(Math.max(0, partAt - start - FADE_ROOM), scroller.scrollWidth - scroller.clientWidth)
+    }
+    home.current = findHome()
+    scroller.scrollLeft = home.current
 
     const resize = () => {
-      home.current = findHome();
-    };
-    window.addEventListener('resize', resize);
-    return () => window.removeEventListener('resize', resize);
-  }, [currentPartItemRef, currentPageId]);
+      home.current = findHome()
+    }
+    window.addEventListener('resize', resize)
+    return () => window.removeEventListener('resize', resize)
+  }, [currentPartItemRef, currentPageId])
 
   // Kept current, so the listeners below do not need adding again each time the map redraws.
-  const closeStoryMapRef = useRef(closeStoryMap);
-  closeStoryMapRef.current = closeStoryMap;
+  const closeStoryMapRef = useRef(closeStoryMap)
+  closeStoryMapRef.current = closeStoryMap
 
   // Marks which ends of the row have more of it past the window's edge, so those edges fade (see
   // style.css). Marked again as the row scrolls, and as parts open and close.
   useEffect(() => {
-    const scroller = scrollerRef.current;
+    const scroller = scrollerRef.current
     if (!scroller) {
-      return;
+      return
     }
     const mark = () => {
-      const past = scroller.scrollWidth - scroller.clientWidth;
-      scroller.toggleAttribute('data-more-before', scroller.scrollLeft > 1);
-      scroller.toggleAttribute('data-more-after', scroller.scrollLeft < past - 1);
-    };
-    mark();
-    scroller.addEventListener('scroll', mark, { passive: true });
-    const resized = new ResizeObserver(mark);
-    resized.observe(scroller);
-    resized.observe(scroller.firstElementChild!);
+      const past = scroller.scrollWidth - scroller.clientWidth
+      scroller.toggleAttribute('data-more-before', scroller.scrollLeft > 1)
+      scroller.toggleAttribute('data-more-after', scroller.scrollLeft < past - 1)
+    }
+    mark()
+    scroller.addEventListener('scroll', mark, { passive: true })
+    const resized = new ResizeObserver(mark)
+    resized.observe(scroller)
+    resized.observe(scroller.firstElementChild!)
     return () => {
-      scroller.removeEventListener('scroll', mark);
-      resized.disconnect();
-    };
-  }, []);
+      scroller.removeEventListener('scroll', mark)
+      resized.disconnect()
+    }
+  }, [])
 
   // Tracks where the page was scrolled to when the row last moved. Once the page scrolls on from
   // there, the row scrolls back to where it rests.
   useEffect(() => {
-    const scroller = scrollerRef.current;
+    const scroller = scrollerRef.current
     if (!scroller) {
-      return;
+      return
     }
 
-    let pageAt = window.scrollY;
+    let pageAt = window.scrollY
     const rowMoved = () => {
-      pageAt = window.scrollY;
-    };
+      pageAt = window.scrollY
+    }
     const pageMoved = () => {
-      const away = Math.abs(scroller.scrollLeft - home.current) > 1;
+      const away = Math.abs(scroller.scrollLeft - home.current) > 1
       if (away && Math.abs(window.scrollY - pageAt) > SCROLL_HOME) {
-        closeStoryMapRef.current();
-        scroller.scrollTo({ left: home.current, behavior: 'smooth' });
+        closeStoryMapRef.current()
+        scroller.scrollTo({ left: home.current, behavior: 'smooth' })
       }
-    };
+    }
 
-    scroller.addEventListener('scroll', rowMoved, { passive: true });
-    window.addEventListener('scroll', pageMoved, { passive: true });
+    scroller.addEventListener('scroll', rowMoved, { passive: true })
+    window.addEventListener('scroll', pageMoved, { passive: true })
     return () => {
-      scroller.removeEventListener('scroll', rowMoved);
-      window.removeEventListener('scroll', pageMoved);
-    };
-  }, []);
+      scroller.removeEventListener('scroll', rowMoved)
+      window.removeEventListener('scroll', pageMoved)
+    }
+  }, [])
 
   // A mouse pressed on the row and moved drags it. It captures the pointer, so no part opens
   // under it during the drag.
   const handleRowPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
-    const scroller = scrollerRef.current;
+    const scroller = scrollerRef.current
     if (
       event.pointerType !== 'mouse' ||
       event.button !== 0 ||
       !scroller ||
       scroller.scrollWidth <= scroller.clientWidth
     ) {
-      return;
+      return
     }
 
-    const startX = event.clientX;
-    const startLeft = scroller.scrollLeft;
-    let dragging = false;
+    const startX = event.clientX
+    const startLeft = scroller.scrollLeft
+    let dragging = false
 
     const move = (moved: PointerEvent) => {
-      const distance = moved.clientX - startX;
+      const distance = moved.clientX - startX
       if (!dragging && Math.abs(distance) > DRAG_START) {
-        dragging = true;
-        scroller.setPointerCapture(moved.pointerId);
-        closeStoryMapRef.current();
+        dragging = true
+        scroller.setPointerCapture(moved.pointerId)
+        closeStoryMapRef.current()
       }
       if (dragging) {
-        scroller.scrollLeft = startLeft - distance;
+        scroller.scrollLeft = startLeft - distance
       }
-    };
+    }
     const end = () => {
-      window.removeEventListener('pointermove', move);
-      window.removeEventListener('pointerup', end);
-      window.removeEventListener('pointercancel', end);
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', end)
+      window.removeEventListener('pointercancel', end)
       if (dragging) {
         // The click that ends a drag is cancelled, so it does not follow a link.
         const swallow = (click: Event) => {
-          click.preventDefault();
-          click.stopPropagation();
-        };
-        scroller.addEventListener('click', swallow, { capture: true, once: true });
-        setTimeout(() => scroller.removeEventListener('click', swallow, { capture: true }), 0);
+          click.preventDefault()
+          click.stopPropagation()
+        }
+        scroller.addEventListener('click', swallow, { capture: true, once: true })
+        setTimeout(() => scroller.removeEventListener('click', swallow, { capture: true }), 0)
       }
-    };
-    window.addEventListener('pointermove', move);
-    window.addEventListener('pointerup', end);
-    window.addEventListener('pointercancel', end);
-  };
+    }
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', end)
+    window.addEventListener('pointercancel', end)
+  }
 
-  return { scrollerRef, handleRowPointerDown };
+  return { scrollerRef, handleRowPointerDown }
 }
 
 /**
@@ -991,20 +991,20 @@ function PagerButton({
   onPointerDown,
   onStep,
 }: {
-  direction: 'previous' | 'next';
-  outline: StoryOutline;
-  currentPageId: string;
-  pageToStepFrom: PageInDropdown | null;
-  onPointerDown: (event: ReactPointerEvent) => void;
-  onStep: (to: PageInDropdown) => void;
+  direction: 'previous' | 'next'
+  outline: StoryOutline
+  currentPageId: string
+  pageToStepFrom: PageInDropdown | null
+  onPointerDown: (event: ReactPointerEvent) => void
+  onStep: (to: PageInDropdown) => void
 }): ReactElement {
-  const label = direction === 'previous' ? 'Previous' : 'Next';
-  const icon = <ChevronIcon direction={direction === 'previous' ? 'left' : 'right'} />;
-  const by = direction === 'previous' ? -1 : 1;
+  const label = direction === 'previous' ? 'Previous' : 'Next'
+  const icon = <ChevronIcon direction={direction === 'previous' ? 'left' : 'right'} />
+  const by = direction === 'previous' ? -1 : 1
 
   if (pageToStepFrom) {
-    const stepTarget = outline.adjacentPage(outline.pageAt(pageToStepFrom).id, by);
-    const stepPosition = stepTarget ? outline.positionOf(stepTarget.id) : null;
+    const stepTarget = outline.adjacentPage(outline.pageAt(pageToStepFrom).id, by)
+    const stepPosition = stepTarget ? outline.positionOf(stepTarget.id) : null
     if (!stepTarget || !stepPosition) {
       // Tapping it does nothing. It does not even move focus off the map, which would close the
       // map, turn this back into a link under the finger, and let the tap follow it.
@@ -1012,7 +1012,7 @@ function PagerButton({
         <span className="story-map-step is-disabled" aria-hidden="true" onMouseDown={(event) => event.preventDefault()}>
           {icon}
         </span>
-      );
+      )
     }
 
     return (
@@ -1025,16 +1025,16 @@ function PagerButton({
       >
         {icon}
       </button>
-    );
+    )
   }
 
-  const linkTarget = outline.adjacentPage(currentPageId, by);
+  const linkTarget = outline.adjacentPage(currentPageId, by)
   if (!linkTarget) {
     return (
       <span className="story-map-step is-disabled" aria-hidden="true">
         {icon}
       </span>
-    );
+    )
   }
 
   return (
@@ -1046,7 +1046,7 @@ function PagerButton({
     >
       {icon}
     </a>
-  );
+  )
 }
 
 /** A chevron, for previous and next: drawn, so it centers in its button. From Lucide (ISC). */
@@ -1063,5 +1063,5 @@ function ChevronIcon({ direction }: { direction: 'left' | 'right' }): ReactEleme
     >
       <path d={direction === 'left' ? 'm15 18-6-6 6-6' : 'm9 18 6-6-6-6'} />
     </svg>
-  );
+  )
 }

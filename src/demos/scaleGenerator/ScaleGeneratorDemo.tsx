@@ -23,23 +23,23 @@
  * Grace, written in α's pentatonic scale, in ε's.
  */
 
-import { useState } from 'react';
+import { useState } from 'react'
 
-import { ratioToCents } from '../../music/pitch';
-import { formatDistance, spokenDistance } from '../../music/pitchDistances';
-import { usePitchUnits } from '../../pitchUnits';
-import { PERFECT_FIFTH } from '../../music/pitchClasses';
-import { prefersReducedMotion } from '../../motion';
-import { DemoError } from '../DemoError';
-import { DemoHeader } from '../DemoHeader';
-import { MathText } from '../MathText';
-import { NoteStepper } from '../NoteStepper';
-import { StepControls } from '../StepControls';
-import { useModifierKeys } from '../useModifierKeys';
-import { useNotePlayer } from '../useNotePlayer';
-import { useSlide } from '../useSlide';
-import { useTimers } from '../useTimers';
-import { OctaveCircle, type CircleNote, type Modifiers } from '../views/OctaveCircle';
+import { ratioToCents } from '../../music/pitch'
+import { formatDistance, spokenDistance } from '../../music/pitchDistances'
+import { usePitchUnits } from '../../pitchUnits'
+import { PERFECT_FIFTH } from '../../music/pitchClasses'
+import { prefersReducedMotion } from '../../motion'
+import { DemoError } from '../DemoError'
+import { DemoHeader } from '../DemoHeader'
+import { MathText } from '../MathText'
+import { NoteStepper } from '../NoteStepper'
+import { StepControls } from '../StepControls'
+import { useModifierKeys } from '../useModifierKeys'
+import { useNotePlayer } from '../useNotePlayer'
+import { useSlide } from '../useSlide'
+import { useTimers } from '../useTimers'
+import { OctaveCircle, type CircleNote, type Modifiers } from '../views/OctaveCircle'
 import {
   circleNotes,
   frequencyFor,
@@ -52,112 +52,112 @@ import {
   octaveFor,
   optionsFromParams,
   type OctaveChoice,
-} from './model';
+} from './model'
 
-import { DiatonicScaleTable, GapsTable, NORMAL_DIATONIC, NotesTable } from './ScaleTables';
-import { tuneNote, tuneNoteInMode, tuneNoteInScale, type Tune } from './tunes';
-import { useCircleTurns } from './useCircleTurns';
+import { DiatonicScaleTable, GapsTable, NORMAL_DIATONIC, NotesTable } from './ScaleTables'
+import { tuneNote, tuneNoteInMode, tuneNoteInScale, type Tune } from './tunes'
+import { useCircleTurns } from './useCircleTurns'
 
-import '../demo.css';
-import './scaleGenerator.css';
+import '../demo.css'
+import './scaleGenerator.css'
 
 export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams; title: string }) {
   // What the embed URL sets, read once (see model.ts).
-  const [options] = useState(() => optionsFromParams(params));
-  const { size: startSize, maxSize, isFixed, tableKind, captions } = options;
-  const { hasModes, isPinned, turns, hasScaleButton, hasDiatonic, anchor, tunes } = options;
+  const [options] = useState(() => optionsFromParams(params))
+  const { size: startSize, maxSize, isFixed, tableKind, captions } = options
+  const { hasModes, isPinned, turns, hasScaleButton, hasDiatonic, anchor, tunes } = options
 
-  const [size, setSize] = useState(startSize);
-  const [octave, setOctave] = useState<OctaveChoice>(0);
-  const { tone, playing, parts, error, play, stop } = useNotePlayer();
-  const units = usePitchUnits();
+  const [size, setSize] = useState(startSize)
+  const [octave, setOctave] = useState<OctaveChoice>(0)
+  const { tone, playing, parts, error, play, stop } = useNotePlayer()
+  const units = usePitchUnits()
 
   // Modes: which note the scale starts on, the circle turned to bring it to the top (see useCircleTurns).
-  const aroundOctave = [...circleNotes(size)].sort((a, b) => a.cents - b.cents);
+  const aroundOctave = [...circleNotes(size)].sort((a, b) => a.cents - b.cents)
   const circle = useCircleTurns({
     aroundOctave,
     startFrom: () => startIndexFromParams(params, aroundOctave),
     turns: hasModes && turns,
     hasDiatonic,
-  });
-  const { startIndex, anchorIndex, rotation, diatonicScale, ringPlaces, noteAt, aboveTop } = circle;
-  const startNote = aroundOctave[startIndex];
+  })
+  const { startIndex, anchorIndex, rotation, diatonicScale, ringPlaces, noteAt, aboveTop } = circle
+  const startNote = aroundOctave[startIndex]
 
   // With anchor=1, the chromatic note at the top (sounding at the base tone) shifts on its own,
   // turning the circle, apart from the diatonic scale's first note. With anchor=fixed, the circle
   // stays put: only the diatonic scale moves.
-  const hasAnchor = anchor !== null;
-  const isAnchorFixed = anchor === 'fixed';
+  const hasAnchor = anchor !== null
+  const isAnchorFixed = anchor === 'fixed'
 
   // The notes of a scale or tune being played, one after another, and the tune playing, if the
   // URL names any to play on the circle, until it ends or is stopped.
-  const sequence = useTimers();
-  const [playingTune, setPlayingTune] = useState<string | null>(null);
+  const sequence = useTimers()
+  const [playingTune, setPlayingTune] = useState<string | null>(null)
 
   // While Shift and/or Ctrl/⌘ are held, the octave they'd play in instead
   // of the chosen one, highlighted on the control.
-  const held = useModifierKeys();
-  const overridden = held.shift || held.down ? octaveFor(octave, held) : null;
+  const held = useModifierKeys()
+  const overridden = held.shift || held.down ? octaveFor(octave, held) : null
 
   // Adding a note, it slides a fifth clockwise from the previous one, with an
   // arc behind it counting up to +702¢; the previous note sounds, then the new
   // one a fifth above it as it lands. Going round past α folds it into the
   // octave on its own. `growth` counts additions, restarting the slide.
-  const [growth, setGrowth] = useState(0);
-  const [showsMove, setShowsMove] = useState(false);
-  const progress = useSlide(growth, growth > 0, SLIDE_MS);
-  const landing = useTimers();
+  const [growth, setGrowth] = useState(0)
+  const [showsMove, setShowsMove] = useState(false)
+  const progress = useSlide(growth, growth > 0, SLIDE_MS)
+  const landing = useTimers()
 
-  const settled = circleNotes(size);
+  const settled = circleNotes(size)
 
   // Every scale the reader can reach (steps from the start, or any size with
   // the − and + buttons), so the circle keeps one height throughout. Past the
   // most notes that get gap labels, more notes only shrink the marks.
-  const smallest = captions || isFixed ? startSize : MIN_SIZE;
-  const largest = isFixed ? startSize : Math.min(maxSize, 30);
+  const smallest = captions || isFixed ? startSize : MIN_SIZE
+  const largest = isFixed ? startSize : Math.min(maxSize, 30)
   const reachableNotes = Array.from({ length: Math.max(0, largest - smallest + 1) }, (_, i) =>
     circleNotes(smallest + i),
-  );
-  const newest = showsMove && size > 1 ? settled[size - 1] : null;
-  const previous = newest ? settled[size - 2] : null;
-  const sliding = newest !== null && progress < 1;
-  const slidCents = previous ? previous.cents + FIFTH_CENTS * progress : 0;
+  )
+  const newest = showsMove && size > 1 ? settled[size - 1] : null
+  const previous = newest ? settled[size - 2] : null
+  const sliding = newest !== null && progress < 1
+  const slidCents = previous ? previous.cents + FIFTH_CENTS * progress : 0
 
   const notes =
-    sliding && newest ? settled.map((note) => (note === newest ? { ...note, cents: slidCents } : note)) : settled;
+    sliding && newest ? settled.map((note) => (note === newest ? { ...note, cents: slidCents } : note)) : settled
   const move =
     previous && newest
       ? { from: previous.cents, to: slidCents, label: formatDistance(FIFTH_CENTS * progress, units, { signed: true }) }
-      : null;
+      : null
 
   function grow() {
-    landing.clear();
-    const next = size + 1;
-    setSize(next);
-    setGrowth((count) => count + 1);
-    setShowsMove(true);
+    landing.clear()
+    const next = size + 1
+    setSize(next)
+    setGrowth((count) => count + 1)
+    setShowsMove(true)
 
     // The previous note now (from the click, so browsers allow the sound),
     // then the new note, a fifth above it, as it lands.
-    const from = circleNotes(next)[next - 2];
-    const to = circleNotes(next)[next - 1];
-    const fromFrequency = frequencyFor(from.cents, octave, tone.baseFrequency);
-    void play(fromFrequency, { id: from.id, text: `Playing ${from.label}` });
+    const from = circleNotes(next)[next - 2]
+    const to = circleNotes(next)[next - 1]
+    const fromFrequency = frequencyFor(from.cents, octave, tone.baseFrequency)
+    void play(fromFrequency, { id: from.id, text: `Playing ${from.label}` })
 
     landing.at(
       prefersReducedMotion() ? 600 : SLIDE_MS,
       () => void play(fromFrequency * PERFECT_FIFTH, { id: to.id, text: `Playing ${to.label}` }),
-    );
+    )
   }
 
   function shrink() {
-    landing.clear();
-    setSize(size - 1);
-    setShowsMove(false);
+    landing.clear()
+    setSize(size - 1)
+    setShowsMove(false)
   }
 
   // How many rows the notes table holds room for: every note a step-through will reach.
-  const noteSlots = captions ? Math.max(maxSize, size) : size;
+  const noteSlots = captions ? Math.max(maxSize, size) : size
 
   /**
    * Turn the circle one note on (+1, clockwise, up) or back (-1), and sound
@@ -165,24 +165,24 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
    * doesn't.
    */
   function shiftStart(direction: 1 | -1) {
-    sequence.clear();
-    setPlayingTune(null);
-    const next = circle.shiftStart(direction);
+    sequence.clear()
+    setPlayingTune(null)
+    const next = circle.shiftStart(direction)
     if (!isPinned) {
-      playNote(next, { shift: false, down: false });
+      playNote(next, { shift: false, down: false })
     }
   }
 
   /** With anchor=1: put another chromatic note at the top, at the base tone (see useCircleTurns). */
   function shiftAnchor(direction: 1 | -1) {
-    sequence.clear();
-    circle.shiftAnchor(direction);
+    sequence.clear()
+    circle.shiftAnchor(direction)
   }
 
   /** With anchor=1: move the diatonic scale's first note round the circle (see useCircleTurns). */
   function shiftDiatonic(direction: 1 | -1) {
-    sequence.clear();
-    circle.shiftDiatonic(direction);
+    sequence.clear()
+    circle.shiftDiatonic(direction)
   }
 
   /**
@@ -190,10 +190,10 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
    * piece's key, with its notes lit up on the circle while they sound.
    */
   function playTune(tune: Tune) {
-    sequence.clear();
-    setPlayingTune(tune.name);
-    const playOctave = octaveFor(octave, { shift: false, down: false });
-    const msPerBeat = 60_000 / tune.beatsPerMinute;
+    sequence.clear()
+    setPlayingTune(tune.name)
+    const playOctave = octaveFor(octave, { shift: false, down: false })
+    const msPerBeat = 60_000 / tune.beatsPerMinute
 
     // The melody, then the bass alongside it, each in its own part.
     for (const [part, events] of [
@@ -217,7 +217,7 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
                     transposedFrom: isPinned ? 0 : startNote.cents,
                   })
                 : tuneNote(name, aroundOctave)) ?? [],
-        );
+        )
 
         sequence.at(
           event.beat * msPerBeat,
@@ -231,20 +231,20 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
               },
               { part: part === 'melody' ? undefined : part },
             ),
-        );
+        )
       }
     }
 
     // Done once the last notes have rung out (a second, as the player strikes them).
-    const lastBeat = Math.max(...[...tune.melody, ...(tune.bass ?? [])].map((event) => event.beat));
-    sequence.at(lastBeat * msPerBeat + 1000, () => setPlayingTune(null));
+    const lastBeat = Math.max(...[...tune.melody, ...(tune.bass ?? [])].map((event) => event.beat))
+    sequence.at(lastBeat * msPerBeat + 1000, () => setPlayingTune(null))
   }
 
   /** Stop the tune: the notes to come, and those sounding now. */
   function stopTune() {
-    sequence.clear();
-    stop();
-    setPlayingTune(null);
+    sequence.clear()
+    stop()
+    setPlayingTune(null)
   }
 
   /**
@@ -253,17 +253,17 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
    * keep their spacing from it.
    */
   function playScale() {
-    sequence.clear();
-    const playOctave = octaveFor(octave, { shift: false, down: false });
+    sequence.clear()
+    const playOctave = octaveFor(octave, { shift: false, down: false })
 
     // Our diatonic scale, if it's picked out; otherwise every note, in turn.
     const scale = diatonicScale
       ? diatonicScale.map(({ note, cents }) => ({ ...note, cents: cents + startNote.cents }))
-      : scaleFrom(aroundOctave, startIndex);
+      : scaleFrom(aroundOctave, startIndex)
 
     // Pinned, from the base tone; with anchor=1, from wherever the scale's first note is above
     // the note at the base tone.
-    const startShift = hasAnchor ? aboveTop(startNote.cents) - startNote.cents : isPinned ? -startNote.cents : 0;
+    const startShift = hasAnchor ? aboveTop(startNote.cents) - startNote.cents : isPinned ? -startNote.cents : 0
 
     scale.forEach((note, index) =>
       sequence.at(
@@ -274,19 +274,19 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
             text: `Playing the scale from ${startNote.label}: ${note.label}`,
           }),
       ),
-    );
+    )
   }
 
   // Played in the reader's shared tone, relative to its base frequency.
   function playNote(note: CircleNote, modifiers: Modifiers) {
-    const playOctave = octaveFor(octave, modifiers);
+    const playOctave = octaveFor(octave, modifiers)
 
     // With anchor=1, the note at the top sounds at the base tone, and the rest above it.
-    const cents = hasAnchor ? aboveTop(note.cents) : note.cents;
+    const cents = hasAnchor ? aboveTop(note.cents) : note.cents
     void play(frequencyFor(cents, playOctave, tone.baseFrequency), {
       id: note.id,
       text: `Playing ${note.label} (${spokenDistance(formatDistance(cents, units))}), ${OCTAVE_NAMES[playOctave].toLowerCase()} octave`,
-    });
+    })
   }
 
   return (
@@ -511,14 +511,14 @@ export function ScaleGeneratorDemo({ params, title }: { params: URLSearchParams;
         {tableKind === 'gaps' && <GapsTable size={size} />}
       </div>
     </div>
-  );
+  )
 }
 
 /** A perfect fifth, about 702 cents: how far each new note slides. */
-const FIFTH_CENTS = ratioToCents(PERFECT_FIFTH);
+const FIFTH_CENTS = ratioToCents(PERFECT_FIFTH)
 
 /** How long a new note takes to slide into place, in milliseconds. */
-const SLIDE_MS = 800;
+const SLIDE_MS = 800
 
 /** The time between notes when playing a scale. */
-const SCALE_NOTE_MS = 450;
+const SCALE_NOTE_MS = 450

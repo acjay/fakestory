@@ -12,13 +12,13 @@
  * e.g. "β (Ionian)". With `start=β,δ`, only those excerpts are offered.
  */
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react'
 
-import { DemoError } from '../DemoError';
-import { DemoHeader } from '../DemoHeader';
-import { MathText } from '../MathText';
-import { useNotePlayer } from '../useNotePlayer';
-import { OctaveCircle, type CircleNote } from '../views/OctaveCircle';
+import { DemoError } from '../DemoError'
+import { DemoHeader } from '../DemoHeader'
+import { MathText } from '../MathText'
+import { useNotePlayer } from '../useNotePlayer'
+import { OctaveCircle, type CircleNote } from '../views/OctaveCircle'
 import {
   CIRCLE_NOTES,
   excerptsFromParams,
@@ -27,63 +27,63 @@ import {
   homeNoteFromParams,
   type Excerpt,
   type HomeNote,
-} from './model';
+} from './model'
 
-import '../demo.css';
-import './modeExcerpts.css';
+import '../demo.css'
+import './modeExcerpts.css'
 
 /** How loud the home note is, next to the melody: held, it's quieter still. */
-const DRONE_LEVEL = 0.18;
-const PULSE_LEVEL = 0.3;
+const DRONE_LEVEL = 0.18
+const PULSE_LEVEL = 0.3
 
 export function ModeExcerptsDemo({ params, title }: { params: URLSearchParams; title: string }) {
-  const [excerpts] = useState(() => excerptsFromParams(params));
-  const { tone, playing, error, play, stop } = useNotePlayer();
-  const [homeNote, setHomeNote] = useState<HomeNote>(() => homeNoteFromParams(params));
-  const homeNoteId = useId();
+  const [excerpts] = useState(() => excerptsFromParams(params))
+  const { tone, playing, error, play, stop } = useNotePlayer()
+  const [homeNote, setHomeNote] = useState<HomeNote>(() => homeNoteFromParams(params))
+  const homeNoteId = useId()
 
   // The excerpt playing, or the last one played: its note stays circled.
-  const [chosen, setChosen] = useState<Excerpt | null>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const [chosen, setChosen] = useState<Excerpt | null>(null)
+  const [isPlaying, setIsPlaying] = useState(false)
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([])
 
   function clearTimers() {
-    timers.current.forEach(clearTimeout);
-    timers.current = [];
+    timers.current.forEach(clearTimeout)
+    timers.current = []
   }
 
   // Stop the notes to come when the demo goes away.
-  useEffect(() => clearTimers, []);
+  useEffect(() => clearTimers, [])
 
   function playExcerpt(excerpt: Excerpt, home: HomeNote = homeNote) {
-    clearTimers();
-    stop();
-    setChosen(excerpt);
-    setIsPlaying(true);
+    clearTimers()
+    stop()
+    setChosen(excerpt)
+    setIsPlaying(true)
 
-    const secondsPerBeat = 60 / excerpt.beatsPerMinute;
-    const text = `Playing the excerpt centered on ${excerpt.start}`;
+    const secondsPerBeat = 60 / excerpt.beatsPerMinute
+    const text = `Playing the excerpt centered on ${excerpt.start}`
 
     // Something to play at a beat. On the first beat, it plays right away, from the
     // click, so browsers allow the sound.
     const at = (beat: number, sound: () => void) => {
       if (beat === 0) {
-        sound();
+        sound()
       } else {
-        timers.current.push(setTimeout(sound, beat * secondsPerBeat * 1000));
+        timers.current.push(setTimeout(sound, beat * secondsPerBeat * 1000))
       }
-    };
+    }
 
     // The home note, in a part of its own: held for the whole excerpt, or struck on each downbeat.
-    const homeFrequency = frequencyOf(excerpt.drone, tone.baseFrequency);
+    const homeFrequency = frequencyOf(excerpt.drone, tone.baseFrequency)
     if (home === 'drone') {
       void play(
         homeFrequency,
         { id: 'home', text },
         { part: 'home', articulation: 'sustain', level: DRONE_LEVEL, duration: excerpt.length * secondsPerBeat + 0.5 },
-      );
+      )
     } else if (home === 'pulse') {
-      const barBeats = (excerpt.downbeats[1] ?? excerpt.length) - excerpt.downbeats[0];
+      const barBeats = (excerpt.downbeats[1] ?? excerpt.length) - excerpt.downbeats[0]
       for (const downbeat of excerpt.downbeats) {
         at(downbeat, () =>
           play(
@@ -91,7 +91,7 @@ export function ModeExcerptsDemo({ params, title }: { params: URLSearchParams; t
             { id: 'home', text },
             { part: 'home', level: PULSE_LEVEL, duration: barBeats * secondsPerBeat },
           ),
-        );
+        )
       }
     }
 
@@ -103,32 +103,32 @@ export function ModeExcerptsDemo({ params, title }: { params: URLSearchParams; t
           { id: note.letter, text },
           { duration: Math.max(note.beats * secondsPerBeat, 0.3) },
         ),
-      );
+      )
     }
-    timers.current.push(setTimeout(() => setIsPlaying(false), excerpt.length * secondsPerBeat * 1000 + 500));
+    timers.current.push(setTimeout(() => setIsPlaying(false), excerpt.length * secondsPerBeat * 1000 + 500))
   }
 
   function stopExcerpt() {
-    clearTimers();
-    stop();
-    setIsPlaying(false);
+    clearTimers()
+    stop()
+    setIsPlaying(false)
   }
 
   /** Switch how the home note sounds: an excerpt that's playing starts again with it. */
   function chooseHomeNote(home: HomeNote) {
-    setHomeNote(home);
+    setHomeNote(home)
     if (isPlaying && chosen) {
-      playExcerpt(chosen, home);
+      playExcerpt(chosen, home)
     }
   }
 
   /** A note of the scale on its own, from the circle, in the melodies' octave. */
   function playNote(note: CircleNote) {
-    stopExcerpt();
-    void play(frequencyOf(`${note.id}2`, tone.baseFrequency), { id: note.id, text: `Playing ${note.id}2` });
+    stopExcerpt()
+    void play(frequencyOf(`${note.id}2`, tone.baseFrequency), { id: note.id, text: `Playing ${note.id}2` })
   }
 
-  const startNote = chosen ? CIRCLE_NOTES.find((note) => note.id === chosen.start) : undefined;
+  const startNote = chosen ? CIRCLE_NOTES.find((note) => note.id === chosen.start) : undefined
 
   return (
     <div className="demo mode-excerpts-demo">
@@ -190,5 +190,5 @@ export function ModeExcerptsDemo({ params, title }: { params: URLSearchParams; t
 
       <DemoError error={error} />
     </div>
-  );
+  )
 }

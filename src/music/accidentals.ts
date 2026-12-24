@@ -5,7 +5,7 @@
  * counts: "Ab" becomes A♭, but "Abe", "Bbb" and "C##" are left alone.
  */
 
-import { replaceMatches, withExamples } from '../regex.ts';
+import { replaceMatches, withExamples } from '../regex.ts'
 
 const ACCIDENTAL = withExamples(/(?<![\p{L}\p{N}_])(?<letter>[A-G])(?<sign>[b#])(?![\p{L}\p{N}_#])/gu, {
   matches: {
@@ -13,8 +13,8 @@ const ACCIDENTAL = withExamples(/(?<![\p{L}\p{N}_])(?<letter>[A-G])(?<sign>[b#])
     'from Bb.': { letter: 'B', sign: 'b' },
   },
   rejects: ['Abe', 'Bbb', 'C##', 'Hb', 'cb', '2Ab'],
-});
+})
 
 export function withAccidentals(text: string): string {
-  return replaceMatches(text, ACCIDENTAL, ({ letter, sign }) => `${letter}${sign === '#' ? '♯' : '♭'}`);
+  return replaceMatches(text, ACCIDENTAL, ({ letter, sign }) => `${letter}${sign === '#' ? '♯' : '♭'}`)
 }

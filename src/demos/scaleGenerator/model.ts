@@ -7,21 +7,21 @@
  * one row per size, so it sits beside the circle.
  */
 
-import { colorForCents } from '../../music/colors';
-import { DEFAULT_BASE_FREQUENCY, ratioToCents } from '../../music/pitch';
-import { gapStatistics, PERFECT_FIFTH, pythagoreanPitchClasses, type GapStatistics } from '../../music/pitchClasses';
-import type { CircleNote } from '../views/OctaveCircle';
-import { tunesFromParams, type Tune } from './tunes';
+import { colorForCents } from '../../music/colors'
+import { DEFAULT_BASE_FREQUENCY, ratioToCents } from '../../music/pitch'
+import { gapStatistics, PERFECT_FIFTH, pythagoreanPitchClasses, type GapStatistics } from '../../music/pitchClasses'
+import type { CircleNote } from '../views/OctaveCircle'
+import { tunesFromParams, type Tune } from './tunes'
 
-export const MIN_SIZE = 1;
+export const MIN_SIZE = 1
 
 /** 53 notes is the next very even stopping point after 12. */
-export const MAX_SIZE = 53;
+export const MAX_SIZE = 53
 
-export const DEFAULT_SIZE = 12;
+export const DEFAULT_SIZE = 12
 
 /** Which octave a note is played in, relative to the home octave (α1 = the base frequency). */
-export type OctaveChoice = -1 | 0 | 1;
+export type OctaveChoice = -1 | 0 | 1
 
 /**
  * Everything the embed URL sets, read once when the demo starts. Each comes
@@ -29,26 +29,26 @@ export type OctaveChoice = -1 | 0 | 1;
  */
 export type ScaleGeneratorOptions = {
   /** How many notes it starts with, no more than `maxSize`. */
-  size: number;
-  maxSize: number;
-  isFixed: boolean;
-  tableKind: TableKind;
+  size: number
+  maxSize: number
+  isFixed: boolean
+  tableKind: TableKind
   /** With captions, the size buttons become a step-through from the starting size to max. */
-  captions: string[] | null;
-  hasModes: boolean;
-  isPinned: boolean;
-  turns: boolean;
+  captions: string[] | null
+  hasModes: boolean
+  isPinned: boolean
+  turns: boolean
   /** Whether there's a button to play the scale: not with `?scale=0`, e.g. when the demo plays a tune instead. */
-  hasScaleButton: boolean;
-  hasDiatonic: boolean;
-  anchor: 'both' | 'fixed' | null;
-  tunes: Tune[];
-};
+  hasScaleButton: boolean
+  hasDiatonic: boolean
+  anchor: 'both' | 'fixed' | null
+  tunes: Tune[]
+}
 
 export function optionsFromParams(params: URLSearchParams): ScaleGeneratorOptions {
-  const maxSize = maxSizeFromParams(params);
-  const hasModes = modesFromParams(params);
-  const hasDiatonic = hasModes && diatonicFromParams(params);
+  const maxSize = maxSizeFromParams(params)
+  const hasModes = modesFromParams(params)
+  const hasDiatonic = hasModes && diatonicFromParams(params)
 
   return {
     size: Math.min(sizeFromParams(params), maxSize),
@@ -63,7 +63,7 @@ export function optionsFromParams(params: URLSearchParams): ScaleGeneratorOption
     hasDiatonic,
     anchor: hasDiatonic ? anchorFromParams(params) : null,
     tunes: tunesFromParams(params),
-  };
+  }
 }
 
 /**
@@ -71,7 +71,7 @@ export function optionsFromParams(params: URLSearchParams): ScaleGeneratorOption
  * circle, as a diagram, without the size buttons or the gaps table.
  */
 export function isFixedFromParams(params: URLSearchParams): boolean {
-  return params.get('fixed') === '1' || modesFromParams(params);
+  return params.get('fixed') === '1' || modesFromParams(params)
 }
 
 /**
@@ -79,7 +79,7 @@ export function isFixedFromParams(params: URLSearchParams): boolean {
  * to play the scale from there (`?modes=1`). Implies `fixed`.
  */
 export function modesFromParams(params: URLSearchParams): boolean {
-  return params.get('modes') === '1';
+  return params.get('modes') === '1'
 }
 
 /**
@@ -87,14 +87,14 @@ export function modesFromParams(params: URLSearchParams): boolean {
  * whichever note is at the top: the same starting pitch, a different scale.
  */
 export function pinnedFromParams(params: URLSearchParams): boolean {
-  return params.get('pinned') === '1';
+  return params.get('pinned') === '1'
 }
 
 /**
  * Our diatonic scale (α γ ε η β δ ζ, the Lydian mode), in chromatic steps up
  * from its first note: whole, whole, whole, half, whole, whole, half.
  */
-export const LYDIAN_STEPS = [0, 2, 4, 6, 7, 9, 11, 12];
+export const LYDIAN_STEPS = [0, 2, 4, 6, 7, 9, 11, 12]
 
 /**
  * Whether, with modes, the circle stays still (`?turn=0`): shifting moves
@@ -103,7 +103,7 @@ export const LYDIAN_STEPS = [0, 2, 4, 6, 7, 9, 11, 12];
  * real pitch, so a scale or tune from another note is truly transposed.
  */
 export function turnsFromParams(params: URLSearchParams): boolean {
-  return params.get('turn') !== '0';
+  return params.get('turn') !== '0'
 }
 
 /**
@@ -118,8 +118,8 @@ export function turnsFromParams(params: URLSearchParams): boolean {
  * Otherwise null: the diatonic scale starts at the top, and the circle turns.
  */
 export function anchorFromParams(params: URLSearchParams): 'both' | 'fixed' | null {
-  const value = params.get('anchor');
-  return value === '1' ? 'both' : value === 'fixed' ? 'fixed' : null;
+  const value = params.get('anchor')
+  return value === '1' ? 'both' : value === 'fixed' ? 'fixed' : null
 }
 
 /**
@@ -128,7 +128,7 @@ export function anchorFromParams(params: URLSearchParams): 'both' | 'fixed' | nu
  * its notes ringed, and a table of their gaps.
  */
 export function diatonicFromParams(params: URLSearchParams): boolean {
-  return params.get('diatonic') === 'lydian';
+  return params.get('diatonic') === 'lydian'
 }
 
 /**
@@ -142,13 +142,13 @@ export function chromaticScaleFrom<T extends { cents: number }>(
   startIndex: number,
   steps: number[],
 ): { note: T; cents: number }[] {
-  const start = sortedNotes[startIndex];
+  const start = sortedNotes[startIndex]
   return steps.map((step) => {
-    const index = startIndex + step;
-    const note = sortedNotes[index % sortedNotes.length];
-    const octaves = Math.floor(index / sortedNotes.length);
-    return { note, cents: note.cents + 1200 * octaves - start.cents };
-  });
+    const index = startIndex + step
+    const note = sortedNotes[index % sortedNotes.length]
+    const octaves = Math.floor(index / sortedNotes.length)
+    return { note, cents: note.cents + 1200 * octaves - start.cents }
+  })
 }
 
 /**
@@ -162,7 +162,7 @@ export function pythagoreanDiatonicCents(): number[] {
       .map((note) => note.cents)
       .sort((a, b) => a - b),
     1200,
-  ];
+  ]
 }
 
 /**
@@ -173,7 +173,7 @@ export function startIndexFromParams(params: URLSearchParams, notes: { label: st
   return Math.max(
     0,
     notes.findIndex((note) => note.label === params.get('start')?.trim()),
-  );
+  )
 }
 
 /**
@@ -185,14 +185,14 @@ export function scaleFrom<T extends { cents: number }>(
   sortedNotes: T[],
   startIndex: number,
 ): (T & { cents: number })[] {
-  const start = sortedNotes[startIndex];
-  const rest = [...sortedNotes.slice(startIndex + 1), ...sortedNotes.slice(0, startIndex)];
+  const start = sortedNotes[startIndex]
+  const rest = [...sortedNotes.slice(startIndex + 1), ...sortedNotes.slice(0, startIndex)]
 
   return [
     start,
     ...rest.map((note) => ({ ...note, cents: note.cents < start.cents ? note.cents + 1200 : note.cents })),
     { ...start, cents: start.cents + 1200 },
-  ];
+  ]
 }
 
 /**
@@ -200,8 +200,8 @@ export function scaleFrom<T extends { cents: number }>(
  * a short step-through from α to β to γ. Default 53.
  */
 export function maxSizeFromParams(params: URLSearchParams): number {
-  const max = Number(params.get('max'));
-  return Number.isInteger(max) && max >= MIN_SIZE && max <= MAX_SIZE ? max : MAX_SIZE;
+  const max = Number(params.get('max'))
+  return Number.isInteger(max) && max >= MIN_SIZE && max <= MAX_SIZE ? max : MAX_SIZE
 }
 
 /**
@@ -210,7 +210,7 @@ export function maxSizeFromParams(params: URLSearchParams): number {
  * into a step-through, like the number line's.
  */
 export function captionsFromParams(params: URLSearchParams): string[] | null {
-  return params.has('captions') ? (params.get('captions') ?? '').split('|').map((caption) => caption.trim()) : null;
+  return params.has('captions') ? (params.get('captions') ?? '').split('|').map((caption) => caption.trim()) : null
 }
 
 /**
@@ -218,14 +218,14 @@ export function captionsFromParams(params: URLSearchParams): string[] | null {
  * step does, e.g. "Add 702 cents to β to get γ". Step 0 is the starting size.
  */
 export function scaleStepCaption(captions: string[], startSize: number, step: number): string {
-  const notes = circleNotes(startSize + step);
-  const newest = notes.at(-1)!;
+  const notes = circleNotes(startSize + step)
+  const newest = notes.at(-1)!
   const fallback =
     step === 0
       ? `Start with ${notes.map((note) => note.label).join(', ')}`
-      : `Add ${Math.round(ratioToCents(PERFECT_FIFTH))} cents to ${notes.at(-2)!.label} to get ${newest.label}`;
+      : `Add ${Math.round(ratioToCents(PERFECT_FIFTH))} cents to ${notes.at(-2)!.label} to get ${newest.label}`
 
-  return captions[step] || fallback;
+  return captions[step] || fallback
 }
 
 /**
@@ -233,13 +233,13 @@ export function scaleStepCaption(captions: string[], startSize: number, step: nu
  * far (the default), the notes and their cents with `?table=notes`, or none with
  * `?table=0`. A fixed-size diagram has none.
  */
-export type TableKind = 'gaps' | 'notes' | null;
+export type TableKind = 'gaps' | 'notes' | null
 
 export function tableFromParams(params: URLSearchParams): TableKind {
   if (isFixedFromParams(params) || params.get('table') === '0') {
-    return null;
+    return null
   }
-  return params.get('table') === 'notes' ? 'notes' : 'gaps';
+  return params.get('table') === 'notes' ? 'notes' : 'gaps'
 }
 
 /**
@@ -249,7 +249,7 @@ export function tableFromParams(params: URLSearchParams): TableKind {
 export function noteRows(size: number): { id: string; name: string; cents: number; color: CircleNote['color'] }[] {
   return [...circleNotes(size)]
     .sort((a, b) => a.cents - b.cents)
-    .map((note) => ({ id: note.id, name: note.label, cents: note.cents, color: note.color }));
+    .map((note) => ({ id: note.id, name: note.label, cents: note.cents, color: note.color }))
 }
 
 /**
@@ -257,8 +257,8 @@ export function noteRows(size: number): { id: string; name: string; cents: numbe
  * Missing or invalid values fall back to 12.
  */
 export function sizeFromParams(params: URLSearchParams): number {
-  const size = Number(params.get('size'));
-  return Number.isInteger(size) && size >= MIN_SIZE && size <= MAX_SIZE ? size : DEFAULT_SIZE;
+  const size = Number(params.get('size'))
+  return Number.isInteger(size) && size >= MIN_SIZE && size <= MAX_SIZE ? size : DEFAULT_SIZE
 }
 
 /** The notes for a scale of `size`, ready for the octave circle. */
@@ -268,7 +268,7 @@ export function circleNotes(size: number): CircleNote[] {
     label: pitchClass.name,
     cents: pitchClass.cents,
     color: colorForCents(pitchClass.cents),
-  }));
+  }))
 }
 
 /** Gap statistics for every scale size from 1 to `size`: one table row each. */
@@ -276,12 +276,12 @@ export function statisticsTable(size: number): { size: number; statistics: GapSt
   return Array.from({ length: size }, (_, i) => ({
     size: i + 1,
     statistics: gapStatistics(pythagoreanPitchClasses(i + 1)),
-  }));
+  }))
 }
 
 /** A note's frequency in the chosen octave. */
 export function frequencyFor(cents: number, octave: OctaveChoice, baseFrequency = DEFAULT_BASE_FREQUENCY): number {
-  return baseFrequency * 2 ** (cents / 1200 + octave);
+  return baseFrequency * 2 ** (cents / 1200 + octave)
 }
 
 /**
@@ -290,14 +290,14 @@ export function frequencyFor(cents: number, octave: OctaveChoice, baseFrequency 
  * So every octave is playable from the keyboard, whatever's chosen.
  */
 export function octaveFor(chosen: OctaveChoice, modifiers: { shift: boolean; down: boolean }): OctaveChoice {
-  if (modifiers.shift && modifiers.down) return 0;
-  if (modifiers.shift) return 1;
-  if (modifiers.down) return -1;
-  return chosen;
+  if (modifiers.shift && modifiers.down) return 0
+  if (modifiers.shift) return 1
+  if (modifiers.down) return -1
+  return chosen
 }
 
 /** The keyboard shortcuts, for the octave control's tooltip and description. */
 export const OCTAVE_SHORTCUTS =
-  'Shortcuts when selecting a note: Shift for the octave above, Ctrl or ⌘ for below, both for home.';
+  'Shortcuts when selecting a note: Shift for the octave above, Ctrl or ⌘ for below, both for home.'
 
-export const OCTAVE_NAMES: Record<OctaveChoice, string> = { [-1]: 'Below', 0: 'Home', 1: 'Above' };
+export const OCTAVE_NAMES: Record<OctaveChoice, string> = { [-1]: 'Below', 0: 'Home', 1: 'Above' }

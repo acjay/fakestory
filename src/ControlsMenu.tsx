@@ -9,27 +9,27 @@
  * audio/toneSettings.ts).
  */
 
-import { useState } from 'react';
+import { useState } from 'react'
 
-import { audioEngine } from './audio/engine';
-import { formatBase, toneStore } from './audio/toneSettings';
-import { PROFILE_LABELS } from './audio/voices';
-import { ToneSettingsFields } from './demos/ToneSettingsControl';
-import { useToneSettings } from './demos/useToneSettings';
-import { HeaderMenu } from './HeaderMenu';
-import { setBackground, useBackground } from './background';
-import { setPitchUnits, usePitchUnits } from './pitchUnits';
-import { setTheme, THEMES, useTheme } from './theme';
+import { audioEngine } from './audio/engine'
+import { formatBase, toneStore } from './audio/toneSettings'
+import { PROFILE_LABELS } from './audio/voices'
+import { ToneSettingsFields } from './demos/ToneSettingsControl'
+import { useToneSettings } from './demos/useToneSettings'
+import { HeaderMenu } from './HeaderMenu'
+import { setBackground, useBackground } from './background'
+import { setPitchUnits, usePitchUnits } from './pitchUnits'
+import { setTheme, THEMES, useTheme } from './theme'
 
-import './demos/demo.css';
-import './ControlsMenu.css';
+import './demos/demo.css'
+import './ControlsMenu.css'
 
 export function ControlsMenu() {
   return (
     <HeaderMenu label="Controls" icon={<FadersIcon />} wide>
       {() => <ControlsPanel />}
     </HeaderMenu>
-  );
+  )
 }
 
 /**
@@ -38,17 +38,17 @@ export function ControlsMenu() {
  * own view, a little wider so they aren't cramped, with a way back.
  */
 export function ControlsPanel({ initialView = 'overview' }: { initialView?: 'overview' | 'tone' }) {
-  const tone = useToneSettings();
-  const theme = useTheme();
-  const hasBackground = useBackground();
-  const pitchUnits = usePitchUnits();
-  const [view, setView] = useState(initialView);
+  const tone = useToneSettings()
+  const theme = useTheme()
+  const hasBackground = useBackground()
+  const pitchUnits = usePitchUnits()
+  const [view, setView] = useState(initialView)
 
   function setSound(on: boolean) {
-    toneStore().set({ sound: on });
+    toneStore().set({ sound: on })
     // Turning it off silences anything still sounding, too.
     if (!on) {
-      audioEngine().stopAll();
+      audioEngine().stopAll()
     }
   }
 
@@ -64,7 +64,7 @@ export function ControlsPanel({ initialView = 'overview' }: { initialView?: 'ove
           <ToneSettingsFields />
         </div>
       </div>
-    );
+    )
   }
 
   return (
@@ -144,7 +144,7 @@ export function ControlsPanel({ initialView = 'overview' }: { initialView?: 'ove
         </span>
       </button>
     </div>
-  );
+  )
 }
 
 /** Three faders on their tracks, from Lucide's "sliders-horizontal" (ISC). */
@@ -169,5 +169,5 @@ function FadersIcon() {
       <line x1="8" x2="8" y1="10" y2="14" />
       <line x1="16" x2="16" y1="18" y2="22" />
     </svg>
-  );
+  )
 }

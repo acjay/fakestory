@@ -8,37 +8,37 @@
  * As elsewhere, Shift plays a pair an octave up, Ctrl/⌘ an octave down.
  */
 
-import { useState, type MouseEvent } from 'react';
+import { useState, type MouseEvent } from 'react'
 
-import { noteFrequency } from '../../music/notes';
-import { formatDistance, spokenDistance, type PitchUnits } from '../../music/pitchDistances';
-import { usePitchUnits } from '../../pitchUnits';
-import { DemoError } from '../DemoError';
-import { ScrollBox } from '../ScrollBox';
-import { DemoHeader } from '../DemoHeader';
-import { MathText } from '../MathText';
-import { OCTAVE_SHORTCUTS, octaveFor } from '../scaleGenerator/model';
-import { useNotePlayer } from '../useNotePlayer';
-import { NoteLabel, NoteLetterTitle } from '../views/NoteLabel';
-import { isOddSize, notesFromParams, pairsFromParams, type IntervalPair, type LineNote } from './model';
+import { noteFrequency } from '../../music/notes'
+import { formatDistance, spokenDistance, type PitchUnits } from '../../music/pitchDistances'
+import { usePitchUnits } from '../../pitchUnits'
+import { DemoError } from '../DemoError'
+import { ScrollBox } from '../ScrollBox'
+import { DemoHeader } from '../DemoHeader'
+import { MathText } from '../MathText'
+import { OCTAVE_SHORTCUTS, octaveFor } from '../scaleGenerator/model'
+import { useNotePlayer } from '../useNotePlayer'
+import { NoteLabel, NoteLetterTitle } from '../views/NoteLabel'
+import { isOddSize, notesFromParams, pairsFromParams, type IntervalPair, type LineNote } from './model'
 
-import '../demo.css';
-import './intervalLines.css';
+import '../demo.css'
+import './intervalLines.css'
 
 export function IntervalLinesDemo({ params, title }: { params: URLSearchParams; title: string }) {
-  const [notes] = useState(() => notesFromParams(params));
-  const [pairs] = useState(() => pairsFromParams(params));
-  const { tone, playing, error, play } = useNotePlayer();
-  const units = usePitchUnits();
+  const [notes] = useState(() => notesFromParams(params))
+  const [pairs] = useState(() => pairsFromParams(params))
+  const { tone, playing, error, play } = useNotePlayer()
+  const units = usePitchUnits()
 
   /** Play a pair together, an octave up or down with Shift or Ctrl/⌘ held. */
   function playPair(pair: IntervalPair, event: MouseEvent) {
-    const octave = octaveFor(0, { shift: event.shiftKey, down: event.ctrlKey || event.metaKey });
+    const octave = octaveFor(0, { shift: event.shiftKey, down: event.ctrlKey || event.metaKey })
 
     void play(
       [pair.lower, pair.upper].map((n) => noteFrequency(n.note, tone.baseFrequency) * 2 ** octave),
       { id: pair.label, text: `Playing ${pair.lower.shown} and ${pair.upper.shown}` },
-    );
+    )
   }
 
   return (
@@ -49,8 +49,8 @@ export function IntervalLinesDemo({ params, title }: { params: URLSearchParams; 
       <ScrollBox className="interval-lines-scroll">
         <ul className="interval-lines">
           {pairs.map((pair) => {
-            const isSounding = playing?.id === pair.label;
-            const size = spokenDistance(formatDistance(pair.cents, units));
+            const isSounding = playing?.id === pair.label
+            const size = spokenDistance(formatDistance(pair.cents, units))
 
             return (
               <li key={pair.label} className="interval-line">
@@ -83,21 +83,21 @@ export function IntervalLinesDemo({ params, title }: { params: URLSearchParams; 
                   units={units}
                 />
               </li>
-            );
+            )
           })}
         </ul>
       </ScrollBox>
 
       <DemoError error={error} />
     </div>
-  );
+  )
 }
 
-const WIDTH = 600;
-const HEIGHT = 66;
-const MARGIN = 16;
-const LINE_Y = 38;
-const MARK_RADIUS = 11;
+const WIDTH = 600
+const HEIGHT = 66
+const MARGIN = 16
+const LINE_Y = 38
+const MARK_RADIUS = 11
 
 /**
  * One line: every note along it by cents, faded except the pair; an arc
@@ -111,21 +111,21 @@ function IntervalLine({
   isSounding,
   units,
 }: {
-  notes: LineNote[];
-  pair: IntervalPair;
-  isOdd: boolean;
-  isSounding: boolean;
-  units: PitchUnits;
+  notes: LineNote[]
+  pair: IntervalPair
+  isOdd: boolean
+  isSounding: boolean
+  units: PitchUnits
 }) {
-  const low = notes[0]?.cents ?? 0;
-  const span = (notes[notes.length - 1]?.cents ?? 1) - low || 1;
-  const x = (cents: number) => MARGIN + ((cents - low) / span) * (WIDTH - 2 * MARGIN);
+  const low = notes[0]?.cents ?? 0
+  const span = (notes[notes.length - 1]?.cents ?? 1) - low || 1
+  const x = (cents: number) => MARGIN + ((cents - low) / span) * (WIDTH - 2 * MARGIN)
 
-  const isInPair = (n: LineNote) => n.name === pair.lower.name || n.name === pair.upper.name;
-  const isInside = (cents: number) => cents >= pair.lower.cents - 0.5 && cents <= pair.upper.cents + 0.5;
+  const isInPair = (n: LineNote) => n.name === pair.lower.name || n.name === pair.upper.name
+  const isInside = (cents: number) => cents >= pair.lower.cents - 0.5 && cents <= pair.upper.cents + 0.5
 
-  const [x1, x2] = [x(pair.lower.cents), x(pair.upper.cents)];
-  const arcTop = LINE_Y - MARK_RADIUS - 2;
+  const [x1, x2] = [x(pair.lower.cents), x(pair.upper.cents)]
+  const arcTop = LINE_Y - MARK_RADIUS - 2
 
   return (
     <svg
@@ -137,8 +137,8 @@ function IntervalLine({
       {/* The line, between the notes rather than through them, since faded notes are see-through:
           heavier across the interval's stretch. */}
       {notes.slice(1).map((n, i) => {
-        const previous = notes[i];
-        const inside = isInside(previous.cents) && isInside(n.cents);
+        const previous = notes[i]
+        const inside = isInside(previous.cents) && isInside(n.cents)
         return (
           <line
             key={n.name}
@@ -148,7 +148,7 @@ function IntervalLine({
             x2={x(n.cents) - MARK_RADIUS}
             y2={LINE_Y}
           />
-        );
+        )
       })}
 
       {/* An arc over the interval, with its size. */}
@@ -159,8 +159,8 @@ function IntervalLine({
 
       {/* The gaps between neighbors, those inside the interval in full. */}
       {notes.slice(1).map((n, i) => {
-        const previous = notes[i];
-        const inside = isInside(previous.cents) && isInside(n.cents);
+        const previous = notes[i]
+        const inside = isInside(previous.cents) && isInside(n.cents)
         return (
           <text
             key={n.name}
@@ -170,7 +170,7 @@ function IntervalLine({
           >
             {formatDistance(n.cents - previous.cents, units, { signed: true, withUnit: false })}
           </text>
-        );
+        )
       })}
 
       {/* The notes, faded except the pair. */}
@@ -192,5 +192,5 @@ function IntervalLine({
         </g>
       ))}
     </svg>
-  );
+  )
 }

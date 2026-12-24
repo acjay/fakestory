@@ -6,65 +6,65 @@
  * Explanations stay in the story (see the embed contract).
  */
 
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
 
-import { audioEngine, AudioUnavailableError, type Sound } from '../../audio/engine';
-import { isSoundOn } from '../../audio/toneSettings';
-import { DemoError } from '../DemoError';
-import { DemoHeader } from '../DemoHeader';
-import { WaveformPlot } from '../views/WaveformPlot';
-import { CLANG, clangValue, DURATION, GRAPH_WINDOW, LOWEST, PARTIAL_FREQUENCIES } from './model';
+import { audioEngine, AudioUnavailableError, type Sound } from '../../audio/engine'
+import { isSoundOn } from '../../audio/toneSettings'
+import { DemoError } from '../DemoError'
+import { DemoHeader } from '../DemoHeader'
+import { WaveformPlot } from '../views/WaveformPlot'
+import { CLANG, clangValue, DURATION, GRAPH_WINDOW, LOWEST, PARTIAL_FREQUENCIES } from './model'
 
-import '../demo.css';
-import './clang.css';
+import '../demo.css'
+import './clang.css'
 
 export function ClangDemo({ title }: { params: URLSearchParams; title: string }) {
-  const [playing, setPlaying] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [playing, setPlaying] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   // Each instance is its own "demo" to the engine, so starting another demo stops this one.
-  const id = useId();
-  const sound = useRef<Sound | null>(null);
+  const id = useId()
+  const sound = useRef<Sound | null>(null)
 
   // Stop when the demo goes away.
-  useEffect(() => () => sound.current?.stop(), []);
+  useEffect(() => () => sound.current?.stop(), [])
 
   async function play() {
-    sound.current?.stop();
-    setError(null);
+    sound.current?.stop()
+    setError(null)
     if (!isSoundOn()) {
-      return;
+      return
     }
 
     try {
-      const started = await audioEngine().play([LOWEST], { owner: id, voice: CLANG, duration: DURATION });
-      sound.current = started;
-      setPlaying(true);
+      const started = await audioEngine().play([LOWEST], { owner: id, voice: CLANG, duration: DURATION })
+      sound.current = started
+      setPlaying(true)
 
-      await started.finished;
+      await started.finished
       if (sound.current === started) {
-        sound.current = null;
-        setPlaying(false);
+        sound.current = null
+        setPlaying(false)
       }
     } catch (caught) {
-      sound.current = null;
-      setPlaying(false);
-      setError(caught instanceof AudioUnavailableError ? caught.message : 'Audio could not start.');
+      sound.current = null
+      setPlaying(false)
+      setError(caught instanceof AudioUnavailableError ? caught.message : 'Audio could not start.')
     }
   }
 
   function stop() {
-    sound.current?.stop();
+    sound.current?.stop()
   }
 
   // The scale that fits the waveform's tallest peak, with a little room.
   const range = useMemo(() => {
-    let peak = 0;
+    let peak = 0
     for (let i = 0; i <= 2000; i++) {
-      peak = Math.max(peak, Math.abs(clangValue((GRAPH_WINDOW * i) / 2000)));
+      peak = Math.max(peak, Math.abs(clangValue((GRAPH_WINDOW * i) / 2000)))
     }
-    return peak * 1.1;
-  }, []);
+    return peak * 1.1
+  }, [])
 
   return (
     <div className="demo clang">
@@ -114,5 +114,5 @@ export function ClangDemo({ title }: { params: URLSearchParams; title: string })
         </div>
       </section>
     </div>
-  );
+  )
 }

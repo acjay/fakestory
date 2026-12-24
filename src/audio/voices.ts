@@ -8,14 +8,14 @@
  */
 
 /** The three classic harmonic recipes, named after the waveforms they build. */
-export type HarmonicProfile = 'sawtooth' | 'square' | 'triangle';
+export type HarmonicProfile = 'sawtooth' | 'square' | 'triangle'
 
 /** How each recipe is described in controls. */
 export const PROFILE_LABELS: Record<HarmonicProfile, string> = {
   sawtooth: 'All harmonics · 1/n',
   square: 'Odd only · 1/n',
   triangle: 'Odd only · 1/n²',
-};
+}
 
 export type Voice =
   /** A sustained tone built from `partials` harmonics in a classic recipe. */
@@ -29,27 +29,27 @@ export type Voice =
    * bell or a struck metal bar. Always struck: each partial dies away at its
    * own rate (`decay`, a time constant in seconds).
    */
-  | { kind: 'inharmonic'; partials: InharmonicPartial[] };
+  | { kind: 'inharmonic'; partials: InharmonicPartial[] }
 
 /** One partial of an inharmonic voice: its frequency as a multiple of the note's, its amplitude, and how fast it fades. */
-export type InharmonicPartial = { ratio: number; amplitude: number; decay: number };
+export type InharmonicPartial = { ratio: number; amplitude: number; decay: number }
 
 /**
  * The default voice: odd harmonics at 1/n (square-wave-like), 16 of them.
  * Readers can change it in the shared tone settings (toneSettings.ts).
  */
-export const DEFAULT_VOICE: Voice = { kind: 'harmonic', profile: 'square', partials: 16 };
+export const DEFAULT_VOICE: Voice = { kind: 'harmonic', profile: 'square', partials: 16 }
 
 /** How long a pluck rings, in seconds. */
-export const PLUCK_DURATION = 2.5;
+export const PLUCK_DURATION = 2.5
 
-const PLUCK_PARTIALS = 10;
+const PLUCK_PARTIALS = 10
 
 /**
  * Highest partial frequency kept, in hertz. Partials above this are inaudible
  * to most people and, near half the sample rate, cause aliasing artifacts.
  */
-export const MAX_PARTIAL_FREQUENCY = 16000;
+export const MAX_PARTIAL_FREQUENCY = 16000
 
 /**
  * The amplitude of each harmonic, fundamental first: index 0 is harmonic 1.
@@ -59,55 +59,55 @@ export const MAX_PARTIAL_FREQUENCY = 16000;
  * Harmonics above MAX_PARTIAL_FREQUENCY are set to zero.
  */
 export function harmonicAmplitudes(voice: Voice, frequency: number): number[] {
-  return partialsOf(voice, frequency).map((partial) => partial.amplitude);
+  return partialsOf(voice, frequency).map((partial) => partial.amplitude)
 }
 
 /** A voice's partials' frequencies, as multiples of the note's: 1, 2, 3… for a harmonic voice. */
 function partialRatios(voice: Voice, count: number): number[] {
   return voice.kind === 'inharmonic'
     ? voice.partials.map((partial) => partial.ratio)
-    : Array.from({ length: count }, (_, i) => i + 1);
+    : Array.from({ length: count }, (_, i) => i + 1)
 }
 
 /** A voice's partials' amplitudes, before any are dropped for being too high. */
 function rawAmplitudes(voice: Voice): number[] {
   switch (voice.kind) {
     case 'pluck':
-      return pluckAmplitudes();
+      return pluckAmplitudes()
     case 'partials':
-      return voice.amplitudes;
+      return voice.amplitudes
     case 'inharmonic':
-      return voice.partials.map((partial) => partial.amplitude);
+      return voice.partials.map((partial) => partial.amplitude)
     case 'harmonic':
-      return profileAmplitudes(voice.profile, voice.partials);
+      return profileAmplitudes(voice.profile, voice.partials)
   }
 }
 
 /** The amplitudes of a classic recipe, fundamental first. */
 export function profileAmplitudes(profile: HarmonicProfile, partials: number): number[] {
   return Array.from({ length: partials }, (_, i) => {
-    const n = i + 1;
-    const isOdd = n % 2 === 1;
+    const n = i + 1
+    const isOdd = n % 2 === 1
 
     switch (profile) {
       // Every harmonic, falling off as 1/n.
       case 'sawtooth':
-        return 1 / n;
+        return 1 / n
 
       // Odd harmonics only, falling off as 1/n.
       case 'square':
-        return isOdd ? 1 / n : 0;
+        return isOdd ? 1 / n : 0
 
       // Odd harmonics only, falling off faster (1/n²), alternating in sign.
       case 'triangle':
-        return isOdd ? (n % 4 === 1 ? 1 : -1) / n ** 2 : 0;
+        return isOdd ? (n % 4 === 1 ? 1 : -1) / n ** 2 : 0
     }
-  });
+  })
 }
 
 /** The pluck's spectrum, from the original CodePen demos: 10 harmonics at 1/n^0.8. */
 function pluckAmplitudes(): number[] {
-  return Array.from({ length: PLUCK_PARTIALS }, (_, i) => (i + 1) ** -0.8);
+  return Array.from({ length: PLUCK_PARTIALS }, (_, i) => (i + 1) ** -0.8)
 }
 
 // ---------------------------------------------------------------------------
@@ -125,17 +125,17 @@ function pluckAmplitudes(): number[] {
  * voice (odd harmonics at 1/n, 16 of them) at 200 Hz plays at the level it
  * always has.
  */
-const TARGET_LOUDNESS = 0.0293;
+const TARGET_LOUDNESS = 0.0293
 
 /** The highest the combined waveform may reach, to leave headroom below 1. */
-const MAX_PEAK = 0.9;
+const MAX_PEAK = 0.9
 
 /**
  * One sine component of a sound: which partial (1 for the lowest), its
  * frequency, its amplitude, and how fast it dies away when struck (a time
  * constant, in seconds).
  */
-export type Partial = { harmonic: number; frequency: number; amplitude: number; decay: number };
+export type Partial = { harmonic: number; frequency: number; amplitude: number; decay: number }
 
 /**
  * How well we hear each frequency, as an amplitude factor: the standard
@@ -146,12 +146,12 @@ export type Partial = { harmonic: number; frequency: number; amplitude: number; 
  * fundamental-heavy tones too quiet beside bright ones.)
  */
 export function hearingWeight(frequency: number): number {
-  const f2 = frequency ** 2;
+  const f2 = frequency ** 2
   const response =
-    (12194 ** 2 * f2 ** 2) / ((f2 + 20.6 ** 2) * Math.sqrt((f2 + 107.7 ** 2) * (f2 + 737.9 ** 2)) * (f2 + 12194 ** 2));
+    (12194 ** 2 * f2 ** 2) / ((f2 + 20.6 ** 2) * Math.sqrt((f2 + 107.7 ** 2) * (f2 + 737.9 ** 2)) * (f2 + 12194 ** 2))
 
   // +2 dB brings the curve to 1 at 1 kHz.
-  return response * 10 ** (2 / 20);
+  return response * 10 ** (2 / 20)
 }
 
 /**
@@ -166,38 +166,38 @@ export function hearingWeight(frequency: number): number {
  * quieter than a sustained one.
  */
 export function loudnessScale(partials: Partial[], articulation: Articulation = 'sustain', duration = 1): number {
-  const struck = articulation === 'struck';
+  const struck = articulation === 'struck'
 
   // A sine of amplitude a has mean power a²/2; weight each by audibility.
   const energy = partials.reduce((sum, { harmonic, frequency, amplitude, decay }) => {
-    const envelopeEnergy = struck ? struckEnvelopeEnergy(harmonic, duration, decay) : 1;
-    return sum + ((amplitude * hearingWeight(frequency)) ** 2 / 2) * envelopeEnergy;
-  }, 0);
+    const envelopeEnergy = struck ? struckEnvelopeEnergy(harmonic, duration, decay) : 1
+    return sum + ((amplitude * hearingWeight(frequency)) ** 2 / 2) * envelopeEnergy
+  }, 0)
 
   // The worst case peak: every partial at its maximum at once.
-  const worstPeak = partials.reduce((sum, { amplitude }) => sum + Math.abs(amplitude), 0) * (struck ? STRUCK.boost : 1);
+  const worstPeak = partials.reduce((sum, { amplitude }) => sum + Math.abs(amplitude), 0) * (struck ? STRUCK.boost : 1)
 
   if (energy === 0) {
-    return 0;
+    return 0
   }
-  return Math.min(TARGET_LOUDNESS / Math.sqrt(energy), MAX_PEAK / worstPeak);
+  return Math.min(TARGET_LOUDNESS / Math.sqrt(energy), MAX_PEAK / worstPeak)
 }
 
 /** A voice's partials for one note, at raw amplitudes (before loudness scaling). */
 export function partialsOf(voice: Voice, frequency: number): Partial[] {
-  const amplitudes = rawAmplitudes(voice);
-  const ratios = partialRatios(voice, amplitudes.length);
+  const amplitudes = rawAmplitudes(voice)
+  const ratios = partialRatios(voice, amplitudes.length)
 
   return amplitudes.map((amplitude, i) => {
-    const partialFrequency = ratios[i] * frequency;
+    const partialFrequency = ratios[i] * frequency
     return {
       harmonic: i + 1,
       frequency: partialFrequency,
       // Too high to hear, or to play cleanly: silent.
       amplitude: partialFrequency > MAX_PARTIAL_FREQUENCY ? 0 : amplitude,
       decay: voice.kind === 'inharmonic' ? voice.partials[i].decay : struckDecayTime(i + 1),
-    };
-  });
+    }
+  })
 }
 
 // ---------------------------------------------------------------------------
@@ -214,7 +214,7 @@ export function partialsOf(voice: Voice, frequency: number): Partial[] {
  *
  * The pluck voice always uses its own envelope.
  */
-export type Articulation = 'sustain' | 'struck';
+export type Articulation = 'sustain' | 'struck'
 
 /** The struck envelope's shape, from the original harmonic tone chart. Times in seconds. */
 export const STRUCK = {
@@ -229,10 +229,10 @@ export const STRUCK = {
 
   /** Final fade to silence at the end of the duration. */
   release: 0.08,
-};
+}
 
 /** Default length of a struck tone, in seconds. */
-export const STRUCK_DURATION = 1;
+export const STRUCK_DURATION = 1
 
 /**
  * How quickly a harmonic dies away in a struck tone: its time constant, in
@@ -240,7 +240,7 @@ export const STRUCK_DURATION = 1;
  * the tone darkens as it rings.
  */
 export function struckDecayTime(harmonic: number): number {
-  return 1.1 / harmonic ** 0.72;
+  return 1.1 / harmonic ** 0.72
 }
 
 /**
@@ -255,36 +255,36 @@ export function struckEnvelopeAt(
   duration = STRUCK_DURATION,
   tau = struckDecayTime(harmonic),
 ): number {
-  const { attack, boost, settle, release } = STRUCK;
+  const { attack, boost, settle, release } = STRUCK
 
   if (t <= 0 || t >= duration) {
-    return 0;
+    return 0
   }
 
   // The strike: a fast rise, then an exponential fall onto the decay curve.
   if (t <= attack) {
-    return (boost * t) / attack;
+    return (boost * t) / attack
   }
   if (t <= settle) {
-    const settled = Math.exp(-(settle - attack) / tau);
-    return boost * (settled / boost) ** ((t - attack) / (settle - attack));
+    const settled = Math.exp(-(settle - attack) / tau)
+    return boost * (settled / boost) ** ((t - attack) / (settle - attack))
   }
 
   // The decay, then a linear fade to silence.
   if (t <= duration - release) {
-    return Math.exp(-(t - attack) / tau);
+    return Math.exp(-(t - attack) / tau)
   }
-  return (Math.exp(-(duration - release - attack) / tau) * (duration - t)) / release;
+  return (Math.exp(-(duration - release - attack) / tau) * (duration - t)) / release
 }
 
 /** The average of the struck envelope squared over its duration: how much energy it keeps. */
 function struckEnvelopeEnergy(harmonic: number, duration: number, tau: number): number {
-  const samples = 2000;
-  let sum = 0;
+  const samples = 2000
+  let sum = 0
   for (let i = 0; i < samples; i++) {
-    sum += struckEnvelopeAt(harmonic, (duration * (i + 0.5)) / samples, duration, tau) ** 2;
+    sum += struckEnvelopeAt(harmonic, (duration * (i + 0.5)) / samples, duration, tau) ** 2
   }
-  return sum / samples;
+  return sum / samples
 }
 
 /**
@@ -298,14 +298,14 @@ function struckEnvelopeEnergy(harmonic: number, duration: number, tau: number): 
 export type Envelope =
   | { kind: 'sustain'; attack: number; release: number }
   | { kind: 'pluck'; attack: number; duration: number }
-  | ({ kind: 'struck'; duration: number } & typeof STRUCK);
+  | ({ kind: 'struck'; duration: number } & typeof STRUCK)
 
 export function envelopeFor(voice: Voice, articulation: Articulation = 'sustain', duration?: number): Envelope {
   if (voice.kind === 'pluck') {
-    return { kind: 'pluck', attack: 0.005, duration: PLUCK_DURATION };
+    return { kind: 'pluck', attack: 0.005, duration: PLUCK_DURATION }
   }
   if (articulation === 'struck' || voice.kind === 'inharmonic') {
-    return { kind: 'struck', duration: duration ?? STRUCK_DURATION, ...STRUCK };
+    return { kind: 'struck', duration: duration ?? STRUCK_DURATION, ...STRUCK }
   }
-  return { kind: 'sustain', attack: 0.01, release: 0.03 };
+  return { kind: 'sustain', attack: 0.01, release: 0.03 }
 }

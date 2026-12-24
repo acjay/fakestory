@@ -11,30 +11,30 @@
  * See model.ts.
  */
 
-import type { CSSProperties } from 'react';
+import type { CSSProperties } from 'react'
 
-import { DemoError } from '../DemoError';
-import { DemoHeader } from '../DemoHeader';
-import { NoteStepper } from '../NoteStepper';
-import { useCircleTurns } from '../scaleGenerator/useCircleTurns';
-import { letterName, type FifthsNote } from '../sharps/model';
-import { useNotePlayer } from '../useNotePlayer';
-import { useTimers } from '../useTimers';
-import { OctaveCircle } from '../views/OctaveCircle';
-import { CHROMATIC, CHROMATIC_BY_PITCH, spelledScale, staffNotes, startFromParams, type SpelledNote } from './model';
-import { TrebleStaff } from './TrebleStaff';
+import { DemoError } from '../DemoError'
+import { DemoHeader } from '../DemoHeader'
+import { NoteStepper } from '../NoteStepper'
+import { useCircleTurns } from '../scaleGenerator/useCircleTurns'
+import { letterName, type FifthsNote } from '../sharps/model'
+import { useNotePlayer } from '../useNotePlayer'
+import { useTimers } from '../useTimers'
+import { OctaveCircle } from '../views/OctaveCircle'
+import { CHROMATIC, CHROMATIC_BY_PITCH, spelledScale, staffNotes, startFromParams, type SpelledNote } from './model'
+import { TrebleStaff } from './TrebleStaff'
 
-import '../demo.css';
-import '../diatonicNames/diatonicNames.css';
-import './scaleSpelling.css';
+import '../demo.css'
+import '../diatonicNames/diatonicNames.css'
+import './scaleSpelling.css'
 
 /** The time between notes when playing the scale. */
-const SCALE_NOTE_MS = 400;
+const SCALE_NOTE_MS = 400
 
-const NAMES = CHROMATIC.map((note) => ({ key: note.id, text: letterName(note.fifths), cents: note.cents }));
+const NAMES = CHROMATIC.map((note) => ({ key: note.id, text: letterName(note.fifths), cents: note.cents }))
 
 /** A chromatic note as the stepper draws it: its colored circle, with its letter name. */
-const stepperNote = (note: FifthsNote) => ({ label: letterName(note.fifths), color: note.color });
+const stepperNote = (note: FifthsNote) => ({ label: letterName(note.fifths), color: note.color })
 
 export function ScaleSpellingDemo({ params, title }: { params: URLSearchParams; title: string }) {
   // The scale's first note, moving round the still circle, its rings sliding after it (as in
@@ -44,36 +44,36 @@ export function ScaleSpellingDemo({ params, title }: { params: URLSearchParams; 
     startFrom: () => CHROMATIC_BY_PITCH.indexOf(CHROMATIC[startFromParams(params)]),
     turns: false,
     hasDiatonic: true,
-  });
-  const { tone, playing, error, play } = useNotePlayer();
-  const sequence = useTimers();
+  })
+  const { tone, playing, error, play } = useNotePlayer()
+  const sequence = useTimers()
 
-  const startNote = CHROMATIC_BY_PITCH[circle.startIndex];
-  const scale = spelledScale(startNote.fifths);
-  const startName = letterName(startNote.fifths);
-  const playingIndex = scale.findIndex((note) => note.played.id === playing?.id);
+  const startNote = CHROMATIC_BY_PITCH[circle.startIndex]
+  const scale = spelledScale(startNote.fifths)
+  const startName = letterName(startNote.fifths)
+  const playingIndex = scale.findIndex((note) => note.played.id === playing?.id)
 
   /** A note of the scale, at its pitch going up from the start: `octave` puts it an octave higher. */
   function playSpelled(note: SpelledNote, octave = 0) {
-    const above = (note.played.cents - startNote.cents + 1200) % 1200;
-    const cents = startNote.cents + above + octave * 1200;
+    const above = (note.played.cents - startNote.cents + 1200) % 1200
+    const cents = startNote.cents + above + octave * 1200
     const text = note.standsIn
       ? `Playing ${note.name}, using ${letterName(note.played.fifths)}`
-      : `Playing ${note.name}`;
-    void play(tone.baseFrequency * 2 ** (cents / 1200), { id: note.played.id, text });
+      : `Playing ${note.name}`
+    void play(tone.baseFrequency * 2 ** (cents / 1200), { id: note.played.id, text })
   }
 
   /** The seven notes going up from the start, then the start an octave up. */
   function playScale() {
-    sequence.clear();
-    [...scale, scale[0]].forEach((note, index) =>
+    sequence.clear()
+    ;[...scale, scale[0]].forEach((note, index) =>
       sequence.at(index * SCALE_NOTE_MS, () => playSpelled(note, index === scale.length ? 1 : 0)),
-    );
+    )
   }
 
   function shift(direction: -1 | 1) {
-    sequence.clear();
-    circle.shiftStart(direction);
+    sequence.clear()
+    circle.shiftStart(direction)
   }
 
   return (
@@ -111,11 +111,11 @@ export function ScaleSpellingDemo({ params, title }: { params: URLSearchParams; 
           }))}
           playingId={playing?.id}
           onActivate={(note) => {
-            const spelled = scale.find((each) => each.played.id === note.id);
+            const spelled = scale.find((each) => each.played.id === note.id)
             if (spelled) {
-              playSpelled(spelled);
+              playSpelled(spelled)
             } else {
-              void play(tone.baseFrequency * 2 ** (note.cents / 1200), { id: note.id, text: `Playing ${note.label}` });
+              void play(tone.baseFrequency * 2 ** (note.cents / 1200), { id: note.id, text: `Playing ${note.label}` })
             }
           }}
           label={`Octave circle with the 12 chromatic notes, the scale from ${startName} ringed: ${scale
@@ -148,5 +148,5 @@ export function ScaleSpellingDemo({ params, title }: { params: URLSearchParams; 
         </ol>
       </div>
     </div>
-  );
+  )
 }

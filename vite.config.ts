@@ -1,14 +1,14 @@
-import { readdirSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { readdirSync } from 'node:fs'
+import { resolve } from 'node:path'
 
-import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
-import { configDefaults } from 'vitest/config';
+import react from '@vitejs/plugin-react'
+import { defineConfig } from 'vite'
+import { configDefaults } from 'vitest/config'
 
-import { themeChoice } from './scripts/postcss-theme-choice';
-import { previewLink } from './scripts/previewLink';
-import { previewRobots } from './scripts/robots';
-import { siteIcons } from './scripts/siteIcons';
+import { themeChoice } from './scripts/postcss-theme-choice'
+import { previewLink } from './scripts/previewLink'
+import { previewRobots } from './scripts/robots'
+import { siteIcons } from './scripts/siteIcons'
 
 export default defineConfig(async () => ({
   // Every page links to the site's icons; preview builds keep search engines out (see scripts/robots.ts).
@@ -35,10 +35,10 @@ export default defineConfig(async () => ({
       },
     },
   },
-}));
+}))
 
 /** Every demos/<slug>/index.html, keyed for the build as demos/<slug>. */
 function demoPages(): Record<string, string> {
-  const slugs = readdirSync('demos', { withFileTypes: true }).filter((entry) => entry.isDirectory());
-  return Object.fromEntries(slugs.map((entry) => [`demos/${entry.name}`, resolve('demos', entry.name, 'index.html')]));
+  const slugs = readdirSync('demos', { withFileTypes: true }).filter((entry) => entry.isDirectory())
+  return Object.fromEntries(slugs.map((entry) => [`demos/${entry.name}`, resolve('demos', entry.name, 'index.html')]))
 }

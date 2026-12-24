@@ -8,16 +8,16 @@
  * isn't one we understand, the author's text is shown as written.
  */
 
-import { useToneSettings } from './demos/useToneSettings';
-import { BaseToneField } from './demos/BaseToneField';
-import { Footnote } from './Footnote';
-import { expressionRatio, withFrequency } from './music/dynamicNumbers';
+import { useToneSettings } from './demos/useToneSettings'
+import { BaseToneField } from './demos/BaseToneField'
+import { Footnote } from './Footnote'
+import { expressionRatio, withFrequency } from './music/dynamicNumbers'
 
 export function DynamicNumber({ text, expression }: { text: string; expression: string }) {
-  const tone = useToneSettings();
-  const ratio = expressionRatio(expression);
+  const tone = useToneSettings()
+  const ratio = expressionRatio(expression)
   if (ratio === null) {
-    return text;
+    return text
   }
 
   // The note says what the number is, and lets the reader change the base tone right there.
@@ -28,11 +28,11 @@ export function DynamicNumber({ text, expression }: { text: string; expression: 
         <BaseToneField label="Base tone" />
       </span>
     </>
-  );
+  )
 
   return (
     <Footnote note={note} label="About this number" marker={false}>
       {withFrequency(text, ratio, tone.baseFrequency)}
     </Footnote>
-  );
+  )
 }

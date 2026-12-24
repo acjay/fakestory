@@ -8,19 +8,19 @@
  *   NODE_PATH=$(npm root -g) node scripts/share-image.ts
  */
 
-import { createRequire } from 'node:module';
-import { join } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module'
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 
 // Required, not imported: require follows NODE_PATH to a global install,
 // and type-checking doesn't need Playwright.
-const { chromium } = createRequire(import.meta.url)('playwright');
+const { chromium } = createRequire(import.meta.url)('playwright')
 
-const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
-await page.goto(pathToFileURL(join(import.meta.dirname, 'share-image.html')).href);
-await page.evaluate(() => document.fonts.ready);
-await page.screenshot({ path: join(import.meta.dirname, '..', 'public', 'share.png') });
-await browser.close();
+const browser = await chromium.launch()
+const page = await browser.newPage({ viewport: { width: 1200, height: 630 } })
+await page.goto(pathToFileURL(join(import.meta.dirname, 'share-image.html')).href)
+await page.evaluate(() => document.fonts.ready)
+await page.screenshot({ path: join(import.meta.dirname, '..', 'public', 'share.png') })
+await browser.close()
 
-console.log('Wrote public/share.png');
+console.log('Wrote public/share.png')

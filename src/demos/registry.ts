@@ -10,59 +10,59 @@
  * variant in Notion, e.g. /demos/harmonic-tone/?through=1.
  */
 
-import type { ComponentType } from 'react';
+import type { ComponentType } from 'react'
 
-import { isDemoHost } from './demoHosts';
+import { isDemoHost } from './demoHosts'
 
-import { BaseToneDemo } from './baseTone/BaseToneDemo';
-import { PitchUnitsDemo } from './pitchUnits/PitchUnitsDemo';
-import { CircleOfFifthsDemo } from './circleOfFifths/CircleOfFifthsDemo';
-import { DiatonicNamesDemo } from './diatonicNames/DiatonicNamesDemo';
-import { AddingFlatsDemo, AddingSharpsDemo, SharpsBeyond12Demo } from './sharps/SharpsDemo';
-import { TwoChromaticScalesDemo } from './sharps/TwoChromaticScalesDemo';
-import { EnharmonicChromaticDemo } from './sharps/EnharmonicChromaticDemo';
-import { HarmonicCompatibilityDemo } from './harmonicCompatibility/HarmonicCompatibilityDemo';
-import { ClangDemo } from './clang/ClangDemo';
-import { HarmonicToneDemo } from './harmonicTone/HarmonicToneDemo';
-import { IntervalLinesDemo } from './intervalLines/IntervalLinesDemo';
-import { DiatonicIntervalsDemo } from './diatonicIntervals/DiatonicIntervalsDemo';
-import { IntervalNamesDemo } from './intervalNames/IntervalNamesDemo';
-import { ChromaticIntervalsDemo } from './chromaticIntervals/ChromaticIntervalsDemo';
-import { ScaleSpellingDemo } from './scaleSpelling/ScaleSpellingDemo';
-import { KeyboardDemo } from './keyboard/KeyboardDemo';
-import { ModeExcerptsDemo } from './modeExcerpts/ModeExcerptsDemo';
-import { NoteButtonsDemo } from './noteButtons/NoteButtonsDemo';
-import { NumberLineDemo } from './numberLine/NumberLineDemo';
-import { PerspectiveDemo } from './perspective/PerspectiveDemo';
-import { LineToCircleDemo } from './lineToCircle/LineToCircleDemo';
-import { PitchHelixDemo } from './pitchHelix/PitchHelixDemo';
-import { PureToneDemo } from './pureTone/PureToneDemo';
-import { ScaleGeneratorDemo } from './scaleGenerator/ScaleGeneratorDemo';
-import { withExamples } from '../regex';
+import { BaseToneDemo } from './baseTone/BaseToneDemo'
+import { PitchUnitsDemo } from './pitchUnits/PitchUnitsDemo'
+import { CircleOfFifthsDemo } from './circleOfFifths/CircleOfFifthsDemo'
+import { DiatonicNamesDemo } from './diatonicNames/DiatonicNamesDemo'
+import { AddingFlatsDemo, AddingSharpsDemo, SharpsBeyond12Demo } from './sharps/SharpsDemo'
+import { TwoChromaticScalesDemo } from './sharps/TwoChromaticScalesDemo'
+import { EnharmonicChromaticDemo } from './sharps/EnharmonicChromaticDemo'
+import { HarmonicCompatibilityDemo } from './harmonicCompatibility/HarmonicCompatibilityDemo'
+import { ClangDemo } from './clang/ClangDemo'
+import { HarmonicToneDemo } from './harmonicTone/HarmonicToneDemo'
+import { IntervalLinesDemo } from './intervalLines/IntervalLinesDemo'
+import { DiatonicIntervalsDemo } from './diatonicIntervals/DiatonicIntervalsDemo'
+import { IntervalNamesDemo } from './intervalNames/IntervalNamesDemo'
+import { ChromaticIntervalsDemo } from './chromaticIntervals/ChromaticIntervalsDemo'
+import { ScaleSpellingDemo } from './scaleSpelling/ScaleSpellingDemo'
+import { KeyboardDemo } from './keyboard/KeyboardDemo'
+import { ModeExcerptsDemo } from './modeExcerpts/ModeExcerptsDemo'
+import { NoteButtonsDemo } from './noteButtons/NoteButtonsDemo'
+import { NumberLineDemo } from './numberLine/NumberLineDemo'
+import { PerspectiveDemo } from './perspective/PerspectiveDemo'
+import { LineToCircleDemo } from './lineToCircle/LineToCircleDemo'
+import { PitchHelixDemo } from './pitchHelix/PitchHelixDemo'
+import { PureToneDemo } from './pureTone/PureToneDemo'
+import { ScaleGeneratorDemo } from './scaleGenerator/ScaleGeneratorDemo'
+import { withExamples } from '../regex'
 
 export type DemoComponent = ComponentType<{
-  params: URLSearchParams;
+  params: URLSearchParams
 
   /** Shown in the demo's header bar, after "Demo:". */
-  title: string;
-}>;
+  title: string
+}>
 
 export type DemoEntry = {
   /** The demo's name, and its header title unless the URL gives another. */
-  title: string;
+  title: string
 
   /**
    * When its page went live, as YYYY-MM-DD: for the demo index's newest-first
    * view (/demos/?view=newest). A variant has its own, for when its URL last
    * changed: bump it when you change a variant's query or title.
    */
-  released: string;
+  released: string
 
   /** One line on what the reader can do with it, for the demo index. */
-  description: string;
+  description: string
 
   /** The URL parameters it accepts, for authors setting up variants. */
-  parameters: { name: string; values: string; description: string }[];
+  parameters: { name: string; values: string; description: string }[]
 
   /**
    * Ready-made configurations, linked from the demo index so their URLs
@@ -70,10 +70,10 @@ export type DemoEntry = {
    * (so no `&`, `#` or `+` inside values); the index encodes them. A
    * variant's `title`, if any, goes in its URL as the header title.
    */
-  variants: { name: string; released: string; query: string; title?: string }[];
+  variants: { name: string; released: string; query: string; title?: string }[]
 
-  Component: DemoComponent;
-};
+  Component: DemoComponent
+}
 
 export const DEMOS: Record<string, DemoEntry> = {
   'pure-tone': {
@@ -917,20 +917,20 @@ export const DEMOS: Record<string, DemoEntry> = {
     variants: [{ name: 'From C♯, with notes beyond the 12', released: '2026-12-11', query: 'start=C%23' }],
     Component: ScaleSpellingDemo,
   },
-};
+}
 
 /** A demo's page, by its slug, with or without the closing slash. */
 const DEMO_PATH = withExamples(/^\/demos\/(?<slug>[a-z0-9-]+)\/?$/, {
   matches: { '/demos/harmonic-tone/': { slug: 'harmonic-tone' }, '/demos/clang': { slug: 'clang' } },
   rejects: ['/demos/', '/demos/clang/extra/', '/intro/', '/demos/Clang/'],
-});
+})
 
 /** Every demo accepts this, for the title in its header bar. */
-export const TITLE_PARAMETER = 'title';
+export const TITLE_PARAMETER = 'title'
 
 /** The header title for a demo: the URL's `title`, if given, or else the demo's name. */
 export function demoTitle(slug: string, params: URLSearchParams): string {
-  return params.get(TITLE_PARAMETER)?.trim() || (DEMOS[slug]?.title ?? '');
+  return params.get(TITLE_PARAMETER)?.trim() || (DEMOS[slug]?.title ?? '')
 }
 
 /** The demo an embed URL points to, with its configuration, or null. */
@@ -939,26 +939,26 @@ export function demoFromUrl(
   currentHost = globalThis.location?.host,
 ): { slug: string; Demo: DemoComponent; params: URLSearchParams; title: string } | null {
   if (!url) {
-    return null;
+    return null
   }
 
-  let parsed: URL;
+  let parsed: URL
   try {
-    parsed = new URL(url);
+    parsed = new URL(url)
   } catch {
-    return null;
+    return null
   }
 
-  const isOurs = isDemoHost(parsed.host) || (currentHost !== undefined && parsed.host === currentHost);
+  const isOurs = isDemoHost(parsed.host) || (currentHost !== undefined && parsed.host === currentHost)
   if (!isOurs || (parsed.protocol !== 'https:' && parsed.protocol !== 'http:')) {
-    return null;
+    return null
   }
 
-  const slug = parsed.pathname.match(DEMO_PATH)?.groups?.slug;
-  const Demo = slug ? DEMOS[slug]?.Component : undefined;
+  const slug = parsed.pathname.match(DEMO_PATH)?.groups?.slug
+  const Demo = slug ? DEMOS[slug]?.Component : undefined
   if (!slug || !Demo) {
-    return null;
+    return null
   }
 
-  return { slug, Demo, params: parsed.searchParams, title: demoTitle(slug, parsed.searchParams) };
+  return { slug, Demo, params: parsed.searchParams, title: demoTitle(slug, parsed.searchParams) }
 }

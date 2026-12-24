@@ -5,49 +5,49 @@
  * who'd rather not have it. It starts at its first target, without easing.
  */
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react'
 
-import { easeInOut, prefersReducedMotion } from '../motion';
+import { easeInOut, prefersReducedMotion } from '../motion'
 
 export function useEased(target: number, ms: number, onArrive?: () => void): number {
-  const [value, setValue] = useState(target);
-  const current = useRef(target);
+  const [value, setValue] = useState(target)
+  const current = useRef(target)
 
   // The latest callback, without restarting the easing when only it changes.
-  const latestOnArrive = useRef(onArrive);
-  latestOnArrive.current = onArrive;
+  const latestOnArrive = useRef(onArrive)
+  latestOnArrive.current = onArrive
 
   useEffect(() => {
-    const from = current.current;
+    const from = current.current
     if (from === target) {
-      return;
+      return
     }
 
     const show = (next: number) => {
-      current.current = next;
-      setValue(next);
-    };
+      current.current = next
+      setValue(next)
+    }
 
     if (prefersReducedMotion()) {
-      show(target);
-      latestOnArrive.current?.();
-      return;
+      show(target)
+      latestOnArrive.current?.()
+      return
     }
 
     let frame = requestAnimationFrame(function tick(startedAt) {
       const step = (now: number) => {
-        const t = Math.min(1, (now - startedAt) / ms);
-        show(from + (target - from) * easeInOut(t));
+        const t = Math.min(1, (now - startedAt) / ms)
+        show(from + (target - from) * easeInOut(t))
         if (t < 1) {
-          frame = requestAnimationFrame(step);
+          frame = requestAnimationFrame(step)
         } else {
-          latestOnArrive.current?.();
+          latestOnArrive.current?.()
         }
-      };
-      step(startedAt);
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [target, ms]);
+      }
+      step(startedAt)
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [target, ms])
 
-  return value;
+  return value
 }

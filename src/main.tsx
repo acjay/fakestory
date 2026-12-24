@@ -1,12 +1,12 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
 
-import './style.css';
+import './style.css'
 
-import { loadStory } from './loadStory';
-import { Reader } from './Reader';
+import { loadStory } from './loadStory'
+import { Reader } from './Reader'
 
-const root = createRoot(document.getElementById('root')!);
+const root = createRoot(document.getElementById('root')!)
 
 loadStory().then(
   (story) =>
@@ -19,4 +19,4 @@ loadStory().then(
   // Only reachable when loading the local snapshot, in development.
   (error: unknown) =>
     root.render(<pre className="load-error">{error instanceof Error ? error.message : String(error)}</pre>),
-);
+)

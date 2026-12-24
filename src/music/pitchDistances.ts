@@ -9,16 +9,16 @@
  * 90 cent gap", "+204¢", and lists sharing one unit, "90 and 114 cents".
  */
 
-import { CENTS_PER_OCTAVE } from './pitch.ts';
-import { withExamples } from '../regex.ts';
+import { CENTS_PER_OCTAVE } from './pitch.ts'
+import { withExamples } from '../regex.ts'
 
-export type PitchUnits = 'octaves' | 'cents';
+export type PitchUnits = 'octaves' | 'cents'
 
 /** A number as the story writes one: "702", "1200", "23.46", "1,200". */
-const NUMBER = String.raw`\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?`;
+const NUMBER = String.raw`\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?`
 
 /** What may join numbers sharing a unit: ", ", " and ", " or ", " to ", "–". */
-const JOINER = String.raw`,\s*|\s+(?:and|or|to)\s+|\s*–\s*`;
+const JOINER = String.raw`,\s*|\s+(?:and|or|to)\s+|\s*–\s*`
 
 /**
  * A distance in cents: a sign, if any (a hyphen only if it's right before the
@@ -42,38 +42,38 @@ const PITCH_DISTANCE = withExamples(
     },
     rejects: ['measured in cents', 'α2 cents', '702 centimeters', 'percents', '702'],
   },
-);
+)
 
 /** A run of text, or a distance found in it, with what it says in each unit. */
-export type TextPart = string | { text: string; inCents: string; inOctaves: string };
+export type TextPart = string | { text: string; inCents: string; inOctaves: string }
 
 /** Text split into plain runs and the pitch distances in it. */
 export function splitPitchDistances(text: string): TextPart[] {
-  const parts: TextPart[] = [];
-  let last = 0;
+  const parts: TextPart[] = []
+  let last = 0
 
   for (const match of text.matchAll(PITCH_DISTANCE)) {
-    const { sign = '', numbers, space, unit } = match.groups!;
-    const start = match.index!;
+    const { sign = '', numbers, space, unit } = match.groups!
+    const start = match.index!
     if (start > last) {
-      parts.push(text.slice(last, start));
+      parts.push(text.slice(last, start))
     }
 
-    parts.push({ text: match[0], inCents: match[0], inOctaves: sign + inOctaves(numbers, space, unit) });
-    last = start + match[0].length;
+    parts.push({ text: match[0], inCents: match[0], inOctaves: sign + inOctaves(numbers, space, unit) })
+    last = start + match[0].length
   }
 
   if (last < text.length) {
-    parts.push(text.slice(last));
+    parts.push(text.slice(last))
   }
-  return parts;
+  return parts
 }
 
 /** Numbers alone in a run of numbers sharing a unit, e.g. "90" and "114" in "90 and 114". */
 const EACH_NUMBER = withExamples(new RegExp(NUMBER, 'g'), {
   matches: { '90 and 114': '90', '1,200': '1,200', '23.46': '23.46' },
   rejects: ['and', ', '],
-});
+})
 
 /**
  * The same numbers and unit in octaves: "702" "cents" → "0.585 octaves", a
@@ -81,22 +81,22 @@ const EACH_NUMBER = withExamples(new RegExp(NUMBER, 'g'), {
  * "0.170 oct".
  */
 function inOctaves(numbers: string, space: string, unit: string): string {
-  const values: number[] = [];
+  const values: number[] = []
   const converted = numbers.replace(EACH_NUMBER, (number) => {
-    const octaves = Number(number.replace(/,/g, '')) / CENTS_PER_OCTAVE;
-    values.push(octaves);
-    return formatOctaves(octaves, decimalsOf(number));
-  });
+    const octaves = Number(number.replace(/,/g, '')) / CENTS_PER_OCTAVE
+    values.push(octaves)
+    return formatOctaves(octaves, decimalsOf(number))
+  })
 
   // "cent" before a noun ("a 90 cent gap") stays singular, and so does exactly one octave.
-  const isOne = values.length === 1 && values[0] === 1;
-  const word = unit === '¢' ? 'oct' : unit === 'cent' || isOne ? 'octave' : 'octaves';
-  return `${converted}${unit === '¢' ? ' ' : space}${word}`;
+  const isOne = values.length === 1 && values[0] === 1
+  const word = unit === '¢' ? 'oct' : unit === 'cent' || isOne ? 'octave' : 'octaves'
+  return `${converted}${unit === '¢' ? ' ' : space}${word}`
 }
 
 /** How many decimal places a number is written with: 0 for "702", 2 for "23.46". */
 function decimalsOf(number: string): number {
-  return number.split('.')[1]?.length ?? 0;
+  return number.split('.')[1]?.length ?? 0
 }
 
 /**
@@ -106,9 +106,9 @@ function decimalsOf(number: string): number {
  */
 export function formatOctaves(octaves: number, centsDecimals = 0): string {
   if (Number.isInteger(octaves)) {
-    return String(octaves);
+    return String(octaves)
   }
-  return octaves.toFixed(3 + centsDecimals);
+  return octaves.toFixed(3 + centsDecimals)
 }
 
 /** A demo's label for a distance as it should be read aloud: "+702¢" → "+702 cents", "0.585 oct" → "0.585 octaves", "1 oct" → "1 octave". */
@@ -117,7 +117,7 @@ export function spokenDistance(label: string): string {
     .replace(/(?<![\d.])1¢/g, '1 cent')
     .replace(/¢/g, ' cents')
     .replace(/(?<![\d.])1 oct\b/g, '1 octave')
-    .replace(/ oct\b/g, ' octaves');
+    .replace(/ oct\b/g, ' octaves')
 }
 
 /**
@@ -127,21 +127,21 @@ export function spokenDistance(label: string): string {
  * unit, for labels whose unit is plain from around them: "+204" or "+0.170".
  */
 export function formatDistance(cents: number, units: PitchUnits, { signed = false, withUnit = true } = {}): string {
-  const sign = signed ? (cents < 0 ? '−' : '+') : cents < 0 ? '−' : '';
-  const size = Math.abs(cents);
-  const number = units === 'cents' ? String(Math.round(size)) : formatOctaves(Math.round(size) / CENTS_PER_OCTAVE);
-  const unit = !withUnit ? '' : units === 'cents' ? '¢' : ' oct';
-  return `${sign}${number}${unit}`;
+  const sign = signed ? (cents < 0 ? '−' : '+') : cents < 0 ? '−' : ''
+  const size = Math.abs(cents)
+  const number = units === 'cents' ? String(Math.round(size)) : formatOctaves(Math.round(size) / CENTS_PER_OCTAVE)
+  const unit = !withUnit ? '' : units === 'cents' ? '¢' : ' oct'
+  return `${sign}${number}${unit}`
 }
 
 /** Text with each distance in cents written in the given units: "Add 702 cents" → "Add 0.585 octaves". */
 export function textInUnits(text: string, units: PitchUnits): string {
   if (units === 'cents') {
-    return text;
+    return text
   }
   // "an octave (1200 cents)" would read "an octave (1 octave)": the gloss only helps in cents.
   return splitPitchDistances(text)
     .map((part) => (typeof part === 'string' ? part : part.inOctaves))
     .join('')
-    .replace(/(?<=\boctave) \(1 octave\)/g, '');
+    .replace(/(?<=\boctave) \(1 octave\)/g, '')
 }

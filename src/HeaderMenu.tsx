@@ -8,9 +8,9 @@
  * and is navigated with Tab like the rest of the page.
  */
 
-import type { ReactNode } from 'react';
+import type { ReactNode } from 'react'
 
-import { usePopup } from './usePopup';
+import { usePopup } from './usePopup'
 
 export function HeaderMenu({
   label,
@@ -19,16 +19,16 @@ export function HeaderMenu({
   children,
 }: {
   /** What the button opens, e.g. "Links", for its label and tooltip. */
-  label: string;
-  icon: ReactNode;
+  label: string
+  icon: ReactNode
 
   /** A wider panel, e.g. for settings. */
-  wide?: boolean;
+  wide?: boolean
 
   /** The panel's content, given a way to close it, e.g. after choosing an item. */
-  children: (close: () => void) => ReactNode;
+  children: (close: () => void) => ReactNode
 }) {
-  const { open, setOpen, toggle, containerRef, popupId } = usePopup<HTMLDivElement>();
+  const { open, setOpen, toggle, containerRef, popupId } = usePopup<HTMLDivElement>()
 
   return (
     <div className="header-menu" ref={containerRef}>
@@ -50,5 +50,5 @@ export function HeaderMenu({
         </div>
       )}
     </div>
-  );
+  )
 }

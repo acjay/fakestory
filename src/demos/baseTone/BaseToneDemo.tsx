@@ -10,30 +10,30 @@
  * Explanations stay in the story (see the embed contract).
  */
 
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useRef } from 'react'
 
-import { CONCERT_PITCH_BASE, isConcertPitch, toneStore } from '../../audio/toneSettings';
-import { DEFAULT_BASE_FREQUENCY } from '../../music/pitch';
-import { BaseToneField } from '../BaseToneField';
-import { DemoHeader } from '../DemoHeader';
-import { MathText } from '../MathText';
-import { useToneSettings } from '../useToneSettings';
+import { CONCERT_PITCH_BASE, isConcertPitch, toneStore } from '../../audio/toneSettings'
+import { DEFAULT_BASE_FREQUENCY } from '../../music/pitch'
+import { BaseToneField } from '../BaseToneField'
+import { DemoHeader } from '../DemoHeader'
+import { MathText } from '../MathText'
+import { useToneSettings } from '../useToneSettings'
 
-import '../demo.css';
-import './baseTone.css';
+import '../demo.css'
+import './baseTone.css'
 
 export function BaseToneDemo({ title }: { params: URLSearchParams; title: string }) {
-  const tone = useToneSettings();
-  const isConcert = isConcertPitch(tone.baseFrequency);
-  const name = useId();
+  const tone = useToneSettings()
+  const isConcert = isConcertPitch(tone.baseFrequency)
+  const name = useId()
 
   // The reader's own base tone, to go back to from concert pitch.
-  const ownBase = useRef(isConcert ? DEFAULT_BASE_FREQUENCY : tone.baseFrequency);
+  const ownBase = useRef(isConcert ? DEFAULT_BASE_FREQUENCY : tone.baseFrequency)
   useEffect(() => {
     if (!isConcert) {
-      ownBase.current = tone.baseFrequency;
+      ownBase.current = tone.baseFrequency
     }
-  }, [tone.baseFrequency, isConcert]);
+  }, [tone.baseFrequency, isConcert])
 
   return (
     <div className="demo base-tone">
@@ -67,5 +67,5 @@ export function BaseToneDemo({ title }: { params: URLSearchParams; title: string
         </label>
       </div>
     </div>
-  );
+  )
 }

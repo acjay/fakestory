@@ -1,10 +1,10 @@
-import type { Block, RichText } from './model';
-import { RichTextView } from './RichTextView';
+import type { Block, RichText } from './model'
+import { RichTextView } from './RichTextView'
 
 type TableData = {
-  has_column_header?: boolean;
-  has_row_header?: boolean;
-};
+  has_column_header?: boolean
+  has_row_header?: boolean
+}
 
 /**
  * A Notion table: the `table` block holds the settings, and each child is a
@@ -14,11 +14,11 @@ type TableData = {
  * each row's first cell becomes a row header when it has a row header.
  */
 export function TableView({ block }: { block: Block }) {
-  const table = (block.table ?? {}) as TableData;
-  const rows = (block.children ?? []).map((row) => ({ id: row.id, cells: cellsOf(row) }));
+  const table = (block.table ?? {}) as TableData
+  const rows = (block.children ?? []).map((row) => ({ id: row.id, cells: cellsOf(row) }))
 
-  const headerRow = table.has_column_header ? rows[0] : undefined;
-  const bodyRows = headerRow ? rows.slice(1) : rows;
+  const headerRow = table.has_column_header ? rows[0] : undefined
+  const bodyRows = headerRow ? rows.slice(1) : rows
 
   return (
     // The wrapper scrolls sideways on narrow screens instead of squeezing columns.
@@ -55,9 +55,9 @@ export function TableView({ block }: { block: Block }) {
         </tbody>
       </table>
     </div>
-  );
+  )
 }
 
 function cellsOf(row: Block): RichText[][] {
-  return ((row.table_row ?? {}) as { cells?: RichText[][] }).cells ?? [];
+  return ((row.table_row ?? {}) as { cells?: RichText[][] }).cells ?? []
 }

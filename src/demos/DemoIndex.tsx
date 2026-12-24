@@ -9,20 +9,20 @@
  * the latest URLs to embed.
  */
 
-import { useState } from 'react';
+import { useState } from 'react'
 
-import { formatDay, linksByDay } from './demoLinks';
-import { DEMOS, TITLE_PARAMETER } from './registry';
+import { formatDay, linksByDay } from './demoLinks'
+import { DEMOS, TITLE_PARAMETER } from './registry'
 
-export type IndexView = 'by-demo' | 'newest';
+export type IndexView = 'by-demo' | 'newest'
 
 /** The view from the address: `?view=newest`, or grouped by demo by default. */
 export function viewFromParams(params: URLSearchParams): IndexView {
-  return params.get('view') === 'newest' ? 'newest' : 'by-demo';
+  return params.get('view') === 'newest' ? 'newest' : 'by-demo'
 }
 
-import './demo.css';
-import './DemoIndex.css';
+import './demo.css'
+import './DemoIndex.css'
 
 export function DemoIndex({ origin, view = 'by-demo' }: { origin: string; view?: IndexView }) {
   return (
@@ -45,7 +45,7 @@ export function DemoIndex({ origin, view = 'by-demo' }: { origin: string; view?:
 
       {view === 'newest' ? <NewestFirst origin={origin} /> : <ByDemo origin={origin} />}
     </div>
-  );
+  )
 }
 
 /** Every demo URL, newest first, under the day it went live. */
@@ -79,7 +79,7 @@ function NewestFirst({ origin }: { origin: string }) {
         </section>
       ))}
     </div>
-  );
+  )
 }
 
 /** Every demo, with its URL, its variants and its parameters. */
@@ -88,7 +88,7 @@ function ByDemo({ origin }: { origin: string }) {
     <>
       <ul className="demo-index-list">
         {Object.entries(DEMOS).map(([slug, demo]) => {
-          const url = `${origin}/demos/${slug}/`;
+          const url = `${origin}/demos/${slug}/`
 
           // Every demo also takes a title for its header bar.
           const parameters = [
@@ -98,7 +98,7 @@ function ByDemo({ origin }: { origin: string }) {
               values: 'text',
               description: `The title in the demo’s header bar, after “Demo:”. Default “${demo.title}”.`,
             },
-          ];
+          ]
 
           return (
             <li key={slug} className="demo-panel">
@@ -120,9 +120,9 @@ function ByDemo({ origin }: { origin: string }) {
                       // Shown as written, copied percent-encoded (e.g. spaces in captions).
                       const query = variant.title
                         ? `${variant.query}&${TITLE_PARAMETER}=${variant.title}`
-                        : variant.query;
-                      const path = `/demos/${slug}/?${query}`;
-                      const embedUrl = encodeURI(origin + path);
+                        : variant.query
+                      const path = `/demos/${slug}/?${query}`
+                      const embedUrl = encodeURI(origin + path)
 
                       return (
                         <li key={variant.query}>
@@ -132,7 +132,7 @@ function ByDemo({ origin }: { origin: string }) {
                             <CopyButton text={embedUrl} />
                           </div>
                         </li>
-                      );
+                      )
                     })}
                   </ul>
                 </>
@@ -162,29 +162,29 @@ function ByDemo({ origin }: { origin: string }) {
                 </table>
               )}
             </li>
-          );
+          )
         })}
       </ul>
     </>
-  );
+  )
 }
 
 function CopyButton({ text }: { text: string }) {
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState(false)
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(text);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
+      await navigator.clipboard.writeText(text)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1500)
     } catch {
       // Clipboard unavailable (e.g. not a secure context): the URL is still selectable.
     }
-  };
+  }
 
   return (
     <button type="button" onClick={copy} aria-live="polite">
       {copied ? 'Copied' : 'Copy URL'}
     </button>
-  );
+  )
 }

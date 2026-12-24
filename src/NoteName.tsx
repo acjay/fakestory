@@ -1,4 +1,4 @@
-import { accidentalSymbols } from './music/letterNotes';
+import { accidentalSymbols } from './music/letterNotes'
 
 /**
  * A standard note name in the story's text, like "C" or "F♯": its letter in
@@ -11,5 +11,5 @@ export function NoteName({ letter, accidental }: { letter: string; accidental: s
       <span className="note-name-letter">{letter}</span>
       {accidentalSymbols(accidental)}
     </span>
-  );
+  )
 }

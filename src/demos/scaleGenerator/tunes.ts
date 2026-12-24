@@ -11,22 +11,22 @@
  * circle lights up the melody's notes, and rings the bass's.
  */
 
-import { withExamples } from '../../regex';
+import { withExamples } from '../../regex'
 
 export type TuneEvent = {
   /** When the notes are struck, in beats from the start of the excerpt. */
-  beat: number;
+  beat: number
 
   /** The notes struck together, e.g. a dyad. */
-  notes: string[];
-};
+  notes: string[]
+}
 
 export type Tune = {
   /** Its name, for the play button: "Play Linus and Lucy". */
-  name: string;
+  name: string
 
   /** The pitch of α1, the key's tonic, in hertz. */
-  tonicFrequency: number;
+  tonicFrequency: number
 
   /**
    * For a tune in the diatonic scale: which of its degrees (0 to 6, from α)
@@ -34,14 +34,14 @@ export type Tune = {
    * a demo that picks the diatonic scale from another note can play the
    * tune in that version of the scale, from its own 5th note.
    */
-  keyDegree?: number;
+  keyDegree?: number
 
-  beatsPerMinute: number;
+  beatsPerMinute: number
 
   /** In order. Each sounds until the next one in its part. */
-  melody: TuneEvent[];
-  bass?: TuneEvent[];
-};
+  melody: TuneEvent[]
+  bass?: TuneEvent[]
+}
 
 /**
  * Vince Guaraldi's "Linus and Lucy" (1964), in A♭ major: the theme's first
@@ -86,7 +86,7 @@ const LINUS_AND_LUCY: Tune = {
     ...ostinatoBar(8.5, 'α0'),
     ...ostinatoBar(12.5, 'δ-1'),
   ],
-};
+}
 
 /**
  * One bar of the Linus and Lucy ostinato, from its first beat: low A♭ (tied
@@ -102,8 +102,8 @@ function ostinatoBar(start: number, top: string): TuneEvent[] {
     [2, 'β-1'],
     [2.5, top],
     [3.5, 'α-1'],
-  ];
-  return shape.map(([beat, note]) => ({ beat: start + beat, notes: [note] }));
+  ]
+  return shape.map(([beat, note]) => ({ beat: start + beat, notes: [note] }))
 }
 
 /**
@@ -134,7 +134,7 @@ const AMAZING_GRACE: Tune = {
     { beat: 18, notes: ['γ2'] }, // like
     { beat: 19, notes: ['β2'] }, // me.
   ],
-};
+}
 
 /**
  * "Taps", the bugle call (1862), at ♩ = 80, sounding in B♭ as a B♭ bugle
@@ -183,7 +183,7 @@ const TAPS: Tune = {
     { beat: 24.75, notes: ['β1'] },
     { beat: 25, notes: ['α2'] },
   ],
-};
+}
 
 /**
  * "Joy to the World" (Lowell Mason, 1839, after Handel), its first line,
@@ -206,14 +206,14 @@ const JOY_TO_THE_WORLD: Tune = {
     { beat: 5, notes: ['δ1'] }, // is
     { beat: 6, notes: ['β1'] }, // come!
   ],
-};
+}
 
 export const TUNES: Record<string, Tune> = {
   'linus-and-lucy': LINUS_AND_LUCY,
   'amazing-grace': AMAZING_GRACE,
   taps: TAPS,
   'joy-to-the-world': JOY_TO_THE_WORLD,
-};
+}
 
 /**
  * The tunes to offer, one button each, from `?tune=linus-and-lucy` or a
@@ -221,17 +221,17 @@ export const TUNES: Record<string, Tune> = {
  * without a tune are skipped.
  */
 export function tunesFromParams(params: URLSearchParams): Tune[] {
-  return (params.get('tune') ?? '').split(',').flatMap((name) => TUNES[name.trim()] ?? []);
+  return (params.get('tune') ?? '').split(',').flatMap((name) => TUNES[name.trim()] ?? [])
 }
 
 /** Our diatonic scale's letters, in order of pitch from α: its degrees, 0 to 6. */
-const DIATONIC_DEGREES = ['α', 'γ', 'ε', 'η', 'β', 'δ', 'ζ'];
+const DIATONIC_DEGREES = ['α', 'γ', 'ε', 'η', 'β', 'δ', 'ζ']
 
 /** A note's name: its Greek letter, then its octave. */
 const NOTE_NAME = withExamples(/^(?<letter>\p{Script=Greek})(?<octave>-?\d+)$/u, {
   matches: { ε2: { letter: 'ε', octave: '2' }, 'α-1': { letter: 'α', octave: '-1' } },
   rejects: ['ε', 'E2', 'ε2,'],
-});
+})
 
 /**
  * A note of a tune, moved into another version of the diatonic scale: the
@@ -253,18 +253,18 @@ export function tuneNoteInScale<T>(
   keyDegree: number,
   { transposedFrom = null }: { transposedFrom?: number | null } = {},
 ): { note: T; cents: number } | null {
-  const { letter, octave } = name.match(NOTE_NAME)?.groups ?? {};
-  const degree = DIATONIC_DEGREES.indexOf(letter);
+  const { letter, octave } = name.match(NOTE_NAME)?.groups ?? {}
+  const degree = DIATONIC_DEGREES.indexOf(letter)
   if (degree === -1) {
-    return null;
+    return null
   }
 
-  const octaves = Number(octave) - 1;
+  const octaves = Number(octave) - 1
   const cents =
     transposedFrom !== null
       ? transposedFrom + scale[degree].cents + 1200 * octaves
-      : scale[degree].cents - scale[keyDegree].cents + normalScale[keyDegree] + 1200 * octaves;
-  return { note: scale[degree].note, cents };
+      : scale[degree].cents - scale[keyDegree].cents + normalScale[keyDegree] + 1200 * octaves
+  return { note: scale[degree].note, cents }
 }
 
 /**
@@ -276,9 +276,9 @@ export function tuneNote<T extends { label: string; cents: number }>(
   name: string,
   scale: T[],
 ): { note: T; cents: number } | null {
-  const { letter, octave } = name.match(NOTE_NAME)?.groups ?? {};
-  const note = scale.find((candidate) => candidate.label === letter);
-  return note ? { note, cents: note.cents + (Number(octave) - 1) * 1200 } : null;
+  const { letter, octave } = name.match(NOTE_NAME)?.groups ?? {}
+  const note = scale.find((candidate) => candidate.label === letter)
+  return note ? { note, cents: note.cents + (Number(octave) - 1) * 1200 } : null
 }
 
 /**
@@ -299,13 +299,13 @@ export function tuneNoteInMode<T extends { label: string; cents: number }>(
   mode: T[],
   { transposedFrom = 0 }: { transposedFrom?: number } = {},
 ): { note: T; cents: number } | null {
-  const { letter, octave } = name.match(NOTE_NAME)?.groups ?? {};
-  const degree = scale.findIndex((note) => note.label === letter);
+  const { letter, octave } = name.match(NOTE_NAME)?.groups ?? {}
+  const degree = scale.findIndex((note) => note.label === letter)
   if (degree === -1) {
-    return null;
+    return null
   }
 
-  const note = mode[degree];
-  const aboveFirst = note.cents - mode[0].cents;
-  return { note, cents: transposedFrom + aboveFirst + (Number(octave) - 1) * 1200 };
+  const note = mode[degree]
+  const aboveFirst = note.cents - mode[0].cents
+  return { note, cents: transposedFrom + aboveFirst + (Number(octave) - 1) * 1200 }
 }

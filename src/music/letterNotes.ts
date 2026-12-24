@@ -15,10 +15,10 @@
  * A note the rules miss can be written as an equation in Notion instead.
  */
 
-import { withExamples } from '../regex.ts';
+import { withExamples } from '../regex.ts'
 
 /** A note name found in some text: where it is, its letter and any sharps or flats. */
-export type LetterNote = { index: number; length: number; letter: string; accidental: string };
+export type LetterNote = { index: number; length: number; letter: string; accidental: string }
 
 /**
  * A letter A to G standing alone, with any sharps or flats: one "#" or "b",
@@ -40,65 +40,65 @@ const LETTER_NOTE = withExamples(
     },
     rejects: ['Abe', 'A440', 'C##', 'Bbb', "A's", 'H', 'c', '2B', 'e.g.'],
   },
-);
+)
 
 /** The word after a letter: a capitalized word (a title), or any word at the start of a sentence. */
 const NEXT_WORD = withExamples(/^ (?<word>[\p{L}\p{N}][\p{L}\p{N}'’-]*)/u, {
   matches: { ' tone is': { word: 'tone' }, ' 12-tone': { word: '12-tone' }, ' Geometry of': { word: 'Geometry' } },
   rejects: ['-tone', ': 0 cents', ''],
-});
+})
 
 /** A note name by itself, to tell "A B C" (notes) from "A Geometry" (a title). */
 const NOTE_WORD = withExamples(/^[A-G](?:[♯♭𝄪𝄫]+|#|b)?$/u, {
   matches: { B: 'B', Bb: 'Bb', 'C♯': 'C♯' },
   rejects: ['Be', 'DSP', 'Geometry'],
-});
+})
 
 /** Where a sentence ends just before: a full stop, maybe closing quotes or brackets, then a space. */
 const SENTENCE_END = withExamples(/[.!?][”"’)\]]*\s+[“"‘(\[]*$/u, {
   matches: { 'equal! ': '! ', 'ratios. ': '. ', 'it.” “': '.” “' },
   rejects: ['note ', 'Prof. Dimitry', 'Temperament: '],
-});
+})
 
 /** Opening quotes or brackets at the very start of a block. */
-const BLOCK_START = /^[\s“"‘(\[]*$/u;
+const BLOCK_START = /^[\s“"‘(\[]*$/u
 
 /** A capitalized name right before, as in "Thomas " before an initial. */
 const NAME_BEFORE = withExamples(/\b\p{Lu}\p{Ll}+ $/u, {
   matches: { 'and Thomas ': 'Thomas ', 'Laitz, Steven ': 'Steven ' },
   rejects: ['being ', 'from E to '],
-});
+})
 
 /** The note names in some text; see the top of this file for what counts. */
 export function findLetterNotes(text: string, { inTable = false } = {}): LetterNote[] {
-  const notes: LetterNote[] = [];
+  const notes: LetterNote[] = []
 
   for (const match of text.matchAll(LETTER_NOTE)) {
-    const { letter = '', accidental = '' } = match.groups ?? {};
-    const before = text.slice(0, match.index);
-    const after = text.slice(match.index + match[0].length);
-    const startsSentence = BLOCK_START.test(before) || SENTENCE_END.test(before);
+    const { letter = '', accidental = '' } = match.groups ?? {}
+    const before = text.slice(0, match.index)
+    const after = text.slice(match.index + match[0].length)
+    const startsSentence = BLOCK_START.test(before) || SENTENCE_END.test(before)
 
     // "A" as an article, unless the next word is itself a note ("A B C").
     if (letter === 'A' && !accidental && !inTable) {
-      const word = after.match(NEXT_WORD)?.groups?.word;
+      const word = after.match(NEXT_WORD)?.groups?.word
       if (word && !NOTE_WORD.test(word) && (startsSentence || /^\p{Lu}/u.test(word))) {
-        continue;
+        continue
       }
     }
 
     // A middle initial: "Thomas A. Jerse".
     if (!accidental && !startsSentence && after.startsWith('.') && NAME_BEFORE.test(before)) {
-      continue;
+      continue
     }
 
-    notes.push({ index: match.index, length: match[0].length, letter, accidental });
+    notes.push({ index: match.index, length: match[0].length, letter, accidental })
   }
 
-  return notes;
+  return notes
 }
 
 /** A note's sharps or flats as symbols: "#" → "♯", "b" → "♭". */
 export function accidentalSymbols(accidental: string): string {
-  return accidental.replace('#', '♯').replace(/^b$/, '♭');
+  return accidental.replace('#', '♯').replace(/^b$/, '♭')
 }

@@ -9,21 +9,21 @@
  * Readers can keep it on behind the other pages, too (SiteBackground).
  */
 
-import { useEffect, useMemo, useRef, useState, type RefObject } from 'react';
+import { useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 
-import { useBackground } from './background';
-import { SPLASH_HEIGHT, SPLASH_WIDTH, splashPieces } from './splash';
-import { prefersReducedMotion } from './motion';
+import { useBackground } from './background'
+import { SPLASH_HEIGHT, SPLASH_WIDTH, splashPieces } from './splash'
+import { prefersReducedMotion } from './motion'
 
 /** How often it's redrawn while drifting. */
-const FRAMES_PER_SECOND = 20;
+const FRAMES_PER_SECOND = 20
 
 /** The splash behind the other pages, fixed in the window, unless the reader has turned it off (see background.ts). */
 export function SiteBackground() {
-  const isOn = useBackground();
+  const isOn = useBackground()
   // Its notes smaller than on the opening page, so they're specks behind the text rather than
   // blots, and drifting at half the pace, so it draws the eye less while reading.
-  return isOn ? <Splash className="is-site-background" noteScale={2 / 3} pace={0.5} /> : null;
+  return isOn ? <Splash className="is-site-background" noteScale={2 / 3} pace={0.5} /> : null
 }
 
 /** `noteScale` sizes the notes, and `pace` sets how fast it drifts, against the opening page's. */
@@ -32,13 +32,13 @@ export function Splash({
   noteScale = 1,
   pace = 1,
 }: {
-  className?: string;
-  noteScale?: number;
-  pace?: number;
+  className?: string
+  noteScale?: number
+  pace?: number
 }) {
-  const ref = useRef<SVGSVGElement>(null);
-  const seconds = useDrift(ref, pace);
-  const pieces = useMemo(() => splashPieces(seconds), [seconds]);
+  const ref = useRef<SVGSVGElement>(null)
+  const seconds = useDrift(ref, pace)
+  const pieces = useMemo(() => splashPieces(seconds), [seconds])
 
   return (
     <svg
@@ -74,7 +74,7 @@ export function Splash({
         ),
       )}
     </svg>
-  );
+  )
 }
 
 /**
@@ -83,42 +83,42 @@ export function Splash({
  * isn't, and 0 throughout for readers who prefer less motion.
  */
 function useDrift(ref: RefObject<SVGSVGElement | null>, pace: number): number {
-  const [seconds, setSeconds] = useState(0);
+  const [seconds, setSeconds] = useState(0)
 
   useEffect(() => {
-    const element = ref.current;
+    const element = ref.current
     if (!element || prefersReducedMotion()) {
-      return;
+      return
     }
 
-    let isVisible = true;
+    let isVisible = true
     const observer = new IntersectionObserver(([entry]) => {
-      isVisible = entry.isIntersecting;
-    });
-    observer.observe(element);
+      isVisible = entry.isIntersecting
+    })
+    observer.observe(element)
 
     // Time spent in view, frame to frame: a frame after a pause (or a hidden tab) adds nothing.
-    let drifted = 0;
-    let lastFrame: number | null = null;
-    let lastDrawn = 0;
+    let drifted = 0
+    let lastFrame: number | null = null
+    let lastDrawn = 0
     let frame = requestAnimationFrame(function tick(now) {
       if (isVisible && lastFrame !== null) {
-        drifted += (Math.min(now - lastFrame, 100) / 1000) * pace;
+        drifted += (Math.min(now - lastFrame, 100) / 1000) * pace
       }
-      lastFrame = now;
+      lastFrame = now
 
       if (now - lastDrawn >= 1000 / FRAMES_PER_SECOND) {
-        lastDrawn = now;
-        setSeconds(drifted);
+        lastDrawn = now
+        setSeconds(drifted)
       }
-      frame = requestAnimationFrame(tick);
-    });
+      frame = requestAnimationFrame(tick)
+    })
 
     return () => {
-      cancelAnimationFrame(frame);
-      observer.disconnect();
-    };
-  }, [ref, pace]);
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+    }
+  }, [ref, pace])
 
-  return seconds;
+  return seconds
 }

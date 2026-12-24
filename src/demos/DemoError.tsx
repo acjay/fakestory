@@ -8,5 +8,5 @@ export function DemoError({ error }: { error: string | null }) {
     <p className="demo-status demo-error" role="alert">
       {error}
     </p>
-  ) : null;
+  ) : null
 }

@@ -6,13 +6,13 @@
  * src/music/colors.ts.
  */
 
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
 
-import { colorForCents, labToLinearRgb, linearRgbToLab } from '../music/colors';
-import { PYTHAGOREAN_COMMA_CENTS, pythagoreanPitchClasses } from '../music/pitchClasses';
+import { colorForCents, labToLinearRgb, linearRgbToLab } from '../music/colors'
+import { PYTHAGOREAN_COMMA_CENTS, pythagoreanPitchClasses } from '../music/pitchClasses'
 
-type Vision = { name: string; matrix: number[][] | null };
+type Vision = { name: string; matrix: number[][] | null }
 
 /** Simulated color-vision deficiencies (Machado et al. 2009, full severity). */
 const VISIONS: Vision[] = [
@@ -41,26 +41,26 @@ const VISIONS: Vision[] = [
       [0.004733, 0.691367, 0.3039],
     ],
   },
-];
+]
 
 /** A pitch's color as seen with a given vision, as CSS. */
 function seen(cents: number, vision: Vision): string {
-  const color = colorForCents(cents);
+  const color = colorForCents(cents)
   if (!vision.matrix) {
-    return color.css;
+    return color.css
   }
 
-  const rgb = labToLinearRgb(color.lab).map((c) => Math.min(1, Math.max(0, c)));
+  const rgb = labToLinearRgb(color.lab).map((c) => Math.min(1, Math.max(0, c)))
   const simulated = vision.matrix.map((row) =>
     Math.min(1, Math.max(0, row[0] * rgb[0] + row[1] * rgb[1] + row[2] * rgb[2])),
-  );
+  )
   const [r, g, b] = labToLinearRgb(linearRgbToLab(simulated as [number, number, number])).map((c) =>
     Math.round(255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * Math.max(0, c) ** (1 / 2.4) - 0.055)),
-  );
-  return `rgb(${r} ${g} ${b})`;
+  )
+  return `rgb(${r} ${g} ${b})`
 }
 
-const anchors = pythagoreanPitchClasses(12).sort((a, b) => a.cents - b.cents);
+const anchors = pythagoreanPitchClasses(12).sort((a, b) => a.cents - b.cents)
 
 function ColorsHarness() {
   return (
@@ -74,7 +74,7 @@ function ColorsHarness() {
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(12, 1fr)', gap: 4 }}>
             {anchors.map((pitchClass) => {
-              const color = colorForCents(pitchClass.cents);
+              const color = colorForCents(pitchClass.cents)
               return (
                 <div
                   key={pitchClass.id}
@@ -90,7 +90,7 @@ function ColorsHarness() {
                   <div style={{ fontSize: 18 }}>{pitchClass.name}</div>
                   <div style={{ fontSize: 11 }}>{Math.round(pitchClass.cents)}¢</div>
                 </div>
-              );
+              )
             })}
           </div>
 
@@ -108,7 +108,7 @@ function ColorsHarness() {
         <p>α, and the 13th fifth, which lands {PYTHAGOREAN_COMMA_CENTS.toFixed(1)}¢ above it.</p>
         <div style={{ display: 'flex', gap: 8 }}>
           {[0, PYTHAGOREAN_COMMA_CENTS].map((cents) => {
-            const color = colorForCents(cents);
+            const color = colorForCents(cents)
             return (
               <div
                 key={cents}
@@ -118,16 +118,16 @@ function ColorsHarness() {
                 <br />
                 <code>{color.css}</code>
               </div>
-            );
+            )
           })}
         </div>
       </section>
     </main>
-  );
+  )
 }
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ColorsHarness />
   </StrictMode>,
-);
+)

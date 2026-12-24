@@ -14,9 +14,9 @@ export const LETTER_NAMES: Record<string, string> = {
   ε: 'A',
   ζ: 'E',
   η: 'B',
-};
+}
 
 /** A pitch class's standard letter, e.g. "C" for β, or null if it isn't one of the seven diatonic notes. */
 export function letterName(pitchClassName: string): string | null {
-  return LETTER_NAMES[pitchClassName] ?? null;
+  return LETTER_NAMES[pitchClassName] ?? null
 }

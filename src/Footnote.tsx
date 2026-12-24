@@ -1,28 +1,28 @@
-import { useRef, type MouseEvent, type ReactNode } from 'react';
+import { useRef, type MouseEvent, type ReactNode } from 'react'
 
-import { DetailTrail, GlossaryLinks } from './glossary';
-import { useKeepInWindow, usePopup } from './usePopup';
+import { DetailTrail, GlossaryLinks } from './glossary'
+import { useKeepInWindow, usePopup } from './usePopup'
 
 type Props = {
   /** The anchored text, rendered as normal prose. */
-  children: ReactNode;
+  children: ReactNode
 
   /** The footnote's content, shown in the popup. */
-  note: ReactNode;
+  note: ReactNode
 
   /** What the ♪ button is called for screen readers. Default "Footnote". */
-  label?: string;
+  label?: string
 
   /**
    * Whether to show the ♪ (default true). Without it, the anchored text itself
    * is the button, with the same hover highlight and popup, and `label` is
    * added to its name for screen readers, e.g. "400Hz (about this number)".
    */
-  marker?: boolean;
+  marker?: boolean
 
   /** Glossary terms in the anchored text: the note links to their entries. */
-  terms?: string[];
-};
+  terms?: string[]
+}
 
 /**
  * Anchored text followed by a small ♪ marker, behaving as one unit: clicking
@@ -33,35 +33,35 @@ type Props = {
  * focusable control. Clicking the text is a convenience for pointer users.
  */
 export function Footnote({ children, note, label = 'Footnote', marker = true, terms = [] }: Props) {
-  const { open, toggle, containerRef, popupId } = usePopup<HTMLSpanElement>();
-  const popupRef = useRef<HTMLSpanElement>(null);
-  useKeepInWindow(popupRef, open);
+  const { open, toggle, containerRef, popupId } = usePopup<HTMLSpanElement>()
+  const popupRef = useRef<HTMLSpanElement>(null)
+  useKeepInWindow(popupRef, open)
 
   // One handler for the whole unit. Clicks on the ♪ button land here too, as
   // does pressing Enter or Space on it, since those fire a click that bubbles.
   const onClick = (event: MouseEvent) => {
-    const target = event.target as Element;
+    const target = event.target as Element
 
     // Clicks inside the open note shouldn't close it.
     if (target.closest('.detail-body')) {
-      return;
+      return
     }
 
     // Links and glossary terms within the anchored text keep their own behavior.
-    const control = target.closest('a, button');
+    const control = target.closest('a, button')
     if (control && !control.classList.contains('footnote-marker') && !control.classList.contains('footnote-text')) {
-      return;
+      return
     }
 
     // Don't toggle when the reader is selecting text.
     if (!window.getSelection()?.isCollapsed) {
-      return;
+      return
     }
 
-    toggle();
-  };
+    toggle()
+  }
 
-  const popup = { 'aria-expanded': open, 'aria-controls': open ? popupId : undefined };
+  const popup = { 'aria-expanded': open, 'aria-controls': open ? popupId : undefined }
 
   return (
     <span className="footnote" ref={containerRef} data-open={open || undefined} onClick={onClick}>
@@ -91,5 +91,5 @@ export function Footnote({ children, note, label = 'Footnote', marker = true, te
         )}
       </span>
     </span>
-  );
+  )
 }

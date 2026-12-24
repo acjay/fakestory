@@ -13,11 +13,11 @@
  * build time (src/storyImages.ts).
  */
 
-import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import { mkdir, readdir, rm, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
 
-import type { Block, RichText } from '../src/model.ts';
-import { normalizeId } from './anchors.ts';
+import type { Block, RichText } from '../src/model.ts'
+import { normalizeId } from './anchors.ts'
 
 /** File extensions for the image types we accept, by Content-Type. */
 const EXTENSIONS: Record<string, string> = {
@@ -27,33 +27,33 @@ const EXTENSIONS: Record<string, string> = {
   'image/webp': 'webp',
   'image/avif': 'avif',
   'image/svg+xml': 'svg',
-};
+}
 
 /** An image block as Notion returns it. */
 type NotionImage = {
-  type: 'file' | 'external' | string;
-  file?: { url?: string };
-  external?: { url?: string };
-  caption?: RichText[];
-};
+  type: 'file' | 'external' | string
+  file?: { url?: string }
+  external?: { url?: string }
+  caption?: RichText[]
+}
 
-export type LocalImage = { type: 'local'; path: string; caption: RichText[] };
+export type LocalImage = { type: 'local'; path: string; caption: RichText[] }
 
-export type ImageFile = { path: string; bytes: Uint8Array };
+export type ImageFile = { path: string; bytes: Uint8Array }
 
 export type LocalizedImages = {
   /** A copy of the blocks, with every image pointing at its local file. */
-  blocks: Block[];
+  blocks: Block[]
 
   /** The files to write under content/, once the import is known to be complete. */
-  files: ImageFile[];
+  files: ImageFile[]
 
   /** Images that couldn't be downloaded, by block ID. These make the import incomplete. */
-  problems: string[];
+  problems: string[]
 
   /** Images without a caption, by block ID. Their caption is their only text alternative. */
-  uncaptioned: string[];
-};
+  uncaptioned: string[]
+}
 
 /** Download every image in the story and point its block at the local copy. */
 export async function localizeImages(
@@ -61,80 +61,80 @@ export async function localizeImages(
   fetchImpl: typeof fetch = fetch,
   onProgress?: (done: number, total: number) => void,
 ): Promise<LocalizedImages> {
-  const tree = structuredClone(blocks);
-  const images = imageBlocks(tree);
-  const result: LocalizedImages = { blocks: tree, files: [], problems: [], uncaptioned: [] };
+  const tree = structuredClone(blocks)
+  const images = imageBlocks(tree)
+  const result: LocalizedImages = { blocks: tree, files: [], problems: [], uncaptioned: [] }
 
   for (const [index, block] of images.entries()) {
-    onProgress?.(index, images.length);
-    const image = block.image as NotionImage;
-    const id = normalizeId(block.id);
+    onProgress?.(index, images.length)
+    const image = block.image as NotionImage
+    const id = normalizeId(block.id)
 
     if (!image.caption?.length) {
-      result.uncaptioned.push(id);
+      result.uncaptioned.push(id)
     }
 
-    const url = image.type === 'file' ? image.file?.url : image.external?.url;
+    const url = image.type === 'file' ? image.file?.url : image.external?.url
     if (!url) {
-      result.problems.push(`Image ${id}: no file to download.`);
-      continue;
+      result.problems.push(`Image ${id}: no file to download.`)
+      continue
     }
 
     try {
-      const { bytes, extension } = await download(url, fetchImpl);
-      const path = `images/${id}.${extension}`;
+      const { bytes, extension } = await download(url, fetchImpl)
+      const path = `images/${id}.${extension}`
 
-      result.files.push({ path, bytes });
-      block.image = { type: 'local', path, caption: image.caption ?? [] } satisfies LocalImage;
+      result.files.push({ path, bytes })
+      block.image = { type: 'local', path, caption: image.caption ?? [] } satisfies LocalImage
     } catch (error) {
-      result.problems.push(`Image ${id}: ${error instanceof Error ? error.message : 'download failed.'}`);
+      result.problems.push(`Image ${id}: ${error instanceof Error ? error.message : 'download failed.'}`)
     }
   }
 
-  onProgress?.(images.length, images.length);
-  return result;
+  onProgress?.(images.length, images.length)
+  return result
 }
 
 /** Fetch an image, retrying briefly, and check that it really is one. */
 async function download(url: string, fetchImpl: typeof fetch): Promise<{ bytes: Uint8Array; extension: string }> {
-  let lastError: unknown;
+  let lastError: unknown
 
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      const response = await fetchImpl(url);
+      const response = await fetchImpl(url)
       if (!response.ok) {
-        throw new Error(`download failed (HTTP ${response.status}).`);
+        throw new Error(`download failed (HTTP ${response.status}).`)
       }
 
-      const type = (response.headers.get('content-type') ?? '').split(';')[0].trim().toLowerCase();
-      const extension = EXTENSIONS[type];
+      const type = (response.headers.get('content-type') ?? '').split(';')[0].trim().toLowerCase()
+      const extension = EXTENSIONS[type]
       if (!extension) {
-        throw new Error(`not a supported image type (${type || 'unknown'}).`);
+        throw new Error(`not a supported image type (${type || 'unknown'}).`)
       }
 
-      return { bytes: new Uint8Array(await response.arrayBuffer()), extension };
+      return { bytes: new Uint8Array(await response.arrayBuffer()), extension }
     } catch (error) {
-      lastError = error;
+      lastError = error
       // Don't retry an answer that won't change.
       if (error instanceof Error && error.message.startsWith('not a supported')) {
-        break;
+        break
       }
     }
   }
 
-  throw lastError;
+  throw lastError
 }
 
 function imageBlocks(blocks: Block[], found: Block[] = []): Block[] {
   for (const block of blocks) {
     if (block.type === 'image') {
-      found.push(block);
+      found.push(block)
     }
     if (block.children) {
-      imageBlocks(block.children, found);
+      imageBlocks(block.children, found)
     }
   }
-  return found;
+  return found
 }
 
 /**
@@ -142,17 +142,17 @@ function imageBlocks(blocks: Block[], found: Block[] = []): Block[] {
  * that the story no longer uses.
  */
 export async function writeImages(contentDir: string, files: ImageFile[]): Promise<void> {
-  const imagesDir = join(contentDir, 'images');
-  const keep = new Set(files.map((file) => file.path.replace(/^images\//, '')));
+  const imagesDir = join(contentDir, 'images')
+  const keep = new Set(files.map((file) => file.path.replace(/^images\//, '')))
 
-  await mkdir(imagesDir, { recursive: true });
-  await Promise.all(files.map((file) => writeFile(join(contentDir, file.path), file.bytes)));
+  await mkdir(imagesDir, { recursive: true })
+  await Promise.all(files.map((file) => writeFile(join(contentDir, file.path), file.bytes)))
 
-  let existing: string[] = [];
+  let existing: string[] = []
   try {
-    existing = await readdir(imagesDir);
+    existing = await readdir(imagesDir)
   } catch {
     // No images directory yet.
   }
-  await Promise.all(existing.filter((name) => !keep.has(name)).map((name) => rm(join(imagesDir, name))));
+  await Promise.all(existing.filter((name) => !keep.has(name)).map((name) => rm(join(imagesDir, name))))
 }
