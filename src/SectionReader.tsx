@@ -43,6 +43,7 @@ import { StoryMap } from './StoryMap'
 import { StoryOutline, type OutlinePage } from './storyOutline'
 import { PageProgressContext, type PageProgress } from './pageProgress'
 import { buildStoryLinks, StoryLinksProvider, type StoryLinks } from './storyLinks'
+import { PAGE_TEXT_ID } from './skipLink'
 
 /** `pageId` is the page to open on, from the address; null for the opening page. */
 export function SectionReader({ story: fullStory, pageId: initialPageId }: { story: Story; pageId: string | null }) {
@@ -166,7 +167,7 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
               <NotFound />
             ) : view.kind === 'subpage' ? (
               <article>
-                <div className="reading section-page">
+                <div className="reading section-page" id={PAGE_TEXT_ID} tabIndex={-1}>
                   <section className="section-heading">
                     <h2>{view.page.title}</h2>
                   </section>
@@ -185,7 +186,7 @@ export function SectionReader({ story: fullStory, pageId: initialPageId }: { sto
                   </div>
                 )}
 
-                <div className="reading section-page">
+                <div className="reading section-page" id={PAGE_TEXT_ID} tabIndex={-1}>
                   <PageProgressContext.Provider value={progressOf(outline, view.page)}>
                     <Blocks blocks={view.page.blocks} />
                   </PageProgressContext.Provider>
@@ -274,7 +275,7 @@ export function notFoundTitle(storyTitle: string): string {
 function NotFound() {
   return (
     <article>
-      <div className="reading section-page not-found">
+      <div className="reading section-page not-found" id={PAGE_TEXT_ID} tabIndex={-1}>
         <section className="section-heading">
           <h2>Page not found</h2>
         </section>

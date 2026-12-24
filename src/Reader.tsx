@@ -13,6 +13,7 @@ import type { ContentsPart } from './contents'
 import type { Story, Subpage } from './model'
 import { ReferencesProvider } from './references'
 import { buildStoryLinks, StoryLinksProvider } from './storyLinks'
+import { PAGE_TEXT_ID } from './skipLink'
 
 /**
  * The full page: site header, title, and the story's blocks.
@@ -61,7 +62,7 @@ export function Reader({ story: fullStory }: { story: Story }) {
                 <h1>{story.title}</h1>
               </div>
 
-              <div className="reading">
+              <div className="reading" id={PAGE_TEXT_ID} tabIndex={-1}>
                 <Blocks blocks={story.blocks} />
               </div>
             </article>
@@ -129,6 +130,10 @@ export function SiteHeader({
 }) {
   return (
     <header className={`site-header${progress === undefined ? '' : ' has-progress'}`}>
+      {/* Shown only when focused, for keyboard users: it passes over the header and the story map. */}
+      <a href={`#${PAGE_TEXT_ID}`} className="skip-link">
+        Skip to the text
+      </a>
       <a href={homeHref ?? '#main'} className="brand">
         <span className="brand-mark" aria-hidden="true">
           ♫

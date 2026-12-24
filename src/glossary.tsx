@@ -19,6 +19,7 @@ import type { GlossaryEntry } from './model'
 import { pluralPattern } from './plurals'
 import { useReferences } from './references'
 import { useKeepInWindow, usePopup } from './usePopup'
+import { PAGE_TEXT_ID } from './skipLink'
 
 // ---------------------------------------------------------------------------
 // Finding terms in text
@@ -310,7 +311,7 @@ export function GlossaryPage({ usages }: { usages?: Map<string, TermUsage[]> }) 
   const shown = soloed ? entries.filter(([termId]) => termId === soloed) : entries
 
   return (
-    <div className="reading glossary-page">
+    <div className="reading glossary-page" id={PAGE_TEXT_ID} tabIndex={-1}>
       <h1 className="glossary-page-title">Glossary</h1>
 
       {soloed && (

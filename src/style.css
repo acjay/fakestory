@@ -45,6 +45,31 @@ a {
 }
 /* The header stays at the top while reading: compact, and opaque edge to
    edge (its background reaches past the page column on wide screens). */
+/* The header's first link, "Skip to the text": out of sight until a keyboard
+   user tabs to it, then shown in the brand's place, which is hidden meanwhile
+   so that its words do not show around the link. */
+.skip-link {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: 1;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--panel-background);
+  color: var(--link);
+  font-weight: 600;
+  transform: translateY(-300%);
+}
+.skip-link:focus-visible {
+  transform: translateY(-50%);
+}
+.site-header:has(.skip-link:focus-visible) .brand {
+  visibility: hidden;
+}
+/* The text the skip link jumps to takes focus without showing a ring around the whole page. */
+#page-text:focus {
+  outline: none;
+}
 .site-header {
   position: sticky;
   top: 0;

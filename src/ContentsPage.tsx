@@ -5,11 +5,12 @@
  */
 
 import type { ContentsPart } from './contents'
+import { PAGE_TEXT_ID } from './skipLink'
 
 export function ContentsPage({ parts, hrefFor }: { parts: ContentsPart[]; hrefFor: (anchor: string) => string }) {
   return (
     <article>
-      <div className="reading section-page contents-page">
+      <div className="reading section-page contents-page" id={PAGE_TEXT_ID} tabIndex={-1}>
         <section className="section-heading">
           <h2>Table of contents</h2>
         </section>
